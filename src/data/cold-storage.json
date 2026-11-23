@@ -1,0 +1,45 @@
+{
+	"schemaVersion": 1,
+	"provider": "google-drive",
+	"account": "[REDACTED_EMAIL]",
+	"rootFolderName": "hexly.ai",
+	"rootFolderId": "[REDACTED_DRIVE_ID]",
+	"rootFolderUrl": "https://drive.google.com/drive/folders/[REDACTED_DRIVE_ID]",
+	"folders": {
+		"manifests": "[REDACTED_DRIVE_ID]",
+		"archivesSources": "[REDACTED_DRIVE_ID]",
+		"supersededAndRetired": "[REDACTED_DRIVE_ID]",
+		"reviewArtwork": "[REDACTED_DRIVE_ID]",
+		"mastersPng": "[REDACTED_DRIVE_ID]",
+		"losslessWebpIcons": "[REDACTED_DRIVE_ID]",
+		"futureColdBackups": "[REDACTED_DRIVE_ID]"
+	},
+	"policy": {
+		"r2Role": "cdn-delivery-only",
+		"coldArchiveRole": "masters-sources-history-backup",
+		"r2AllowedFormats": [
+			"webp",
+			"svg",
+			"ico",
+			"woff2",
+			"jpg",
+			"mp4",
+			"vtt",
+			"json",
+			"txt",
+			"md",
+			"html",
+			"css",
+			"js",
+			"png-small-platform-only"
+		],
+		"r2Forbidden": [
+			"archives/sources/*",
+			"2048px master/raw PNGs",
+			"lossless 1024px/512px icon WebPs",
+			"superseded brand/icon/texture/family versions",
+			"unreferenced artwork/ working intermediates",
+			"byte-identical duplicate R2 keys"
+		]
+	}
+}
