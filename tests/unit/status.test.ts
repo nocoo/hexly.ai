@@ -78,14 +78,14 @@ describe("status coverage and navigation", () => {
 			expect(targets.some((item) => item.id === id)).toBe(false);
 		}
 	});
-	it("keeps Mico without a production website out of status targets", () => {
+	it("includes Mico with its production website in status targets", () => {
 		const projects = readProjects();
 		const mico = projects.find((project) => project.id === "mico");
 		if (!mico) throw new Error("Mico is required.");
-		expect(mico.website).toBeNull();
-		expect(healthEndpoint(mico)).toBeNull();
+		expect(mico.website).toBe("https://mico.hexly.ai");
+		expect(healthEndpoint(mico)).toBe("https://mico.hexly.ai/api/live");
 		expect(statusTargets(projects).some((target) => target.id === "mico")).toBe(
-			false,
+			true,
 		);
 	});
 	it("preserves catalogue order and keeps the three personal sites last", () => {

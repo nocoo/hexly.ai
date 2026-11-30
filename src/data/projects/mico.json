@@ -8,8 +8,8 @@
 		"zh": "一个本地优先的画布，让人与 AI Agent 共同创作"
 	},
 	"category": "ai",
-	"website": null,
-	"websiteSource": null,
+	"website": "https://mico.hexly.ai",
+	"websiteSource": "wrangler.jsonc custom_domain mico.hexly.ai; https://mico.hexly.ai/api/live returned HTTP 200 status ok (v0.9.0) on 2026-11-30",
 	"repository": "https://github.com/nocoo/mico",
 	"subject": "Candy-colored rounded-square canvas application mark",
 	"reference": false,
@@ -82,7 +82,7 @@
 		"profileRevision": "2b464b1089c468de0c79dc6fa02b8d831cb3341e",
 		"profileSection": "Recent Projects",
 		"description": "A local-first canvas where people and AI agents create together",
-		"repositoryRevision": "8a41d3a5df8a94c4ab4dc8128d71c5b5f7540682"
+		"repositoryRevision": "641f15b0e8ea3e6cf5061082f631582e2c92b5c9"
 	},
 	"overview": {
 		"goal": {
@@ -117,12 +117,24 @@
 					"en": "Agent chat and canvas drawing tools",
 					"zh": "Agent 对话与画布绘制工具"
 				}
+			},
+			{
+				"name": "Cloudflare Workers / DO / R2",
+				"role": {
+					"en": "Edge Worker router, SQLite Durable Objects and R2 image storage",
+					"zh": "边缘 Worker 路由、SQLite Durable Objects 与 R2 图片存储"
+				}
 			}
 		],
 		"verified": {
-			"date": "2026-11-05",
-			"revision": "8a41d3a5df8a94c4ab4dc8128d71c5b5f7540682",
-			"sources": ["README.md", "package.json", "src/shared/palette.ts"]
+			"date": "2026-11-30",
+			"revision": "641f15b0e8ea3e6cf5061082f631582e2c92b5c9",
+			"sources": [
+				"README.md",
+				"package.json",
+				"wrangler.jsonc",
+				"src/shared/palette.ts"
+			]
 		}
 	},
 	"brandTexture": {

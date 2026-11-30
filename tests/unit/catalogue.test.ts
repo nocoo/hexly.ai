@@ -259,8 +259,8 @@ describe("the imported project catalogue", () => {
 		const mico = projects.find((project) => project.id === "mico");
 		if (!mico) throw new Error("Mico is required.");
 		expect(mico.category).toBe("ai");
-		expect(mico.website).toBeNull();
-		expect(destination(mico)).toBe("https://github.com/nocoo/mico");
+		expect(mico.website).toBe("https://mico.hexly.ai");
+		expect(destination(mico)).toBe("https://mico.hexly.ai");
 		expect(catalogueProblems([mico])).toEqual([]);
 	});
 	it("keeps the three local onboarding entries in Tools without claiming source adoption", () => {
