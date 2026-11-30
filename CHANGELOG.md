@@ -1,5 +1,29 @@
 # Changelog
 
+## [1.13.1] - 2026-11-30
+
+### Maintenance
+
+- upgrade base-ci to v2026.20 ([ee3b849](https://github.com/nocoo/hexly.ai/commit/ee3b8497e369fa1d5ce3476ca9ba2c1be90ac941))
+- prune obsolete fixture cache to fixtures-v2 and parallelize test setup ([1f9424e](https://github.com/nocoo/hexly.ai/commit/1f9424ebaaa84c6ce09cae78d4e0ae59433daca5))
+- migrate to unified pipeline.yml (base-ci v2026.24) ([19249e5](https://github.com/nocoo/hexly.ai/commit/19249e59d08638a108dfb92a913a8c9d20117e9a))
+- Merge pull request #157 from nocoo/chore/pipeline-v2026-24 ([00a9e70](https://github.com/nocoo/hexly.ai/commit/00a9e70b5bd12342870370c16130711e8f596992))
+- enable PR concurrency cancellation and upgrade base-ci to v2026.25 ([f17ac07](https://github.com/nocoo/hexly.ai/commit/f17ac07098ce385355e61b6c5c249b8f559dc7b0))
+- bump @playwright/test from 1.65.0 to 1.65.1 (#147) ([e44cbdd](https://github.com/nocoo/hexly.ai/commit/e44cbdd704e24cfd9ea8610fe13fb32e52f32bb1))
+- bump @biomejs/biome from 2.6.7 to 2.6.9 (#149) ([d99337f](https://github.com/nocoo/hexly.ai/commit/d99337f815e4d733fc1c986633ba7f79593cbf01))
+- bump axe-core from 4.14.0 to 4.14.1 (#150) ([d8eee8e](https://github.com/nocoo/hexly.ai/commit/d8eee8e09d3ae30e2aed5f0d9cc16474ae4e2642))
+- bump @vitest/coverage-v8 from 5.1.0 to 5.1.2 (#152) ([6a02fba](https://github.com/nocoo/hexly.ai/commit/6a02fbaa4fc393ebc166b71d520e0ce3a2035a1d))
+- bump vitest from 5.1.0 to 5.1.2 (#153) ([138ff57](https://github.com/nocoo/hexly.ai/commit/138ff5757443bee1347d77db7dbf6e4023dc3727))
+- bump @types/bun from 1.4.4 to 1.4.5 (#154) ([a1d1c8d](https://github.com/nocoo/hexly.ai/commit/a1d1c8dad997161d3ebb0900c85a529d40f0a83e))
+- bump @types/react from 19.3.0 to 19.3.3 (#155) ([72b4aba](https://github.com/nocoo/hexly.ai/commit/72b4abadcbf272d6dd92cedd0f4fdb191c9344b4))
+- bump vite from 8.3.8 to 8.4.0 (#156) ([285d84d](https://github.com/nocoo/hexly.ai/commit/285d84dfb758f011712b53a0072e429ade6fd5cb))
+- Merge pull request #159 from nocoo/chore/deps-20261129 ([d4bd983](https://github.com/nocoo/hexly.ai/commit/d4bd983b2d7bdbcceefe5c6a7e4eadb4237d47e6))
+- onboard mico live site and refresh metadata ([ebd43d5](https://github.com/nocoo/hexly.ai/commit/ebd43d510e7cbfbb135bf8dd9815651138212186))
+
+### Tests
+
+- align 90/85 coverage thresholds, include full worker, allow bun minor-series check ([dcb711d](https://github.com/nocoo/hexly.ai/commit/dcb711d4c62083b501831bb2c8489f0dfb877543))
+
 ## [1.13.0] - 2026-11-26
 
 ### Maintenance
