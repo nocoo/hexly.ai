@@ -18,7 +18,7 @@ import {
 	updateChangelog,
 } from "../../scripts/release-model";
 
-it("deploys the frozen project toolchain with migrations before publication", () => {
+it("deploys the frozen project toolchain without D1 migrations", () => {
 	const workflow = JSON.parse(
 		execFileSync(
 			"bun",
@@ -35,9 +35,7 @@ it("deploys the frozen project toolchain with migrations before publication", ()
 	expect(deploy["deploy-script"]).toBe("bun run deploy:worker");
 	expect(deploy["wrangler-version"]).toBeUndefined();
 	expect(deploy["d1-migrations"]).toBeUndefined();
-	expect(manifest.scripts["deploy:worker"]).toBe(
-		'wrangler d1 migrations apply STATUS_DB --env "" --remote && wrangler deploy --env ""',
-	);
+	expect(manifest.scripts["deploy:worker"]).toBe('wrangler deploy --env ""');
 });
 
 const now = Date.parse("2026-09-06T00:00:00Z");

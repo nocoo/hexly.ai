@@ -15,7 +15,7 @@
 		"preview": "vite preview --host 127.0.0.1 --port 7048 --strictPort",
 		"preview:worker": "bun scripts/local-status.ts preview",
 		"deploy": "bun run build && bun run deploy:worker",
-		"deploy:worker": "wrangler d1 migrations apply STATUS_DB --env \"\" --remote && wrangler deploy --env \"\"",
+		"deploy:worker": "wrangler deploy --env \"\"",
 		"deploy:check": "wrangler deploy --env \"\" --dry-run",
 		"verify:production": "bun scripts/verify-deployment.ts",
 		"release": "bun scripts/release.ts",

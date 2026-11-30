@@ -1,6 +1,7 @@
 import { type ChildProcess, spawn } from "node:child_process";
 import { randomUUID } from "node:crypto";
 import {
+	mkdirSync,
 	mkdtempSync,
 	readFileSync,
 	realpathSync,
@@ -97,31 +98,26 @@ export async function runTestStatus(profile: "http" | "browser") {
 			await stopTestGroup(worker);
 		}
 	};
-	const database = [
-		"d1",
-		"execute",
-		"STATUS_DB",
+	const kvArgs = [
+		"--binding",
+		"STATUS_KV",
 		"--env",
 		"test",
 		"--local",
 		"--persist-to",
 		directory,
-		"--json",
 	];
 	const verifyMarker = async (cleanup = false) => {
 		const output = await command(
-			[
-				...database,
-				"--command",
-				"SELECT key,value FROM _test_marker ORDER BY key",
-			],
+			["kv", "key", "get", "_test_marker", ...kvArgs],
 			cleanup,
 		);
-		assertMarker(JSON.parse(output)[0]?.results, runId);
+		assertMarker(JSON.parse(output.trim()), runId);
 	};
 	try {
 		writeFileSync(join(root, "owner"), runId, { mode: 0o600, flag: "wx" });
 		owned();
+		mkdirSync(directory, { recursive: true });
 		const assets = await localAssets(profile, {
 			directory: join(root, "assets"),
 			assertOwned: owned,
@@ -141,36 +137,21 @@ export async function runTestStatus(profile: "http" | "browser") {
 				env: {
 					test: {
 						...test,
-						d1_databases: [
-							{
-								...test.d1_databases[0],
-								migrations_dir: join(checkout, "migrations"),
-							},
-						],
 					},
 				},
 			}),
 			{ mode: 0o600, flag: "wx" },
 		);
-		const created = await command([
-			...database,
-			"--command",
-			`CREATE TABLE _test_marker(key TEXT PRIMARY KEY,value TEXT NOT NULL); INSERT INTO _test_marker VALUES ('env','test'),('run_id','${runId}'); SELECT key,value FROM _test_marker ORDER BY key;`,
-		]);
-		assertMarker(JSON.parse(created).at(-1)?.results, runId);
-		marked = true;
 		await command([
-			"d1",
-			"migrations",
-			"apply",
-			"STATUS_DB",
-			"--env",
-			"test",
-			"--local",
-			"--persist-to",
-			directory,
+			"kv",
+			"key",
+			"put",
+			"_test_marker",
+			JSON.stringify({ env: "test", run_id: runId }),
+			...kvArgs,
 		]);
 		await verifyMarker();
+		marked = true;
 		await seed("test", directory, async (args) => {
 			await command(args);
 		});

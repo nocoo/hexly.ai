@@ -1,16 +1,37 @@
 import {
 	CHECK_INTERVAL,
 	type CheckResult,
-	HOUR,
+	mergeChecksIntoStore,
 	RETENTION,
+	STATUS_STATE_KEY,
 	type StatusHour,
 	type StatusSnapshot,
+	type StatusStore,
 	type StatusTarget,
+	statusServiceKey,
 } from "../src/model/status";
 
 type ProbeFetch = (input: string, init: RequestInit) => Promise<Response>;
 const MAX_BODY = 65_536;
 const TIMEOUT = 8_000;
+
+export { STATUS_STATE_KEY, type StatusStore };
+
+function emptyStore(now: number): StatusStore {
+	return { version: 1, updatedAt: now, services: {} };
+}
+
+async function loadStore(kv: KVNamespace, now: number): Promise<StatusStore> {
+	const raw = await kv.get<StatusStore>(STATUS_STATE_KEY, "json");
+	if (
+		raw &&
+		raw.version === 1 &&
+		raw.services &&
+		typeof raw.services === "object"
+	)
+		return raw;
+	return emptyStore(now);
+}
 
 async function probe(
 	target: StatusTarget,
@@ -163,29 +184,13 @@ async function loadTargets(env: Env): Promise<StatusTarget[]> {
 }
 
 export async function storeChecks(
-	db: D1Database,
+	kv: KVNamespace,
 	checks: CheckResult[],
 	now: number,
 ): Promise<void> {
-	const insert =
-		db.prepare(`INSERT INTO checks (project_id, endpoint, slot, checked_at, status, http_status, latency_ms, error_code, version)
-		VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT(project_id, slot) DO NOTHING`);
-	await db.batch([
-		...checks.map((check) =>
-			insert.bind(
-				check.id,
-				check.endpoint,
-				check.slot,
-				check.checkedAt,
-				check.status,
-				check.httpStatus,
-				check.latencyMs,
-				check.error,
-				check.version,
-			),
-		),
-		db.prepare("DELETE FROM checks WHERE checked_at < ?").bind(now - RETENTION),
-	]);
+	const current = await loadStore(kv, now);
+	const next = mergeChecksIntoStore(current, checks, now);
+	await kv.put(STATUS_STATE_KEY, JSON.stringify(next));
 }
 
 export async function runStatusChecks(
@@ -201,7 +206,7 @@ export async function runStatusChecks(
 			Math.floor(scheduledTime / CHECK_INTERVAL) * CHECK_INTERVAL,
 		);
 	} finally {
-		await storeChecks(env.STATUS_DB, checks, Date.now());
+		await storeChecks(env.STATUS_KV, checks, Date.now());
 	}
 	console.info(
 		JSON.stringify({
@@ -213,69 +218,54 @@ export async function runStatusChecks(
 }
 
 export async function readStatus(
-	db: D1Database,
+	kv: KVNamespace,
 	targets: StatusTarget[],
 	now: number,
 	mode: StatusSnapshot["mode"],
 ): Promise<StatusSnapshot> {
-	const targetCte = `WITH targets AS MATERIALIZED (
-		SELECT json_extract(value, '$.id') AS target_id,
-		json_extract(value, '$.endpoint') AS target_endpoint FROM json_each(?)
-	)`;
-	const bindings = [JSON.stringify(targets), now - RETENTION, now];
-	const [latest, history] = await db.batch([
-		db
-			.prepare(`${targetCte}
-			SELECT project_id AS id, endpoint, slot, checked_at AS checkedAt, status, http_status AS httpStatus, latency_ms AS latencyMs, error_code AS error, version
-			FROM targets AS target JOIN checks AS c
-			ON c.project_id = target.target_id AND c.slot = (
-				SELECT slot FROM checks AS recent
-				WHERE recent.project_id = target.target_id AND recent.endpoint = target.target_endpoint
-				AND recent.checked_at >= ? AND recent.checked_at <= ?
-				ORDER BY recent.checked_at DESC, recent.slot DESC LIMIT 1
-			)`)
-			.bind(...bindings),
-		db
-			.prepare(`${targetCte}
-			SELECT project_id AS id, CAST(checked_at / ${HOUR} AS INTEGER) * ${HOUR} AS hour,
-			COUNT(*) AS total, SUM(status = 'operational') AS passed, SUM(status = 'degraded') AS degraded,
-			SUM(status = 'down') AS down, SUM(status = 'unconfigured') AS unconfigured, ROUND(AVG(latency_ms)) AS latencyMs
-			FROM checks AS c JOIN targets AS target
-			ON c.project_id = target.target_id AND c.endpoint = target.target_endpoint
-			WHERE c.checked_at >= ? AND c.checked_at <= ?
-			GROUP BY project_id, hour ORDER BY hour`)
-			.bind(...bindings),
-	]);
-	if (!latest || !history) throw new Error("Missing status query result");
-	const last = new Map(
-		(latest.results as CheckResult[]).map((check) => [check.id, check]),
-	);
-	const byProject = new Map<string, StatusHour[]>();
-	for (const { id, ...hour } of history.results as (StatusHour & {
-		id: string;
-	})[]) {
-		const hours = byProject.get(id) ?? [];
-		hours.push(hour);
-		byProject.set(id, hours);
-	}
+	const store = await loadStore(kv, now);
+	const cutoff = now - RETENTION;
 	return {
 		mode,
 		generatedAt: now,
-		windowStart: now - RETENTION,
+		windowStart: cutoff,
 		intervalSeconds: CHECK_INTERVAL / 1000,
 		retentionDays: 7,
-		services: targets.map((target) => ({
-			...target,
-			latest: last.get(target.id) ?? null,
-			history: byProject.get(target.id) ?? [],
-		})),
+		services: targets.map((target) => {
+			const entry =
+				store.services[statusServiceKey(target.id, target.endpoint)];
+			const latest =
+				entry?.latest &&
+				entry.latest.checkedAt >= cutoff &&
+				entry.latest.checkedAt <= now
+					? entry.latest
+					: null;
+			const history: StatusHour[] = (entry?.hours ?? [])
+				.filter(
+					(bucket) =>
+						bucket.maxCheckedAt >= cutoff && bucket.maxCheckedAt <= now,
+				)
+				.map((bucket) => ({
+					hour: bucket.hour,
+					total: bucket.total,
+					passed: bucket.passed,
+					degraded: bucket.degraded,
+					down: bucket.down,
+					unconfigured: bucket.unconfigured,
+					latencyMs:
+						bucket.latencyCount > 0
+							? Math.round(bucket.latencySum / bucket.latencyCount)
+							: null,
+				}));
+			return { ...target, latest, history };
+		}),
 	};
 }
 
 export async function statusResponse(env: Env): Promise<Response> {
 	try {
 		const snapshot = await readStatus(
-			env.STATUS_DB,
+			env.STATUS_KV,
 			await loadTargets(env),
 			Date.now(),
 			env.STATUS_MODE === "live" ? "live" : "demo",

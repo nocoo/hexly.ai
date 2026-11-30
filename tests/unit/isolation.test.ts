@@ -5,12 +5,12 @@ import { assertLocalIsolation } from "../../scripts/isolation";
 const config = () => JSON.parse(readFileSync("wrangler.jsonc", "utf8"));
 
 describe("local test isolation", () => {
-	it("allows the reviewed config with isolated local D1 environments", () => {
+	it("allows the reviewed config with isolated local KV environments", () => {
 		expect(() => assertLocalIsolation(config())).not.toThrow();
 	});
 	it.each([
 		"r2_buckets",
-		"kv_namespaces",
+		"d1_databases",
 		"services",
 		"durable_objects",
 		"remote",
@@ -36,16 +36,19 @@ describe("local test isolation", () => {
 		{ triggers: { crons: ["*/5 * * * *"] } },
 		{ vars: undefined },
 		{ vars: { STATUS_MODE: "live" } },
-		{ d1_databases: undefined },
-		{ d1_databases: [] },
-		{ d1_databases: [{}] },
-		{ d1_databases: [{ binding: "STATUS_DB", database_name: "hexly-status" }] },
+		{ kv_namespaces: undefined },
+		{ kv_namespaces: [] },
+		{ kv_namespaces: [{}] },
 		{
-			d1_databases: [
+			kv_namespaces: [
+				{ binding: "OTHER", id: "00000000000000000000000000000005" },
+			],
+		},
+		{
+			kv_namespaces: [
 				{
-					binding: "STATUS_DB",
-					database_name: "hexly-status-test",
-					database_id: "production-id",
+					binding: "STATUS_KV",
+					id: "production-id",
 				},
 			],
 		},

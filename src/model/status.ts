@@ -5,6 +5,116 @@ import type { Project } from "./project";
 export const CHECK_INTERVAL = 300_000;
 export const RETENTION = 7 * 24 * 60 * 60 * 1000;
 export const HOUR = 60 * 60 * 1000;
+export const STATUS_STATE_KEY = "status:state:v1";
+
+export interface StoredHour {
+	hour: number;
+	total: number;
+	passed: number;
+	degraded: number;
+	down: number;
+	unconfigured: number;
+	latencySum: number;
+	latencyCount: number;
+	slotMask: number;
+	maxCheckedAt: number;
+}
+
+export interface StoredServiceState {
+	endpoint: string;
+	latest: CheckResult | null;
+	hours: StoredHour[];
+}
+
+export interface StatusStore {
+	version: 1;
+	updatedAt: number;
+	services: Record<string, StoredServiceState>;
+}
+
+export function statusServiceKey(id: string, endpoint: string): string {
+	return `${id}\n${endpoint}`;
+}
+
+export function mergeChecksIntoStore(
+	store: StatusStore,
+	checks: CheckResult[],
+	now: number,
+): StatusStore {
+	const cutoff = now - RETENTION;
+	const services: Record<string, StoredServiceState> = {};
+	for (const [key, entry] of Object.entries(store.services)) {
+		services[key] = {
+			endpoint: entry.endpoint,
+			latest: entry.latest,
+			hours: entry.hours.map((hour) => ({ ...hour })),
+		};
+	}
+
+	for (const check of checks) {
+		if (check.checkedAt < cutoff) continue;
+		const key = statusServiceKey(check.id, check.endpoint);
+		let entry = services[key];
+		if (!entry) {
+			entry = { endpoint: check.endpoint, latest: null, hours: [] };
+			services[key] = entry;
+		}
+		const hour = Math.floor(check.checkedAt / HOUR) * HOUR;
+		const slotIndex =
+			((Math.floor(check.slot / CHECK_INTERVAL) % 12) + 12) % 12;
+		const bit = 1 << slotIndex;
+		let bucket = entry.hours.find((item) => item.hour === hour);
+		if (!bucket) {
+			bucket = {
+				hour,
+				total: 0,
+				passed: 0,
+				degraded: 0,
+				down: 0,
+				unconfigured: 0,
+				latencySum: 0,
+				latencyCount: 0,
+				slotMask: 0,
+				maxCheckedAt: check.checkedAt,
+			};
+			entry.hours.push(bucket);
+		}
+		if ((bucket.slotMask & bit) !== 0) continue;
+		bucket.slotMask |= bit;
+		bucket.total += 1;
+		if (check.checkedAt > bucket.maxCheckedAt)
+			bucket.maxCheckedAt = check.checkedAt;
+		if (check.status === "operational") bucket.passed += 1;
+		else if (check.status === "degraded") bucket.degraded += 1;
+		else if (check.status === "down") bucket.down += 1;
+		else bucket.unconfigured += 1;
+		if (check.latencyMs !== null) {
+			bucket.latencySum += check.latencyMs;
+			bucket.latencyCount += 1;
+		}
+		if (
+			!entry.latest ||
+			check.checkedAt > entry.latest.checkedAt ||
+			(check.checkedAt === entry.latest.checkedAt &&
+				check.slot > entry.latest.slot)
+		) {
+			entry.latest = check;
+		}
+	}
+
+	const pruned: Record<string, StoredServiceState> = {};
+	for (const [key, entry] of Object.entries(services)) {
+		const hours = entry.hours
+			.filter((bucket) => bucket.maxCheckedAt >= cutoff)
+			.sort((a, b) => a.hour - b.hour);
+		const latest =
+			entry.latest && entry.latest.checkedAt >= cutoff ? entry.latest : null;
+		if (hours.length > 0 || latest !== null) {
+			pruned[key] = { endpoint: entry.endpoint, latest, hours };
+		}
+	}
+	return { version: 1, updatedAt: now, services: pruned };
+}
 export const checkStatuses = [
 	"operational",
 	"degraded",

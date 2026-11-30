@@ -1,4 +1,3 @@
-import { readFileSync } from "node:fs";
 import {
 	afterAll,
 	afterEach,
@@ -21,6 +20,8 @@ import {
 	checkTargets,
 	readStatus,
 	runStatusChecks,
+	STATUS_STATE_KEY,
+	type StatusStore,
 	statusResponse,
 	storeChecks,
 } from "../../worker/status";
@@ -169,7 +170,7 @@ describe("public endpoint probes", () => {
 	});
 });
 
-describe("Wrangler SQLite D1 retention and scheduled writes", () => {
+describe("Wrangler KV retention and scheduled writes", () => {
 	let proxy: PlatformProxy<Env>;
 	let env: Env;
 	const now = Date.UTC(2026, 8, 11, 12, 30);
@@ -184,24 +185,30 @@ describe("Wrangler SQLite D1 retention and scheduled writes", () => {
 		version: "1.0.0",
 		...patch,
 	});
+	const storedSamples = async () => {
+		const store = await env.STATUS_KV.get<StatusStore>(
+			STATUS_STATE_KEY,
+			"json",
+		);
+		if (!store) return 0;
+		return Object.values(store.services).reduce(
+			(sum, entry) =>
+				sum + entry.hours.reduce((total, hour) => total + hour.total, 0),
+			0,
+		);
+	};
 	beforeAll(async () => {
 		proxy = await getPlatformProxy<Env>({
 			environment: "test",
 			remoteBindings: false,
 			persist: false,
 		});
-		await proxy.env.STATUS_DB.batch(
-			readFileSync("migrations/0001_status_checks.sql", "utf8")
-				.split(";")
-				.filter((sql) => sql.trim())
-				.map((sql) => proxy.env.STATUS_DB.prepare(sql)),
-		);
 	}, 30_000);
 	afterAll(async () => {
 		await proxy?.dispose();
 	});
 	beforeEach(async () => {
-		await proxy.env.STATUS_DB.prepare("DELETE FROM checks").run();
+		await proxy.env.STATUS_KV.delete(STATUS_STATE_KEY);
 		env = {
 			...proxy.env,
 			STATUS_MODE: "test",
@@ -215,7 +222,7 @@ describe("Wrangler SQLite D1 retention and scheduled writes", () => {
 	});
 	it("deduplicates slots, prunes expired rows, and returns real hourly counts", async () => {
 		await storeChecks(
-			env.STATUS_DB,
+			env.STATUS_KV,
 			[
 				result({ slot: now - RETENTION - 1, checkedAt: now - RETENTION - 1 }),
 				result({ slot: now - CHECK_INTERVAL, checkedAt: now - CHECK_INTERVAL }),
@@ -223,8 +230,8 @@ describe("Wrangler SQLite D1 retention and scheduled writes", () => {
 			],
 			now,
 		);
-		await storeChecks(env.STATUS_DB, [result()], now);
-		const snapshot = await readStatus(env.STATUS_DB, [target], now, "live");
+		await storeChecks(env.STATUS_KV, [result()], now);
+		const snapshot = await readStatus(env.STATUS_KV, [target], now, "live");
 		expect(snapshot.services[0]?.latest?.status).toBe("down");
 		expect(snapshot.services[0]?.history).toEqual([
 			{
@@ -237,20 +244,20 @@ describe("Wrangler SQLite D1 retention and scheduled writes", () => {
 				latencyMs: 123,
 			},
 		]);
-		expect(
-			await env.STATUS_DB.prepare("SELECT COUNT(*) AS n FROM checks").first(
-				"n",
-			),
-		).toBe(2);
+		expect(await storedSamples()).toBe(2);
 	});
 	it("selects the latest completion and breaks timestamp ties by slot per project", async () => {
 		const latest = result({
 			slot: now - CHECK_INTERVAL,
 			status: "degraded",
 		});
-		const neighbor = result({ id: "neighbor", status: "down" });
+		const neighbor = result({
+			id: "neighbor",
+			status: "unconfigured",
+			latencyMs: null,
+		});
 		await storeChecks(
-			env.STATUS_DB,
+			env.STATUS_KV,
 			[
 				result({ checkedAt: now - 1, status: "down" }),
 				latest,
@@ -260,7 +267,7 @@ describe("Wrangler SQLite D1 retention and scheduled writes", () => {
 			now,
 		);
 		const snapshot = await readStatus(
-			env.STATUS_DB,
+			env.STATUS_KV,
 			[target, { ...target, id: "neighbor" }],
 			now,
 			"live",
@@ -269,10 +276,11 @@ describe("Wrangler SQLite D1 retention and scheduled writes", () => {
 			latest,
 			neighbor,
 		]);
+		expect(snapshot.services[1]?.history[0]?.latencyMs).toBeNull();
 	});
 	it("excludes expired, future, removed, and changed-endpoint records even before cleanup", async () => {
 		await storeChecks(
-			env.STATUS_DB,
+			env.STATUS_KV,
 			[
 				result(),
 				result({ id: "archived" }),
@@ -283,7 +291,7 @@ describe("Wrangler SQLite D1 retention and scheduled writes", () => {
 			now - HOUR,
 		);
 		const snapshot = await readStatus(
-			env.STATUS_DB,
+			env.STATUS_KV,
 			[target, { ...target, id: "new" }],
 			now,
 			"live",
@@ -297,7 +305,7 @@ describe("Wrangler SQLite D1 retention and scheduled writes", () => {
 		const time = Date.now();
 		const seed = () =>
 			storeChecks(
-				env.STATUS_DB,
+				env.STATUS_KV,
 				[result({ checkedAt: time - RETENTION - 1 })],
 				time - HOUR,
 			);
@@ -307,11 +315,7 @@ describe("Wrangler SQLite D1 retention and scheduled writes", () => {
 		vi.stubGlobal("fetch", fetcher);
 		await seed();
 		await runStatusChecks(env, time);
-		expect(
-			await env.STATUS_DB.prepare("SELECT COUNT(*) AS n FROM checks").first(
-				"n",
-			),
-		).toBe(0);
+		expect(await storedSamples()).toBe(0);
 		expect(env.ASSETS.fetch).not.toHaveBeenCalled();
 		await seed();
 		env.STATUS_MODE = "live";
@@ -321,11 +325,7 @@ describe("Wrangler SQLite D1 retention and scheduled writes", () => {
 		await expect(runStatusChecks(env, time)).rejects.toThrow(
 			"manifest unavailable",
 		);
-		expect(
-			await env.STATUS_DB.prepare("SELECT COUNT(*) AS n FROM checks").first(
-				"n",
-			),
-		).toBe(0);
+		expect(await storedSamples()).toBe(0);
 		expect(fetcher).not.toHaveBeenCalled();
 	});
 	it("awaits a scheduled write and exposes a read-only feed", async () => {

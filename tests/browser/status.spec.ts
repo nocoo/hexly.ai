@@ -122,7 +122,7 @@ test.beforeEach(async ({ page, request }) => {
 		...snapshot.services.map((service) => service.latest?.checkedAt ?? 0),
 	);
 	expect(sampledAt).toBeGreaterThan(0);
-	// Demo D1 is seeded once; slow CI must not age the fixture into a different state.
+	// Demo KV is seeded once; slow CI must not age the fixture into a different state.
 	await page.clock.setFixedTime(sampledAt + 10_000);
 });
 

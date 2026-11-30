@@ -155,7 +155,7 @@ export default {
 						},
 					},
 				);
-			const key = new Request(`${url.origin}/api/status`);
+			const key = new Request("https://hexly.ai/api/status");
 			const cached =
 				env.STATUS_MODE === "live"
 					? await caches.default.match(key)
