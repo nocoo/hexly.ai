@@ -282,7 +282,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - run: echo "L2 is not applicable; D1 binding is exercised in L1 via getPlatformProxy."
+      - run: echo "L2 is not applicable; KV binding is exercised in L1 via getPlatformProxy."
 
   l3-integration:
     name: "L3: Integration"

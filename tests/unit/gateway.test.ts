@@ -11,8 +11,8 @@ const assets = {
 const env: Env = {
 	ASSETS: assets,
 	STATUS_MODE: "test",
-	get STATUS_DB(): D1Database {
-		throw new Error("Static routes must not access D1");
+	get STATUS_KV(): KVNamespace {
+		throw new Error("Static routes must not access KV");
 	},
 };
 

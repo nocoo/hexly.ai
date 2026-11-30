@@ -17,28 +17,16 @@ import {
 } from "../../scripts/test-isolation";
 
 describe("owned test state", () => {
-	it("rejects foreign markers and incomplete database identity", () => {
+	it("rejects foreign markers and incomplete storage identity", () => {
 		expect(() =>
-			assertMarker(
-				[
-					{ key: "env", value: "test" },
-					{ key: "run_id", value: "ours" },
-				],
-				"ours",
-			),
+			assertMarker({ env: "test", run_id: "ours" }, "ours"),
 		).not.toThrow();
 		for (const value of [
 			null,
 			[],
-			[{ key: "env", value: "test" }],
-			[
-				{ key: "env", value: "live" },
-				{ key: "run_id", value: "ours" },
-			],
-			[
-				{ key: "env", value: "test" },
-				{ key: "run_id", value: "theirs" },
-			],
+			{ env: "test" },
+			{ env: "live", run_id: "ours" },
+			{ env: "test", run_id: "theirs" },
 		])
 			expect(() => assertMarker(value, "ours")).toThrow();
 	});

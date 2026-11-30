@@ -18,12 +18,10 @@
 	],
 	"vars": { "STATUS_MODE": "live" },
 	"triggers": { "crons": ["*/5 * * * *"] },
-	"d1_databases": [
+	"kv_namespaces": [
 		{
-			"binding": "STATUS_DB",
-			"database_name": "hexly-status",
-			"database_id": "4d79ab15-804e-4b4c-893d-796986eaf954",
-			"migrations_dir": "migrations"
+			"binding": "STATUS_KV",
+			"id": "56e7ad47677447dfb4744ee72a13c579"
 		}
 	],
 	"workers_dev": false,
@@ -36,12 +34,10 @@
 			"workers_dev": false,
 			"vars": { "STATUS_MODE": "demo" },
 			"triggers": { "crons": [] },
-			"d1_databases": [
+			"kv_namespaces": [
 				{
-					"binding": "STATUS_DB",
-					"database_name": "hexly-status-dev",
-					"database_id": "00000000-0000-0000-0000-000000000004",
-					"migrations_dir": "migrations"
+					"binding": "STATUS_KV",
+					"id": "00000000000000000000000000000004"
 				}
 			]
 		},
@@ -51,12 +47,10 @@
 			"workers_dev": false,
 			"vars": { "STATUS_MODE": "test" },
 			"triggers": { "crons": [] },
-			"d1_databases": [
+			"kv_namespaces": [
 				{
-					"binding": "STATUS_DB",
-					"database_name": "hexly-status-test",
-					"database_id": "00000000-0000-0000-0000-000000000005",
-					"migrations_dir": "migrations"
+					"binding": "STATUS_KV",
+					"id": "00000000000000000000000000000005"
 				}
 			]
 		}

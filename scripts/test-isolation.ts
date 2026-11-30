@@ -14,11 +14,11 @@ export function assertOwnedTest(root: string, parent: string, runId: string) {
 }
 
 export function assertMarker(value: unknown, runId: string) {
-	if (!Array.isArray(value) || value.length !== 2)
-		throw new Error("Missing test database marker.");
-	const rows = Object.fromEntries(value.map((row) => [row.key, row.value]));
-	if (rows.env !== "test" || rows.run_id !== runId)
-		throw new Error("Database does not belong to this test run.");
+	if (!value || typeof value !== "object" || Array.isArray(value))
+		throw new Error("Missing test storage marker.");
+	const marker = value as Record<string, unknown>;
+	if (marker.env !== "test" || marker.run_id !== runId)
+		throw new Error("Storage does not belong to this test run.");
 }
 
 export function assertTestCredentials(environment: NodeJS.ProcessEnv) {

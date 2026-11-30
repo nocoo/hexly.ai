@@ -1,9 +1,12 @@
 # Status page: storage and scheduling review
 
-Status: approved on 2026-09-11. Database name: `hexly-status`. The existing CD
-token has D1 permissions. Implementation and deployment are authorized.
+Status: migrated to Cloudflare Workers KV (`hexly-status`, binding `STATUS_KV`) on 2026-11-30; original D1 design approved on 2026-09-11 has been retired.
 
-## Recommendation
+## KV storage architecture (2026-11-30)
+
+The five-minute Cron (`*/5 * * * *`) is the sole writer (288 puts/day regardless of monitored site count), and `/api/status` only reads each service's `latest` check and UTC hourly aggregates over a rolling 7-day window. Replacing D1 with a single Workers KV key (`status:state:v1` storing per-`(project_id, endpoint)` `latest` + 7-day hourly buckets with 12-bit `slotMask` deduplication and `maxCheckedAt` retention pruning) eliminates D1 row-read amplification, index write amplification, and schema migrations. Local `dev` and `test` environments bind isolated local-only KV namespaces (`00000000000000000000000000000004` / `00000000000000000000000000000005`) with a `_test_marker` ownership guard.
+
+## Historical recommendation (2026-09-11, superseded)
 
 Extend the existing Worker with a Cloudflare Cron Trigger and one D1 database.
 Use the existing React application for `/status`, also served at the root of

@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 import { readProjects } from "../../src/data/read-projects";
 import { parseStatusSnapshot, statusTargets } from "../../src/model/status";
 
-test("reads the actual local SQLite D1 through the status API", async ({
+test("reads the actual local KV through the status API", async ({
 	request,
 }) => {
 	const response = await request.get("/api/status");

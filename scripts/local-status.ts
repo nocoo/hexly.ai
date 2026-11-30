@@ -1,6 +1,14 @@
 import { mkdir, writeFile } from "node:fs/promises";
 import { readProjects } from "../src/data/read-projects";
-import { CHECK_INTERVAL, RETENTION, statusTargets } from "../src/model/status";
+import {
+	CHECK_INTERVAL,
+	type CheckResult,
+	type CheckStatus,
+	mergeChecksIntoStore,
+	RETENTION,
+	STATUS_STATE_KEY,
+	statusTargets,
+} from "../src/model/status";
 import { localAssets } from "./local-assets";
 
 const profiles = {
@@ -23,55 +31,77 @@ async function execute(args: string[]) {
 	if ((await child.exited) !== 0) throw new Error(output);
 }
 
+export function buildDemoStore(now = Date.now()) {
+	const lastSlot = Math.floor((now - 10_000) / CHECK_INTERVAL) * CHECK_INTERVAL;
+	const samples = RETENTION / CHECK_INTERVAL;
+	const checks: CheckResult[] = [];
+	const targets = statusTargets(readProjects());
+	for (const [index, target] of targets.entries()) {
+		// A never-sampled service, a stale service, and gaps are intentional fixtures.
+		if (target.id === "pew-game") continue;
+		for (let i = 0; i < samples; i++) {
+			if (target.id === "giraffe" && i < 4) continue;
+			if (index % 5 === 0 && i >= 280 && i <= 310) continue;
+			let status: CheckStatus = "operational";
+			if (target.id === "gaga") status = "unconfigured";
+			else if (target.id === "pew" && i < 12) status = "down";
+			else if (target.id === "bogo" && i < 7) status = "degraded";
+			else if (index % 4 === 0 && i >= 36 + index * 17 && i <= 42 + index * 17)
+				status = "down";
+			else if (index % 3 === 0 && i >= 1400 && i <= 1420) status = "degraded";
+			const slot = lastSlot - i * CHECK_INTERVAL;
+			checks.push({
+				id: target.id,
+				endpoint: target.endpoint,
+				slot,
+				checkedAt: slot + 1000,
+				status,
+				httpStatus:
+					status === "down" ? 503 : status === "unconfigured" ? 404 : 200,
+				latencyMs:
+					status === "degraded"
+						? 1600
+						: 80 + ((index * 47) % 280) + ((i * 13) % 64),
+				error:
+					status === "down"
+						? "http_error"
+						: status === "unconfigured"
+							? "not_found"
+							: status === "degraded"
+								? "reported_degraded"
+								: null,
+				version: "demo.1.0",
+			});
+		}
+	}
+	return mergeChecksIntoStore(
+		{ version: 1, updatedAt: now, services: {} },
+		checks,
+		now,
+	);
+}
+
 export async function seed(
 	env: string,
 	directory: string,
 	executeCommand = execute,
 ) {
-	const lastSlot =
-		Math.floor((Date.now() - 10_000) / CHECK_INTERVAL) * CHECK_INTERVAL;
-	const quote = (value: string) => `'${value.replaceAll("'", "''")}'`;
-	const statements = statusTargets(readProjects()).flatMap((target, index) => {
-		// A never-sampled service, a stale service, and gaps are intentional fixtures.
-		if (target.id === "pew-game") return [];
-		return [
-			`WITH RECURSIVE samples(i) AS (
-			SELECT 0 UNION ALL SELECT i + 1 FROM samples WHERE i < ${RETENTION / CHECK_INTERVAL - 1}
-		), fixture AS (
-			SELECT i, CASE
-				WHEN ${quote(target.id)} = 'gaga' THEN 'unconfigured'
-				WHEN ${quote(target.id)} = 'pew' AND i < 12 THEN 'down'
-				WHEN ${quote(target.id)} = 'bogo' AND i < 7 THEN 'degraded'
-				WHEN ${index % 4} = 0 AND i BETWEEN ${36 + index * 17} AND ${42 + index * 17} THEN 'down'
-				WHEN ${index % 3} = 0 AND i BETWEEN 1400 AND 1420 THEN 'degraded'
-				ELSE 'operational' END AS status
-			FROM samples
-			WHERE NOT (${quote(target.id)} = 'giraffe' AND i < 4)
-			AND NOT (${index % 5} = 0 AND i BETWEEN 280 AND 310)
-		)
-		INSERT INTO checks (project_id, endpoint, slot, checked_at, status, http_status, latency_ms, error_code, version)
-		SELECT ${quote(target.id)}, ${quote(target.endpoint)},
-			${lastSlot} - i * ${CHECK_INTERVAL}, ${lastSlot} - i * ${CHECK_INTERVAL} + 1000, status,
-			CASE status WHEN 'down' THEN 503 WHEN 'unconfigured' THEN 404 ELSE 200 END,
-			CASE status WHEN 'degraded' THEN 1600 ELSE ${80 + ((index * 47) % 280)} + (i * 13) % 64 END,
-			CASE status WHEN 'down' THEN 'http_error' WHEN 'unconfigured' THEN 'not_found' WHEN 'degraded' THEN 'reported_degraded' ELSE NULL END,
-			'demo.1.0' FROM fixture;`,
-		];
-	});
-	const file = `${directory}/status-demo.sql`;
-	await writeFile(file, ["DELETE FROM checks;", ...statements].join("\n"));
+	const file = `${directory}/status-demo.json`;
+	await writeFile(file, JSON.stringify(buildDemoStore()));
 	await executeCommand([
-		"d1",
-		"execute",
-		"STATUS_DB",
+		"kv",
+		"key",
+		"put",
+		STATUS_STATE_KEY,
+		"--binding",
+		"STATUS_KV",
 		"--env",
 		env,
 		"--local",
 		"--persist-to",
 		directory,
-		"--file",
+		"--path",
 		file,
-		"--json",
 	]);
 }
 
@@ -80,24 +110,13 @@ export async function startLocalStatus(profile: LocalProfile) {
 		throw new Error("Test profiles require the owned test runner.");
 	const { env, port, inspector } = profiles[profile];
 	const directory = `.wrangler/${profile}`;
-	// Vite serves development pages/material URLs; its Worker only needs the small build and D1.
+	// Vite serves development pages/material URLs; its Worker only needs the small build and KV.
 	const assetsDirectory =
 		profile === "dev" ? "dist" : await localAssets(profile);
 	await mkdir(directory, { recursive: true });
-	await execute([
-		"d1",
-		"migrations",
-		"apply",
-		"STATUS_DB",
-		"--env",
-		env,
-		"--local",
-		"--persist-to",
-		directory,
-	]);
 	await seed(env, directory);
 	console.info(
-		`Local SQLite D1 ready (${directory}); seven days of demo data, no live probes.`,
+		`Local KV ready (${directory}); seven days of demo data, no live probes.`,
 	);
 	const child = Bun.spawn(
 		[

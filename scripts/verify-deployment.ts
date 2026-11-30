@@ -106,7 +106,7 @@ export async function verifyDeployment(
 		try {
 			await checkRelease();
 			console.info(
-				`Verified ${origin.origin}: v${manifest.version}, revision ${revision}, document, catalogue status targets and live D1 feed, compiled assets, and original logo.`,
+				`Verified ${origin.origin}: v${manifest.version}, revision ${revision}, document, catalogue status targets and live KV feed, compiled assets, and original logo.`,
 			);
 			return;
 		} catch (error) {

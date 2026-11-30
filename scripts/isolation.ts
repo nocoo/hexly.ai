@@ -1,6 +1,6 @@
 export function assertLocalIsolation(config: Record<string, unknown>): void {
 	if (
-		/"(?:r2_buckets|kv_namespaces|services|durable_objects|remote)"/.test(
+		/"(?:r2_buckets|d1_databases|services|durable_objects|remote)"/.test(
 			JSON.stringify(config),
 		)
 	) {
@@ -33,17 +33,18 @@ export function assertLocalIsolation(config: Record<string, unknown>): void {
 				"Local environments must disable live probing and Cron triggers.",
 			);
 		}
-		const databases = env.d1_databases as Record<string, unknown>[] | undefined;
+		const namespaces = env.kv_namespaces as
+			| Record<string, unknown>[]
+			| undefined;
 		if (
-			!Array.isArray(databases) ||
-			databases.length !== 1 ||
-			databases[0]?.binding !== "STATUS_DB" ||
-			databases[0].database_name !== `hexly-status-${name}` ||
-			databases[0].database_id !==
-				`00000000-0000-0000-0000-00000000000${name === "dev" ? 4 : 5}`
+			!Array.isArray(namespaces) ||
+			namespaces.length !== 1 ||
+			namespaces[0]?.binding !== "STATUS_KV" ||
+			namespaces[0].id !==
+				`0000000000000000000000000000000${name === "dev" ? 4 : 5}`
 		) {
 			throw new Error(
-				"Local D1 requires a dedicated name and a local-only database ID.",
+				"Local KV requires a dedicated binding and a local-only namespace ID.",
 			);
 		}
 	}
