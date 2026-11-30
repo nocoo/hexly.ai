@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.13.2] - 2026-11-30
+
+### Maintenance
+
+- replace D1 storage with Workers KV and drop migrations ([3fc7592](https://github.com/nocoo/hexly.ai/commit/3fc75924803ae04268130c1738c35c8150a8f0b4))
+
 ## [1.13.1] - 2026-11-30
 
 ### Maintenance
