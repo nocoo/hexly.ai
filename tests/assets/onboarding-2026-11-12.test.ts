@@ -46,11 +46,19 @@ describe("2026-11-12 local project onboarding", () => {
 				fork: false,
 				revision: project.source.repositoryRevision,
 			});
-			expect(project.overview?.verified.readmes).toEqual({
-				en: "README.md",
-				zh: "README.md",
-			});
-			expect(family.status).toBe("review");
+			if (id === "mao") {
+				expect(project.overview?.verified.readmes).toEqual({
+					en: "README.md",
+					zh: "README.md",
+				});
+				expect(family.status).toBe("review");
+			} else {
+				expect(project.overview?.verified.readmes).toEqual({
+					en: "docs/README.en.md",
+					zh: "README.md",
+				});
+				expect(family.status).toBe("adopted");
+			}
 			expect(
 				await sharp(`public${family.foreground.display}`).metadata(),
 			).toMatchObject({ format: "webp", width: 1024, height: 1024 });
@@ -71,13 +79,15 @@ describe("2026-11-12 local project onboarding", () => {
 					project.logo.sha256,
 				);
 			} else {
-				expect(project.logo.kind).toBe("candidate");
+				expect(project.logo.kind).toBe("original");
 				expect(family.previous).toBeNull();
-				expect(projectApi(project).brand.originalSha256).toBeNull();
+				expect(projectApi(project).brand.originalSha256).toBe(
+					project.logo.sha256,
+				);
 				expect(
 					projectApi(project).logos.find((logo) => logo.id === "original")
 						?.role,
-				).toBe("hexly-campaign");
+				).toBe("project-identity");
 			}
 		},
 		30_000,

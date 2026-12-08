@@ -15,12 +15,12 @@
 	"reference": false,
 	"archived": false,
 	"logo": {
-		"kind": "candidate",
+		"kind": "original",
 		"original": "/logos/originals/pi-superagent-review-2026-11-12.png",
 		"thumbnail": "/logos/display/pi-superagent-160.webp",
 		"display": "/logos/display/pi-superagent-1024.webp",
-		"sourcePath": "Hexly-generated first-identity candidate; source adoption pending",
-		"sourceUrl": "https://github.com/nocoo/hexly.ai/tree/main/artwork/logo-family/pi-superagent/2026-11-12-01",
+		"sourcePath": "logo.png",
+		"sourceUrl": "https://github.com/nocoo/pi-superagent/blob/61b10354b437870bfc8a103b1af1d1c0e5bbc342/logo.png",
 		"modified": false,
 		"width": 2048,
 		"height": 2048,
@@ -49,10 +49,10 @@
 		"profileRevision": "2275b837ffb57598ea93c424e3f8ee5e488ce406",
 		"profileSection": "Recent Projects",
 		"description": "A local policy-governed agent coordinating persistent Pi sessions",
-		"repositoryRevision": "c5d6b104f3ca7a4a0fc8105eaff132a0f0eb9c57",
+		"repositoryRevision": "61b10354b437870bfc8a103b1af1d1c0e5bbc342",
 		"statusEvidence": {
-			"path": "docs/sources/onboarding-repositories-release-2026-11-12.json",
-			"sha256": "78a2f9101d27a8ae2515498c06e68c05a81fafc35abcf6b48b8f523227ffd2ed"
+			"path": "docs/sources/logo-adoption-2026-12-08.json",
+			"sha256": "67a508721ecbb3ddaeaaf27ad4d8d2fe24db9ec232cf92b11868156aaaabb36b"
 		}
 	},
 	"overview": {
@@ -77,19 +77,25 @@
 			}
 		],
 		"verified": {
-			"date": "2026-11-12",
-			"revision": "c5d6b104f3ca7a4a0fc8105eaff132a0f0eb9c57",
+			"date": "2026-12-08",
+			"revision": "61b10354b437870bfc8a103b1af1d1c0e5bbc342",
 			"readmes": {
-				"en": "README.md",
+				"en": "docs/README.en.md",
 				"zh": "README.md"
 			},
-			"sources": ["README.md", "docs/003-execution.md", "package.json"]
+			"sources": [
+				"README.md",
+				"docs/README.en.md",
+				"assets/brand/source.json",
+				"docs/003-execution.md",
+				"package.json"
+			]
 		}
 	},
 	"family": {
 		"id": "2026-11-12-01",
-		"status": "review",
-		"updated": "2026-11-12",
+		"status": "adopted",
+		"updated": "2026-12-08",
 		"finishing": "02",
 		"root": "/logos/family/pi-superagent/2026-11-12-01/02",
 		"archive": "https://github.com/nocoo/hexly.ai/tree/main/artwork/logo-family/pi-superagent/2026-11-12-01",
@@ -168,8 +174,8 @@
 		}
 	},
 	"brandTexture": {
-		"root": "/textures/pi-superagent/v1.0.2",
-		"version": "1.0.2",
+		"root": "/textures/pi-superagent/v1.0.3",
+		"version": "1.0.3",
 		"scope": "hexly-campaign",
 		"name": {
 			"en": "Coordination tracks",

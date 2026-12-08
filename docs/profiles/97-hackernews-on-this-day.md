@@ -6,12 +6,12 @@
 - Website: No current website verified; navigation opens the repository.
 - Website evidence: Not applicable
 - Category: tools
-- Archived repository: No; [repository status evidence](../../docs/sources/onboarding-repositories-release-2026-11-12.json)
+- Archived repository: No; [repository status evidence](../../docs/sources/logo-adoption-2026-12-08.json)
 - English: Explore Hacker News stories from the same day in past years
 - Chinese: 浏览往年今日的 Hacker News 故事
 - Profile section: Recent Projects
 - Profile revision: `2275b837ffb57598ea93c424e3f8ee5e488ce406`
-- Repository revision inspected: `9092937006c47e84dddf57249023b3d985d18944`
+- Repository revision inspected: `7a2d33ab4c6c9aafc178838cf3fd76c2595af790`
 
 ## Project goal
 
@@ -19,9 +19,9 @@ Explore highly scored stories submitted on the same UTC date in previous years; 
 
 浏览往年同一 UTC 日期提交的高分故事；分数来自归档快照，不代表当年的首页排名。
 
-- [中文 README](https://github.com/nocoo/hackernews-on-this-day/blob/main/README.md) · [English README](https://github.com/nocoo/hackernews-on-this-day/blob/main/README.md)
-- Verified: 2026-11-12; [source revision](https://github.com/nocoo/hackernews-on-this-day/tree/9092937006c47e84dddf57249023b3d985d18944)
-- Source files: [`README.md`](https://github.com/nocoo/hackernews-on-this-day/blob/9092937006c47e84dddf57249023b3d985d18944/README.md), [`src/style.css`](https://github.com/nocoo/hackernews-on-this-day/blob/9092937006c47e84dddf57249023b3d985d18944/src/style.css), [`package.json`](https://github.com/nocoo/hackernews-on-this-day/blob/9092937006c47e84dddf57249023b3d985d18944/package.json)
+- [中文 README](https://github.com/nocoo/hackernews-on-this-day/blob/main/README.md) · [English README](https://github.com/nocoo/hackernews-on-this-day/blob/main/docs/README.en.md)
+- Verified: 2026-12-08; [source revision](https://github.com/nocoo/hackernews-on-this-day/tree/7a2d33ab4c6c9aafc178838cf3fd76c2595af790)
+- Source files: [`README.md`](https://github.com/nocoo/hackernews-on-this-day/blob/7a2d33ab4c6c9aafc178838cf3fd76c2595af790/README.md), [`docs/README.en.md`](https://github.com/nocoo/hackernews-on-this-day/blob/7a2d33ab4c6c9aafc178838cf3fd76c2595af790/docs/README.en.md), [`assets/brand/source.json`](https://github.com/nocoo/hackernews-on-this-day/blob/7a2d33ab4c6c9aafc178838cf3fd76c2595af790/assets/brand/source.json), [`src/style.css`](https://github.com/nocoo/hackernews-on-this-day/blob/7a2d33ab4c6c9aafc178838cf3fd76c2595af790/src/style.css), [`package.json`](https://github.com/nocoo/hackernews-on-this-day/blob/7a2d33ab4c6c9aafc178838cf3fd76c2595af790/package.json)
 
 ### Tech stack
 
@@ -34,9 +34,9 @@ Explore highly scored stories submitted on the same UTC date in previous years; 
 
 ![HN Today source identity](https://h.no.mt/projects/hackernews-on-this-day/identity/v1.0.0/hackernews-on-this-day-160-45e5b8a7b165.webp)
 
-- Type: Owner-approved Hexly review candidate; source-project identity and adoption are pending
+- Type: Owner-approved GPT Image raster identity; source-adopted bytes and generation provenance preserved
 - Subject: Orange and ivory desk flip calendar with brass rings
-- [Source](https://github.com/nocoo/hexly.ai/tree/main/artwork/logo-family/hackernews-on-this-day/2026-11-12-01): `Hexly-generated first-identity candidate; source adoption pending`
+- [Source](https://github.com/nocoo/hackernews-on-this-day/blob/7a2d33ab4c6c9aafc178838cf3fd76c2595af790/logo.png): `logo.png`
 - [Preserved asset](https://h.no.mt/projects/hackernews-on-this-day/identity/v1.0.0/hackernews-on-this-day-1024-8cb48b0bfcff.webp)
 - Original dimensions: 2048 × 2048
 - Original size: 2425564 bytes
@@ -60,23 +60,23 @@ Theme tokens take precedence. Additional colors are sampled from the preserved a
 - [1024 px square WebP](https://h.no.mt/projects/hackernews-on-this-day/icons/v1.0.0/icon-1024-f17f03d924aa.webp) · [1024 px rounded WebP](https://h.no.mt/projects/hackernews-on-this-day/icons/v1.0.0/rounded-1024-bbfe69377d71.webp) · [Favicon ICO](https://h.no.mt/projects/hackernews-on-this-day/icons/v1.0.0/favicon.ico) · [Apple touch](https://h.no.mt/projects/hackernews-on-this-day/icons/v1.0.0/apple-touch-icon.png)
 - [Manifest and checksums](https://h.no.mt/projects/hackernews-on-this-day/icons/v1.0.0/manifest.json) · [Usage, resampling and source rights](https://h.no.mt/projects/hackernews-on-this-day/icons/v1.0.0/guide.md)
 - Native canvas 2048 × 2048; zero new image generation. Exact approved native square/rounded masters; foreground RGB, background and shadows follow the study recipe without recompositing. Continuous corners are already rendered for site use; use the square master for iOS. Smaller delivery sizes are resampled from the native master.
-- Local Hexly presentation preview; source adoption and publication are not implied. Original identity archives below remain available.
+- Hexly presentation is adopted on this site. Source repositories retain their own recorded adoption state. Original identity archives below remain available.
 
 ## Current campaign texture
 
 - Archive timeline paper / 归档时间线纸面: Curved page-edge impressions and sparse timeline notches evoke browsing past dates.
 - 弧形纸页压痕与稀疏时间刻度呼应对往年日期的浏览。
 - Model: `gpt-image-2.5-flare`; independently generated light/dark full canvases, no crop or repeat.
-- Independent texture pack v1.0.2; the original identity kit and its historical surfaces remain unchanged. Text-bearing surfaces use a separate layer at opacity 0.45.
+- Independent texture pack v1.0.3; the original identity kit and its historical surfaces remain unchanged. Text-bearing surfaces use a separate layer at opacity 0.45.
 - [Paper WebP](https://h.no.mt/projects/hackernews-on-this-day/textures/v1.0.2/texture-light.webp) · [Night WebP](https://h.no.mt/projects/hackernews-on-this-day/textures/v1.0.2/texture-dark.webp) · [Exact paper prompt](https://h.no.mt/projects/hackernews-on-this-day/textures/v1.0.2/texture-light-prompt.txt) · [Exact night prompt](https://h.no.mt/projects/hackernews-on-this-day/textures/v1.0.2/texture-dark-prompt.txt)
-- [Manifest and hashes](https://h.no.mt/projects/hackernews-on-this-day/textures/v1.0.2/manifest.json) · [Usage/rights](https://h.no.mt/projects/hackernews-on-this-day/textures/v1.0.2/guide.md) · [Full-canvas specimens](https://hexly.ai/textures/hackernews-on-this-day/v1.0.2/review.html)
+- [Manifest and hashes](https://h.no.mt/projects/hackernews-on-this-day/textures/v1.0.3/manifest.json) · [Usage/rights](https://h.no.mt/projects/hackernews-on-this-day/textures/v1.0.3/guide.md) · [Full-canvas specimens](https://hexly.ai/textures/hackernews-on-this-day/v1.0.3/review.html)
 - Hexly pages and promotional materials only. Preserve official Logo bytes/colors, product UI, and archived status. Reuse the files directly; no per-campaign generation is required.
 
 ## Refined identity
 
 ![HN Today refined preview](https://h.no.mt/logos/family/hackernews-on-this-day/2026-11-12-01/02/icon-160.webp)
 
-- Status: Local review; this finishing pass has not been adopted in the source project; updated 2026-11-12.
+- Status: Adopted in the source project; updated 2026-12-08.
 - Study `2026-11-12-01`, finishing `02`
 - Refined subject: Orange and ivory desk flip calendar with brass rings
 - Site path: `/projects/hackernews-on-this-day#brand`; [local gallery](https://index.dev.hexly.ai/projects/hackernews-on-this-day#brand)
@@ -119,6 +119,6 @@ Small-size observation: The complete silhouette remains; fine surface detail rec
 
 ## Further refinements
 
-This is an owner-directed physical material or architectural identity. Preserve its physical materials, complete silhouette, selected camera and distinct tonal presentation. The animal-series drawing and accessory rules do not apply.
+Preserve the approved raster, original colors, complete silhouette, and exact generation/finishing records. Supporting textures remain separate. Published versions are immutable; generated raster artwork is not native SVG.
 
 Keep the complete object uniformly inset from the actual rounded outline, with backgrounds, projected shadows and any external emission separate from the transparent foreground. Compare artwork, app icon, sidebar, and favicon sizes in both themes before adopting a replacement. Preserve this reviewed composition and its archived predecessors.

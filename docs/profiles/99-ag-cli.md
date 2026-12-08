@@ -6,12 +6,12 @@
 - Website: No current website verified; navigation opens the repository.
 - Website evidence: Not applicable
 - Category: tools
-- Archived repository: No; [repository status evidence](../../docs/sources/onboarding-ag-cli-2026-11-15.json)
+- Archived repository: No; [repository status evidence](../../docs/sources/logo-adoption-2026-12-08.json)
 - English: Dispatch tasks to local Antigravity sessions from any CLI bot
 - Chinese: 让任意 CLI 机器人把任务派发给本机 Antigravity 会话
 - Profile section: Recent Projects
 - Profile revision: `5099212c84f73f34853f5296c7d038a069bd0e7d`
-- Repository revision inspected: `ecbb2e79835f18ad3d7448d7be6224c6b74ecc4a`
+- Repository revision inspected: `a4553e83a9af5da20be5c6850e59619bf5bbf33c`
 
 ## Project goal
 
@@ -19,9 +19,9 @@ Let external CLI bots dispatch tasks to local Antigravity conversations, wait on
 
 让外部 CLI 机器人向本机 Antigravity 会话派发任务、按事件等待并回收结构化结果与产物，协议设计对齐 herdr-core。
 
-- [中文 README](https://github.com/nocoo/ag-cli/blob/main/docs/README.md) · [English README](https://github.com/nocoo/ag-cli/blob/main/docs/README.md)
-- Verified: 2026-11-15; [source revision](https://github.com/nocoo/ag-cli/tree/ecbb2e79835f18ad3d7448d7be6224c6b74ecc4a)
-- Source files: [`docs/README.md`](https://github.com/nocoo/ag-cli/blob/ecbb2e79835f18ad3d7448d7be6224c6b74ecc4a/docs/README.md), [`docs/01-overview-and-architecture.md`](https://github.com/nocoo/ag-cli/blob/ecbb2e79835f18ad3d7448d7be6224c6b74ecc4a/docs/01-overview-and-architecture.md), [`package.json`](https://github.com/nocoo/ag-cli/blob/ecbb2e79835f18ad3d7448d7be6224c6b74ecc4a/package.json), [`AGENTS.md`](https://github.com/nocoo/ag-cli/blob/ecbb2e79835f18ad3d7448d7be6224c6b74ecc4a/AGENTS.md)
+- [中文 README](https://github.com/nocoo/ag-cli/blob/main/README.md) · [English README](https://github.com/nocoo/ag-cli/blob/main/docs/README.en.md)
+- Verified: 2026-12-08; [source revision](https://github.com/nocoo/ag-cli/tree/a4553e83a9af5da20be5c6850e59619bf5bbf33c)
+- Source files: [`README.md`](https://github.com/nocoo/ag-cli/blob/a4553e83a9af5da20be5c6850e59619bf5bbf33c/README.md), [`docs/README.en.md`](https://github.com/nocoo/ag-cli/blob/a4553e83a9af5da20be5c6850e59619bf5bbf33c/docs/README.en.md), [`assets/brand/source.json`](https://github.com/nocoo/ag-cli/blob/a4553e83a9af5da20be5c6850e59619bf5bbf33c/assets/brand/source.json), [`package.json`](https://github.com/nocoo/ag-cli/blob/a4553e83a9af5da20be5c6850e59619bf5bbf33c/package.json), [`AGENTS.md`](https://github.com/nocoo/ag-cli/blob/a4553e83a9af5da20be5c6850e59619bf5bbf33c/AGENTS.md)
 
 ### Tech stack
 
@@ -35,9 +35,9 @@ Let external CLI bots dispatch tasks to local Antigravity conversations, wait on
 
 ![ag-cli source identity](https://h.no.mt/projects/ag-cli/identity/v1.0.0/ag-cli-160-c1022baba2f1.webp)
 
-- Type: Owner-approved Hexly review candidate; source-project identity and adoption are pending
+- Type: Owner-approved GPT Image raster identity; source-adopted bytes and generation provenance preserved
 - Subject: Brushed-brass pneumatic message capsule with a blue enamel band and a stitched leather pull strap
-- [Source](https://github.com/nocoo/hexly.ai/tree/main/artwork/logo-family/ag-cli/2026-11-14-01): `Hexly-generated first-identity candidate; source adoption pending`
+- [Source](https://github.com/nocoo/ag-cli/blob/a4553e83a9af5da20be5c6850e59619bf5bbf33c/logo.png): `logo.png`
 - [Preserved asset](https://h.no.mt/projects/ag-cli/identity/v1.0.0/ag-cli-1024-aab45bd3fbf9.webp)
 - Original dimensions: 2048 × 2048
 - Original size: 1718697 bytes
@@ -63,23 +63,23 @@ Theme tokens take precedence. Additional colors are sampled from the preserved a
 - [1024 px square WebP](https://h.no.mt/projects/ag-cli/icons/v1.0.0/icon-1024-2af31e065b64.webp) · [1024 px rounded WebP](https://h.no.mt/projects/ag-cli/icons/v1.0.0/rounded-1024-0030e85da813.webp) · [Favicon ICO](https://h.no.mt/projects/ag-cli/icons/v1.0.0/favicon.ico) · [Apple touch](https://h.no.mt/projects/ag-cli/icons/v1.0.0/apple-touch-icon.png)
 - [Manifest and checksums](https://h.no.mt/projects/ag-cli/icons/v1.0.0/manifest.json) · [Usage, resampling and source rights](https://h.no.mt/projects/ag-cli/icons/v1.0.0/guide.md)
 - Native canvas 2048 × 2048; zero new image generation. Exact approved native square/rounded masters; foreground RGB, background and shadows follow the study recipe without recompositing. Continuous corners are already rendered for site use; use the square master for iOS. Smaller delivery sizes are resampled from the native master.
-- Local Hexly presentation preview; source adoption and publication are not implied. Original identity archives below remain available.
+- Hexly presentation is adopted on this site. Source repositories retain their own recorded adoption state. Original identity archives below remain available.
 
 ## Current campaign texture
 
 - Dispatch conduit field / 派发管道纸面: Shallow paired conduit channels, rounded elbows and small flange rings press a quiet dispatch route into matte paper.
 - 浅浅的成对管道槽、圆弧弯头与小法兰环压在哑光纸面上，勾勒出安静的派发路径。
 - Model: `gpt-image-2.5-flare`; independently generated light/dark full canvases, no crop or repeat.
-- Independent texture pack v1.0.0; the original identity kit and its historical surfaces remain unchanged. Text-bearing surfaces use a separate layer at opacity 0.45.
+- Independent texture pack v1.0.1; the original identity kit and its historical surfaces remain unchanged. Text-bearing surfaces use a separate layer at opacity 0.45.
 - [Paper WebP](https://h.no.mt/projects/ag-cli/textures/v1.0.0/texture-light.webp) · [Night WebP](https://h.no.mt/projects/ag-cli/textures/v1.0.0/texture-dark.webp) · [Exact paper prompt](https://h.no.mt/projects/ag-cli/textures/v1.0.0/texture-light-prompt.txt) · [Exact night prompt](https://h.no.mt/projects/ag-cli/textures/v1.0.0/texture-dark-prompt.txt)
-- [Manifest and hashes](https://h.no.mt/projects/ag-cli/textures/v1.0.0/manifest.json) · [Usage/rights](https://h.no.mt/projects/ag-cli/textures/v1.0.0/guide.md) · [Full-canvas specimens](https://hexly.ai/textures/ag-cli/v1.0.0/review.html)
+- [Manifest and hashes](https://h.no.mt/projects/ag-cli/textures/v1.0.1/manifest.json) · [Usage/rights](https://h.no.mt/projects/ag-cli/textures/v1.0.1/guide.md) · [Full-canvas specimens](https://hexly.ai/textures/ag-cli/v1.0.1/review.html)
 - Hexly pages and promotional materials only. Preserve official Logo bytes/colors, product UI, and archived status. Reuse the files directly; no per-campaign generation is required.
 
 ## Refined identity
 
 ![ag-cli refined preview](https://h.no.mt/logos/family/ag-cli/2026-11-14-01/01/icon-160.webp)
 
-- Status: Local review; this finishing pass has not been adopted in the source project; updated 2026-11-14.
+- Status: Adopted in the source project; updated 2026-12-08.
 - Study `2026-11-14-01`, finishing `01`
 - Refined subject: Brushed-brass pneumatic capsule with a blue enamel band and a leather strap
 - Site path: `/projects/ag-cli#brand`; [local gallery](https://index.dev.hexly.ai/projects/ag-cli#brand)
@@ -124,6 +124,6 @@ Small-size observation: The capsule silhouette and blue band remain at 32 px; th
 
 ## Further refinements
 
-This is an owner-directed physical material or architectural identity. Preserve its physical materials, complete silhouette, selected camera and distinct tonal presentation. The animal-series drawing and accessory rules do not apply.
+Preserve the approved raster, original colors, complete silhouette, and exact generation/finishing records. Supporting textures remain separate. Published versions are immutable; generated raster artwork is not native SVG.
 
 Keep the complete object uniformly inset from the actual rounded outline, with backgrounds, projected shadows and any external emission separate from the transparent foreground. Compare artwork, app icon, sidebar, and favicon sizes in both themes before adopting a replacement. Preserve this reviewed composition and its archived predecessors.

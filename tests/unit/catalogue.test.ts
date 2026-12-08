@@ -263,12 +263,11 @@ describe("the imported project catalogue", () => {
 		expect(destination(mico)).toBe("https://mico.hexly.ai");
 		expect(catalogueProblems([mico])).toEqual([]);
 	});
-	it("keeps the three local onboarding entries in Tools without claiming source adoption", () => {
+	it("keeps the three onboarding entries in Tools with adopted source identities", () => {
 		for (const id of ["mao", "hackernews-on-this-day", "pi-superagent"]) {
 			const project = projects.find((item) => item.id === id);
 			if (!project) throw new Error(`Missing ${id}`);
 			expect(project.category).toBe("tools");
-			expect(project.family?.status).toBe("review");
 			expect(project.source.profileRevision).toBe(
 				"2275b837ffb57598ea93c424e3f8ee5e488ce406",
 			);
@@ -278,9 +277,11 @@ describe("the imported project catalogue", () => {
 			if (id === "mao") {
 				expect(project.website).toBe("https://mao.hexly.ai");
 				expect(project.logo.kind).toBe("original");
+				expect(project.family?.status).toBe("review");
 			} else {
 				expect(project.website).toBeNull();
-				expect(project.logo.kind).toBe("candidate");
+				expect(project.logo.kind).toBe("original");
+				expect(project.family?.status).toBe("adopted");
 				expect(project.family?.previous).toBeNull();
 			}
 		}

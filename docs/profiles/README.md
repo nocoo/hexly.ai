@@ -99,8 +99,8 @@
 | [📐 Linie](95-linie.md) | Adopted family | #087368 | #f3f5ef |
 | [🖼️ Mico](94-mico.md) | Original asset | #00a2e1 | #f5fafc |
 | [⭐ Mao](96-mao.md) | Refined preview | #d6251a | #eee5d2 |
-| [📅 HN Today](97-hackernews-on-this-day.md) | Refined preview | #f25c05 | #f3eee4 |
-| [🤖 Pi Superagent](98-pi-superagent.md) | Refined preview | #125f9c | #dae4e4 |
-| [📮 ag-cli](99-ag-cli.md) | Refined preview | #213866 | #dde4e8 |
+| [📅 HN Today](97-hackernews-on-this-day.md) | Adopted family | #f25c05 | #f3eee4 |
+| [🤖 Pi Superagent](98-pi-superagent.md) | Adopted family | #125f9c | #dae4e4 |
+| [📮 ag-cli](99-ag-cli.md) | Adopted family | #213866 | #dde4e8 |
 | [🔀 Workflow SDK](100-workflow-sdk.md) | Adopted family | #333331 | #ebe8e1 |
 | [🐿️ Squirrel](101-squirrel.md) | Adopted family | #db7706 | #f2f2f2 |
