@@ -1,7 +1,7 @@
 ---
 
 name: hexly-birds
-description: Draw Hexly bird logo identities for native macOS applications and menu-bar utilities, sharing the animal family's off-center head portrait and flat polygon facets while making the species unmistakable through beak, eye ring, facial marking, crest and paired features. Use when creating or reworking a bird mascot for a Hexly project. Read hexly-logo-pipeline first for generation, approval, finishing, review and adoption.
+description: "Draw Hexly bird polygon-facet logo identities for native macOS/menu-bar apps. Load hexly-logo-pipeline first."
 ---
 
 # Hexly birds

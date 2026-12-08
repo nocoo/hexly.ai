@@ -1,7 +1,7 @@
 ---
 
 name: hexly-r2-media
-description: Publish and maintain lean Web-First CDN assets in the hexlyai R2 bucket (h.no.mt) and cold-archive original 2048px masters, artwork sources, and retired versions to Google Drive (architie@gmail.com -> My Drive/hexly.ai/). Use for logos, brand packages, textures, screenshots, fonts, recorded media, asset URLs, local hydration, cold backup, and R2 retirement.
+description: "Publish Web-First CDN assets to R2 (h.no.mt) and cold-archive 2048px masters/artwork to Google Drive."
 ---
 
 # Hexly R2 CDN & Google Drive Cold Backup

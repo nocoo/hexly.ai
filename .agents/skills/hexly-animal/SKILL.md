@@ -1,7 +1,7 @@
 ---
 
 name: hexly-animal
-description: Draw Hexly animal logo identities for Web SaaS and browser-first services, with an off-center head portrait, connected flat polygon facets, one dominant mass and deliberate negative space. Use when creating or reworking an animal mascot for a Hexly project, or when deciding whether an animal belongs in the family at all. Read hexly-logo-pipeline first for generation, approval, finishing, review and adoption.
+description: "Draw Hexly animal polygon-facet logo identities for Web SaaS/browser apps. Load hexly-logo-pipeline first."
 ---
 
 # Hexly animal
