@@ -4,8 +4,10 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import {
 	chooseVersion,
-	type DeploymentRun,
-	deploymentRunFor,
+	hasSuccessfulReleaseJobs,
+	type PipelineJob,
+	type PipelineRun,
+	pipelineRunFor,
 	releaseNotes,
 	releaseOptions,
 	updateChangelog,
@@ -160,7 +162,7 @@ await run("git", "push", "origin", "main");
 
 let runId: number | undefined;
 for (let attempt = 0; attempt < 18; attempt++) {
-	const runs: { databaseId: number }[] = JSON.parse(
+	const runs: PipelineRun[] = JSON.parse(
 		await output(
 			"gh",
 			"run",
@@ -168,23 +170,23 @@ for (let attempt = 0; attempt < 18; attempt++) {
 			"--repo",
 			repository,
 			"--workflow",
-			"ci.yml",
+			"pipeline.yml",
 			"--commit",
 			revision,
 			"--event",
 			"push",
 			"--json",
-			"databaseId",
+			"databaseId,headSha,event",
 			"--limit",
-			"1",
+			"10",
 		),
 	);
-	runId = runs[0]?.databaseId;
+	runId = pipelineRunFor(runs, revision);
 	if (runId) break;
 	await Bun.sleep(10_000);
 }
 if (!runId)
-	throw new Error(`No CI run found for ${revision}. No tag was created.`);
+	throw new Error(`No pipeline run found for ${revision}. No tag was created.`);
 await run(
 	"gh",
 	"run",
@@ -196,66 +198,22 @@ await run(
 	"--interval",
 	"10",
 );
-let deployRunId: number | undefined;
-for (let attempt = 0; attempt < 18; attempt++) {
-	const runs: DeploymentRun[] = JSON.parse(
-		await output(
-			"gh",
-			"run",
-			"list",
-			"--repo",
-			repository,
-			"--workflow",
-			"release.yml",
-			"--commit",
-			revision,
-			"--event",
-			"workflow_run",
-			"--json",
-			"databaseId,headSha,displayTitle,event",
-			"--limit",
-			"10",
-		),
-	);
-	deployRunId = deploymentRunFor(runs, runId, revision);
-	if (deployRunId) break;
-	await Bun.sleep(10_000);
-}
-if (!deployRunId)
-	throw new Error(
-		`No deployment run found for CI ${runId} at ${revision}. No tag was created.`,
-	);
-await run(
-	"gh",
-	"run",
-	"watch",
-	String(deployRunId),
-	"--repo",
-	repository,
-	"--exit-status",
-	"--interval",
-	"10",
+const workflow: { jobs: PipelineJob[]; url: string } = JSON.parse(
+	await output(
+		"gh",
+		"run",
+		"view",
+		String(runId),
+		"--repo",
+		repository,
+		"--json",
+		"jobs,url",
+	),
 );
-const workflow: { jobs: { name: string; conclusion: string }[]; url: string } =
-	JSON.parse(
-		await output(
-			"gh",
-			"run",
-			"view",
-			String(deployRunId),
-			"--repo",
-			repository,
-			"--json",
-			"jobs,url",
-		),
+if (!hasSuccessfulReleaseJobs(workflow.jobs)) {
+	throw new Error(
+		"Quality gate or production deployment did not succeed. No tag was created.",
 	);
-if (
-	!workflow.jobs.some(
-		(job) =>
-			job.name === "Deploy / Deploy Worker" && job.conclusion === "success",
-	)
-) {
-	throw new Error("Production deployment did not succeed. No tag was created.");
 }
 await run("bun", "scripts/verify-deployment.ts", revision);
 await run("git", "tag", "-a", tag, revision, "-m", `hexly.ai ${tag}`);
@@ -265,7 +223,7 @@ try {
 	const notesFile = join(temporary, "notes.md");
 	await writeFile(
 		notesFile,
-		`${notes}\n\n[Quality](https://github.com/${repository}/actions/runs/${runId}) · [Verified deployment](${workflow.url})\n`,
+		`${notes}\n\n[Pipeline & verified deployment](${workflow.url})\n`,
 	);
 	await run(
 		"gh",
