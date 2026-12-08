@@ -1,7 +1,7 @@
 ---
 
 name: hexly-brand-textures
-description: Design, generate, review and integrate product-specific light/dark background textures for Hexly project archives and cards. Use for 底纹、背景材质、植物纹理 and approved texture rollouts; preserve existing project Logos and distinguish habitat-based animal/bird surfaces from physical-tool materials.
+description: "Design, generate, and integrate project light/dark background textures (底纹/背景材质) while preserving project logos."
 ---
 
 # Hexly brand textures

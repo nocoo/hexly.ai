@@ -1,7 +1,7 @@
 ---
 
 name: hexly-things
-description: Draw Hexly physical-object logo identities for CLI tools, libraries, scripts and agent extensions, choosing one purpose-related object rendered as a believable material product photograph on pure white. Use when creating or reworking a 3D object identity for a Hexly project, or when a project's real function must become a recognisable physical thing. Read hexly-logo-pipeline first for generation, approval, finishing, review and adoption.
+description: "Draw Hexly 3D physical-object logo identities for CLI tools, libraries, and extensions. Load hexly-logo-pipeline first."
 ---
 
 # Hexly things

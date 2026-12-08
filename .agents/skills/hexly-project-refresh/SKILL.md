@@ -1,7 +1,7 @@
 ---
 
 name: hexly-project-refresh
-description: Refresh an existing catalogued Hexly project's metadata, theme/colors, website/live revision, and optional identity/brand assets from its upstream repository and live endpoint, keeping src/data/projects/<id>.json, docs/profiles/, R2 inventory.json, and /api/projects/<owner>/<repo> in sync. Use for 资料刷新, 项目信息同步, or checking stale project API metadata.
+description: "Refresh catalogued Hexly project metadata, colors, live revision, and assets (资料刷新/项目信息同步) across JSON/R2/API."
 ---
 
 # Hexly project refresh
@@ -25,7 +25,7 @@ Refresh an already-onboarded catalogue entry so that `src/data/projects/<id>.jso
    - `README.md`, `package.json`, web entry (`index.html`, `site.webmanifest`), and theme/brand files.
    - Check whether the primary product icon/logo changed (`logo.sourcePath` or `brand/icons/*`).
 3. If `website` is present and not a store link, fetch `GET <website>/api/live` to verify live `status`, `version`, and `revision`.
-4. Check whether `nocoo/nocoo` profile description or section membership changed; if profile synchronization is needed, follow `sys1-github-profile`.
+4. Check whether `nocoo/nocoo` profile description or section membership changed; if profile synchronization is needed, follow `system1-github-profile`.
 
 ### 2. Update `src/data/projects/<id>.json`
 

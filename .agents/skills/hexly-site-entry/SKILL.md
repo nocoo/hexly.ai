@@ -1,7 +1,7 @@
 ---
 
 name: hexly-site-entry
-description: Add or standardize the Hexly project-detail link in family website headers during new-project onboarding or dashboard, admin and homepage updates. Use for 新项目接入、右上角入口 and header icon/tooltip consistency; includes GitHub → Hexly → Theme ordering and explicit page exclusions.
+description: "Add or standardize the Hexly header link (新项目接入/右上角入口) with GitHub -> Hexly -> Theme ordering."
 ---
 
 # Hexly site entry
