@@ -1,0 +1,133 @@
+{
+	"date": "2026-12-08",
+	"scope": "Re-export independent texture packs after official source adoption of ag-cli, hackernews-on-this-day, and pi-superagent logos",
+	"model": "gpt-image-2.5-flare",
+	"projects": [
+		{
+			"id": "ag-cli",
+			"title": "ag-cli",
+			"archived": false,
+			"action": "generate",
+			"root": "/textures/ag-cli/v1.0.1",
+			"version": "1.0.1",
+			"study": "artwork/brands/ag-cli/texture-studies/2026-11-15-flare-01",
+			"officialProjectIdentity": {
+				"path": "/logos/originals/ag-cli-review-2026-11-14.png",
+				"sha256": "2888800f1341cdd9edcfa203f8ccf4187c3e8ea91dac9bb8f7715f2c0c07102a",
+				"rgbaSha256": "59f3eee046b649f6351839101ffe1996a36bac324475c5f55f016ddb58109f79",
+				"source": "https://github.com/nocoo/ag-cli/blob/a4553e83a9af5da20be5c6850e59619bf5bbf33c/logo.png",
+				"bytes": 1718697,
+				"width": 2048,
+				"height": 2048,
+				"kind": "original"
+			},
+			"existingKit": null,
+			"design": {
+				"identityType": "material",
+				"language": "Dispatch conduit",
+				"name": {
+					"en": "Dispatch conduit field",
+					"zh": "派发管道纸面"
+				},
+				"description": {
+					"en": "Shallow paired conduit channels, rounded elbows and small flange rings press a quiet dispatch route into matte paper.",
+					"zh": "浅浅的成对管道槽、圆弧弯头与小法兰环压在哑光纸面上，勾勒出安静的派发路径。"
+				},
+				"motif": "Pressed paired conduit channels with rounded elbows, flange rings and bolt-seat dimples over brushed micrograin.",
+				"rationale": "Relates the message-dispatch capsule identity to a physical working surface; full-square paper construction matches the family."
+			},
+			"productEvidence": {
+				"source": "https://github.com/nocoo/ag-cli/blob/a4553e83a9af5da20be5c6850e59619bf5bbf33c/README.md",
+				"purpose": {
+					"en": "Let external CLI bots dispatch tasks to local Antigravity conversations, wait on events and collect structured results and artifacts.",
+					"zh": "让外部 CLI 机器人向本机 Antigravity 会话派发任务、按事件等待并回收结构化结果与产物。"
+				},
+				"inspectedRevision": "a4553e83a9af5da20be5c6850e59619bf5bbf33c"
+			}
+		},
+		{
+			"id": "hackernews-on-this-day",
+			"title": "HN Today",
+			"archived": false,
+			"action": "generate",
+			"root": "/textures/hackernews-on-this-day/v1.0.3",
+			"version": "1.0.3",
+			"study": "artwork/brands/hackernews-on-this-day/texture-studies/2026-11-12-flare-onboarding-01",
+			"officialProjectIdentity": {
+				"path": "/logos/originals/hackernews-on-this-day-review-2026-11-12.png",
+				"sha256": "bdb990a07d92a2953d06bb22dd27c5712a6ce12e6bf352bc4d09518e6a6fba5e",
+				"rgbaSha256": "ec66ce2ac16f7d0f57a42756d958d34ca96f93f5427f8b21116d847a164ff2f7",
+				"source": "https://github.com/nocoo/hackernews-on-this-day/blob/7a2d33ab4c6c9aafc178838cf3fd76c2595af790/logo.png",
+				"bytes": 2425564,
+				"width": 2048,
+				"height": 2048,
+				"kind": "original"
+			},
+			"existingKit": null,
+			"design": {
+				"identityType": "material",
+				"language": "Archive paper",
+				"name": {
+					"en": "Archive timeline paper",
+					"zh": "归档时间线纸面"
+				},
+				"description": {
+					"en": "Curved page-edge impressions and sparse timeline notches evoke browsing past dates.",
+					"zh": "弧形纸页压痕与稀疏时间刻度呼应对往年日期的浏览。"
+				},
+				"motif": "Page-edge impressions and timeline notches",
+				"rationale": "Layered page edges and timeline notches suggest the date-based archive without representing actual scores or historical rankings."
+			},
+			"productEvidence": {
+				"source": "https://github.com/nocoo/hackernews-on-this-day/blob/7a2d33ab4c6c9aafc178838cf3fd76c2595af790/README.md",
+				"purpose": {
+					"en": "Browse Hacker News stories from the same UTC date in earlier years.",
+					"zh": "浏览往年相同 UTC 日期的 Hacker News 故事。"
+				},
+				"inspectedRevision": "7a2d33ab4c6c9aafc178838cf3fd76c2595af790"
+			}
+		},
+		{
+			"id": "pi-superagent",
+			"title": "Pi Superagent",
+			"archived": false,
+			"action": "generate",
+			"root": "/textures/pi-superagent/v1.0.3",
+			"version": "1.0.3",
+			"study": "artwork/brands/pi-superagent/texture-studies/2026-11-12-flare-onboarding-01",
+			"officialProjectIdentity": {
+				"path": "/logos/originals/pi-superagent-review-2026-11-12.png",
+				"sha256": "30dce4eab7240a9408fe73dc250c8f50009432f5be02a9022ba5c9fdaa911013",
+				"rgbaSha256": "8472bca36f2a97bde830a596258f16836ccf2e8fa5535e08ce81cae486ae8305",
+				"source": "https://github.com/nocoo/pi-superagent/blob/61b10354b437870bfc8a103b1af1d1c0e5bbc342/logo.png",
+				"bytes": 2384330,
+				"width": 2048,
+				"height": 2048,
+				"kind": "original"
+			},
+			"existingKit": null,
+			"design": {
+				"identityType": "material",
+				"language": "Coordination work surface",
+				"name": {
+					"en": "Coordination tracks",
+					"zh": "协作轨迹工作面"
+				},
+				"description": {
+					"en": "Shallow branching tracks and paired junctions suggest coordination between persistent sessions.",
+					"zh": "浅浅的分支轨迹与成对连接点，呼应持久会话之间的协作。"
+				},
+				"motif": "Branching tracks and junctions",
+				"rationale": "The marks evoke a coordinator routing work to persistent sessions; they are not literal circuitry or a security guarantee."
+			},
+			"productEvidence": {
+				"source": "https://github.com/nocoo/pi-superagent/blob/61b10354b437870bfc8a103b1af1d1c0e5bbc342/README.md",
+				"purpose": {
+					"en": "Coordinate local work through policy-governed persistent Pi sessions.",
+					"zh": "通过策略约束的持久 Pi 会话协调本地工作。"
+				},
+				"inspectedRevision": "61b10354b437870bfc8a103b1af1d1c0e5bbc342"
+			}
+		}
+	]
+}

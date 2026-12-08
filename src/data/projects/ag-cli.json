@@ -15,12 +15,12 @@
 	"reference": false,
 	"archived": false,
 	"logo": {
-		"kind": "candidate",
+		"kind": "original",
 		"original": "/logos/originals/ag-cli-review-2026-11-14.png",
 		"thumbnail": "/logos/display/ag-cli-160.webp",
 		"display": "/logos/display/ag-cli-1024.webp",
-		"sourcePath": "Hexly-generated first-identity candidate; source adoption pending",
-		"sourceUrl": "https://github.com/nocoo/hexly.ai/tree/main/artwork/logo-family/ag-cli/2026-11-14-01",
+		"sourcePath": "logo.png",
+		"sourceUrl": "https://github.com/nocoo/ag-cli/blob/a4553e83a9af5da20be5c6850e59619bf5bbf33c/logo.png",
 		"modified": false,
 		"width": 2048,
 		"height": 2048,
@@ -59,10 +59,10 @@
 		"profileRevision": "5099212c84f73f34853f5296c7d038a069bd0e7d",
 		"profileSection": "Recent Projects",
 		"description": "Dispatch tasks to local Antigravity sessions from any CLI bot",
-		"repositoryRevision": "ecbb2e79835f18ad3d7448d7be6224c6b74ecc4a",
+		"repositoryRevision": "a4553e83a9af5da20be5c6850e59619bf5bbf33c",
 		"statusEvidence": {
-			"path": "docs/sources/onboarding-ag-cli-2026-11-15.json",
-			"sha256": "d86ee7641067080327b465094a9fd1ffe9710858252d2c53de71bcd0fbde5f8c"
+			"path": "docs/sources/logo-adoption-2026-12-08.json",
+			"sha256": "67a508721ecbb3ddaeaaf27ad4d8d2fe24db9ec232cf92b11868156aaaabb36b"
 		}
 	},
 	"overview": {
@@ -94,15 +94,16 @@
 			}
 		],
 		"verified": {
-			"date": "2026-11-15",
-			"revision": "ecbb2e79835f18ad3d7448d7be6224c6b74ecc4a",
+			"date": "2026-12-08",
+			"revision": "a4553e83a9af5da20be5c6850e59619bf5bbf33c",
 			"readmes": {
-				"en": "docs/README.md",
-				"zh": "docs/README.md"
+				"en": "docs/README.en.md",
+				"zh": "README.md"
 			},
 			"sources": [
-				"docs/README.md",
-				"docs/01-overview-and-architecture.md",
+				"README.md",
+				"docs/README.en.md",
+				"assets/brand/source.json",
 				"package.json",
 				"AGENTS.md"
 			]
@@ -110,8 +111,8 @@
 	},
 	"family": {
 		"id": "2026-11-14-01",
-		"status": "review",
-		"updated": "2026-11-14",
+		"status": "adopted",
+		"updated": "2026-12-08",
 		"finishing": "01",
 		"root": "/logos/family/ag-cli/2026-11-14-01/01",
 		"archive": "https://github.com/nocoo/hexly.ai/tree/main/artwork/logo-family/ag-cli/2026-11-14-01",
@@ -214,8 +215,8 @@
 		"height": 2048
 	},
 	"brandTexture": {
-		"root": "/textures/ag-cli/v1.0.0",
-		"version": "1.0.0",
+		"root": "/textures/ag-cli/v1.0.1",
+		"version": "1.0.1",
 		"scope": "hexly-campaign",
 		"name": {
 			"en": "Dispatch conduit field",
