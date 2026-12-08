@@ -1,23 +1,32 @@
 export type Bump = "patch" | "minor" | "major";
 
-export interface DeploymentRun {
+export interface PipelineRun {
 	databaseId: number;
 	headSha: string;
-	displayTitle: string;
 	event: string;
 }
 
-export function deploymentRunFor(
-	runs: DeploymentRun[],
-	sourceRunId: number,
-	revision: string,
-) {
-	return runs.find(
-		(run) =>
-			run.headSha === revision &&
-			run.event === "workflow_run" &&
-			run.displayTitle === `Deploy CI ${sourceRunId}`,
-	)?.databaseId;
+export interface PipelineJob {
+	name: string;
+	conclusion: string;
+}
+
+export function pipelineRunFor(runs: PipelineRun[], revision: string) {
+	return runs.find((run) => run.headSha === revision && run.event === "push")
+		?.databaseId;
+}
+
+export function hasSuccessfulReleaseJobs(jobs: PipelineJob[]) {
+	return (
+		jobs.some(
+			(job) =>
+				job.name === "quality / Z1: Gate" && job.conclusion === "success",
+		) &&
+		jobs.some(
+			(job) =>
+				job.name === "deploy / Deploy Worker" && job.conclusion === "success",
+		)
+	);
 }
 
 export function parseVersion(value: string): [number, number, number] {

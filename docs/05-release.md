@@ -21,7 +21,7 @@ Run from a clean `main` checkout. The script rejects malformed versions, package
 2. Select the version and generate grouped notes from commits since the preceding version tag.
 3. Update the package version, validate `bun.lock` with `bun install --lockfile-only --frozen-lockfile`, and insert or replace that version's `CHANGELOG.md` section. Bun does not store the root package version in this lockfile; frozen mode prevents a temporary local registry mirror from rewriting dependency sources.
 4. Commit only the manifest, lockfile, and changelog. Local Git hooks remain enabled.
-5. Push `main` and watch `ci.yml` (`CI`) for that exact commit. Then wait for its `release.yml` (`Release`) run, named `Deploy CI <source-run-id>`. Require the same revision and the successful `Deploy / Deploy Worker` job before verifying production or tagging.
+5. Push `main` and watch `pipeline.yml` (`Pipeline`) for that exact push commit. Require both `quality / Z1: Gate` and `deploy / Deploy Worker` to succeed before verifying production or tagging.
 6. Verify `https://hexly.ai/api/live`, the root document, compiled JavaScript/CSS, and the archived hexly.ai logo checksum.
 7. Create and push an annotated `vX.Y.Z` tag on the verified commit, then create its GitHub Release with the generated notes and workflow link.
 

@@ -11,8 +11,9 @@ import { join, resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import {
 	chooseVersion,
-	deploymentRunFor,
+	hasSuccessfulReleaseJobs,
 	parseVersion,
+	pipelineRunFor,
 	releaseNotes,
 	releaseOptions,
 	updateChangelog,
@@ -46,26 +47,40 @@ const baseline = {
 	now,
 };
 
-it("waits for the deployment triggered by the exact successful CI run and revision", () => {
+it("waits for the exact main push pipeline run and verifies quality and deploy jobs", () => {
 	const current = {
 		databaseId: 20,
 		headSha: "a".repeat(40),
-		displayTitle: "Deploy CI 10",
-		event: "workflow_run",
+		event: "push",
 	};
 	expect(
-		deploymentRunFor(
+		pipelineRunFor(
 			[
-				{ ...current, databaseId: 21, displayTitle: "Deploy CI 9" },
 				{ ...current, databaseId: 22, headSha: "b".repeat(40) },
 				{ ...current, databaseId: 23, event: "workflow_dispatch" },
 				current,
 			],
-			10,
 			current.headSha,
 		),
 	).toBe(20);
-	expect(deploymentRunFor([], 10, current.headSha)).toBeUndefined();
+	expect(pipelineRunFor([], current.headSha)).toBeUndefined();
+	expect(
+		hasSuccessfulReleaseJobs([
+			{ name: "quality / Z1: Gate", conclusion: "success" },
+			{ name: "deploy / Deploy Worker", conclusion: "success" },
+		]),
+	).toBe(true);
+	expect(
+		hasSuccessfulReleaseJobs([
+			{ name: "quality / Z1: Gate", conclusion: "success" },
+			{ name: "deploy / Deploy Worker", conclusion: "skipped" },
+		]),
+	).toBe(false);
+	expect(
+		hasSuccessfulReleaseJobs([
+			{ name: "deploy / Deploy Worker", conclusion: "success" },
+		]),
+	).toBe(false);
 });
 
 describe("release version policy", () => {
