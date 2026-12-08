@@ -1,5 +1,22 @@
 # Changelog
 
+## [1.13.3] - 2026-12-08
+
+### Maintenance
+
+- bump sharp from 0.35.5 to 0.35.6 (#158) ([f9d04e3](https://github.com/nocoo/hexly.ai/commit/f9d04e37353afb331f75ed8fa10d3fd05ed25961))
+- override ws to 8.23.0 (#161) ([627ee47](https://github.com/nocoo/hexly.ai/commit/627ee474f3df5798684ce5f30b06ff4a2dcd9b4c))
+- Merge pull request #164 from nocoo/chore/deps-20261203 ([b484535](https://github.com/nocoo/hexly.ai/commit/b48453506b19cb370d6e73908fbfa9833feaca72))
+- bump @biomejs/biome from 2.6.9 to 2.6.10 (#165) ([2c6dd5a](https://github.com/nocoo/hexly.ai/commit/2c6dd5ae88642c4fdbaa5e09c98ff5d252cccf51))
+- bump @playwright/test from 1.65.1 to 1.65.2 (#160) ([cfce8d7](https://github.com/nocoo/hexly.ai/commit/cfce8d7fa313aa5a33235395bc0f4e6c4c6a92e1))
+- bump vite to 8.4.1 and @vitejs/plugin-react to 6.3.1 (#163, #162) ([14c3139](https://github.com/nocoo/hexly.ai/commit/14c3139c3d6b8bb3ec5734b479fb9effb0a861bb))
+- bump wrangler from 4.156.0 to 4.171.0 (#137) ([2939ea0](https://github.com/nocoo/hexly.ai/commit/2939ea09fe24d1330144a91781959d09a91d7bd4))
+- Merge pull request #168 from nocoo/chore/deps-20261207 ([7d099f9](https://github.com/nocoo/hexly.ai/commit/7d099f9ef515025d9d3e876fe474bf37c722ecb8))
+
+### Features
+
+- record official logo adoption for ag-cli, hn-today and pi-superagent ([8ffc2eb](https://github.com/nocoo/hexly.ai/commit/8ffc2eb59d04dca4007eb576fe44aa81a8fbfb88))
+
 ## [1.13.2] - 2026-11-30
 
 ### Maintenance
