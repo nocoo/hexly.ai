@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { capture, GateFailure, runPhase } from "../../scripts/gate-runtime";
+import { capture, GateFailure, runPhase } from "../../scripts/gates";
 
 describe("gate phases", () => {
 	it("passes a successful command", async () => {

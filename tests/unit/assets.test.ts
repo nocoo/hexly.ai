@@ -1,3 +1,4 @@
+import { readdirSync, readFileSync } from "node:fs";
 import { describe, expect, it, vi } from "vitest";
 import { assetKeyForPath, assetUrl } from "../../src/model/assets";
 
@@ -85,5 +86,14 @@ describe("R2 material delivery", () => {
 		} finally {
 			vi.unstubAllEnvs();
 		}
+	});
+
+	it("forbids L1 unit tests from reading hydrated asset files", () => {
+		const forbidden =
+			/readFile(?:Sync)?\([^)]*[`'"](?:public\/|\.\.\/.*public|src\/fonts\/|\.wrangler\/asset-cache\/)|sharp\([^)]*[`'"]public|artwork\/logo-family\/[^'"`]+\/raw\//;
+		const violations = readdirSync("tests/unit")
+			.filter((f) => f.endsWith(".test.ts") && f !== "assets.test.ts")
+			.filter((f) => forbidden.test(readFileSync(`tests/unit/${f}`, "utf8")));
+		expect(violations).toEqual([]);
 	});
 });

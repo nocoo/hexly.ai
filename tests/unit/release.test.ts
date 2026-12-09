@@ -17,7 +17,7 @@ import {
 	releaseNotes,
 	releaseOptions,
 	updateChangelog,
-} from "../../scripts/release-model";
+} from "../../scripts/release";
 
 it("deploys the frozen project toolchain without D1 migrations", () => {
 	const workflow = JSON.parse(

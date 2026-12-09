@@ -10,7 +10,7 @@
 		"bun": ">=1.4.0"
 	},
 	"scripts": {
-		"dev": "bun scripts/dev.ts",
+		"dev": "bun scripts/local-status.ts dev",
 		"build": "vite build",
 		"preview": "vite preview --host 127.0.0.1 --port 7048 --strictPort",
 		"preview:worker": "bun scripts/local-status.ts preview",
@@ -29,7 +29,7 @@
 		"check:purity": "bun scripts/check-purity.ts",
 		"format": "biome check --write .",
 		"test": "vitest run",
-		"test:coverage": "bun scripts/check-unit-asset-access.ts && vitest run --coverage",
+		"test:coverage": "vitest run --coverage",
 		"test:assets": "vitest run --config vitest.config.assets.ts",
 		"test:http": "bun run check:isolation && bun run build && playwright test --config playwright.http.config.ts",
 		"test:browser": "bun run check:isolation && bun run build && playwright test",
@@ -38,14 +38,14 @@
 		"assets:check-tracked": "bun scripts/asset-storage.ts check-tracked",
 		"assets:check": "bun run assets:check-tracked && bun run assets:hydrate && bun scripts/verify-assets.ts --history",
 		"docs:profiles": "bun scripts/generate-profiles.ts && bun scripts/generate-textures.ts",
-		"check:isolation": "bun scripts/verify-isolation.ts",
-		"check:static": "bun scripts/gates.ts static",
-		"check:security": "bun scripts/gates.ts security",
+		"check:isolation": "bun scripts/isolation.ts",
+		"check:static": "bun run typecheck && bun run lint && bun run check:isolation",
+		"check:security": "osv-scanner scan source --lockfile bun.lock && gitleaks git . --no-banner --redact --config .gitleaks.toml",
 		"gate:commit": "bun scripts/gates.ts commit",
 		"gate:push": "bun scripts/gates.ts push",
 		"prepare": "husky",
 		"assets:prepare-test": "bun scripts/prepare-test-assets.ts",
-		"verify": "bun scripts/verify.ts",
+		"verify": "bun run assets:check-tracked && bun run assets:prepare-test && bun scripts/verify-assets.ts && bun run check:static && bun run check:security && bun run test:coverage && bun run test:assets && bun run build && bun run deploy:check && bun run test:http && bun run test:browser",
 		"docs:textures": "bun scripts/generate-textures.ts"
 	},
 	"dependencies": {
