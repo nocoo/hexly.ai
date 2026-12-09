@@ -18,114 +18,75 @@ import {
 } from "../../src/model/social-card";
 
 const projects = readProjects();
-const sha = (bytes: Buffer) => createHash("sha256").update(bytes).digest("hex");
-const stem = (path: string) =>
-	(path.split("/").pop() ?? "").replace(/\.jpg$/, "");
-const render = (id: string) =>
-	`Run \`bun run social:build --project ${id}\` (or \`bun run social:build\`) and publish the new file.`;
+const sha = (b: Buffer) => createHash("sha256").update(b).digest("hex");
+const stem = (p: string) => (p.split("/").pop() ?? "").replace(/\.jpg$/, "");
 const records = socialCards.projects as Record<
 	string,
 	{ path: string; bytes: number; sha256: string; fingerprint: string }
 >;
-
 const rendererSha256 = await socialCardRendererSha();
 
-async function fingerprintFor(project: Project) {
-	return socialCardFingerprint({
-		key: project.id,
-		title: project.title,
-		description: project.description.en,
-		category: project.category,
-		archived: project.archived,
-		iconSha256: sha(await readFile(socialCardIconPath(project))),
-		rendererSha256,
-	});
-}
-
 describe("share cards", () => {
-	it("registers exactly one card per catalogue project", () => {
+	it("registers current, published cards for the home page and every project", async () => {
 		expect(Object.keys(records).toSorted()).toEqual(
-			projects.map((project) => project.id).toSorted(),
+			projects.map((p) => p.id).toSorted(),
 		);
-	});
+		expect(socialCards.site.fingerprint).toBe(
+			socialCardFingerprint({
+				key: siteCardKey,
+				title: `${copy.en.heroFirst} ${copy.en.heroSecond}`,
+				description: "",
+				category: "portfolio",
+				archived: false,
+				iconSha256: sha(
+					await readFile(socialCardIconPath(identity as Project)),
+				),
+				rendererSha256,
+			}),
+		);
+		expect(sha(await readFile(`public${socialCards.site.path}`))).toBe(
+			socialCards.site.sha256,
+		);
+		expect(siteShareCard().image.url).toContain(stem(socialCards.site.path));
 
-	it("keeps every card's inputs and bytes current", async () => {
-		const stale: string[] = [];
-		for (const project of projects) {
-			const record = records[project.id];
-			if (!record) {
-				stale.push(`${project.id}: not registered. ${render(project.id)}`);
-				continue;
-			}
-			if (record.fingerprint !== (await fingerprintFor(project)))
-				stale.push(`${project.id}: inputs changed. ${render(project.id)}`);
-			const bytes = await readFile(`public${record.path}`).catch(() => null);
-			if (!bytes) {
-				stale.push(
-					`${project.id}: missing ${record.path}. ${render(project.id)}`,
-				);
-				continue;
-			}
-			if (sha(bytes) !== record.sha256 || bytes.length !== record.bytes)
-				stale.push(
-					`${project.id}: ${record.path} differs. ${render(project.id)}`,
-				);
-		}
-		expect(stale).toEqual([]);
-	});
-
-	it("registers the home card from the hexly.ai identity", async () => {
-		const expected = socialCardFingerprint({
-			key: siteCardKey,
-			title: `${copy.en.heroFirst} ${copy.en.heroSecond}`,
-			description: "",
-			category: "portfolio",
-			archived: false,
-			iconSha256: sha(await readFile(socialCardIconPath(identity as Project))),
-			rendererSha256,
-		});
-		expect(socialCards.site.fingerprint).toBe(expected);
-		const bytes = await readFile(`public${socialCards.site.path}`);
-		expect(sha(bytes)).toBe(socialCards.site.sha256);
-	});
-
-	it("uses dated content-addressed names that the inventory published", () => {
-		const inventory = readInventory();
-		const problems: string[] = [];
+		const inv = new Map(readInventory().files.map((f) => [f.path, f]));
 		const names = [
 			socialCards.site.path,
-			...Object.values(records).map((record) => record.path),
+			...Object.values(records).map((r) => r.path),
 		];
 		expect(new Set(names).size).toBe(names.length);
-		for (const path of names) {
-			if (!/^\/og\/[a-z0-9-]+-\d{8}-[a-f0-9]{6}\.jpg$/.test(path))
-				problems.push(`${path}: name is not <id>-<date>-<hash6>.jpg`);
-		}
-		const all: [string, { path: string; sha256: string }][] = [
+		const stale: string[] = [];
+		for (const [id, rec] of [
 			["site", socialCards.site],
 			...Object.entries(records),
-		];
-		for (const [id, record] of all) {
-			const row = inventory.files.find((file) => file.path === record.path);
-			if (!row)
-				problems.push(
-					`${id}: ${record.path} is unpublished. Run \`bun run assets:r2 inventory\` then publish.`,
-				);
-			else if (row.sha256 !== record.sha256)
-				problems.push(`${id}: inventory hash differs from the card record`);
+		] as const) {
+			if (!/^\/og\/[a-z0-9-]+-\d{8}-[a-f0-9]{6}\.jpg$/.test(rec.path))
+				stale.push(`${id}: bad name ${rec.path}`);
+			if (inv.get(rec.path)?.sha256 !== rec.sha256)
+				stale.push(`${id}: unpublished or hash mismatch ${rec.path}`);
 		}
-		expect(problems).toEqual([]);
-	});
-
-	it("serves the registered card through share metadata", () => {
-		expect(siteShareCard().image.url).toContain(stem(socialCards.site.path));
-		for (const project of projects) {
-			const record = records[project.id];
-			if (!record) throw new Error(`Missing card record: ${project.id}`);
-			expect(projectShareCard(project).image.url, project.id).toContain(
-				stem(record.path),
-			);
-			expect(Object.hasOwn(project, "socialImage"), project.id).toBe(false);
+		for (const p of projects) {
+			const rec = records[p.id];
+			if (!rec) {
+				stale.push(`${p.id}: not registered`);
+				continue;
+			}
+			const fp = socialCardFingerprint({
+				key: p.id,
+				title: p.title,
+				description: p.description.en,
+				category: p.category,
+				archived: p.archived,
+				iconSha256: sha(await readFile(socialCardIconPath(p))),
+				rendererSha256,
+			});
+			const bytes = await readFile(`public${rec.path}`).catch(() => null);
+			if (rec.fingerprint !== fp) stale.push(`${p.id}: inputs changed`);
+			if (!bytes || sha(bytes) !== rec.sha256 || bytes.length !== rec.bytes)
+				stale.push(`${p.id}: bytes mismatch ${rec.path}`);
+			expect(projectShareCard(p).image.url, p.id).toContain(stem(rec.path));
+			expect(Object.hasOwn(p, "socialImage"), p.id).toBe(false);
 		}
+		expect(stale).toEqual([]);
 	});
 });
