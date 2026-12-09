@@ -1,0 +1,363 @@
+{
+	"createdAt": "2026-12-09T02:16:10.993Z",
+	"pass": "01",
+	"tool": "artwork/logo-family/tools/finish_study.mjs",
+	"toolSha256": "3e68fac6f8c8f55721d15b50ca5b6eddb6ab1176f121ca341333699c7056ab88",
+	"sharp": "0.35.6",
+	"input": {
+		"path": "../../raw/generated.png",
+		"sha256": "d2f7fceb7a4f70bd7faca09bc65b2ba150cc640ed79db08f0f238988eb93f339",
+		"width": 2048,
+		"height": 2048
+	},
+	"method": "Border-connected near-white extraction with optional recorded interior background seeds and pale-anatomy protection; recipe-specific edge alpha matting and color decontamination. No global white deletion. Whole-group placement is recorded separately.",
+	"settings": {
+		"project": "roso",
+		"series": "character",
+		"sourceMode": "isolated-white",
+		"cornerRadius": 0.23,
+		"exportSizes": [
+			2048,
+			1024,
+			512,
+			256,
+			128,
+			64,
+			48,
+			32,
+			24,
+			16
+		],
+		"upscaledExportSizes": [],
+		"matte": {
+			"minimumChannel": 239,
+			"maximumChroma": 14,
+			"backgroundRgb": [
+				252,
+				252,
+				253
+			],
+			"edgeBand": 2,
+			"interiorDistance": 4,
+			"searchRadius": 7,
+			"minimumColorAlignment": 0.98,
+			"maximumMatteEnergy": 500,
+			"minimumComponentPixels": 0,
+			"backgroundSeedsAt2048": [],
+			"calibrationNote": "Border matte sampled from native 2048x2048 PNG, modal near-white (252,252,253), chroma <= 3. Exterior-connected flood fill at minimumChannel 239 / maximumChroma 14 protects warm cream muzzle/ear facets (low >= 192, chroma >= 33) without component deletion."
+		},
+		"background": {
+			"base": "#e3d9c8",
+			"light": "#f4ede0",
+			"shade": "#cabba2",
+			"motif": "#9c8768",
+			"grainAmplitude": 0.65,
+			"grainSeed": 2026120901,
+			"motifOpacity": 0.16,
+			"highlightOpacity": 0.26,
+			"ribbonOpacity": 0.12,
+			"pattern": {
+				"name": "Desert acacia and sage fronds",
+				"description": "Sparse arid desert acacia sprigs and fine sand-sage fronds arching gently through the upper-right negative space, recalling the fennec fox habitat.",
+				"layers": [
+					{
+						"d": "M742 96Q790 184 892 252Q952 292 1034 308 M834 212Q898 156 992 138 M804 426Q866 370 944 352",
+						"tone": "motif",
+						"strokeWidth": 1.8
+					},
+					{
+						"d": "M792 162Q784 128 806 118Q818 142 806 168Z M880 186Q904 152 932 162Q920 190 886 196Z M868 386Q896 352 924 362Q912 388 874 394Z",
+						"tone": "ribbon"
+					},
+					{
+						"d": "M852 246l18-16 m18 22l16-14 m-74 134l18-12",
+						"tone": "highlight",
+						"strokeWidth": 1.2
+					}
+				]
+			}
+		},
+		"framing": {
+			"scale": 1,
+			"offsetAt2048": [
+				0,
+				0
+			],
+			"intentionalEdges": [
+				"left",
+				"bottom"
+			],
+			"note": "Native 2048x2048 portrait retained without scaling or recoloring; lower-left shoulder and left ear margin enter intentionally while right ear and upper-right space stay open."
+		},
+		"shadows": [
+			{
+				"color": [
+					86,
+					68,
+					48
+				],
+				"opacity": 0.11,
+				"blurAt2048": 28,
+				"offsetAt2048": [
+					8,
+					18
+				]
+			},
+			{
+				"color": [
+					68,
+					52,
+					36
+				],
+				"opacity": 0.08,
+				"blurAt2048": 7,
+				"offsetAt2048": [
+					2,
+					6
+				]
+			}
+		]
+	},
+	"statistics": {
+		"backgroundPixels": 2502639,
+		"foregroundPixels": 1691665,
+		"softEdgePixels": 9032,
+		"removedComponents": 0,
+		"removedComponentPixels": 0,
+		"bounds": {
+			"left": 0,
+			"top": 128,
+			"right": 1565,
+			"bottom": 2047
+		}
+	},
+	"placement": {
+		"scale": 1,
+		"offsetAt2048": [
+			0,
+			0
+		],
+		"bounds": {
+			"left": 0,
+			"top": 128,
+			"right": 1565,
+			"bottom": 2047
+		},
+		"visibleAlphaThreshold": 16,
+		"minimumRoundedEdgeClearance": -194.40404963903603,
+		"clippedPixels": 61600
+	},
+	"emission": [],
+	"files": [
+		{
+			"path": "settings.json",
+			"bytes": 2216,
+			"sha256": "10227d7066a17f20ae0e9be85336eb3fcb2c836e0024f207674e467211b9a474"
+		},
+		{
+			"path": "raw-review.json",
+			"bytes": 456,
+			"sha256": "67e7765152a6ae55f0595a72b802dc5734072bd04cd565f8ea2866c1fbb1ca3d"
+		},
+		{
+			"path": "tool-snapshot.mjs",
+			"bytes": 29501,
+			"sha256": "3e68fac6f8c8f55721d15b50ca5b6eddb6ab1176f121ca341333699c7056ab88"
+		},
+		{
+			"path": "extracted-foreground.png",
+			"bytes": 2147703,
+			"sha256": "35dc236d8250e1d5f5c2eac4e6ac92e7b43e394fed6e3cb1af272efaeca9daac"
+		},
+		{
+			"path": "alpha-mask.png",
+			"bytes": 57208,
+			"sha256": "5e0a97fbe569c31505fa05f63a0140fa3982fb668d1ea20f4e6b9a3a8fff06d0"
+		},
+		{
+			"path": "background.svg",
+			"bytes": 866,
+			"sha256": "7ebc9714a372f070c00b8ffd8dd4f67cc8f4403867c09aece52483269ea985dc"
+		},
+		{
+			"path": "background.png",
+			"bytes": 1579091,
+			"sha256": "3d8235e232738a0656a7d28cae985d42af574dbb7057d4956b04076d833332b5"
+		},
+		{
+			"path": "shadow-1.png",
+			"bytes": 151161,
+			"sha256": "14e5bdcf0c9790ee7d3a1e38e77837e113e830866dd05b86841c9aa5c87c0241"
+		},
+		{
+			"path": "shadow-2.png",
+			"bytes": 108571,
+			"sha256": "4f994aa6a08474dd1c2ac4316aa39dd1f162443b1dfe05441e4f4c2bc1bc11e2"
+		},
+		{
+			"path": "exports/roso-transparent-2048.png",
+			"bytes": 2147703,
+			"sha256": "35dc236d8250e1d5f5c2eac4e6ac92e7b43e394fed6e3cb1af272efaeca9daac"
+		},
+		{
+			"path": "exports/roso-icon-2048.png",
+			"bytes": 3370254,
+			"sha256": "02f30b9e1d3ff4b2ee762564517a9e090675dd0edbe905c6546d2a5f8128d56d"
+		},
+		{
+			"path": "exports/roso-rounded-2048.png",
+			"bytes": 3272697,
+			"sha256": "814f86b43d43281e09eebd86a1e4325839eb968932aed69a928cfa1eedc7b682"
+		},
+		{
+			"path": "exports/roso-transparent-1024.png",
+			"bytes": 722249,
+			"sha256": "187df46184bba8ea77411105fea2ba84e77821ecb4c7b9329b18e8a9ed471a76"
+		},
+		{
+			"path": "exports/roso-icon-1024.png",
+			"bytes": 927517,
+			"sha256": "475a41354352b77ce691f358168281dcab62422d1e675e7f6bff18fa60ac9349"
+		},
+		{
+			"path": "exports/roso-rounded-1024.png",
+			"bytes": 917232,
+			"sha256": "eccd41dfbde4e6985985300794b3addcaf9bb03d220627c111f375cba20f0900"
+		},
+		{
+			"path": "exports/roso-transparent-512.png",
+			"bytes": 225522,
+			"sha256": "24712e169c7307aae5e5ebf7062b7b501a88dd49f6b6e2728fb0780627e51354"
+		},
+		{
+			"path": "exports/roso-icon-512.png",
+			"bytes": 314338,
+			"sha256": "d1300a6f47d98f9cd6d0f217496d3f26ac3de293da22f3f91d0a5d3416701e84"
+		},
+		{
+			"path": "exports/roso-rounded-512.png",
+			"bytes": 311913,
+			"sha256": "43f2c07532a2214176debfc8066a01b3f2509a8bff994e06f73ff2119946eff7"
+		},
+		{
+			"path": "exports/roso-transparent-256.png",
+			"bytes": 70374,
+			"sha256": "f9ac782ae742e163803ab126ab1ddd5b8080fbaaf40ae095bbe2f3f26d74d48b"
+		},
+		{
+			"path": "exports/roso-icon-256.png",
+			"bytes": 81196,
+			"sha256": "a089151021aeb7932793c6eba4189350fffece703af19b056ed3f2e4d5bc653c"
+		},
+		{
+			"path": "exports/roso-rounded-256.png",
+			"bytes": 82884,
+			"sha256": "51d06648dbcc68e5d0156811b50e10e0f0ec75aa3267c5d01a44daa20a718851"
+		},
+		{
+			"path": "exports/roso-transparent-128.png",
+			"bytes": 21950,
+			"sha256": "627cee143e4acb9a247b0d3e0cd11051464db264c0b76aca0a1885618b644429"
+		},
+		{
+			"path": "exports/roso-icon-128.png",
+			"bytes": 25772,
+			"sha256": "eb1ec65d2e52688681fb8cbbdca78cc3a60adf7d6786dccfd91d3b6263bc7c48"
+		},
+		{
+			"path": "exports/roso-rounded-128.png",
+			"bytes": 26701,
+			"sha256": "370add57c9b9630100878cbe56595b833c2ce481b21f7a68989716895fd02a7b"
+		},
+		{
+			"path": "exports/roso-transparent-64.png",
+			"bytes": 6589,
+			"sha256": "7a971987a998a5ef3b188f904c6804586d061c6a842e8db958e165b73f3b2084"
+		},
+		{
+			"path": "exports/roso-icon-64.png",
+			"bytes": 8480,
+			"sha256": "db3b919c19ed90535f28ce0c707f3cfe6edea88758925055e0c6fe9f1116bbf3"
+		},
+		{
+			"path": "exports/roso-rounded-64.png",
+			"bytes": 8848,
+			"sha256": "6fb17b425c8f9bf5ec3d93b52aa9c92fda0c782e1e55001017e2e2be0b98e883"
+		},
+		{
+			"path": "exports/roso-transparent-48.png",
+			"bytes": 4022,
+			"sha256": "ea74b82ce81b29c5fad46201af188d9fdce0bee3e2dc40391d44eb97c1376d26"
+		},
+		{
+			"path": "exports/roso-icon-48.png",
+			"bytes": 5037,
+			"sha256": "d42b98859dbd8dcc66b42cba2fb0fc43d6a02400c0f0d7c113978ca8afcde64c"
+		},
+		{
+			"path": "exports/roso-rounded-48.png",
+			"bytes": 5368,
+			"sha256": "69c1e588ef4f33ba08cc95bb51292c930da9fe66294b23414fed58fdc8d33dfc"
+		},
+		{
+			"path": "exports/roso-transparent-32.png",
+			"bytes": 2043,
+			"sha256": "37364fd85a512abe397082ba2a772e7db94bc3c19b0b1832cf4f2f87c7daa057"
+		},
+		{
+			"path": "exports/roso-icon-32.png",
+			"bytes": 2692,
+			"sha256": "88def2df9651aa8f89b12750b3423a31b3850384bee58a00490b358e8daf4ec6"
+		},
+		{
+			"path": "exports/roso-rounded-32.png",
+			"bytes": 2819,
+			"sha256": "2e8bd2aea66fb567610e7c2d24623dd8369ee541175e66b477bfb0dc6c3d78c0"
+		},
+		{
+			"path": "exports/roso-transparent-24.png",
+			"bytes": 1303,
+			"sha256": "1a5f4efcde3b81209058b60f355a9f65bc2af0e997f0b07a3c9cedddb3a8b07d"
+		},
+		{
+			"path": "exports/roso-icon-24.png",
+			"bytes": 1692,
+			"sha256": "88f602e175ce2d3f2256c41f882a81b6a3cd2694c39c7fc91651b43ff28a9baf"
+		},
+		{
+			"path": "exports/roso-rounded-24.png",
+			"bytes": 1790,
+			"sha256": "0bb0a0e20d95f0df462e57d555528d49b60fce11628e03de36aecad204f4a6f4"
+		},
+		{
+			"path": "exports/roso-transparent-16.png",
+			"bytes": 723,
+			"sha256": "148fad30b65cec5fd0efa694eda567164a575f3ebf7893a4499efaf30553bd2e"
+		},
+		{
+			"path": "exports/roso-icon-16.png",
+			"bytes": 901,
+			"sha256": "dbe6af0791538a87ba468da50bbc02f64fc27dbba03a65988388ce838f866e58"
+		},
+		{
+			"path": "exports/roso-rounded-16.png",
+			"bytes": 938,
+			"sha256": "6d9c5c07a2e7c0485812028769be4554b5f864cc2850071e95f305f249208308"
+		},
+		{
+			"path": "exports/roso-white-2048.png",
+			"bytes": 2020946,
+			"sha256": "ce33d063cbff1dae259d5db7e124bbde0705a0ed453b81ed6b1e5fde5f749d8c"
+		},
+		{
+			"path": "previews/on-light-1024.png",
+			"bytes": 686893,
+			"sha256": "41507f64b7de66174d8c4b2464bf5ffd4348dcabdbdc491f582b67e9399e77a0"
+		},
+		{
+			"path": "previews/on-dark-1024.png",
+			"bytes": 697697,
+			"sha256": "97ca38ec294f1b8500b33ac71ad795d86b902575817fab77d362caca8743b520"
+		}
+	]
+}

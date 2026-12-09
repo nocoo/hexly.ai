@@ -1,0 +1,72 @@
+{
+	"project": "speedo",
+	"series": "character",
+	"sourceMode": "isolated-white",
+	"cornerRadius": 0.23,
+	"exportSizes": [2048, 1024, 512, 256, 128, 64, 48, 32, 24, 16],
+	"upscaledExportSizes": [],
+	"matte": {
+		"minimumChannel": 239,
+		"maximumChroma": 14,
+		"backgroundRgb": [252, 252, 253],
+		"edgeBand": 2,
+		"interiorDistance": 4,
+		"searchRadius": 7,
+		"minimumColorAlignment": 0.98,
+		"maximumMatteEnergy": 500,
+		"minimumComponentPixels": 0,
+		"backgroundSeedsAt2048": [],
+		"calibrationNote": "Border matte sampled from native 2048x2048 PNG, modal near-white (252,252,253), chroma <= 3. Exterior-connected flood fill at minimumChannel 239 / maximumChroma 14 protects warm ivory muzzle facets (low >= 202, chroma >= 49) without component deletion."
+	},
+	"background": {
+		"base": "#dfd7c4",
+		"light": "#f2ece0",
+		"shade": "#c5ba9f",
+		"motif": "#8e7d5f",
+		"grainAmplitude": 0.65,
+		"grainSeed": 2026120902,
+		"motifOpacity": 0.16,
+		"highlightOpacity": 0.26,
+		"ribbonOpacity": 0.12,
+		"pattern": {
+			"name": "Savanna red-oat grass",
+			"description": "Wind-swept savanna red-oat grass stems and small oat spikelets drifting across the upper-left negative space, echoing the cheetah grassland habitat.",
+			"layers": [
+				{
+					"d": "M-12 296Q118 258 214 166Q268 114 316 42 M138 228Q218 218 296 172 M48 442Q132 396 202 328",
+					"tone": "motif",
+					"strokeWidth": 1.8
+				},
+				{
+					"d": "M186 184Q214 148 242 152Q228 182 192 192Z M256 122Q274 88 302 96Q288 124 260 130Z M122 384Q148 352 174 358Q162 384 128 390Z",
+					"tone": "ribbon"
+				},
+				{
+					"d": "M162 210l-14-18 m78-68l-12-16 m-88 268l-14-14",
+					"tone": "highlight",
+					"strokeWidth": 1.2
+				}
+			]
+		}
+	},
+	"framing": {
+		"scale": 1,
+		"offsetAt2048": [0, 0],
+		"intentionalEdges": ["right", "bottom"],
+		"note": "Native 2048x2048 portrait retained without scaling or recoloring; lower-right shoulder enters intentionally while ears, brow, muzzle and upper-left negative space stay open."
+	},
+	"shadows": [
+		{
+			"color": [82, 62, 40],
+			"opacity": 0.11,
+			"blurAt2048": 28,
+			"offsetAt2048": [-8, 18]
+		},
+		{
+			"color": [64, 48, 30],
+			"opacity": 0.08,
+			"blurAt2048": 7,
+			"offsetAt2048": [-2, 6]
+		}
+	]
+}

@@ -1,0 +1,19 @@
+{
+	"startedAt": "2026-12-09T02:49:00.771846+00:00",
+	"provider": "Magpie (system0-image-generation-gpt)",
+	"endpointPath": "/v1/images/generations",
+	"method": "POST",
+	"parameters": {
+		"model": "gpt-image-2.5-flare",
+		"size": "1024x1024",
+		"quality": "high",
+		"background": "opaque",
+		"magpieRoute": "group/gpt-image"
+	},
+	"promptPath": "artwork/brands/roso/texture-studies/2026-12-09-gpt-01/light/prompt.txt",
+	"promptSha256": "94e39510fed0f0f425b63a78f927335e68a94f03e76e4252f3bc3859ba818d1e",
+	"referenceImages": [],
+	"attempt": 1,
+	"helper": "system0/skills/system0-image-generation-gpt/scripts/generate.py",
+	"recordedAt": "2026-12-09T02:49:00.771846+00:00"
+}

@@ -1,0 +1,72 @@
+{
+	"project": "roso",
+	"series": "character",
+	"sourceMode": "isolated-white",
+	"cornerRadius": 0.23,
+	"exportSizes": [2048, 1024, 512, 256, 128, 64, 48, 32, 24, 16],
+	"upscaledExportSizes": [],
+	"matte": {
+		"minimumChannel": 239,
+		"maximumChroma": 14,
+		"backgroundRgb": [252, 252, 253],
+		"edgeBand": 2,
+		"interiorDistance": 4,
+		"searchRadius": 7,
+		"minimumColorAlignment": 0.98,
+		"maximumMatteEnergy": 500,
+		"minimumComponentPixels": 0,
+		"backgroundSeedsAt2048": [],
+		"calibrationNote": "Border matte sampled from native 2048x2048 PNG, modal near-white (252,252,253), chroma <= 3. Exterior-connected flood fill at minimumChannel 239 / maximumChroma 14 protects warm cream muzzle/ear facets (low >= 192, chroma >= 33) without component deletion."
+	},
+	"background": {
+		"base": "#e3d9c8",
+		"light": "#f4ede0",
+		"shade": "#cabba2",
+		"motif": "#9c8768",
+		"grainAmplitude": 0.65,
+		"grainSeed": 2026120901,
+		"motifOpacity": 0.16,
+		"highlightOpacity": 0.26,
+		"ribbonOpacity": 0.12,
+		"pattern": {
+			"name": "Desert acacia and sage fronds",
+			"description": "Sparse arid desert acacia sprigs and fine sand-sage fronds arching gently through the upper-right negative space, recalling the fennec fox habitat.",
+			"layers": [
+				{
+					"d": "M742 96Q790 184 892 252Q952 292 1034 308 M834 212Q898 156 992 138 M804 426Q866 370 944 352",
+					"tone": "motif",
+					"strokeWidth": 1.8
+				},
+				{
+					"d": "M792 162Q784 128 806 118Q818 142 806 168Z M880 186Q904 152 932 162Q920 190 886 196Z M868 386Q896 352 924 362Q912 388 874 394Z",
+					"tone": "ribbon"
+				},
+				{
+					"d": "M852 246l18-16 m18 22l16-14 m-74 134l18-12",
+					"tone": "highlight",
+					"strokeWidth": 1.2
+				}
+			]
+		}
+	},
+	"framing": {
+		"scale": 1,
+		"offsetAt2048": [0, 0],
+		"intentionalEdges": ["left", "bottom"],
+		"note": "Native 2048x2048 portrait retained without scaling or recoloring; lower-left shoulder and left ear margin enter intentionally while right ear and upper-right space stay open."
+	},
+	"shadows": [
+		{
+			"color": [86, 68, 48],
+			"opacity": 0.11,
+			"blurAt2048": 28,
+			"offsetAt2048": [8, 18]
+		},
+		{
+			"color": [68, 52, 36],
+			"opacity": 0.08,
+			"blurAt2048": 7,
+			"offsetAt2048": [2, 6]
+		}
+	]
+}
