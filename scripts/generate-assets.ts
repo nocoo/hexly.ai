@@ -1,27 +1,38 @@
-import { createHash } from "node:crypto";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { basename, dirname, relative } from "node:path";
 import { parseArgs } from "node:util";
 import sharp from "sharp";
 import { projectsDirectory, readProjects } from "../src/data/read-projects";
+import { digest } from "./asset-storage";
+
+async function writeImmutable(dest: string, data: Buffer) {
+	try {
+		await writeFile(dest, data, { flag: "wx" });
+	} catch (error) {
+		if ((error as NodeJS.ErrnoException).code !== "EEXIST") throw error;
+		if (!(await readFile(dest)).equals(data))
+			throw new Error(`Refusing to overwrite archived artwork: ${dest}`);
+	}
+}
 
 const projects = readProjects();
 const { values } = parseArgs({
 	options: { project: { type: "string", multiple: true } },
 });
 for (const id of values.project ?? [])
-	if (!projects.some((project) => project.id === id))
+	if (!projects.some((p) => p.id === id))
 		throw new Error(`Unknown project: ${id}`);
 const selected = projects.filter(
-	(project) => !values.project || values.project.includes(project.id),
+	(p) => !values.project || values.project.includes(p.id),
 );
 await mkdir("public/logos/display", { recursive: true });
-for (const project of selected) {
+
+for (const p of selected) {
 	const preview = (size: number) =>
-		project.logo.display.replace(/1024\.webp$/, `${size}.webp`);
-	const source = await readFile(`public${project.logo.original}`);
+		p.logo.display.replace(/1024\.webp$/, `${size}.webp`);
+	const source = await readFile(`public${p.logo.original}`);
 	const meta = await sharp(source).metadata();
-	for (const size of [32, 64, 160, 256, 512, 1024]) {
+	for (const size of [32, 64, 160, 256, 512, 1024])
 		await sharp(source)
 			.resize(size, size, {
 				fit: "contain",
@@ -29,31 +40,30 @@ for (const project of selected) {
 			})
 			.webp({ quality: 88, effort: 5 })
 			.toFile(`public${preview(size)}`);
-	}
-	Object.assign(project.logo, {
+	Object.assign(p.logo, {
 		width: meta.width,
 		height: meta.height,
 		bytes: source.length,
-		sha256: createHash("sha256").update(source).digest("hex"),
+		sha256: digest(source),
 		thumbnail: preview(160),
 		display: preview(1024),
 	});
-	if (project.family) {
-		const family = project.family;
-		const root = `public${family.root}`;
-		const studyPath = relative("/logos/family", dirname(family.root));
+	if (p.family) {
+		const f = p.family;
+		const root = `public${f.root}`;
+		const studyPath = relative("/logos/family", dirname(f.root));
 		const artworkId = basename(dirname(studyPath));
 		const study = `artwork/logo-family/${studyPath}`;
-		const finishing = `${study}/finishing/${family.finishing}`;
-		const retained = family.method === "retained-original";
-		const adapted = family.method === "reference-adaptation";
+		const finishing = `${study}/finishing/${f.finishing}`;
+		const retained = f.method === "retained-original";
+		const adapted = f.method === "reference-adaptation";
 		const supplied = retained || adapted;
-		const presentation = JSON.parse(
+		const pres = JSON.parse(
 			await readFile(`${study}/presentation.json`, "utf8"),
 		) as { sourceRecord?: string };
-		const sourceRecord = JSON.parse(
+		const rec = JSON.parse(
 			await readFile(
-				`${study}/${supplied ? "source.json" : (presentation.sourceRecord ?? "response.json")}`,
+				`${study}/${supplied ? "source.json" : (pres.sourceRecord ?? "response.json")}`,
 				"utf8",
 			),
 		) as {
@@ -61,102 +71,79 @@ for (const project of selected) {
 			artwork?: { path: string };
 			reference?: { path: string };
 		};
-		const sourcePath = adapted
-			? sourceRecord.reference?.path
+		const srcPath = adapted
+			? rec.reference?.path
 			: retained
-				? sourceRecord.artwork?.path
-				: sourceRecord.output?.path;
-		if (!sourcePath) throw new Error(`Missing study source: ${project.id}`);
-		const nativeSize = family.foreground.width;
+				? rec.artwork?.path
+				: rec.output?.path;
+		if (!srcPath) throw new Error(`Missing study source: ${p.id}`);
+		const n = f.foreground.width;
 		await mkdir(root, { recursive: true });
 		const files = [];
-		for (const [name, source] of [
+		for (const [name, src] of [
 			[
 				"transparent.png",
-				`${finishing}/exports/${artworkId}-transparent-${nativeSize}.png`,
+				`${finishing}/exports/${artworkId}-transparent-${n}.png`,
 			],
-			["icon.png", `${finishing}/exports/${artworkId}-icon-${nativeSize}.png`],
-			[
-				"rounded.png",
-				`${finishing}/exports/${artworkId}-rounded-${nativeSize}.png`,
-			],
-			[
-				"white.png",
-				`${finishing}/exports/${artworkId}-white-${nativeSize}.png`,
-			],
+			["icon.png", `${finishing}/exports/${artworkId}-icon-${n}.png`],
+			["rounded.png", `${finishing}/exports/${artworkId}-rounded-${n}.png`],
+			["white.png", `${finishing}/exports/${artworkId}-white-${n}.png`],
 			["background.png", `${finishing}/background.png`],
 			[
 				adapted
 					? "source.jpg"
 					: retained
 						? "source.png"
-						: (family.rawFile ?? "raw.png"),
-				`${study}/${sourcePath}`,
+						: (f.rawFile ?? "raw.png"),
+				`${study}/${srcPath}`,
 			],
 			[
 				supplied ? "brief.txt" : "prompt.txt",
 				`${study}/${supplied ? "brief.txt" : "prompt.txt"}`,
 			],
 		] as const) {
-			const data = await readFile(source);
-			const destination = `${root}/${name}`;
-			try {
-				await writeFile(destination, data, { flag: "wx" });
-			} catch (error) {
-				if ((error as NodeJS.ErrnoException).code !== "EEXIST") throw error;
-				if (!(await readFile(destination)).equals(data))
-					throw new Error(
-						`Refusing to overwrite archived artwork: ${destination}`,
-					);
-			}
+			const data = await readFile(src);
+			await writeImmutable(`${root}/${name}`, data);
 			files.push({
-				path: `${family.root}/${name}`,
+				path: `${f.root}/${name}`,
 				bytes: data.length,
-				sha256: createHash("sha256").update(data).digest("hex"),
+				sha256: digest(data),
 			});
 		}
+		const manifestText = `${JSON.stringify({ study: studyPath, finishing: f.finishing, status: f.status, files }, null, "\t")}\n`;
 		try {
-			await writeFile(
-				`${root}/manifest.json`,
-				`${JSON.stringify({ study: studyPath, finishing: family.finishing, status: family.status, files }, null, "\t")}\n`,
-				{ flag: "wx" },
-			);
+			await writeFile(`${root}/manifest.json`, manifestText, { flag: "wx" });
 		} catch (error) {
 			if ((error as NodeJS.ErrnoException).code !== "EEXIST") throw error;
-			const manifest = JSON.parse(
-				await readFile(`${root}/manifest.json`, "utf8"),
-			) as {
+			const m = JSON.parse(await readFile(`${root}/manifest.json`, "utf8")) as {
 				study: string;
 				finishing: string;
 				files: { path: string; bytes: number; sha256: string }[];
 			};
 			if (
-				manifest.study !== studyPath ||
-				manifest.finishing !== family.finishing ||
-				!files.every((file) =>
-					manifest.files.some(
-						(entry) =>
-							entry.path === file.path &&
-							entry.bytes === file.bytes &&
-							entry.sha256 === file.sha256,
+				m.study !== studyPath ||
+				m.finishing !== f.finishing ||
+				!files.every((x) =>
+					m.files.some(
+						(e) =>
+							e.path === x.path && e.bytes === x.bytes && e.sha256 === x.sha256,
 					),
 				)
 			)
 				throw new Error(`Archived manifest disagrees with sources: ${root}`);
 		}
-		for (const size of [32, 64, 160, 256, 512, 1024]) {
+		for (const size of [32, 64, 160, 256, 512, 1024])
 			await sharp(`${root}/icon.png`)
 				.resize(size, size)
 				.webp({ quality: 88, effort: 5 })
 				.toFile(`${root}/icon-${size}.webp`);
-		}
-		const previewSources: [string, string][] = [
+		for (const [name, path] of [
 			["background", `${root}/background.png`],
 			["transparent", `${root}/transparent.png`],
-		];
-		if (family.previous)
-			previewSources.push(["previous", `public${family.previous.original}`]);
-		for (const [name, path] of previewSources) {
+			...(f.previous
+				? ([["previous", `public${f.previous.original}`]] as const)
+				: []),
+		])
 			await sharp(path)
 				.resize(1024, 1024, {
 					fit: "contain",
@@ -164,14 +151,10 @@ for (const project of selected) {
 				})
 				.webp({ quality: 88, effort: 5 })
 				.toFile(`${root}/${name}-1024.webp`);
-		}
 	}
-}
-for (const project of selected)
 	await writeFile(
-		`${projectsDirectory}/${project.id}.json`,
-		`${JSON.stringify(project, null, "\t")}\n`,
+		`${projectsDirectory}/${p.id}.json`,
+		`${JSON.stringify(p, null, "\t")}\n`,
 	);
-console.info(
-	`Built six preview sizes for ${selected.length} identities; original bytes and frozen manifests preserved.`,
-);
+}
+console.info(`Built six preview sizes for ${selected.length} identities.`);

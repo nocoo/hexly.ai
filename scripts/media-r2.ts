@@ -39,6 +39,17 @@ export const mediaTypes: Record<string, string> = {
 	".js": "text/javascript; charset=utf-8",
 	".css": "text/css; charset=utf-8",
 };
+const kinds = new Set([
+	"videos",
+	"identity",
+	"heroes",
+	"textures",
+	"screenshots",
+	"social",
+	"fonts",
+	"audio",
+	"documents",
+]);
 
 export async function planMedia(input: {
 	project: string;
@@ -56,21 +67,7 @@ export async function planMedia(input: {
 		![project, assetId].every((id) => /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(id))
 	)
 		throw new Error("Use catalogue and asset IDs made of lowercase slugs.");
-	if (
-		!kind ||
-		![
-			"videos",
-			"identity",
-			"heroes",
-			"textures",
-			"screenshots",
-			"social",
-			"fonts",
-			"audio",
-			"documents",
-		].includes(kind) ||
-		(video && (input.kind || input.asset))
-	)
+	if (!kind || !kinds.has(kind) || (video && (input.kind || input.asset)))
 		throw new Error(
 			"Use --video, or --kind and --asset, with a supported material kind.",
 		);
@@ -81,12 +78,9 @@ export async function planMedia(input: {
 		throw new Error(`Unknown catalogue project: ${project}`);
 	if (!/^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$/.test(version))
 		throw new Error("Use the asset's independent X.Y.Z version, without v.");
-	const extension = extname(file).toLowerCase();
-	const contentType = mediaTypes[extension];
-	if (!contentType)
-		throw new Error(
-			"Unsupported material format; see mediaTypes in scripts/media-r2.ts.",
-		);
+	const ext = extname(file).toLowerCase();
+	const contentType = mediaTypes[ext];
+	if (!contentType) throw new Error("Unsupported material format.");
 	const source = await stat(file);
 	if (!source.isFile() || source.size === 0)
 		throw new Error("Upload a non-empty media file.");
@@ -97,7 +91,7 @@ export async function planMedia(input: {
 		.toLowerCase()
 		.replace(/[^a-z0-9]+/g, "-")
 		.replace(/^-|-$/g, "");
-	const key = `projects/${project}/${kind}/${assetId}/v${version}/${stem || "asset"}-${sha256.slice(0, 12)}${extension}`;
+	const key = `projects/${project}/${kind}/${assetId}/v${version}/${stem || "asset"}-${sha256.slice(0, 12)}${ext}`;
 	return {
 		project,
 		kind,
@@ -118,10 +112,7 @@ export async function publishMedia(
 	asset: Awaited<ReturnType<typeof planMedia>>,
 	file: string,
 ) {
-	// A unique query keeps the existence probe from caching a 404 on the public URL.
-	const probe = new URL(asset.url);
-	probe.searchParams.set("inspect", randomUUID());
-	const existing = await fetch(probe, {
+	const existing = await fetch(`${asset.url}?inspect=${randomUUID()}`, {
 		method: "HEAD",
 		redirect: "error",
 		signal: AbortSignal.timeout(20_000),
@@ -131,7 +122,7 @@ export async function publishMedia(
 			`CDN inspection returned HTTP ${existing.status}; stopped.`,
 		);
 	if (existing.status === 404) {
-		const result = spawnSync(
+		const res = spawnSync(
 			"wrangler",
 			[
 				"r2",
@@ -148,31 +139,25 @@ export async function publishMedia(
 			],
 			{ cwd: root, stdio: "inherit", timeout: 120_000 },
 		);
-		if (result.error) throw result.error;
-		if (result.status !== 0)
-			throw new Error("Wrangler upload failed; stopped.");
+		if (res.error) throw res.error;
+		if (res.status !== 0) throw new Error("Wrangler upload failed; stopped.");
 	}
-	const response = await fetch(asset.url, {
+	const res = await fetch(asset.url, {
 		redirect: "error",
 		signal: AbortSignal.timeout(120_000),
 	});
 	if (
-		response.status !== 200 ||
-		!response.body ||
-		response.headers.get("content-type")?.split(";")[0] !==
+		res.status !== 200 ||
+		!res.body ||
+		res.headers.get("content-type")?.split(";")[0] !==
 			asset.contentType.split(";")[0] ||
-		Number(response.headers.get("content-length")) !== asset.bytes
+		Number(res.headers.get("content-length")) !== asset.bytes
 	)
 		throw new Error(
 			"Public object response, MIME type or size does not match.",
 		);
 	const hash = createHash("sha256");
-	const reader = response.body.getReader();
-	for (;;) {
-		const { done, value } = await reader.read();
-		if (done) break;
-		hash.update(value);
-	}
+	for await (const chunk of res.body) hash.update(chunk);
 	if (hash.digest("hex") !== asset.sha256)
 		throw new Error("Public checksum mismatch. Do not overwrite; investigate.");
 	return { ...asset, action: existing.status === 200 ? "reused" : "uploaded" };
@@ -180,7 +165,7 @@ export async function publishMedia(
 
 if (import.meta.main) {
 	const { values } = parseArgs({
-		args: process.argv.slice(2).filter((arg) => arg !== "--"),
+		args: process.argv.slice(2).filter((a) => a !== "--"),
 		options: {
 			project: { type: "string" },
 			video: { type: "string" },
@@ -194,21 +179,28 @@ if (import.meta.main) {
 	const { project, video, kind, asset, version, file } = values;
 	if (!project || !(video || (kind && asset)) || !version || !file)
 		throw new Error(
-			"Required: --project <id> (--video <id> | --kind <kind> --asset <id>) --version X.Y.Z --file <path>. Add --upload to publish.",
+			"Required: --project <id> (--video <id> | --kind <kind> --asset <id>) --version X.Y.Z --file <path>.",
 		);
 	const input = { project, video, kind, asset, version, file: resolve(file) };
 	if (!values.upload) {
 		console.info(JSON.stringify(await planMedia(input), null, 2));
 	} else {
-		// Freeze the supplied bytes; a consumer may continue editing its own output.
-		const temporary = await mkdtemp(join(tmpdir(), "hexly-r2-upload-"));
+		const tmp = await mkdtemp(join(tmpdir(), "hexly-r2-upload-"));
 		try {
-			const frozen = join(temporary, basename(file));
+			const frozen = join(tmp, basename(file));
 			await copyFile(input.file, frozen);
-			const asset = await planMedia({ ...input, file: frozen });
-			console.info(JSON.stringify(await publishMedia(asset, frozen), null, 2));
+			console.info(
+				JSON.stringify(
+					await publishMedia(
+						await planMedia({ ...input, file: frozen }),
+						frozen,
+					),
+					null,
+					2,
+				),
+			);
 		} finally {
-			await rm(temporary, { recursive: true, force: true });
+			await rm(tmp, { recursive: true, force: true });
 		}
 	}
 }

@@ -22,20 +22,23 @@ import socialCardsJson from "../src/data/social-cards.json" with {
 import { cacheControl, mediaTypes } from "./media-r2";
 
 const socialCards = socialCardsJson as {
-	site: { path: string };
 	projects: Record<string, { path: string }>;
 };
-
-export const inventoryPath = "docs/assets/inventory.json";
+const inventoryPath = "docs/assets/inventory.json";
 const receiptPath = "docs/assets/publication.jsonl";
-const binary =
+export const binaryRe =
 	/\.(?:png|jpe?g|webp|avif|gif|ico|woff2?|ttf|otf|zip|pdf|pptx|mp[34]|wav|webm|mov|m4v|mkv)$/i;
-const appFiles = new Set([
+export const appFiles = new Set([
 	"_headers",
 	"_redirects",
 	"robots.txt",
 	"preferences.js",
 ]);
+const packRe =
+	/^\/(textures|icons)\/([a-z0-9-]+)\/v(\d+\.\d+\.\d+)\/([a-zA-Z0-9][a-zA-Z0-9._-]*)$/;
+const shotRe = /^\/screenshots\/([a-z0-9-]+)\/([a-z0-9-]+)\/v(\d+\.\d+\.\d+)\//;
+const directRe = /^\/(?:brands\/[^/]+\/v\d+\.\d+\.\d+\/|logos\/family\/)/;
+
 export interface StoredAsset {
 	source: string;
 	path?: string;
@@ -67,19 +70,18 @@ export const digest = (bytes: Uint8Array) =>
 export const publicUrl = (asset: Pick<StoredAsset, "key">) =>
 	`${storage.origin}/${asset.key}`;
 
-function retiredAssets(): StoredAsset[] {
-	const path = "docs/assets/retired.json";
-	return existsSync(path) ? JSON.parse(readFileSync(path, "utf8")).files : [];
-}
+const retiredAssets = (): StoredAsset[] =>
+	existsSync("docs/assets/retired.json")
+		? JSON.parse(readFileSync("docs/assets/retired.json", "utf8")).files
+		: [];
 
-/** Inspect the index too: .gitignore alone cannot prevent a forced add. */
 export function checkTrackedAssets() {
-	const paths = execFileSync("git", ["ls-files", "-z"], { encoding: "utf8" })
+	const tracked = execFileSync("git", ["ls-files", "-z"], { encoding: "utf8" })
 		.split("\0")
-		.filter((path) => binary.test(path));
-	if (paths.length)
+		.filter((p) => binaryRe.test(p));
+	if (tracked.length)
 		throw new Error(
-			`Tracked material binaries (${paths.length}):\n${paths.slice(0, 12).join("\n")}\nPublish materials to R2 and keep their inventory/provenance in Git; see docs/21-asset-storage.md.`,
+			`Tracked material binaries (${tracked.length}):\n${tracked.slice(0, 12).join("\n")}\nPublish materials to R2; see docs/21-asset-storage.md.`,
 		);
 	console.info("No material binaries are tracked in Git.");
 }
@@ -98,120 +100,107 @@ export function readInventory(): AssetInventory {
 	const paths = new Set<string>();
 	const sources = new Set<string>();
 	const retired = retiredAssets();
-	const retiredKeys = new Set(retired.map((file) => file.key));
-	const retiredSources = new Set(retired.map((file) => file.source));
-	for (const file of data.files) {
-		if (retiredKeys.has(file.key) || retiredSources.has(file.source))
-			throw new Error(`Retired asset remains in inventory: ${file.source}`);
+	const retiredKeys = new Set(retired.map((f) => f.key));
+	const retiredSources = new Set(retired.map((f) => f.source));
+	for (const f of data.files) {
+		if (retiredKeys.has(f.key) || retiredSources.has(f.source))
+			throw new Error(`Retired asset remains in inventory: ${f.source}`);
 		if (
-			!/^[a-f0-9]{64}$/.test(file.sha256) ||
-			!Number.isSafeInteger(file.bytes) ||
-			file.bytes < 1 ||
-			sources.has(file.source) ||
-			!file.source ||
-			file.source.startsWith("/") ||
-			file.source.split("/").includes("..") ||
-			!/^[a-zA-Z0-9/_.-]+$/.test(file.key) ||
-			file.key.startsWith("/") ||
-			file.key.split("/").includes("..") ||
-			!/^(?:historical|\d+\.\d+\.\d+)$/.test(file.version) ||
-			(keys.has(file.key) && keys.get(file.key) !== file.sha256)
+			!/^[a-f0-9]{64}$/.test(f.sha256) ||
+			!Number.isSafeInteger(f.bytes) ||
+			f.bytes < 1 ||
+			sources.has(f.source) ||
+			!f.source ||
+			f.source.startsWith("/") ||
+			f.source.split("/").includes("..") ||
+			!/^[a-zA-Z0-9/_.-]+$/.test(f.key) ||
+			f.key.startsWith("/") ||
+			f.key.split("/").includes("..") ||
+			!/^(?:historical|\d+\.\d+\.\d+)$/.test(f.version) ||
+			(keys.has(f.key) && keys.get(f.key) !== f.sha256)
 		)
-			throw new Error(`Invalid or conflicting asset: ${file.source}`);
-		keys.set(file.key, file.sha256);
-		sources.add(file.source);
-		for (const path of [file.path, ...(file.aliases ?? [])].filter(Boolean)) {
+			throw new Error(`Invalid or conflicting asset: ${f.source}`);
+		keys.set(f.key, f.sha256);
+		sources.add(f.source);
+		for (const p of [f.path, ...(f.aliases ?? [])].filter(Boolean)) {
 			if (
-				!path ||
-				!/^\/[a-zA-Z0-9/_.-]+$/.test(path) ||
-				path.split("/").includes("..") ||
-				paths.has(path)
+				!p ||
+				!/^\/[a-zA-Z0-9/_.-]+$/.test(p) ||
+				p.split("/").includes("..") ||
+				paths.has(p)
 			)
-				throw new Error(`Invalid or conflicting public path: ${path}`);
-			paths.add(path);
+				throw new Error(`Invalid or conflicting public path: ${p}`);
+			paths.add(p);
 		}
 	}
 	return data;
 }
 
-export function filesIn(directory: string): string[] {
-	if (!existsSync(directory)) return [];
-	return readdirSync(directory, { withFileTypes: true })
-		.flatMap((entry) => {
-			const path = `${directory}/${entry.name}`;
-			return entry.name.startsWith(".") || entry.isSymbolicLink()
+export function filesIn(dir: string): string[] {
+	if (!existsSync(dir)) return [];
+	return readdirSync(dir, { withFileTypes: true })
+		.flatMap((e) => {
+			const p = `${dir}/${e.name}`;
+			return e.name.startsWith(".") || e.isSymbolicLink()
 				? []
-				: entry.isDirectory()
-					? filesIn(path)
-					: [path];
+				: e.isDirectory()
+					? filesIn(p)
+					: [p];
 		})
 		.sort();
 }
 
-/** Published package-relative paths remain byte compatible; loose assets and optimized icon WebPs get content-hashed keys. */
 export function assetKey(path: string, sha256: string, project: string) {
-	const extension = extname(path).toLowerCase();
+	const ext = extname(path).toLowerCase();
 	const stem = basename(path, extname(path))
 		.toLowerCase()
 		.replace(/[^a-z0-9-]+/g, "-");
-	const pack = path.match(
-		/^\/(textures|icons)\/([a-z0-9-]+)\/v(\d+\.\d+\.\d+)\/([a-zA-Z0-9][a-zA-Z0-9._-]*)$/,
-	);
+	const pack = path.match(packRe);
 	if (pack) {
 		if (pack[2] !== project)
 			throw new Error(
 				`Texture/icon path and catalogue project disagree: ${path}`,
 			);
-		if (pack[1] === "icons" && extension === ".webp")
-			return `projects/${project}/icons/v${pack[3]}/${stem}-${sha256.slice(0, 12)}.webp`;
-		return `projects/${project}/${pack[1]}/v${pack[3]}/${pack[4]}`;
+		return pack[1] === "icons" && ext === ".webp"
+			? `projects/${project}/icons/v${pack[3]}/${stem}-${sha256.slice(0, 12)}.webp`
+			: `projects/${project}/${pack[1]}/v${pack[3]}/${pack[4]}`;
 	}
-	if (/^\/(?:brands\/[^/]+\/v\d+\.\d+\.\d+\/|logos\/family\/)/.test(path))
-		return path.slice(1);
-	const screenshot = path.match(
-		/^\/screenshots\/([a-z0-9-]+)\/([a-z0-9-]+)\/v(\d+\.\d+\.\d+)\//,
-	);
-	if (screenshot) {
-		if (screenshot[1] !== project)
+	if (directRe.test(path)) return path.slice(1);
+	const shot = path.match(shotRe);
+	if (shot) {
+		if (shot[1] !== project)
 			throw new Error(
 				`Screenshot path and catalogue project disagree: ${path}`,
 			);
-		return `projects/${project}/screenshots/${screenshot[2]}/v${screenshot[3]}/${stem}-${sha256.slice(0, 12)}${extension}`;
+		return `projects/${project}/screenshots/${shot[2]}/v${shot[3]}/${stem}-${sha256.slice(0, 12)}${ext}`;
 	}
 	const prefix =
 		project === "hexly-ai" ? "shared/site" : `projects/${project}/identity`;
-	return `${prefix}/v1.0.0/${stem}-${sha256.slice(0, 12)}${extension}`;
+	return `${prefix}/v1.0.0/${stem}-${sha256.slice(0, 12)}${ext}`;
 }
 
 function defaultDirectKey(path: string): string | null {
-	const pack = path.match(
-		/^\/(textures|icons)\/([a-z0-9-]+)\/v(\d+\.\d+\.\d+)\/([a-zA-Z0-9][a-zA-Z0-9._-]*)$/,
-	);
+	const pack = path.match(packRe);
 	if (pack) return `projects/${pack[2]}/${pack[1]}/v${pack[3]}/${pack[4]}`;
-	if (/^\/(?:brands\/[^/]+\/v\d+\.\d+\.\d+\/|logos\/family\/)/.test(path))
-		return path.slice(1);
-	return null;
+	return directRe.test(path) ? path.slice(1) : null;
 }
 
 export async function inventory(options: { prune?: boolean } = {}) {
 	const projects = readProjects();
 	const previous = existsSync(inventoryPath) ? readInventory() : undefined;
-	const previousSources = new Map(
-		previous?.files.map((file) => [file.source, file]),
-	);
+	const prevMap = new Map(previous?.files.map((f) => [f.source, f]));
 	const retired = retiredAssets();
-	const retiredSources = new Set(retired.map((file) => file.source));
-	const retiredKeys = new Set(retired.map((file) => file.key));
-	const sources = new Map<string, string | undefined>();
-	for (const source of filesIn("public"))
-		if (!appFiles.has(source.slice(7)) && !/\.(html|css|js)$/.test(source))
-			sources.set(source, `/${source.slice(7)}`);
+	const retiredSources = new Set(retired.map((f) => f.source));
+	const retiredKeys = new Set(retired.map((f) => f.key));
+	const sources = new Map<string, string>();
+	for (const s of filesIn("public"))
+		if (!appFiles.has(s.slice(7)) && !/\.(html|css|js)$/.test(s))
+			sources.set(s, `/${s.slice(7)}`);
 	if (!options.prune) {
-		for (const source of previousSources.keys())
-			if (!sources.has(source) && previousSources.get(source)?.path)
-				sources.set(source, previousSources.get(source)?.path);
+		for (const [s, prev] of prevMap)
+			if (!sources.has(s) && prev.path) sources.set(s, prev.path);
 	}
-	for (const [source, path] of [
+	for (const [s, p] of [
 		["src/fonts/journey-cjk.woff2", "/fonts/journey-cjk.woff2"],
 		[
 			"node_modules/@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2",
@@ -222,15 +211,15 @@ export async function inventory(options: { prune?: boolean } = {}) {
 			"/fonts/geist-mono.woff2",
 		],
 	] as const)
-		sources.set(source, path);
+		sources.set(s, p);
+
 	const files: StoredAsset[] = [];
 	for (const [source, path] of [...sources].sort(([a], [b]) =>
 		a.localeCompare(b),
 	)) {
-		if (!path) continue;
 		if (retiredSources.has(source))
 			throw new Error(`Retired asset reintroduced: ${source}`);
-		const old = previousSources.get(source);
+		const old = prevMap.get(source);
 		if (!existsSync(source)) {
 			if (!old) throw new Error(`Missing source: ${source}`);
 			files.push(old);
@@ -238,7 +227,10 @@ export async function inventory(options: { prune?: boolean } = {}) {
 		}
 		const bytes = await readFile(source);
 		const sha256 = digest(bytes);
-		const keepOld = old && old.sha256 === sha256 && !retiredKeys.has(old.key);
+		if (old && old.sha256 === sha256 && !retiredKeys.has(old.key)) {
+			files.push(old.path ? old : { ...old, path });
+			continue;
+		}
 		if (
 			old &&
 			old.sha256 !== sha256 &&
@@ -264,63 +256,52 @@ export async function inventory(options: { prune?: boolean } = {}) {
 		const official =
 			(path === project.logo.original && project.logo.kind !== "candidate") ||
 			/\/official-logo\./.test(source);
-		const screenshot = path.match(
-			/^\/screenshots\/([a-z0-9-]+)\/([a-z0-9-]+)\/v(\d+\.\d+\.\d+)\//,
-		);
+		const shot = path.match(shotRe);
 		const badge = path.match(/^\/badges\/([a-z0-9-]+)\/v(\d+\.\d+\.\d+)\//);
-		files.push(
-			keepOld
-				? { ...old, ...(path && !old.path ? { path } : {}) }
-				: {
-						source,
-						path,
-						version: path.startsWith("/logos/family/")
-							? "historical"
-							: (path.match(/\/v(\d+\.\d+\.\d+)\//)?.[1] ?? "1.0.0"),
-						bytes: bytes.length,
-						sha256,
-						key: assetKey(path, sha256, project.id),
-						contentType:
-							mediaTypes[extname(source).toLowerCase()] ??
-							"application/octet-stream",
-						project: project.id,
-						role: official
-							? "official-project-identity"
-							: badge
-								? "third-party-badge"
-								: screenshot
-									? "project-media"
-									: /\.(woff2?|ttf|otf)$/.test(source)
-										? "licensed-font"
-										: "hexly-campaign",
-						provenance: official
-							? project.logo.sourceUrl
-							: badge
-								? `docs/assets/hexly-ai/badges/${badge[1]}/v${badge[2]}.json`
-								: screenshot
-									? `docs/assets/${project.id}/screenshots/${screenshot[2]}/v${screenshot[3]}.json`
-									: /^\/(?:brands|textures|icons)\/[^/]+\/v\d+\.\d+\.\d+\//.test(
-												path,
-											)
-										? `${dirname(path)}/provenance.json`
-										: path.startsWith("/textures/")
-											? "docs/27-project-textures.md"
-											: "docs/02-identity-rules.md",
-					},
-		);
+		files.push({
+			source,
+			path,
+			version: path.startsWith("/logos/family/")
+				? "historical"
+				: (path.match(/\/v(\d+\.\d+\.\d+)\//)?.[1] ?? "1.0.0"),
+			bytes: bytes.length,
+			sha256,
+			key: assetKey(path, sha256, project.id),
+			contentType:
+				mediaTypes[extname(source).toLowerCase()] ?? "application/octet-stream",
+			project: project.id,
+			role: official
+				? "official-project-identity"
+				: badge
+					? "third-party-badge"
+					: shot
+						? "project-media"
+						: /\.(woff2?|ttf|otf)$/.test(source)
+							? "licensed-font"
+							: "hexly-campaign",
+			provenance: official
+				? project.logo.sourceUrl
+				: badge
+					? `docs/assets/hexly-ai/badges/${badge[1]}/v${badge[2]}.json`
+					: shot
+						? `docs/assets/${project.id}/screenshots/${shot[2]}/v${shot[3]}.json`
+						: /^\/(?:brands|textures|icons)\/[^/]+\/v\d+\.\d+\.\d+\//.test(path)
+							? `${dirname(path)}/provenance.json`
+							: path.startsWith("/textures/")
+								? "docs/27-project-textures.md"
+								: "docs/02-identity-rules.md",
+		});
 	}
-	// Content-addressed dedup: reuse one R2 key for identical binary bytes across non-document paths.
-	const canonicalByHash = new Map<string, string>();
-	for (const file of files) {
-		if (/\.(html|css|js)$/.test(file.source)) continue;
-		const existing = canonicalByHash.get(file.sha256);
-		if (existing) file.key = existing;
-		else canonicalByHash.set(file.sha256, file.key);
+	const canonical = new Map<string, string>();
+	for (const f of files) {
+		if (/\.(html|css|js)$/.test(f.source)) continue;
+		const existing = canonical.get(f.sha256);
+		if (existing) f.key = existing;
+		else canonical.set(f.sha256, f.key);
+		if (retiredKeys.has(f.key))
+			throw new Error(`Retired object reintroduced: ${f.key}`);
 	}
-	for (const file of files)
-		if (retiredKeys.has(file.key))
-			throw new Error(`Retired object reintroduced: ${file.key}`);
-	const document: AssetInventory = {
+	const doc: AssetInventory = {
 		schemaVersion: 1,
 		sourceRevision:
 			previous?.sourceRevision ??
@@ -329,18 +310,15 @@ export async function inventory(options: { prune?: boolean } = {}) {
 		files,
 	};
 	await mkdir(dirname(inventoryPath), { recursive: true });
-	await writeFile(inventoryPath, `${JSON.stringify(document, null, "\t")}\n`);
+	await writeFile(inventoryPath, `${JSON.stringify(doc, null, "\t")}\n`);
 	const routes = Object.fromEntries(
-		files.flatMap((file) =>
-			[file.path, ...(file.aliases ?? [])]
+		files.flatMap((f) =>
+			[f.path, ...(f.aliases ?? [])]
 				.filter(
-					(path): path is string =>
-						typeof path === "string" &&
-						path.length > 0 &&
-						!/\.(html|css|js)$/.test(path) &&
-						file.key !== defaultDirectKey(path),
+					(p): p is string =>
+						!!p && !/\.(html|css|js)$/.test(p) && f.key !== defaultDirectKey(p),
 				)
-				.map((path) => [path, file.key]),
+				.map((p) => [p, f.key]),
 		),
 	);
 	await writeFile(
@@ -348,77 +326,73 @@ export async function inventory(options: { prune?: boolean } = {}) {
 		`${JSON.stringify(routes, null, "\t")}\n`,
 	);
 	console.info(
-		`Inventoried ${files.length} source paths, ${new Set(files.map((f) => f.key)).size} objects, ${files.reduce((n, f) => n + f.bytes, 0)} source bytes.`,
+		`Inventoried ${files.length} source paths, ${new Set(files.map((f) => f.key)).size} objects.`,
 	);
 }
 
-/** Bounded network retries only; different bytes are a permanent failure. */
-export async function retry<T>(operation: () => Promise<T>): Promise<T> {
-	for (let attempt = 0; ; attempt++) {
+let apiRetryAt = 0;
+
+export async function retry<T>(op: () => Promise<T>): Promise<T> {
+	for (let i = 0; ; i++) {
 		try {
-			return await operation();
-		} catch (error) {
+			return await op();
+		} catch (err) {
 			if (
-				attempt >= 2 ||
-				(error instanceof Error &&
-					/mismatch|changed|conflict|HTTP 40[0134]/i.test(error.message))
+				i >= 2 ||
+				(err instanceof Error &&
+					/mismatch|changed|conflict|HTTP 40[0134]/i.test(err.message))
 			)
-				throw error;
+				throw err;
 			const delay = Math.max(
-				750 * 2 ** attempt,
-				error instanceof Error && "retryAfterMs" in error
-					? Number(error.retryAfterMs)
+				750 * 2 ** i,
+				err instanceof Error && "retryAfterMs" in err
+					? Number(err.retryAfterMs)
 					: 0,
 			);
-			if (delay > 5000)
-				console.info(
-					`Rate limit: waiting ${Math.ceil(delay / 1000)} seconds before bounded retry ${attempt + 2}/3.`,
-				);
 			await setTimeout(delay);
 		}
 	}
 }
+
 async function request(url: string, init: RequestInit = {}) {
 	if (url.startsWith("https://api.cloudflare.com/") && Date.now() < apiRetryAt)
 		await setTimeout(apiRetryAt - Date.now());
-	const response = await fetch(url, {
+	const res = await fetch(url, {
 		...init,
 		redirect: "error",
 		signal: AbortSignal.timeout(120_000),
 		headers: { "User-Agent": "hexly-assets/1.0", ...init.headers },
 	});
-	if (response.status >= 500 || response.status === 429) {
+	if (res.status >= 500 || res.status === 429) {
 		const retryAfterMs =
-			response.status === 429
+			res.status === 429
 				? Math.min(
 						300_000,
 						Math.max(
 							60_000,
-							Number(response.headers.get("retry-after") ?? "60") * 1000 ||
-								60_000,
+							Number(res.headers.get("retry-after") ?? "60") * 1000 || 60_000,
 						),
 					)
 				: 0;
-		if (response.status === 429) apiRetryAt = Date.now() + retryAfterMs;
-		await response.arrayBuffer();
-		throw Object.assign(new Error(`HTTP ${response.status}: ${url}`), {
+		if (res.status === 429) apiRetryAt = Date.now() + retryAfterMs;
+		await res.arrayBuffer();
+		throw Object.assign(new Error(`HTTP ${res.status}: ${url}`), {
 			retryAfterMs,
 		});
 	}
-	return response;
+	return res;
 }
-let apiRetryAt = 0;
+
 export async function verifiedBytes(file: StoredAsset, url = publicUrl(file)) {
 	try {
 		return await retry(async () => {
-			const response = await request(url);
-			if (response.status !== 200)
-				throw new Error(`HTTP ${response.status}: ${url}`);
-			const bytes = new Uint8Array(await response.arrayBuffer());
+			const res = await request(url);
+			if (res.status !== 200) throw new Error(`HTTP ${res.status}: ${url}`);
+			const bytes = new Uint8Array(await res.arrayBuffer());
 			if (bytes.length !== file.bytes || digest(bytes) !== file.sha256)
 				throw new Error(`Asset checksum/size mismatch: ${file.source}`);
 			if (
-				response.headers.get("content-type")?.split(";")[0] !==
+				res.headers.get("content-type")?.split(";")[0] !==
 				file.contentType.split(";")[0]
 			)
 				throw new Error(`Asset MIME mismatch: ${file.source}`);
@@ -432,26 +406,22 @@ export async function verifiedBytes(file: StoredAsset, url = publicUrl(file)) {
 	}
 }
 
-/** A cached pre-upload miss may outlive a successful write; receipts require the bare URL too. */
 export async function verifiedPublication(file: StoredAsset, delayMs = 60_000) {
-	try {
-		return await verifiedBytes(file);
-	} catch (error) {
-		if (!(error instanceof Error) || !error.message.startsWith("HTTP 404:"))
-			throw error;
-	}
-	await verifiedBytes(file, `${publicUrl(file)}?inspect=${randomUUID()}`);
-	console.info(
-		`Origin bytes verified; waiting at most three cache-expiry intervals for the canonical URL: ${file.key}`,
-	);
-	for (let attempt = 0; attempt < 3; attempt++) {
-		await setTimeout(delayMs);
+	const check = async () => {
 		try {
 			return await verifiedBytes(file);
-		} catch (error) {
-			if (!(error instanceof Error) || !error.message.startsWith("HTTP 404:"))
-				throw error;
+		} catch (e) {
+			if (e instanceof Error && e.message.startsWith("HTTP 404:")) return null;
+			throw e;
 		}
+	};
+	const direct = await check();
+	if (direct) return direct;
+	await verifiedBytes(file, `${publicUrl(file)}?inspect=${randomUUID()}`);
+	for (let i = 0; i < 3; i++) {
+		await setTimeout(delayMs);
+		const hit = await check();
+		if (hit) return hit;
 	}
 	throw new Error(
 		`Canonical URL still returns HTTP 404 after bounded cache wait: ${file.key}`,
@@ -460,30 +430,28 @@ export async function verifiedPublication(file: StoredAsset, delayMs = 60_000) {
 
 export async function pool<T>(
 	items: T[],
-	operation: (item: T) => Promise<void>,
+	op: (item: T) => Promise<void>,
 	concurrency: number,
 ) {
-	let index = 0;
+	let idx = 0;
 	let stopped = false;
-	const results = await Promise.allSettled(
+	const settled = await Promise.allSettled(
 		Array.from({ length: Math.min(concurrency, items.length) }, async () => {
-			while (!stopped && index < items.length) {
-				const item = items[index++];
+			while (!stopped && idx < items.length) {
+				const item = items[idx++];
 				if (item === undefined) break;
 				try {
-					await operation(item);
-				} catch (error) {
+					await op(item);
+				} catch (err) {
 					stopped = true;
-					throw error;
+					throw err;
 				}
 			}
 		}),
 	);
-	for (const result of results)
-		if (result.status === "rejected") throw result.reason;
+	for (const r of settled) if (r.status === "rejected") throw r.reason;
 }
 
-// Credentials are captured in memory, never printed or passed in process arguments.
 function credentials() {
 	const run = (args: string[]) =>
 		JSON.parse(
@@ -513,25 +481,48 @@ function credentials() {
 	return { token: auth.token, account };
 }
 
-/** Wrangler may supply a nearly expired OAuth token. Retry once only if it actually rotates. */
 export async function authenticatedRequest(
 	auth: { token: string; account: string },
 	operation: (token: string) => Promise<Response>,
 	refresh = credentials,
 ) {
-	const usedToken = auth.token;
-	const response = await operation(usedToken);
-	if (response.status !== 401) return response;
-	await response.arrayBuffer();
+	const used = auth.token;
+	const res = await operation(used);
+	if (res.status !== 401) return res;
+	await res.arrayBuffer();
 	const renewed = refresh();
 	if (renewed.account !== auth.account)
 		throw new Error("Authenticated account changed; stopped.");
-	if (renewed.token === usedToken)
+	if (renewed.token === used)
 		throw new Error(
 			"R2 authorization failed without a credential refresh; stopped.",
 		);
 	auth.token = renewed.token;
 	return operation(renewed.token);
+}
+
+function makeR2Client() {
+	const auth = credentials();
+	let refreshedAt = Date.now();
+	return (method: "PUT" | "DELETE", key: string, init: RequestInit = {}) => {
+		if (Date.now() - refreshedAt > 30 * 60_000) {
+			const next = credentials();
+			if (next.account !== auth.account)
+				throw new Error("Authenticated account changed; stopped.");
+			auth.token = next.token;
+			refreshedAt = Date.now();
+		}
+		const url = `https://api.cloudflare.com/client/v4/accounts/${auth.account}/r2/buckets/${storage.bucket}/objects/${key}`;
+		return authenticatedRequest(auth, (token) =>
+			retry(() =>
+				request(url, {
+					...init,
+					method,
+					headers: { Authorization: `Bearer ${token}`, ...init.headers },
+				}),
+			),
+		);
+	};
 }
 
 export async function publish(files: StoredAsset[], concurrency: number) {
@@ -540,16 +531,15 @@ export async function publish(files: StoredAsset[], concurrency: number) {
 	const lock = await open(lockPath, "wx");
 	await lock.writeFile(String(process.pid));
 	try {
-		let auth = credentials();
-		let authenticatedAt = Date.now();
+		const r2 = makeR2Client();
 		const completed = new Set(
 			existsSync(receiptPath)
 				? readFileSync(receiptPath, "utf8")
 						.trim()
 						.split("\n")
 						.filter(Boolean)
-						.map((line) => {
-							const r = JSON.parse(line);
+						.map((l) => {
+							const r = JSON.parse(l);
 							return `${r.key}:${r.sha256}`;
 						})
 				: [],
@@ -563,59 +553,42 @@ export async function publish(files: StoredAsset[], concurrency: number) {
 					count++;
 					return;
 				}
-				const url = `${publicUrl(file)}?inspect=${randomUUID()}`;
-				const exists = await retry(() => request(url, { method: "HEAD" }));
-				if (![200, 404].includes(exists.status))
-					throw new Error(`HTTP ${exists.status}: ${file.key}`);
-				if (exists.status === 404) {
+				const head = await retry(() =>
+					request(`${publicUrl(file)}?inspect=${randomUUID()}`, {
+						method: "HEAD",
+					}),
+				);
+				if (![200, 404].includes(head.status))
+					throw new Error(`HTTP ${head.status}: ${file.key}`);
+				if (head.status === 404) {
 					const bytes = await readFile(file.source);
 					if (bytes.length !== file.bytes || digest(bytes) !== file.sha256)
 						throw new Error(`Source changed: ${file.source}`);
-					// Leave account API headroom for other active Workers/agents.
 					const delay = Math.max(0, nextPut - Date.now());
 					nextPut = Math.max(Date.now(), nextPut) + 700;
 					await setTimeout(delay);
-					if (Date.now() - authenticatedAt > 30 * 60_000) {
-						const refreshed = credentials();
-						if (refreshed.account !== auth.account)
-							throw new Error("Authenticated account changed; stopped.");
-						auth = refreshed;
-						authenticatedAt = Date.now();
-					}
-					const response = await authenticatedRequest(auth, (token) =>
-						retry(() =>
-							request(
-								`https://api.cloudflare.com/client/v4/accounts/${auth.account}/r2/buckets/${storage.bucket}/objects/${file.key}`,
-								{
-									method: "PUT",
-									body: bytes,
-									headers: {
-										Authorization: `Bearer ${token}`,
-										"Content-Type": file.contentType,
-										"Content-Length": String(file.bytes),
-										"Cache-Control": cacheControl,
-										"cf-r2-data-catalog-check": "true",
-									},
-								},
-							),
-						),
-					);
-					if (!response.ok)
-						throw new Error(`R2 upload HTTP ${response.status}: ${file.key}`);
-					await response.arrayBuffer();
+					const res = await r2("PUT", file.key, {
+						body: bytes,
+						headers: {
+							"Content-Type": file.contentType,
+							"Content-Length": String(file.bytes),
+							"Cache-Control": cacheControl,
+							"cf-r2-data-catalog-check": "true",
+						},
+					});
+					if (!res.ok)
+						throw new Error(`R2 upload HTTP ${res.status}: ${file.key}`);
+					await res.arrayBuffer();
 				}
 				await verifiedPublication(file);
 				await appendFile(
 					receiptPath,
-					`${JSON.stringify({ key: file.key, url: publicUrl(file), sha256: file.sha256, bytes: file.bytes, contentType: file.contentType, verifiedAt: new Date().toISOString(), action: exists.status === 200 ? "reused" : "uploaded" })}\n`,
+					`${JSON.stringify({ key: file.key, url: publicUrl(file), sha256: file.sha256, bytes: file.bytes, contentType: file.contentType, verifiedAt: new Date().toISOString(), action: head.status === 200 ? "reused" : "uploaded" })}\n`,
 				);
 				if (++count % 25 === 0 || count === files.length)
 					console.info(`Verified ${count}/${files.length}: ${file.key}`);
 			},
 			concurrency,
-		);
-		console.info(
-			`Publication complete: ${files.length} objects (including recorded verified uploads).`,
 		);
 	} finally {
 		await lock.close();
@@ -627,16 +600,15 @@ export async function hydrate(files: StoredAsset[], concurrency: number) {
 	const cache = ".wrangler/asset-cache";
 	await mkdir(cache, { recursive: true });
 	const byHash = new Map<string, StoredAsset[]>();
-	for (const file of files)
-		byHash.set(file.sha256, [...(byHash.get(file.sha256) ?? []), file]);
+	for (const f of files)
+		byHash.set(f.sha256, [...(byHash.get(f.sha256) ?? []), f]);
 	let fetched = 0;
 	await pool(
 		[...byHash.values()],
 		async (copies) => {
 			const file = copies[0];
-			if (!file) return;
 			const missing = copies.filter((f) => !existsSync(f.source));
-			if (!missing.length) return;
+			if (!file || !missing.length) return;
 			const cached = `${cache}/${file.sha256}`;
 			if (!existsSync(cached)) {
 				const local = copies.find((f) => existsSync(f.source));
@@ -650,31 +622,23 @@ export async function hydrate(files: StoredAsset[], concurrency: number) {
 			}
 			if (digest(await readFile(cached)) !== file.sha256)
 				throw new Error(`Cached checksum mismatch: ${file.source}`);
-			for (const copy of missing) {
-				await mkdir(dirname(copy.source), { recursive: true });
-				await copyFile(cached, copy.source, constants.COPYFILE_EXCL);
+			for (const c of missing) {
+				await mkdir(dirname(c.source), { recursive: true });
+				await copyFile(cached, c.source, constants.COPYFILE_EXCL);
 			}
 		},
 		concurrency,
 	);
-	console.info(
-		`Hydrated ${files.length} paths; ${fetched} cache additions. Existing local edits were preserved.`,
-	);
+	console.info(`Hydrated ${files.length} paths; ${fetched} cache additions.`);
 }
 
 export async function pruneAssetCache(validHashes: Set<string>) {
 	const cache = ".wrangler/asset-cache";
 	if (!existsSync(cache)) return 0;
-	const stale = readdirSync(cache).filter((name) => !validHashes.has(name));
-	if (!stale.length) return 0;
-	await pool(
-		stale,
-		async (name) => {
-			await rm(`${cache}/${name}`, { force: true });
-		},
-		32,
-	);
-	console.info(`Pruned ${stale.length} obsolete asset cache object(s).`);
+	const stale = readdirSync(cache).filter((n) => !validHashes.has(n));
+	await pool(stale, (n) => rm(`${cache}/${n}`, { force: true }), 32);
+	if (stale.length)
+		console.info(`Pruned ${stale.length} obsolete asset cache object(s).`);
 	return stale.length;
 }
 
@@ -683,35 +647,23 @@ export async function retireObjects(
 	execute: boolean,
 	concurrency: number,
 ) {
-	const activeKeys = new Set(readInventory().files.map((f) => f.key));
-	const externalPath = "docs/assets/external-consumers.json";
-	const externalKeys = new Set<string>(
-		existsSync(externalPath)
-			? (
-					JSON.parse(readFileSync(externalPath, "utf8")) as {
-						objects: { key: string }[];
-					}
-				).objects.map((o) => o.key)
-			: [],
-	);
-	const mediaKeys = new Set<string>();
-	for (const file of filesIn("docs/media")) {
-		if (!file.endsWith(".json")) continue;
-		const txt = readFileSync(file, "utf8");
-		for (const m of txt.matchAll(/"key"\s*:\s*"([^"]+)"/g))
-			if (m[1]) mediaKeys.add(m[1]);
-		for (const m of txt.matchAll(/https:\/\/h\.no\.mt\/([^"'\s]+)/g))
-			if (m[1]) mediaKeys.add(m[1]);
+	const protectedKeys = new Set(readInventory().files.map((f) => f.key));
+	if (existsSync("docs/assets/external-consumers.json"))
+		for (const o of JSON.parse(
+			readFileSync("docs/assets/external-consumers.json", "utf8"),
+		).objects)
+			protectedKeys.add(o.key);
+	for (const f of filesIn("docs/media").filter((p) => p.endsWith(".json"))) {
+		const txt = readFileSync(f, "utf8");
+		for (const m of txt.matchAll(
+			/"key"\s*:\s*"([^"]+)"|https:\/\/h\.no\.mt\/([^"'\s]+)/g,
+		))
+			if (m[1] || m[2]) protectedKeys.add(m[1] ?? m[2] ?? "");
 	}
 	const uniqueKeys = [...new Set(keys)].sort();
-	for (const key of uniqueKeys) {
-		if (activeKeys.has(key))
-			throw new Error(`Refusing to retire active inventory key: ${key}`);
-		if (externalKeys.has(key))
-			throw new Error(`Refusing to retire external-consumer key: ${key}`);
-		if (mediaKeys.has(key))
-			throw new Error(`Refusing to retire active media-receipt key: ${key}`);
-	}
+	for (const k of uniqueKeys)
+		if (protectedKeys.has(k))
+			throw new Error(`Refusing to retire protected key: ${k}`);
 	if (!execute) {
 		console.info(
 			JSON.stringify(
@@ -727,54 +679,26 @@ export async function retireObjects(
 		);
 		return;
 	}
-	let auth = credentials();
-	let authenticatedAt = Date.now();
+	const r2 = makeR2Client();
 	let deleted = 0;
 	let absent = 0;
-	const logPath = "docs/assets/r2-retirements.jsonl";
 	await pool(
 		uniqueKeys,
 		async (key) => {
-			if (Date.now() - authenticatedAt > 30 * 60_000) {
-				const refreshed = credentials();
-				if (refreshed.account !== auth.account)
-					throw new Error("Authenticated account changed; stopped.");
-				auth = refreshed;
-				authenticatedAt = Date.now();
-			}
-			const response = await authenticatedRequest(auth, (token) =>
-				retry(() =>
-					request(
-						`https://api.cloudflare.com/client/v4/accounts/${auth.account}/r2/buckets/${storage.bucket}/objects/${key}`,
-						{
-							method: "DELETE",
-							headers: { Authorization: `Bearer ${token}` },
-						},
-					),
-				),
-			);
-			await response.arrayBuffer();
-			if (response.status === 404) {
-				absent++;
-			} else if (response.ok) {
-				deleted++;
-			} else {
-				throw new Error(`R2 delete HTTP ${response.status}: ${key}`);
-			}
+			const res = await r2("DELETE", key);
+			await res.arrayBuffer();
+			if (res.status === 404) absent++;
+			else if (res.ok) deleted++;
+			else throw new Error(`R2 delete HTTP ${res.status}: ${key}`);
 			await appendFile(
-				logPath,
-				`${JSON.stringify({ key, status: response.status === 404 ? "already-absent" : "deleted", retiredAt: new Date().toISOString() })}\n`,
+				"docs/assets/r2-retirements.jsonl",
+				`${JSON.stringify({ key, status: res.status === 404 ? "already-absent" : "deleted", retiredAt: new Date().toISOString() })}\n`,
 			);
-			const done = deleted + absent;
-			if (done % 200 === 0 || done === uniqueKeys.length)
-				console.info(
-					`Retired ${done}/${uniqueKeys.length} (deleted=${deleted}, already-absent=${absent})`,
-				);
 		},
 		concurrency,
 	);
 	console.info(
-		`R2 retirement complete: ${uniqueKeys.length} keys processed (deleted=${deleted}, already-absent=${absent}).`,
+		`R2 retirement complete: ${uniqueKeys.length} keys (deleted=${deleted}, already-absent=${absent}).`,
 	);
 }
 
@@ -793,27 +717,16 @@ if (import.meta.main) {
 			execute: { type: "boolean", default: false },
 		},
 	});
-	const command = positionals[0];
-	if (!["public", "all"].includes(values.scope))
-		throw new Error("Scope must be public or all.");
-	if (
-		values.project &&
-		![...readProjects().map((p) => p.id), "hexly-ai"].includes(
-			values.project,
-		) &&
-		!(
-			["plan", "url", "verify", "hydrate"].includes(command ?? "") &&
-			existsSync(inventoryPath) &&
-			readInventory().files.some((file) => file.project === values.project)
-		)
-	)
-		throw new Error(`Unknown catalogue project: ${values.project}`);
+	const cmd = positionals[0];
+	const concurrency = Number(values.concurrency);
+	if (!Number.isInteger(concurrency) || concurrency < 1 || concurrency > 16)
+		throw new Error("Concurrency must be 1–16.");
 	const limit = values.limit === undefined ? undefined : Number(values.limit);
 	if (limit !== undefined && (!Number.isSafeInteger(limit) || limit < 1))
 		throw new Error("Limit must be a positive integer.");
-	if (command === "check-tracked") checkTrackedAssets();
-	else if (command === "inventory") await inventory({ prune: values.prune });
-	else if (command === "retire") {
+	if (cmd === "check-tracked") checkTrackedAssets();
+	else if (cmd === "inventory") await inventory({ prune: values.prune });
+	else if (cmd === "retire") {
 		if (!values.plan)
 			throw new Error("Required: --plan <retire-plan.json> [--execute]");
 		const plan = JSON.parse(readFileSync(values.plan, "utf8")) as {
@@ -821,23 +734,26 @@ if (import.meta.main) {
 		};
 		if (!Array.isArray(plan.keys))
 			throw new Error("Retirement plan JSON must contain a keys[] array.");
-		const concurrency = Number(values.concurrency);
-		if (!Number.isInteger(concurrency) || concurrency < 1 || concurrency > 16)
-			throw new Error("Concurrency must be 1–16.");
 		await retireObjects(plan.keys, values.execute, concurrency);
 	} else {
 		const data = readInventory();
+		if (
+			values.project &&
+			![...readProjects().map((p) => p.id), "hexly-ai"].includes(
+				values.project,
+			) &&
+			!(
+				["plan", "url", "verify", "hydrate"].includes(cmd ?? "") &&
+				data.files.some((f) => f.project === values.project)
+			)
+		)
+			throw new Error(`Unknown catalogue project: ${values.project}`);
 		const selected = data.files.filter(
-			(f) =>
-				(values.scope === "all" || (values.scope === "public" && !!f.path)) &&
-				(!values.project || f.project === values.project),
+			(f) => f.path && (!values.project || f.project === values.project),
 		);
 		const objects = [...new Map(selected.map((f) => [f.key, f])).values()];
 		const files = limit ? objects.slice(0, limit) : objects;
-		const concurrency = Number(values.concurrency);
-		if (!Number.isInteger(concurrency) || concurrency < 1 || concurrency > 16)
-			throw new Error("Concurrency must be 1–16.");
-		if (command === "plan")
+		if (cmd === "plan")
 			console.info(
 				JSON.stringify(
 					{
@@ -853,45 +769,37 @@ if (import.meta.main) {
 					2,
 				),
 			);
-		else if (command === "url") {
-			const file = data.files.find(
-				(f) =>
-					f.source === positionals[1] ||
-					f.path === positionals[1] ||
-					f.aliases?.includes(positionals[1] ?? "") ||
-					f.key === positionals[1],
+		else if (cmd === "url") {
+			const file = data.files.find((f) =>
+				[f.source, f.path, f.key, ...(f.aliases ?? [])].includes(
+					positionals[1],
+				),
 			);
 			if (!file) throw new Error("Asset not in inventory.");
 			console.info(JSON.stringify({ ...file, url: publicUrl(file) }, null, 2));
-		} else if (command === "publish") {
+		} else if (cmd === "publish") {
 			if (!values.upload)
 				throw new Error(
 					"Run plan first; --upload is required for publication.",
 				);
 			await publish(files, concurrency);
-		} else if (command === "verify") {
-			let count = 0;
+		} else if (cmd === "verify") {
 			await pool(
 				files,
-				async (file) => {
-					await verifiedBytes(file);
-					if (++count % 100 === 0)
-						console.info(`Verified ${count}/${files.length}`);
-				},
+				async (f) => void (await verifiedBytes(f)),
 				concurrency,
 			);
-			console.info(
-				`Verified complete public bytes and MIME for ${files.length} objects.`,
-			);
-		} else if (command === "hydrate") {
-			const keys = new Set(files.map((file) => file.key));
+			console.info(`Verified ${files.length} objects.`);
+		} else if (cmd === "hydrate") {
+			const keys = new Set(files.map((f) => f.key));
 			await hydrate(
-				selected.filter((file) => keys.has(file.key)),
+				selected.filter((f) => keys.has(f.key)),
 				concurrency,
 			);
-		} else
+		} else {
 			throw new Error(
-				"Expected check-tracked, inventory, plan, url <path>, publish --upload, verify, or hydrate; --scope public|all.",
+				"Expected check-tracked, inventory, plan, url, publish --upload, verify, hydrate, or retire.",
 			);
+		}
 	}
 }
