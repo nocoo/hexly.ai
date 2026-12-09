@@ -3,7 +3,7 @@ import { extname } from "node:path";
 import type { Plugin } from "vite";
 import storage from "../src/data/media-storage.json" with { type: "json" };
 import { assetKeyForPath, assetUrl } from "../src/model/assets";
-import { filesIn, readInventory, referencedReviewFiles } from "./asset-storage";
+import { filesIn, readInventory } from "./asset-storage";
 import { mediaTypes } from "./media-r2";
 
 const applicationFiles = new Set([
@@ -17,10 +17,6 @@ export function applicationPublicFiles() {
 		(path) => applicationFiles.has(path) || /\.(html|js|css)$/.test(path),
 	);
 }
-export const reviewDocuments = () =>
-	referencedReviewFiles().filter((file) =>
-		/\.(html|css|mjs|json|txt|md)$/.test(file),
-	);
 const publicPath = (file: string) =>
 	file.startsWith("public/") ? file.slice(6) : `/${file}`;
 
@@ -68,10 +64,7 @@ export function siteAssets(): Plugin {
 		},
 		configureServer(server) {
 			const documents = new Map(
-				[...applicationPublicFiles(), ...reviewDocuments()].map((file) => [
-					publicPath(file),
-					file,
-				]),
+				applicationPublicFiles().map((file) => [publicPath(file), file]),
 			);
 			const materialFiles = new Map(
 				readInventory().files.flatMap((file) =>
@@ -141,7 +134,7 @@ export function siteAssets(): Plugin {
 			});
 		},
 		generateBundle() {
-			for (const file of [...applicationPublicFiles(), ...reviewDocuments()])
+			for (const file of applicationPublicFiles())
 				this.emitFile({
 					type: "asset",
 					fileName: publicPath(file).slice(1),

@@ -1,5 +1,4 @@
 import { useEffect, useState } from "react";
-import { agentCopy } from "../data/agent-copy";
 import { copy } from "../data/copy";
 import { assetUrl } from "../model/assets";
 import type { Locale, LogoFamily, Project } from "../model/project";
@@ -120,11 +119,7 @@ export function LogoArchive({
 				<CopyButton
 					text={failed ? "" : prompt}
 					locale={locale}
-					label={
-						supplied
-							? agentCopy[locale].copyBrief
-							: agentCopy[locale].copyPrompt
-					}
+					label={supplied ? t.copyBrief : t.copyPrompt}
 				/>
 			</div>
 			<details>

@@ -9,7 +9,6 @@ export default defineConfig({
 			"**/docs/assets/inventory.json",
 			"**/scripts/prepare-test-assets.ts",
 			"**/public/**",
-			"**/packages/video-kit/public/**",
 			"**/artwork/**",
 		],
 	},

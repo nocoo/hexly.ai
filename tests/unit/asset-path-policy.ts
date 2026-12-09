@@ -16,7 +16,6 @@ export function assertUnitPathAllowed(target: string): void {
 		relative.includes("/.wrangler/asset-cache/") ||
 		relative.startsWith(".wrangler/asset-cache/") ||
 		relative.startsWith("src/fonts/") ||
-		relative.startsWith("packages/video-kit/public/") ||
 		/^artwork\/logo-family\/[^/]+\/[^/]+\/raw\//.test(relative) ||
 		/^artwork\/brands\//.test(relative) ||
 		/^artwork\/brand-textures\//.test(relative);

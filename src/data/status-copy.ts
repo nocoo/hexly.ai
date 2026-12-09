@@ -1,10 +1,8 @@
 export const statusCopy = {
 	en: {
 		eyebrow: "THE HEXLY NETWORK",
-		title: "Service status",
 		heroFirst: "Service status",
 		heroSecond: "Live pulse",
-		heroNote: "5-MINUTE HEARTBEAT",
 		description:
 			"A live pulse on our little universe of tools, apps, and public services.",
 		cadence: "CHECKED EVERY 5 MINUTES",
@@ -59,7 +57,6 @@ export const statusCopy = {
 		latest: "Latest check",
 		endpoint: "Health endpoint",
 		checkedAt: "Checked at",
-		latency: "Response time",
 		version: "Version",
 		result: "Result",
 		notAvailable: "Not available",
@@ -77,7 +74,6 @@ export const statusCopy = {
 			"Availability is the share of recorded checks that passed. Gaps remain unmeasured; a quiet bar does not mean a healthy service. Times follow your selected time zone.",
 		methodScope:
 			"Archived projects are excluded. Response times reflect the Cloudflare monitoring location.",
-		totalActive: "active projects",
 		reasons: {
 			timeout: "The endpoint did not respond in time.",
 			network: "The endpoint could not be reached.",
@@ -94,10 +90,8 @@ export const statusCopy = {
 	},
 	zh: {
 		eyebrow: "HEXLY 服务网络",
-		title: "服务状态",
 		heroFirst: "服务状态，",
 		heroSecond: "实时运行脉搏",
-		heroNote: "每 5 分钟巡检",
 		description: "实时追踪这片小宇宙里每个工具、应用与公共服务的运行近况。",
 		cadence: "每 5 分钟检查一次",
 		retention: "保留最近 7 天记录",
@@ -148,7 +142,6 @@ export const statusCopy = {
 		latest: "最新检查详情",
 		endpoint: "健康检查接口",
 		checkedAt: "检查时间",
-		latency: "响应时间",
 		version: "版本",
 		result: "检查结果",
 		notAvailable: "暂无",
@@ -164,7 +157,6 @@ export const statusCopy = {
 		methodDetail:
 			"通过率以实际记录的检查为准。缺失时段保持空白，空白并不代表正常。时间按所选时区显示。",
 		methodScope: "已归档项目不参与监测。响应时间来自 Cloudflare 的探测位置。",
-		totalActive: "个活跃项目",
 		reasons: {
 			timeout: "接口未能在时限内响应。",
 			network: "暂时无法连接该接口。",
