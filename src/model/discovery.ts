@@ -1,171 +1,135 @@
 import { brandCopy, brandSizes } from "../data/brand-copy";
 import { copy } from "../data/copy";
+import identity from "../data/projects/hexly-ai.json" with { type: "json" };
 import socialCardsJson from "../data/social-cards.json" with { type: "json" };
+import { surfaceHref, surfaceIds } from "../data/surfaces";
+import { agentGuide, agentGuidePath } from "./agent-guide";
+import { assetUrl, cdnImage } from "./assets";
+import { filterProjects, isChromeWebStoreProject } from "./catalogue";
+import type { Project } from "./project";
+import { legacyRoute, siteOrigin } from "./routes";
+import { statusSites } from "./status";
+
+export { siteOrigin } from "./routes";
 
 const socialCards = socialCardsJson as {
 	site: { path: string };
 	projects: Record<string, { path: string }>;
 };
 
-import identity from "../data/projects/hexly-ai.json" with { type: "json" };
-import { agentGuide, agentGuidePath } from "./agent-guide";
-import { assetUrl, cdnImage } from "./assets";
-import { filterProjects, isChromeWebStoreProject } from "./catalogue";
-import type { Locale, Project } from "./project";
-import { legacyRoute, siteOrigin } from "./routes";
-import { statusSites } from "./status";
-
-export { siteOrigin } from "./routes";
-
 export const homeTitle = "hexly.ai — A little universe of projects";
-export const homeDescription =
+const homeDescription =
 	"A personal collection of useful tools, playful experiments, and colorful identities. Built by Zheng Li.";
 export const homeHeading = "Small ideas A little universe.";
 export const galleryTitle = "Logo gallery — hexly.ai";
 export const siteSocialImage = socialCards.site.path;
 
-export interface DiscoveryPage {
+interface DiscoveryPage {
 	path: string;
 	title: string;
 	description: string;
 	canonical: string;
 	image: string;
 	imageAlt: string;
-	imageWidth?: number;
-	imageHeight?: number;
 	heading: string;
 	bodyHtml: string;
 	jsonLd: unknown;
 }
 
-const surfaces = [
-	{ href: "https://lizheng.me/en/", name: "Play" },
-	{ href: "https://lizheng.blog/", name: "Journal" },
-	{ href: "https://lizheng.dev/en/", name: "Résumé" },
-	{ href: `${siteOrigin}/`, name: "Portfolio" },
-] as const;
+const surfaceNames = {
+	play: "Play",
+	journal: "Journal",
+	resume: "Résumé",
+	portfolio: "Portfolio",
+} as const;
 
-export function escapeHtml(value: string): string {
-	return value
+export const escapeHtml = (value: string) =>
+	value
 		.replaceAll("&", "&amp;")
 		.replaceAll("<", "&lt;")
 		.replaceAll(">", "&gt;")
 		.replaceAll('"', "&quot;");
-}
 
-export function absoluteUrl(path: string): string {
-	return path === "/" ? `${siteOrigin}/` : `${siteOrigin}${path}`;
-}
+export const absoluteUrl = (path: string) =>
+	path === "/" ? `${siteOrigin}/` : `${siteOrigin}${path}`;
 
-export function socialImage(project?: Project): string {
-	const path =
-		(project && socialCards.projects[project.id]?.path) ?? siteSocialImage;
-	return assetUrl(`${siteOrigin}${path}`);
-}
+export const socialImage = (project?: Project) =>
+	assetUrl(
+		`${siteOrigin}${(project && socialCards.projects[project.id]?.path) ?? siteSocialImage}`,
+	);
 
-export interface ShareImage {
-	url: string;
-	type: "image/jpeg";
-	width: number;
-	height: number;
-	alt: string;
-}
-
-export interface ShareCard {
-	id: string;
-	name: string;
-	emoji: string;
-	title: string;
-	description: Record<Locale, string>;
-	canonical: string;
-	image: ShareImage;
-	twitterCard: "summary_large_image";
-	siteName: string;
-	website: string | null;
-	repository: string;
-	archived: boolean;
-}
-
-export interface ShareIndex {
-	origin: string;
-	docs: string;
-	site: string;
-	projects: { id: string; name: string; href: string }[];
-}
-
-function shareImage(url: string, alt: string): ShareImage {
+function shareCard(
+	p: Pick<
+		Project,
+		"id" | "title" | "emoji" | "website" | "repository" | "archived"
+	>,
+	title: string,
+	description: Project["description"],
+	canonical: string,
+	imageUrl: string,
+	alt: string,
+) {
 	return {
-		url,
-		type: "image/jpeg",
-		width: 1200,
-		height: 630,
-		alt,
-	};
-}
-
-export function siteShareCard(): ShareCard {
-	return {
-		id: identity.id,
-		name: identity.title,
-		emoji: identity.emoji,
-		title: homeTitle,
-		description: {
-			en: homeDescription,
-			zh: copy.zh.heroDescription,
+		id: p.id,
+		name: p.title,
+		emoji: p.emoji,
+		title,
+		description,
+		canonical,
+		image: {
+			url: imageUrl,
+			type: "image/jpeg" as const,
+			width: 1200,
+			height: 630,
+			alt,
 		},
-		canonical: `${siteOrigin}/`,
-		image: shareImage(socialImage(), "hexly.ai mark on warm paper"),
-		twitterCard: "summary_large_image",
+		twitterCard: "summary_large_image" as const,
 		siteName: "hexly.ai",
-		website: identity.website,
-		repository: identity.repository,
-		archived: false,
+		website: p.website,
+		repository: p.repository,
+		archived: p.archived,
 	};
 }
 
-export function projectShareCard(project: Project): ShareCard {
-	return {
-		id: project.id,
-		name: project.title,
-		emoji: project.emoji,
-		title: `${project.title} — hexly.ai`,
-		description: project.description,
-		canonical: absoluteUrl(`/projects/${project.id}`),
-		image: shareImage(socialImage(project), `${project.title} identity`),
-		twitterCard: "summary_large_image",
-		siteName: "hexly.ai",
-		website: project.website,
-		repository: project.repository,
-		archived: project.archived,
-	};
-}
+export const siteShareCard = () =>
+	shareCard(
+		{ ...identity, archived: false },
+		homeTitle,
+		{ en: homeDescription, zh: copy.zh.heroDescription },
+		`${siteOrigin}/`,
+		socialImage(),
+		"hexly.ai mark on warm paper",
+	);
 
-export function shareIndex(projects: Project[]): ShareIndex {
-	return {
-		origin: siteOrigin,
-		docs: "https://github.com/nocoo/hexly.ai/blob/main/docs/10-social-share.md",
-		site: absoluteUrl("/api/share/site.json"),
-		projects: projects.map((project) => ({
-			id: project.id,
-			name: project.title,
-			href: absoluteUrl(`/api/share/${project.id}.json`),
-		})),
-	};
-}
+export const projectShareCard = (p: Project) =>
+	shareCard(
+		p,
+		`${p.title} — hexly.ai`,
+		p.description,
+		absoluteUrl(`/projects/${p.id}`),
+		socialImage(p),
+		`${p.title} identity`,
+	);
 
-export function shareFiles(
-	projects: Project[],
-): { fileName: string; source: string }[] {
-	const json = (value: unknown) => `${JSON.stringify(value)}\n`;
+export const shareIndex = (projects: Project[]) => ({
+	origin: siteOrigin,
+	docs: "https://github.com/nocoo/hexly.ai/blob/main/docs/10-social-share.md",
+	site: absoluteUrl("/api/share/site.json"),
+	projects: projects.map((p) => ({
+		id: p.id,
+		name: p.title,
+		href: absoluteUrl(`/api/share/${p.id}.json`),
+	})),
+});
+
+export function shareFiles(projects: Project[]) {
+	const json = (v: unknown) => `${JSON.stringify(v)}\n`;
 	return [
 		{ fileName: "api/share.json", source: json(shareIndex(projects)) },
-		{
-			fileName: "api/share/site.json",
-			source: json(siteShareCard()),
-		},
-		...projects.map((project) => ({
-			fileName: `api/share/${project.id}.json`,
-			source: json(projectShareCard(project)),
+		{ fileName: "api/share/site.json", source: json(siteShareCard()) },
+		...projects.map((p) => ({
+			fileName: `api/share/${p.id}.json`,
+			source: json(projectShareCard(p)),
 		})),
 	];
 }
@@ -179,64 +143,52 @@ export function pageForPath(
 	if (path === "/brand") return brandPage();
 	if (path === "/status") return statusPage(projects);
 	if (path === "/logos") return galleryPage(projects);
-	const match = /^\/projects\/([a-z0-9]+(?:-[a-z0-9]+)*)$/.exec(path);
-	if (!match) return homePage(projects);
-	const id = match[1];
-	if (!id) return galleryPage(projects);
+	const id = /^\/projects\/([a-z0-9]+(?:-[a-z0-9]+)*)$/.exec(path)?.[1];
+	if (!id) return homePage(projects);
 	const project = projects.find((entry) => entry.id === id);
 	if (project) return projectPage(project);
-	return {
+	return makePage(
 		path,
-		title: "Project not found — hexly.ai",
-		description: "This project is not in the Hexly catalogue.",
-		canonical: absoluteUrl(path),
-		image: socialImage(),
-		imageAlt: "hexly.ai mark on warm paper",
-		heading: "Project not found.",
-		bodyHtml: snapshotHtml(
+		"Project not found — hexly.ai",
+		"This project is not in the Hexly catalogue.",
+		"Project not found.",
+		snapshotHtml(
 			"Project not found.",
 			"Browse the project catalogue.",
 			path,
 			[],
 		),
-		jsonLd: {
+		{
 			"@context": "https://schema.org",
 			"@type": "WebPage",
 			url: absoluteUrl(path),
 			name: "Project not found",
 		},
-	};
+	);
 }
 
-export function discoveryPages(projects: Project[]): DiscoveryPage[] {
-	return [
-		homePage(projects),
-		galleryPage(projects),
-		statusPage(projects),
-		brandPage(),
-		...projects.map((project) => projectPage(project)),
-	];
-}
+export const discoveryPages = (projects: Project[]): DiscoveryPage[] => [
+	homePage(projects),
+	galleryPage(projects),
+	statusPage(projects),
+	brandPage(),
+	...projects.map(projectPage),
+];
 
-export function sitemapXml(pages: DiscoveryPage[]): string {
-	const urls = pages
-		.map((page) => `<url><loc>${escapeHtml(page.canonical)}</loc></url>`)
-		.join("");
-	return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls}</urlset>\n`;
-}
+export const sitemapXml = (pages: DiscoveryPage[]) =>
+	`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${pages.map((p) => `<url><loc>${escapeHtml(p.canonical)}</loc></url>`).join("")}</urlset>\n`;
 
-export function agentFiles(projects: Project[]) {
-	return discoveryPages(projects).map((page) => {
+export const agentFiles = (projects: Project[]) =>
+	discoveryPages(projects).map((page) => {
 		const guide = agentGuide(page.path, projects);
 		return { fileName: guide.path.slice(1), source: guide.body };
 	});
-}
 
 export function llmsDocument(projects: Project[]): string {
 	const visible = filterProjects(projects, "", "all");
 	const archived = filterProjects(projects, "", "archive");
-	const link = (project: Project, locale: "en" | "zh") =>
-		`- [${project.title}](${absoluteUrl(`/projects/${project.id}`)}): ${project.description[locale]} [Agent guide](${siteOrigin}/agents/projects/${project.id}.md)`;
+	const link = (p: Project, locale: "en" | "zh") =>
+		`- [${p.title}](${absoluteUrl(`/projects/${p.id}`)}): ${p.description[locale]} [Agent guide](${siteOrigin}/agents/projects/${p.id}.md)`;
 	return `# ${homeTitle}
 
 > ${homeDescription}
@@ -263,7 +215,7 @@ Each project's guide also lists its current light/dark decorative surfaces and e
 - [Brand](${siteOrigin}/brand): The Hexly mark at actual sizes, wordmark combinations and light/dark surfaces.
 - [Service status](${siteOrigin}/status): Live endpoint checks and seven days of history.
 
-${visible.map((project) => link(project, "en")).join("\n")}
+${visible.map((p) => link(p, "en")).join("\n")}
 
 ## 中文
 
@@ -272,11 +224,11 @@ ${visible.map((project) => link(project, "en")).join("\n")}
 - [品牌](${siteOrigin}/brand): Hexly 标志的实际尺寸、字标组合及明暗背景用法。
 - [服务状态](${siteOrigin}/status): 活跃网站的实时检查与最近七天记录。
 
-${visible.map((project) => link(project, "zh")).join("\n")}
+${visible.map((p) => link(p, "zh")).join("\n")}
 
 ## Archived
 
-${archived.map((project) => link(project, "en")).join("\n")}
+${archived.map((p) => link(p, "en")).join("\n")}
 
 ## Related sites
 
@@ -296,99 +248,99 @@ ${archived.map((project) => link(project, "en")).join("\n")}
 
 export function applyPageToHtml(html: string, page: DiscoveryPage): string {
 	const json = JSON.stringify(page.jsonLd).replaceAll("<", "\\u003c");
-	let next = html;
-	next = replaceTag(
-		next,
+	const imgType = page.image.endsWith(".jpg")
+		? "image/jpeg"
+		: page.image.endsWith(".webp")
+			? "image/webp"
+			: "image/png";
+	let next = html.replace(
 		/<title>[^<]*<\/title>/,
 		`<title>${escapeHtml(page.title)}</title>`,
 	);
-	next = replaceMeta(next, "description", page.description, "name");
-	next = replaceMeta(next, "og:title", page.title, "property");
-	next = replaceMeta(next, "og:description", page.description, "property");
-	next = replaceMeta(next, "og:url", page.canonical, "property");
-	next = replaceMeta(next, "og:image", page.image, "property");
-	next = replaceMeta(
-		next,
-		"og:image:type",
-		page.image.endsWith(".jpg")
-			? "image/jpeg"
-			: page.image.endsWith(".webp")
-				? "image/webp"
-				: "image/png",
-		"property",
-	);
-	next = replaceMeta(
-		next,
-		"og:image:width",
-		String(page.imageWidth ?? 1200),
-		"property",
-	);
-	next = replaceMeta(
-		next,
-		"og:image:height",
-		String(page.imageHeight ?? 630),
-		"property",
-	);
-	next = replaceMeta(next, "og:image:alt", page.imageAlt, "property");
-	next = replaceMeta(next, "twitter:title", page.title, "name");
-	next = replaceMeta(next, "twitter:description", page.description, "name");
-	next = replaceMeta(next, "twitter:image", page.image, "name");
-	next = replaceMeta(next, "twitter:image:alt", page.imageAlt, "name");
+	for (const [kind, key, val] of [
+		["name", "description", page.description],
+		["property", "og:title", page.title],
+		["property", "og:description", page.description],
+		["property", "og:url", page.canonical],
+		["property", "og:image", page.image],
+		["property", "og:image:type", imgType],
+		["property", "og:image:width", "1200"],
+		["property", "og:image:height", "630"],
+		["property", "og:image:alt", page.imageAlt],
+		["name", "twitter:title", page.title],
+		["name", "twitter:description", page.description],
+		["name", "twitter:image", page.image],
+		["name", "twitter:image:alt", page.imageAlt],
+	] as const)
+		next = next.replace(
+			new RegExp(`<meta ${kind}="${key}" content="[^"]*"\\s*/?>`),
+			`<meta ${kind}="${key}" content="${escapeHtml(val)}" />`,
+		);
 	next = next.replace(
 		/<link rel="canonical" href="[^"]*"\s*\/?>/,
 		`<link rel="canonical" href="${escapeHtml(page.canonical)}" />`,
 	);
 	const agentLink = `<link rel="alternate" type="text/markdown" href="${escapeHtml(agentGuidePath(page.path))}" title="Agent guide" />`;
-	const agentPattern =
+	const agentRe =
 		/<link rel="alternate" type="text\/markdown" href="[^"]*" title="Agent guide"\s*\/?>/;
-	next = agentPattern.test(next)
-		? next.replace(agentPattern, agentLink)
+	next = agentRe.test(next)
+		? next.replace(agentRe, agentLink)
 		: next.replace("</head>", `${agentLink}\n</head>`);
-	if (next.includes('type="application/ld+json"'))
-		next = next.replace(
-			/<script type="application\/ld\+json">[\s\S]*?<\/script>/,
-			`<script type="application/ld+json">${json}</script>`,
+	const ldTag = `<script type="application/ld+json">${json}</script>`;
+	next = next.includes('type="application/ld+json"')
+		? next.replace(
+				/<script type="application\/ld\+json">[\s\S]*?<\/script>/,
+				ldTag,
+			)
+		: next.replace("</head>", `${ldTag}\n</head>`);
+	return next
+		.replace(
+			/<noscript>[\s\S]*?<\/noscript>/,
+			"<noscript><style>#root{visibility:visible}</style>hexly.ai is a collection of projects by Zheng Li. JavaScript is optional; this page already includes the heading and project list.</noscript>",
+		)
+		.replace(
+			/<div id="root">[\s\S]*?<\/div>/,
+			`<div id="root">${page.bodyHtml}</div>`,
 		);
-	else
-		next = next.replace(
-			"</head>",
-			`<script type="application/ld+json">${json}</script>\n</head>`,
-		);
-	next = next.replace(
-		/<noscript>[\s\S]*?<\/noscript>/,
-		"<noscript><style>#root{visibility:visible}</style>hexly.ai is a collection of projects by Zheng Li. JavaScript is optional; this page already includes the heading and project list.</noscript>",
-	);
-	next = next.replace(
-		/<div id="root">[\s\S]*?<\/div>/,
-		`<div id="root">${page.bodyHtml}</div>`,
-	);
-	return next;
 }
+
+const makePage = (
+	path: string,
+	title: string,
+	description: string,
+	heading: string,
+	bodyHtml: string,
+	jsonLd: unknown,
+	image = socialImage(),
+	imageAlt = "hexly.ai mark on warm paper",
+): DiscoveryPage => ({
+	path,
+	title,
+	description,
+	canonical: absoluteUrl(path),
+	image,
+	imageAlt,
+	heading,
+	bodyHtml,
+	jsonLd,
+});
 
 function homePage(projects: Project[]): DiscoveryPage {
 	const visible = filterProjects(projects, "", "all");
 	const archived = filterProjects(projects, "", "archive");
-	const archivedSection = archived.length
-		? `<section id="archived"><h2>Archived projects</h2><ul>${archived
-				.map(
-					(entry) =>
-						`<li><a href="/projects/${entry.id}">${escapeHtml(entry.title)}</a> — ${escapeHtml(entry.description.en)}</li>`,
-				)
-				.join("")}</ul></section>`
+	const archivedHtml = archived.length
+		? `<section id="archived"><h2>Archived projects</h2><ul>${archived.map((e) => `<li><a href="/projects/${e.id}">${escapeHtml(e.title)}</a> — ${escapeHtml(e.description.en)}</li>`).join("")}</ul></section>`
 		: "";
-	return {
-		path: "/",
-		title: homeTitle,
-		description: homeDescription,
-		canonical: `${siteOrigin}/`,
-		image: socialImage(),
-		imageAlt: "hexly.ai mark on warm paper",
-		heading: homeHeading,
-		bodyHtml: snapshotHtml(homeHeading, homeDescription, "/", visible).replace(
+	return makePage(
+		"/",
+		homeTitle,
+		homeDescription,
+		homeHeading,
+		snapshotHtml(homeHeading, homeDescription, "/", visible).replace(
 			"</main>",
-			`${archivedSection}</main>`,
+			`${archivedHtml}</main>`,
 		),
-		jsonLd: {
+		{
 			"@context": "https://schema.org",
 			"@graph": [
 				{
@@ -411,27 +363,19 @@ function homePage(projects: Project[]): DiscoveryPage {
 				},
 			],
 		},
-	};
+	);
 }
 
 function galleryPage(projects: Project[]): DiscoveryPage {
 	const visible = filterProjects(projects, "", "all");
 	const description = copy.en.galleryDescription;
-	return {
-		path: "/logos",
-		title: galleryTitle,
+	return makePage(
+		"/logos",
+		galleryTitle,
 		description,
-		canonical: `${siteOrigin}/logos`,
-		image: socialImage(),
-		imageAlt: "hexly.ai identity collection",
-		heading: copy.en.galleryTitle,
-		bodyHtml: snapshotHtml(
-			copy.en.galleryTitle,
-			description,
-			"/logos",
-			visible,
-		),
-		jsonLd: {
+		copy.en.galleryTitle,
+		snapshotHtml(copy.en.galleryTitle, description, "/logos", visible),
+		{
 			"@context": "https://schema.org",
 			"@type": "CollectionPage",
 			url: `${siteOrigin}/logos`,
@@ -440,183 +384,144 @@ function galleryPage(projects: Project[]): DiscoveryPage {
 			isPartOf: { "@id": `${siteOrigin}/#website` },
 			mainEntity: itemList(visible, "Active identities"),
 		},
-	};
+		socialImage(),
+		"hexly.ai identity collection",
+	);
 }
 
 function brandPage(): DiscoveryPage {
 	const t = brandCopy.en;
-	const path = "/brand";
-	const title = "Brand — hexly.ai";
-	const canonical = absoluteUrl(path);
 	const logo = assetUrl(`${identity.family.root}/transparent-512.png`);
-	return {
-		path,
-		title,
-		description: t.description,
-		canonical,
-		image: socialImage(),
-		imageAlt: "hexly.ai mark on warm paper",
-		heading: t.title,
-		bodyHtml: snapshotHtml(t.title, t.description, path, []).replace(
+	return makePage(
+		"/brand",
+		"Brand — hexly.ai",
+		t.description,
+		t.title,
+		snapshotHtml(t.title, t.description, "/brand", []).replace(
 			"</main>",
-			`<img src="${escapeHtml(logo)}" alt="hexly.ai mark" width="256" height="256" /><section id="sizes"><h2>${t.sizes}</h2><p>${t.sizesHint}</p><ul>${brandSizes.map((size) => `<li>${size} × ${size} px</li>`).join("")}</ul></section><section id="lockups"><h2>${t.lockups}</h2><p>${t.lockupsHint}</p><ul><li>${t.horizontal}</li><li>${t.stacked}</li><li>${t.wordmark}</li></ul></section><section id="app-icons"><h2>${t.appIcons}</h2><p>${t.appIconsHint}</p><ul><li>${t.light}: ${t.square}, ${t.rounded}</li><li>${t.dark}: ${t.square}, ${t.rounded}</li></ul></section><section id="surfaces"><h2>${t.surfaces}</h2><p>${t.surfacesHint}</p><ul><li>${t.paper}</li><li>${t.ivory}</li><li>${t.night}</li><li>${t.transparent}</li></ul></section><section id="agent-guide"><h2>${t.usage}</h2><ul>${t.rules.map((rule) => `<li>${escapeHtml(rule)}</li>`).join("")}</ul><a href="/agents/brand.md">${t.markdown}</a></section></main>`,
+			`<img src="${escapeHtml(logo)}" alt="hexly.ai mark" width="256" height="256" /><section id="sizes"><h2>${t.sizes}</h2><p>${t.sizesHint}</p><ul>${brandSizes.map((s) => `<li>${s} × ${s} px</li>`).join("")}</ul></section><section id="lockups"><h2>${t.lockups}</h2><p>${t.lockupsHint}</p><ul><li>${t.horizontal}</li><li>${t.stacked}</li><li>${t.wordmark}</li></ul></section><section id="app-icons"><h2>${t.appIcons}</h2><p>${t.appIconsHint}</p><ul><li>${t.light}: ${t.square}, ${t.rounded}</li><li>${t.dark}: ${t.square}, ${t.rounded}</li></ul></section><section id="surfaces"><h2>${t.surfaces}</h2><p>${t.surfacesHint}</p><ul><li>${t.paper}</li><li>${t.ivory}</li><li>${t.night}</li><li>${t.transparent}</li></ul></section><section id="agent-guide"><h2>${t.usage}</h2><ul>${t.rules.map((r) => `<li>${escapeHtml(r)}</li>`).join("")}</ul><a href="/agents/brand.md">${t.markdown}</a></section></main>`,
 		),
-		jsonLd: {
+		{
 			"@context": "https://schema.org",
 			"@type": "WebPage",
-			url: canonical,
-			name: title,
+			url: `${siteOrigin}/brand`,
+			name: "Brand — hexly.ai",
 			description: t.description,
 			isPartOf: { "@id": `${siteOrigin}/#website` },
 			mainEntity: { "@type": "Brand", name: "hexly.ai", logo },
 		},
-	};
+	);
 }
 
 function statusPage(projects: Project[]): DiscoveryPage {
-	const title = "Service status — hexly.ai";
 	const description =
 		"Live health checks for the Hexly universe. Active websites are checked every five minutes, with seven days of availability history.";
-	const canonical = `${siteOrigin}/status`;
-	return {
-		path: "/status",
-		title,
+	return makePage(
+		"/status",
+		"Service status — hexly.ai",
 		description,
-		canonical,
-		image: socialImage(),
-		imageAlt: "hexly.ai mark on warm paper",
-		heading: "Service status.",
-		bodyHtml: snapshotHtml("Service status.", description, "/status", projects),
-		jsonLd: {
+		"Service status.",
+		snapshotHtml("Service status.", description, "/status", projects),
+		{
 			"@context": "https://schema.org",
 			"@type": "WebPage",
-			url: canonical,
-			name: title,
+			url: `${siteOrigin}/status`,
+			name: "Service status — hexly.ai",
 			description,
 			isPartOf: { "@id": `${siteOrigin}/#website` },
 		},
-	};
+	);
 }
 
-function projectPage(project: Project): DiscoveryPage {
-	const path = `/projects/${project.id}`;
-	const canonical = absoluteUrl(path);
-	const image = socialImage(project);
-	return {
+function projectPage(p: Project): DiscoveryPage {
+	const path = `/projects/${p.id}`;
+	const image = socialImage(p);
+	return makePage(
 		path,
-		title: `${project.title} — hexly.ai`,
-		description: project.description.en,
-		canonical,
-		image,
-		imageAlt: `${project.title} identity`,
-		heading: project.title,
-		bodyHtml: snapshotHtml(
-			`${project.title} ${project.emoji}`,
-			project.description.en,
-			path,
-			[],
-			project,
-		),
-		jsonLd: {
+		`${p.title} — hexly.ai`,
+		p.description.en,
+		p.title,
+		snapshotHtml(`${p.title} ${p.emoji}`, p.description.en, path, [], p),
+		{
 			"@context": "https://schema.org",
 			"@type": "SoftwareApplication",
-			name: project.title,
-			description: project.description.en,
-			url: canonical,
+			name: p.title,
+			description: p.description.en,
+			url: absoluteUrl(path),
 			image,
-			applicationCategory: project.category,
+			applicationCategory: p.category,
 			author: { "@id": "https://lizheng.me/#person" },
 			isPartOf: { "@id": `${siteOrigin}/#collection` },
 		},
-	};
+		image,
+		`${p.title} identity`,
+	);
 }
 
-function itemList(projects: Project[], name: string) {
-	return {
-		"@type": "ItemList",
-		name,
-		numberOfItems: projects.length,
-		itemListElement: projects.map((project, index) => ({
-			"@type": "ListItem",
-			position: index + 1,
-			url: absoluteUrl(`/projects/${project.id}`),
-			name: project.title,
-		})),
-	};
-}
+const itemList = (projects: Project[], name: string) => ({
+	"@type": "ItemList",
+	name,
+	numberOfItems: projects.length,
+	itemListElement: projects.map((p, i) => ({
+		"@type": "ListItem",
+		position: i + 1,
+		url: absoluteUrl(`/projects/${p.id}`),
+		name: p.title,
+	})),
+});
 
 function snapshotHtml(
 	heading: string,
 	description: string,
 	current: string,
 	projects: Project[],
-	project?: Project,
+	p?: Project,
 ): string {
-	const nav = surfaces
-		.map((surface) => {
-			const currentAttr =
-				surface.name === "Portfolio" && current.startsWith("/")
+	const nav = surfaceIds
+		.map((id) => {
+			const href =
+				id === "portfolio" ? `${siteOrigin}/` : surfaceHref(id, "en");
+			const cur =
+				id === "portfolio" && current.startsWith("/")
 					? ' aria-current="true"'
 					: "";
-			return `<a href="${surface.href}"${currentAttr}>${surface.name}</a>`;
+			return `<a href="${href}"${cur}>${surfaceNames[id]}</a>`;
 		})
 		.join(" ");
-	const items = project
-		? `<p><a href="${escapeHtml(project.repository)}">GitHub</a>${project.website ? ` · <a href="${escapeHtml(project.website)}">${isChromeWebStoreProject(project) ? copy.en.addToChrome : escapeHtml(project.website)}</a>` : ""}</p>`
+	const items = p
+		? `<p><a href="${escapeHtml(p.repository)}">GitHub</a>${p.website ? ` · <a href="${escapeHtml(p.website)}">${isChromeWebStoreProject(p) ? copy.en.addToChrome : escapeHtml(p.website)}</a>` : ""}</p>`
 		: current === "/status"
 			? `<ul>${statusSites(projects)
 					.map(
-						(site) =>
-							`<li><a href="${escapeHtml(site.website)}">${escapeHtml(site.title)}</a> — <a href="${escapeHtml(site.endpoint)}" rel="nofollow">/api/live</a></li>`,
+						(s) =>
+							`<li><a href="${escapeHtml(s.website)}">${escapeHtml(s.title)}</a> — <a href="${escapeHtml(s.endpoint)}" rel="nofollow">/api/live</a></li>`,
 					)
 					.join("")}</ul>`
-			: `<ul>${projects
-					.map(
-						(entry) =>
-							`<li><a href="/projects/${entry.id}">${escapeHtml(entry.title)}</a> — ${escapeHtml(entry.description.en)}</li>`,
-					)
-					.join("")}</ul>`;
-	const overview = project?.overview;
-	const overviewHtml = overview
-		? `<section id="overview"><h2>${copy.en.projectGoal}</h2><p>${escapeHtml(overview.goal.en)}</p><h2>${copy.en.techStack}</h2><ul>${overview.techStack.map((technology) => `<li>${escapeHtml(technology.name)} — ${escapeHtml(technology.role.en)}</li>`).join("")}</ul></section>`
+			: `<ul>${projects.map((e) => `<li><a href="/projects/${e.id}">${escapeHtml(e.title)}</a> — ${escapeHtml(e.description.en)}</li>`).join("")}</ul>`;
+	const ov = p?.overview;
+	const ovHtml = ov
+		? `<section id="overview"><h2>${copy.en.projectGoal}</h2><p>${escapeHtml(ov.goal.en)}</p><h2>${copy.en.techStack}</h2><ul>${ov.techStack.map((t) => `<li>${escapeHtml(t.name)} — ${escapeHtml(t.role.en)}</li>`).join("")}</ul></section>`
 		: "";
-	const videoHtml =
-		project?.media?.videos
+	const vHtml =
+		p?.media?.videos
 			?.map(
-				(video) =>
-					`<figure id="video-${escapeHtml(video.id)}"><a href="${escapeHtml(assetUrl(video.src))}"><img crossorigin="anonymous" src="${escapeHtml(assetUrl(video.poster))}" alt="${escapeHtml(video.title.en)}" width="960" height="540" loading="lazy" />${escapeHtml(video.title.en)}</a></figure>`,
+				(v) =>
+					`<figure id="video-${escapeHtml(v.id)}"><a href="${escapeHtml(assetUrl(v.src))}"><img crossorigin="anonymous" src="${escapeHtml(assetUrl(v.poster))}" alt="${escapeHtml(v.title.en)}" width="960" height="540" loading="lazy" />${escapeHtml(v.title.en)}</a></figure>`,
 			)
 			.join("") ?? "";
-	const screenshotsHtml =
-		project?.media?.screenshots
+	const sHtml =
+		p?.media?.screenshots
 			?.map(
-				(shot) =>
-					`<figure><a href="${escapeHtml(assetUrl(shot.src))}"><img crossorigin="anonymous" src="${escapeHtml(assetUrl(shot.preview ?? shot.src))}" alt="${escapeHtml(shot.alt.en)}" width="${shot.width}" height="${shot.height}" loading="lazy" /></a><figcaption>${escapeHtml(shot.alt.en)}</figcaption></figure>`,
+				(s) =>
+					`<figure><a href="${escapeHtml(assetUrl(s.src))}"><img crossorigin="anonymous" src="${escapeHtml(assetUrl(s.preview ?? s.src))}" alt="${escapeHtml(s.alt.en)}" width="${s.width}" height="${s.height}" loading="lazy" /></a><figcaption>${escapeHtml(s.alt.en)}</figcaption></figure>`,
 			)
 			.join("") ?? "";
 	const mediaHtml =
-		videoHtml || screenshotsHtml
-			? `<section id="media"><h2>${copy.en.projectMedia}</h2>${videoHtml}${screenshotsHtml}</section>`
+		vHtml || sHtml
+			? `<section id="media"><h2>${copy.en.projectMedia}</h2>${vHtml}${sHtml}</section>`
 			: "";
-	const brandHtml = project
-		? `<section id="brand"><h2>Brand &amp; assets</h2><img src="${escapeHtml(assetUrl(project.presentationIcon ? `${project.presentationIcon.root}/rounded-512.webp` : (project.family?.foreground.display ?? project.logo.display)))}" alt="${escapeHtml(project.title)} identity" width="512" height="512" loading="lazy" /><p><a href="${escapeHtml(assetUrl(cdnImage(project.logo.original, project.logo.display)))}">${project.logo.kind === "candidate" ? "Download review candidate" : "Download original"}</a> · <a href="${escapeHtml(project.logo.sourceUrl)}">Asset source</a>${project.logo.kind === "candidate" ? " · Source adoption pending" : ""}</p></section>`
+	const brandHtml = p
+		? `<section id="brand"><h2>Brand &amp; assets</h2><img src="${escapeHtml(assetUrl(p.presentationIcon ? `${p.presentationIcon.root}/rounded-512.webp` : (p.family?.foreground.display ?? p.logo.display)))}" alt="${escapeHtml(p.title)} identity" width="512" height="512" loading="lazy" /><p><a href="${escapeHtml(assetUrl(cdnImage(p.logo.original, p.logo.display)))}">${p.logo.kind === "candidate" ? "Download review candidate" : "Download original"}</a> · <a href="${escapeHtml(p.logo.sourceUrl)}">Asset source</a>${p.logo.kind === "candidate" ? " · Source adoption pending" : ""}</p></section>`
 		: "";
-	return `<main><h1>${escapeHtml(heading)}</h1><p>${escapeHtml(description)}</p><nav aria-label="Main navigation"><a href="/">Projects</a> <a href="/brand">Brand</a> <a href="/status">Status</a></nav><nav aria-label="Surfaces">${nav}</nav>${items}${mediaHtml}${overviewHtml}${brandHtml}</main>`;
-}
-
-function replaceMeta(
-	html: string,
-	key: string,
-	value: string,
-	kind: "name" | "property",
-): string {
-	const pattern = new RegExp(`<meta ${kind}="${key}" content="[^"]*"\\s*/?>`);
-	return html.replace(
-		pattern,
-		`<meta ${kind}="${key}" content="${escapeHtml(value)}" />`,
-	);
-}
-
-function replaceTag(html: string, pattern: RegExp, next: string): string {
-	return html.replace(pattern, next);
+	return `<main><h1>${escapeHtml(heading)}</h1><p>${escapeHtml(description)}</p><nav aria-label="Main navigation"><a href="/">Projects</a> <a href="/brand">Brand</a> <a href="/status">Status</a></nav><nav aria-label="Surfaces">${nav}</nav>${items}${mediaHtml}${ovHtml}${brandHtml}</main>`;
 }

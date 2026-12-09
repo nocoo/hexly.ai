@@ -12,6 +12,7 @@ import type { Locale, Project, Theme } from "../model/project";
 import {
 	currentStatus,
 	type DisplayStatus,
+	formatStatusTime,
 	healthEndpoint,
 	historySlots,
 	hourStatus,
@@ -22,7 +23,6 @@ import {
 	sampleTotals,
 	statusSites,
 } from "../model/status";
-import { formatStatusTime } from "../model/time-zone";
 import { HeroArtwork } from "./HeroArtwork";
 import { Icon } from "./Icon";
 import { Logo } from "./Logo";

@@ -19,6 +19,7 @@ import { readProjects } from "../src/data/read-projects";
 import socialCardsJson from "../src/data/social-cards.json" with {
 	type: "json",
 };
+import { defaultAssetKey } from "../src/model/assets";
 import { cacheControl, mediaTypes } from "./media-r2";
 
 const socialCards = socialCardsJson as {
@@ -179,12 +180,6 @@ export function assetKey(path: string, sha256: string, project: string) {
 	return `${prefix}/v1.0.0/${stem}-${sha256.slice(0, 12)}${ext}`;
 }
 
-function defaultDirectKey(path: string): string | null {
-	const pack = path.match(packRe);
-	if (pack) return `projects/${pack[2]}/${pack[1]}/v${pack[3]}/${pack[4]}`;
-	return directRe.test(path) ? path.slice(1) : null;
-}
-
 export async function inventory(options: { prune?: boolean } = {}) {
 	const projects = readProjects();
 	const previous = existsSync(inventoryPath) ? readInventory() : undefined;
@@ -316,7 +311,7 @@ export async function inventory(options: { prune?: boolean } = {}) {
 			[f.path, ...(f.aliases ?? [])]
 				.filter(
 					(p): p is string =>
-						!!p && !/\.(html|css|js)$/.test(p) && f.key !== defaultDirectKey(p),
+						!!p && !/\.(html|css|js)$/.test(p) && f.key !== defaultAssetKey(p),
 				)
 				.map((p) => [p, f.key]),
 		),

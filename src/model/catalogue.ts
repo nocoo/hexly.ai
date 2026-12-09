@@ -1,31 +1,21 @@
 import mediaStorage from "../data/media-storage.json" with { type: "json" };
 import projectOrder from "../data/project-order.json" with { type: "json" };
 import type { Category, Locale, Project, ProjectCategory } from "./project";
+import { slugRe } from "./routes";
 
-export function projectReadmePath(project: Project, locale: Locale): string {
-	const explicit = project.overview?.verified.readmes?.[locale];
-	if (explicit) return explicit;
-	const paths = project.overview?.verified.sources.includes("README.zh-CN.md")
-		? { en: "README.md", zh: "README.zh-CN.md" }
-		: { en: "docs/README.en.md", zh: "README.md" };
-	return paths[locale];
-}
-
-const curatedOrder = new Map<string, number>(
-	[
-		...projectOrder.animals
-			.toSorted(
-				(a, b) =>
-					b.stars - a.stars ||
-					(a.stars === 0 && b.stars === 0 ? b.commits - a.commits : 0),
-			)
-			.map((project) => project.id),
-		...projectOrder.animalTail,
-		...projectOrder.templates,
-		...projectOrder.games,
-	].map((id, position) => [id, position]),
+const curatedOrder = new Map(
+	projectOrder.curated.map((id, index) => [id, index]),
 );
 const featuredTools = new Set(projectOrder.featuredTools);
+const semverRe = /^\d+\.\d+\.\d+$/;
+const sha256Re = /^[a-f0-9]{64}$/;
+const gitShaRe = /^[a-f0-9]{40}$/;
+const sourceDocRe = /^docs\/sources\/[a-z0-9-]+\.json$/;
+const textureModels = new Set([
+	"gpt-image-2.5-flare",
+	"gpt-image-2.5-sunburst",
+	"gemini-nano-banana-2.1",
+]);
 
 export const projectCategories: ProjectCategory[] = [
 	"ai",
@@ -36,8 +26,16 @@ export const projectCategories: ProjectCategory[] = [
 	"games",
 	"extensions",
 ];
-
 export const categories: Category[] = ["all", ...projectCategories, "archive"];
+
+export function projectReadmePath(project: Project, locale: Locale): string {
+	return (
+		project.overview?.verified.readmes?.[locale] ??
+		(project.overview?.verified.sources.includes("README.zh-CN.md")
+			? { en: "README.md", zh: "README.zh-CN.md" }
+			: { en: "docs/README.en.md", zh: "README.md" })[locale]
+	);
+}
 
 export function filterProjects(
 	projects: Project[],
@@ -51,75 +49,62 @@ export function filterProjects(
 		.toLowerCase()
 		.split(/\s+/)
 		.filter(Boolean);
-	const result = projects.filter((project) => {
-		if (category === "archive") {
-			if (!project.archived) return false;
-		} else {
-			if (category === "all" && project.archived) return false;
-			if (category !== "all" && project.category !== category) return false;
-		}
-		const content = [
-			project.title,
-			project.repo,
-			project.emoji,
-			project.description.en,
-			project.description.zh,
-			project.subject,
-		]
-			.join(" ")
-			.normalize("NFKC")
-			.toLowerCase();
-		return terms.every((term) => content.includes(term));
-	});
-	return result.toSorted((a, b) =>
-		sort === "az"
-			? a.title.localeCompare(b.title, "en")
-			: (category === "tools"
-					? Number(featuredTools.has(b.id)) - Number(featuredTools.has(a.id))
-					: 0) ||
-				(curatedOrder.get(a.id) ?? curatedOrder.size) -
-					(curatedOrder.get(b.id) ?? curatedOrder.size),
-	);
+	return projects
+		.filter((p) => {
+			if (category === "archive") {
+				if (!p.archived) return false;
+			} else if (
+				(category === "all" && p.archived) ||
+				(category !== "all" && p.category !== category)
+			)
+				return false;
+			if (!terms.length) return true;
+			const content = [
+				p.title,
+				p.repo,
+				p.emoji,
+				p.description.en,
+				p.description.zh,
+				p.subject,
+			]
+				.join(" ")
+				.normalize("NFKC")
+				.toLowerCase();
+			return terms.every((term) => content.includes(term));
+		})
+		.toSorted((a, b) =>
+			sort === "az"
+				? a.title.localeCompare(b.title, "en")
+				: (category === "tools"
+						? Number(featuredTools.has(b.id)) - Number(featuredTools.has(a.id))
+						: 0) ||
+					(curatedOrder.get(a.id) ?? curatedOrder.size) -
+						(curatedOrder.get(b.id) ?? curatedOrder.size),
+		);
 }
 
 export function categoryCounts(projects: Project[]): Record<Category, number> {
-	const counts: Record<Category, number> = {
-		all: projects.filter((project) => !project.archived).length,
-		ai: 0,
-		tools: 0,
-		libs: 0,
-		everyday: 0,
-		design: 0,
-		games: 0,
-		extensions: 0,
-		archive: 0,
-	};
-	for (const project of projects) {
-		if (project.archived) counts.archive += 1;
-		counts[project.category] += 1;
+	const counts = Object.fromEntries(categories.map((c) => [c, 0])) as Record<
+		Category,
+		number
+	>;
+	for (const p of projects) {
+		if (p.archived) counts.archive += 1;
+		else counts.all += 1;
+		counts[p.category] += 1;
 	}
 	return counts;
 }
 
-export function selectedProject(
-	projects: Project[],
-	id: string,
-): Project | null {
-	return projects.find((project) => project.id === id) ?? projects[0] ?? null;
-}
+export const selectedProject = (projects: Project[], id: string) =>
+	projects.find((p) => p.id === id) ?? projects[0] ?? null;
 
-export function destination(project: Project): string {
-	return project.website ?? project.repository;
-}
+export const destination = (project: Project) =>
+	project.website ?? project.repository;
 
-export function isChromeWebStoreProject(project: Pick<Project, "website">) {
-	return (
-		project.website?.startsWith("https://chromewebstore.google.com/detail/") ??
-		false
-	);
-}
-
-export const cataloguePath = "/data/projects.json";
+export const isChromeWebStoreProject = (project: Pick<Project, "website">) =>
+	project.website?.startsWith("https://chromewebstore.google.com/detail/") ??
+	false;
 
 export function parseCatalogue(value: unknown): Project[] {
 	if (!Array.isArray(value)) throw new Error("Catalogue must be a JSON array.");
@@ -132,18 +117,20 @@ export function parseCatalogue(value: unknown): Project[] {
 export async function loadProjects(
 	fetchImpl: (input: string) => Promise<Response>,
 ): Promise<Project[]> {
-	const response = await fetchImpl(cataloguePath);
+	const response = await fetchImpl("/data/projects.json");
 	if (!response.ok) throw new Error(`Catalogue HTTP ${response.status}`);
 	return parseCatalogue(await response.json());
 }
 
-function hasText(value: unknown): value is string {
-	return typeof value === "string" && value.trim().length > 0;
-}
-
-function hasTranslations(value?: Record<Locale, string>): boolean {
-	return hasText(value?.en) && hasText(value?.zh);
-}
+const hasText = (v: unknown): v is string =>
+	typeof v === "string" && v.trim().length > 0;
+const hasTextPair = (v?: Record<Locale, string>) =>
+	hasText(v?.en) && hasText(v?.zh);
+const posInt = (v: unknown) => Number.isInteger(v) && Number(v) > 0;
+const posSize = (v?: { width: number; height: number } | null) =>
+	!!v && posInt(v.width) && posInt(v.height);
+const unique = <T>(items: T[], key: (item: T) => string) =>
+	new Set(items.map(key)).size === items.length;
 
 function mediaUrl(value: unknown): boolean {
 	if (typeof value !== "string" || /[\s\\]/.test(value)) return false;
@@ -165,293 +152,248 @@ function mediaUrl(value: unknown): boolean {
 export function catalogueProblems(projects: Project[]): string[] {
 	const problems: string[] = [];
 	const ids = new Set<string>();
-	for (const project of projects) {
-		if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(project.id) || ids.has(project.id))
-			problems.push(`Invalid or duplicate id: ${project.id}`);
-		ids.add(project.id);
-		const kit = project.brandKit;
-		if (
-			kit !== undefined &&
-			(!kit ||
-				!/^\d+\.\d+\.\d+$/.test(kit.version) ||
-				kit.root !== `/brands/${project.id}/v${kit.version}` ||
-				(kit.method !== undefined &&
-					kit.method !== "gpt-image-2" &&
-					kit.method !== "archived-artwork") ||
-				(kit.scope !== undefined && kit.scope !== "hexly-campaign") ||
-				(kit.previousVersion !== undefined &&
-					(!/^\d+\.\d+\.\d+$/.test(kit.previousVersion) ||
-						kit.previousVersion === kit.version)) ||
-				(kit.method === "gpt-image-2" &&
-					(!project.family || !kit.hero || !kit.previousVersion)) ||
-				(kit.method === "archived-artwork" &&
-					(!project.family ||
-						!kit.hero?.themed ||
-						!kit.lockup ||
-						!kit.texture ||
-						kit.scope !== "hexly-campaign")) ||
-				(kit.lockup !== undefined &&
-					(!kit.lockup ||
-						!Number.isInteger(kit.lockup.width) ||
-						!Number.isInteger(kit.lockup.height) ||
-						kit.lockup.width <= 0 ||
-						kit.lockup.height <= 0)) ||
-				(kit.texture !== undefined &&
-					(!kit.texture ||
-						!hasTranslations(kit.texture.name) ||
-						!hasTranslations(kit.texture.description) ||
-						(kit.texture.format !== undefined &&
-							!["svg", "webp"].includes(kit.texture.format)) ||
-						(kit.texture.display !== undefined &&
-							!["repeat", "single"].includes(kit.texture.display)) ||
-						(kit.texture.model !== undefined &&
-							(![
-								"gpt-image-2.5-flare",
-								"gpt-image-2.5-sunburst",
-								"gemini-nano-banana-2.1",
-							].includes(kit.texture.model) ||
-								kit.texture.format !== "webp")))) ||
-				(kit.hero !== undefined &&
-					(!kit.hero ||
-						!Number.isInteger(kit.hero.width) ||
-						!Number.isInteger(kit.hero.height) ||
-						kit.hero.width <= 0 ||
-						kit.hero.height <= 0 ||
-						(kit.hero.themed !== undefined &&
-							typeof kit.hero.themed !== "boolean") ||
-						!hasTranslations(kit.hero.alt) ||
-						!hasTranslations(kit.hero.caption))) ||
-				(kit.sourceAdoptionRevision !== null &&
-					!/^[a-f0-9]{40}$/.test(kit.sourceAdoptionRevision)) ||
-				!hasTranslations(kit.description) ||
-				!Array.isArray(kit.guidelines) ||
-				kit.guidelines.length === 0 ||
-				kit.guidelines.some(
-					(item) =>
-						!hasTranslations(item?.title) ||
-						!hasTranslations(item?.description),
-				))
-		)
-			problems.push(`Invalid brand kit: ${project.id}`);
-		const icon = project.presentationIcon;
-		if (
-			icon !== undefined &&
-			(!icon ||
-				!project.family ||
-				!/^\d+\.\d+\.\d+$/.test(icon.version) ||
-				icon.root !== `/icons/${project.id}/v${icon.version}` ||
-				icon.width !== project.family.foreground.width ||
-				icon.height !== project.family.foreground.height)
-		)
-			problems.push(`Invalid presentation icon: ${project.id}`);
-		const texture = project.brandTexture;
-		if (
-			texture !== undefined &&
-			(!texture ||
-				!/^\d+\.\d+\.\d+$/.test(texture.version) ||
-				texture.root !== `/textures/${project.id}/v${texture.version}` ||
-				texture.scope !== "hexly-campaign" ||
-				texture.format !== "webp" ||
-				texture.display !== "single" ||
-				![
-					"gpt-image-2.5-flare",
-					"gpt-image-2.5-sunburst",
-					"gemini-nano-banana-2.1",
-				].includes(texture.model) ||
-				!hasTranslations(texture.name) ||
-				!hasTranslations(texture.description) ||
-				!Number.isFinite(texture.surfaceOpacity) ||
-				texture.surfaceOpacity <= 0 ||
-				texture.surfaceOpacity > 1)
-		)
-			problems.push(`Invalid project texture: ${project.id}`);
-		const media = project.media;
+	const check = (ok: boolean, message: string) => {
+		if (!ok) problems.push(message);
+	};
+	for (const p of projects) {
+		check(
+			slugRe.test(p.id) && !ids.has(p.id),
+			`Invalid or duplicate id: ${p.id}`,
+		);
+		ids.add(p.id);
+		const kit = p.brandKit;
+		if (kit !== undefined)
+			check(
+				!!kit &&
+					semverRe.test(kit.version) &&
+					kit.root === `/brands/${p.id}/v${kit.version}` &&
+					(kit.method === undefined ||
+						kit.method === "gpt-image-2" ||
+						kit.method === "archived-artwork") &&
+					(kit.scope === undefined || kit.scope === "hexly-campaign") &&
+					(kit.previousVersion === undefined ||
+						(semverRe.test(kit.previousVersion) &&
+							kit.previousVersion !== kit.version)) &&
+					(kit.method !== "gpt-image-2" ||
+						!!(p.family && kit.hero && kit.previousVersion)) &&
+					(kit.method !== "archived-artwork" ||
+						!!(
+							p.family &&
+							kit.hero?.themed &&
+							kit.lockup &&
+							kit.texture &&
+							kit.scope === "hexly-campaign"
+						)) &&
+					(kit.lockup === undefined || posSize(kit.lockup)) &&
+					(kit.texture === undefined ||
+						(!!kit.texture &&
+							hasTextPair(kit.texture.name) &&
+							hasTextPair(kit.texture.description) &&
+							(kit.texture.format === undefined ||
+								["svg", "webp"].includes(kit.texture.format)) &&
+							(kit.texture.display === undefined ||
+								["repeat", "single"].includes(kit.texture.display)) &&
+							(kit.texture.model === undefined ||
+								(textureModels.has(kit.texture.model) &&
+									kit.texture.format === "webp")))) &&
+					(kit.hero === undefined ||
+						(posSize(kit.hero) &&
+							(kit.hero.themed === undefined ||
+								typeof kit.hero.themed === "boolean") &&
+							hasTextPair(kit.hero.alt) &&
+							hasTextPair(kit.hero.caption))) &&
+					(kit.sourceAdoptionRevision === null ||
+						gitShaRe.test(kit.sourceAdoptionRevision)) &&
+					hasTextPair(kit.description) &&
+					Array.isArray(kit.guidelines) &&
+					kit.guidelines.length > 0 &&
+					kit.guidelines.every(
+						(g) => hasTextPair(g?.title) && hasTextPair(g?.description),
+					),
+				`Invalid brand kit: ${p.id}`,
+			);
+		const icon = p.presentationIcon;
+		if (icon !== undefined)
+			check(
+				!!icon &&
+					!!p.family &&
+					semverRe.test(icon.version) &&
+					icon.root === `/icons/${p.id}/v${icon.version}` &&
+					icon.width === p.family.foreground.width &&
+					icon.height === p.family.foreground.height,
+				`Invalid presentation icon: ${p.id}`,
+			);
+		const tex = p.brandTexture;
+		if (tex !== undefined)
+			check(
+				!!tex &&
+					semverRe.test(tex.version) &&
+					tex.root === `/textures/${p.id}/v${tex.version}` &&
+					tex.scope === "hexly-campaign" &&
+					tex.format === "webp" &&
+					tex.display === "single" &&
+					textureModels.has(tex.model) &&
+					hasTextPair(tex.name) &&
+					hasTextPair(tex.description) &&
+					Number.isFinite(tex.surfaceOpacity) &&
+					tex.surfaceOpacity > 0 &&
+					tex.surfaceOpacity <= 1,
+				`Invalid project texture: ${p.id}`,
+			);
+		const media = p.media;
 		if (media !== undefined) {
-			if (!media || typeof media !== "object" || Array.isArray(media)) {
-				problems.push(`Invalid project media: ${project.id}`);
-			} else {
-				const videos = media.videos;
-				if (
-					videos !== undefined &&
-					(!Array.isArray(videos) ||
-						videos.some(
-							(video) =>
-								!video ||
-								!hasText(video.id) ||
-								!/^([a-z0-9]+-)*[a-z0-9]+$/.test(video.id) ||
-								!hasTranslations(video.title) ||
-								!mediaUrl(video.src) ||
-								!mediaUrl(video.poster) ||
-								!Number.isFinite(video.durationSeconds) ||
-								video.durationSeconds <= 0 ||
-								!hasText(video.language) ||
-								!hasText(video.version) ||
-								!hasText(video.source) ||
-								(video.captionsBurnedIn !== undefined &&
-									typeof video.captionsBurnedIn !== "boolean") ||
-								!/^[a-f0-9]{64}$/.test(video.sha256) ||
-								(video.captions !== undefined &&
-									(!Array.isArray(video.captions) ||
-										video.captions.some(
-											(track) =>
-												!track ||
-												!mediaUrl(track.src) ||
-												!hasText(track.language) ||
-												!hasText(track.label),
-										))),
-						) ||
-						new Set(videos.map((video) => video.id)).size !== videos.length)
-				)
-					problems.push(`Invalid project videos: ${project.id}`);
-				const screenshots = media.screenshots;
-				if (
-					screenshots !== undefined &&
-					(!Array.isArray(screenshots) ||
-						screenshots.some(
-							(screenshot) =>
-								!screenshot ||
-								!hasText(screenshot.id) ||
-								!/^([a-z0-9]+-)*[a-z0-9]+$/.test(screenshot.id) ||
-								!mediaUrl(screenshot.src) ||
-								(screenshot.preview !== undefined &&
-									!mediaUrl(screenshot.preview)) ||
-								(screenshot.thumbnail !== undefined &&
-									!mediaUrl(screenshot.thumbnail)) ||
-								(screenshot.source !== undefined &&
-									!/^docs\/assets\/[a-z0-9/-]+\/v\d+\.\d+\.\d+\.json$/.test(
-										screenshot.source,
-									)) ||
-								!hasTranslations(screenshot.alt) ||
-								!Number.isInteger(screenshot.width) ||
-								!Number.isInteger(screenshot.height) ||
-								screenshot.width <= 0 ||
-								screenshot.height <= 0,
-						) ||
-						new Set(screenshots.map((shot) => shot.id)).size !==
-							screenshots.length)
-				)
-					problems.push(`Invalid project screenshots: ${project.id}`);
+			if (!media || typeof media !== "object" || Array.isArray(media))
+				problems.push(`Invalid project media: ${p.id}`);
+			else {
+				if (media.videos !== undefined)
+					check(
+						Array.isArray(media.videos) &&
+							media.videos.every(
+								(v) =>
+									!!v &&
+									hasText(v.id) &&
+									slugRe.test(v.id) &&
+									hasTextPair(v.title) &&
+									mediaUrl(v.src) &&
+									mediaUrl(v.poster) &&
+									Number.isFinite(v.durationSeconds) &&
+									v.durationSeconds > 0 &&
+									hasText(v.language) &&
+									hasText(v.version) &&
+									hasText(v.source) &&
+									(v.captionsBurnedIn === undefined ||
+										typeof v.captionsBurnedIn === "boolean") &&
+									sha256Re.test(v.sha256) &&
+									(v.captions === undefined ||
+										(Array.isArray(v.captions) &&
+											v.captions.every(
+												(t) =>
+													!!t &&
+													mediaUrl(t.src) &&
+													hasText(t.language) &&
+													hasText(t.label),
+											))),
+							) &&
+							unique(media.videos, (v) => v.id),
+						`Invalid project videos: ${p.id}`,
+					);
+				if (media.screenshots !== undefined)
+					check(
+						Array.isArray(media.screenshots) &&
+							media.screenshots.every(
+								(s) =>
+									!!s &&
+									hasText(s.id) &&
+									slugRe.test(s.id) &&
+									mediaUrl(s.src) &&
+									(s.preview === undefined || mediaUrl(s.preview)) &&
+									(s.thumbnail === undefined || mediaUrl(s.thumbnail)) &&
+									(s.source === undefined ||
+										/^docs\/assets\/[a-z0-9/-]+\/v\d+\.\d+\.\d+\.json$/.test(
+											s.source,
+										)) &&
+									hasTextPair(s.alt) &&
+									posSize(s),
+							) &&
+							unique(media.screenshots, (s) => s.id),
+						`Invalid project screenshots: ${p.id}`,
+					);
 			}
 		}
-		if (
-			!project.title ||
-			!project.emoji ||
-			!project.description.en ||
-			!project.description.zh
-		)
-			problems.push(`Incomplete identity: ${project.id}`);
-		const overview = project.overview;
-		if (overview !== undefined) {
-			if (
-				!hasTranslations(overview?.goal) ||
-				!Array.isArray(overview?.techStack) ||
-				overview.techStack.length === 0 ||
-				overview.techStack.some(
-					(technology) =>
-						!hasText(technology?.name) || !hasTranslations(technology?.role),
-				) ||
-				new Set(overview.techStack.map((technology) => technology.name))
-					.size !== overview.techStack.length
-			)
-				problems.push(`Incomplete project overview: ${project.id}`);
-			const verified = overview?.verified;
-			const localSnapshot = verified?.snapshot;
-			const readmes = verified?.readmes;
-			if (
-				readmes !== undefined &&
-				(!hasTranslations(readmes) ||
-					!Array.isArray(verified.sources) ||
-					![readmes.en, readmes.zh].every((path) =>
-						verified.sources.includes(path),
-					))
-			)
-				problems.push(`Invalid README evidence: ${project.id}`);
-			const validRevision =
-				verified?.revision === null
-					? /^docs\/sources\/[a-z0-9-]+\.json$/.test(
-							localSnapshot?.path ?? "",
-						) && /^[a-f0-9]{64}$/.test(localSnapshot?.sha256 ?? "")
-					: /^[a-f0-9]{40}$/.test(verified?.revision ?? "");
-			if (
-				!/^\d{4}-\d{2}-\d{2}$/.test(verified?.date ?? "") ||
-				!validRevision ||
-				!Array.isArray(verified?.sources) ||
-				verified.sources.length === 0 ||
-				verified.sources.some(
-					(source) =>
-						!hasText(source) ||
-						source.startsWith("/") ||
-						source.split("/").includes(".."),
-				)
-			)
-				problems.push(`Invalid overview evidence: ${project.id}`);
+		check(
+			!!(p.title && p.emoji && p.description.en && p.description.zh),
+			`Incomplete identity: ${p.id}`,
+		);
+		const ov = p.overview;
+		if (ov !== undefined) {
+			check(
+				hasTextPair(ov?.goal) &&
+					Array.isArray(ov?.techStack) &&
+					ov.techStack.length > 0 &&
+					ov.techStack.every((t) => hasText(t?.name) && hasTextPair(t?.role)) &&
+					unique(ov.techStack, (t) => t.name),
+				`Incomplete project overview: ${p.id}`,
+			);
+			const ver = ov?.verified;
+			if (ver?.readmes !== undefined)
+				check(
+					hasTextPair(ver.readmes) &&
+						Array.isArray(ver.sources) &&
+						[ver.readmes.en, ver.readmes.zh].every((s) =>
+							ver.sources.includes(s),
+						),
+					`Invalid README evidence: ${p.id}`,
+				);
+			const revOk =
+				ver?.revision === null
+					? sourceDocRe.test(ver.snapshot?.path ?? "") &&
+						sha256Re.test(ver.snapshot?.sha256 ?? "")
+					: gitShaRe.test(ver?.revision ?? "");
+			check(
+				/^\d{4}-\d{2}-\d{2}$/.test(ver?.date ?? "") &&
+					revOk &&
+					Array.isArray(ver?.sources) &&
+					ver.sources.length > 0 &&
+					ver.sources.every(
+						(s) =>
+							hasText(s) && !s.startsWith("/") && !s.split("/").includes(".."),
+					),
+				`Invalid overview evidence: ${p.id}`,
+			);
 		}
-		if (!projectCategories.includes(project.category))
-			problems.push(`Invalid category: ${project.id}`);
-		const statusEvidence = project.source.statusEvidence;
-		if (
-			statusEvidence !== undefined &&
-			(!statusEvidence ||
-				!/^docs\/sources\/[a-z0-9-]+\.json$/.test(statusEvidence.path) ||
-				!/^[a-f0-9]{64}$/.test(statusEvidence.sha256))
-		)
-			problems.push(`Invalid repository status evidence: ${project.id}`);
-		for (const url of [project.repository, project.website].filter(
-			(value) => value !== null,
-		)) {
-			if (!/^https:\/\/[^\s/]+(?:\/[^\s]*)?$/.test(url))
-				problems.push(`Invalid external link: ${project.id}`);
-		}
-		if (
-			project.family?.archive &&
-			!/^(https:\/\/[^\s/]+(?:\/[^\s]*)?|\/[^\s]*)$/.test(
-				project.family.archive,
-			)
-		)
-			problems.push(`Invalid family archive link: ${project.id}`);
-		for (const asset of [
-			project.logo.original,
-			project.logo.thumbnail,
-			project.logo.display,
-		]) {
-			if (
-				!/^\/logos\/(originals|emoji|display)\/[a-z0-9-]+\.(png|svg|jpg|webp)$/.test(
-					asset,
-				)
-			)
-				problems.push(`Invalid local asset: ${project.id}`);
-		}
-		if (
-			!/^[a-f0-9]{64}$/.test(project.logo.sha256) ||
-			project.logo.width < 1 ||
-			project.logo.height < 1
-		)
-			problems.push(`Invalid source metadata: ${project.id}`);
-		if (
-			project.logo.kind === "candidate" &&
-			(project.family?.status !== "review" ||
-				project.family.previous !== null ||
-				project.family.foreground.sha256 !== project.logo.sha256)
-		)
-			problems.push(`Invalid first-identity candidate: ${project.id}`);
-		if (
-			(project.logo.fit !== undefined &&
-				!["contain", "cover"].includes(project.logo.fit)) ||
-			(project.logo.fit === "cover" &&
-				(!Number.isFinite(project.logo.zoom) ||
-					(project.logo.zoom ?? 0) < 1 ||
-					(project.logo.zoom ?? 0) > 3)) ||
-			(project.logo.fit !== "cover" && project.logo.zoom !== undefined)
-		)
-			problems.push(`Invalid logo crop: ${project.id}`);
-		for (const color of [
-			project.colors.primary,
-			project.colors.background,
-			...project.colors.palette.map((swatch) => swatch.color),
-		]) {
-			if (!/^(#[a-f0-9]{6}|transparent)$/i.test(color))
-				problems.push(`Invalid palette: ${project.id}`);
-		}
+		check(projectCategories.includes(p.category), `Invalid category: ${p.id}`);
+		const se = p.source.statusEvidence;
+		if (se !== undefined)
+			check(
+				!!se && sourceDocRe.test(se.path) && sha256Re.test(se.sha256),
+				`Invalid repository status evidence: ${p.id}`,
+			);
+		for (const url of [p.repository, p.website].filter((v) => v !== null))
+			check(
+				/^https:\/\/[^\s/]+(?:\/[^\s]*)?$/.test(url),
+				`Invalid external link: ${p.id}`,
+			);
+		if (p.family?.archive)
+			check(
+				/^(https:\/\/[^\s/]+(?:\/[^\s]*)?|\/[^\s]*)$/.test(p.family.archive),
+				`Invalid family archive link: ${p.id}`,
+			);
+		for (const a of [p.logo.original, p.logo.thumbnail, p.logo.display])
+			check(
+				/^\/logos\/(originals|emoji|display)\/[a-z0-9-]+\.(png|svg|jpg|webp)$/.test(
+					a,
+				),
+				`Invalid local asset: ${p.id}`,
+			);
+		check(
+			sha256Re.test(p.logo.sha256) && p.logo.width >= 1 && p.logo.height >= 1,
+			`Invalid source metadata: ${p.id}`,
+		);
+		if (p.logo.kind === "candidate")
+			check(
+				p.family?.status === "review" &&
+					p.family.previous === null &&
+					p.family.foreground.sha256 === p.logo.sha256,
+				`Invalid first-identity candidate: ${p.id}`,
+			);
+		check(
+			(p.logo.fit === undefined || ["contain", "cover"].includes(p.logo.fit)) &&
+				(p.logo.fit !== "cover" ||
+					(Number.isFinite(p.logo.zoom) &&
+						(p.logo.zoom ?? 0) >= 1 &&
+						(p.logo.zoom ?? 0) <= 3)) &&
+				(p.logo.fit === "cover" || p.logo.zoom === undefined),
+			`Invalid logo crop: ${p.id}`,
+		);
+		for (const c of [
+			p.colors.primary,
+			p.colors.background,
+			...p.colors.palette.map((s) => s.color),
+		])
+			check(
+				/^(#[a-f0-9]{6}|transparent)$/i.test(c),
+				`Invalid palette: ${p.id}`,
+			);
 	}
 	return problems;
 }

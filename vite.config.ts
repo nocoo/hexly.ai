@@ -1,10 +1,11 @@
 import { execFileSync } from "node:child_process";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import type { ServerResponse } from "node:http";
 import { dirname, resolve } from "node:path";
 import react from "@vitejs/plugin-react";
 import { defineConfig, type Plugin } from "vite";
 import manifest from "./package.json" with { type: "json" };
-import { projectApiAssets } from "./scripts/project-api-assets";
+import { readInventory } from "./scripts/asset-storage";
 import { siteAssets } from "./scripts/site-assets";
 import { readProjects } from "./src/data/read-projects";
 import {
@@ -16,157 +17,18 @@ import {
 	shareFiles,
 	sitemapXml,
 } from "./src/model/discovery";
+import type { Project } from "./src/model/project";
+import { projectApi, projectOwner } from "./src/model/project-api";
 import { legacyRoute } from "./src/model/routes";
 import { statusTargets } from "./src/model/status";
 
-function canonicalRoutes(): Plugin {
-	return {
-		name: "canonical-routes",
-		configureServer(server) {
-			server.middlewares.use((request, response, next) => {
-				const url = new URL(request.url ?? "/", "http://localhost");
-				const redirect = legacyRoute(url.pathname);
-				if (!redirect) return next();
-				url.pathname = redirect.path;
-				if (redirect.anchor) url.hash = redirect.anchor;
-				response.writeHead(301, {
-					Location: `${url.pathname}${url.search}${url.hash}`,
-				});
-				response.end();
-			});
-		},
+function hexlySitePlugin(): Plugin {
+	let cached: Project[] | null = null;
+	const projects = () => {
+		if (!cached) cached = readProjects();
+		return cached;
 	};
-}
-
-function discoveryAssets(): Plugin {
-	const pages = () => discoveryPages(readProjects());
-	return {
-		name: "discovery-assets",
-		transformIndexHtml: {
-			order: "post",
-			handler(html, ctx) {
-				const pathname = new URL(
-					ctx.originalUrl ?? ctx.path,
-					"http://localhost",
-				).pathname;
-				return applyPageToHtml(html, pageForPath(pathname, readProjects()));
-			},
-		},
-		configureServer(server) {
-			server.middlewares.use((request, response, next) => {
-				const pathname = new URL(request.url ?? "/", "http://localhost")
-					.pathname;
-				if (pathname === "/llms.txt") {
-					response.setHeader("Content-Type", "text/plain; charset=utf-8");
-					response.end(llmsDocument(readProjects()));
-					return;
-				}
-				if (pathname === "/sitemap.xml") {
-					response.setHeader("Content-Type", "application/xml; charset=utf-8");
-					response.end(sitemapXml(pages()));
-					return;
-				}
-				if (
-					pathname.startsWith("/agents/") &&
-					["GET", "HEAD"].includes(request.method ?? "")
-				) {
-					const file = agentFiles(readProjects()).find(
-						(item) => `/${item.fileName}` === pathname,
-					);
-					response.setHeader("Content-Type", "text/markdown; charset=utf-8");
-					response.statusCode = file ? 200 : 404;
-					response.end(
-						request.method === "HEAD"
-							? undefined
-							: (file?.source ?? "Agent guide not found.\n"),
-					);
-					return;
-				}
-				const share = shareFiles(readProjects()).find(
-					(file) => `/${file.fileName}` === pathname,
-				);
-				if (share && ["GET", "HEAD"].includes(request.method ?? "")) {
-					response.setHeader("Content-Type", "application/json; charset=utf-8");
-					response.setHeader("Access-Control-Allow-Origin", "*");
-					response.end(request.method === "HEAD" ? undefined : share.source);
-					return;
-				}
-				next();
-			});
-		},
-		generateBundle() {
-			this.emitFile({
-				type: "asset",
-				fileName: "llms.txt",
-				source: llmsDocument(readProjects()),
-			});
-			this.emitFile({
-				type: "asset",
-				fileName: "sitemap.xml",
-				source: sitemapXml(pages()),
-			});
-			for (const file of shareFiles(readProjects())) {
-				this.emitFile({ type: "asset", ...file });
-			}
-			for (const file of agentFiles(readProjects())) {
-				this.emitFile({ type: "asset", ...file });
-			}
-		},
-		writeBundle() {
-			const file = resolve("dist/index.html");
-			const html = readFileSync(file, "utf8");
-			for (const page of pages()) {
-				const rendered = applyPageToHtml(html, page);
-				if (page.path === "/") {
-					writeFileSync(file, rendered);
-					continue;
-				}
-				const target = resolve("dist", `${page.path.slice(1)}.html`);
-				mkdirSync(dirname(target), { recursive: true });
-				writeFileSync(target, rendered);
-			}
-		},
-	};
-}
-
-function catalogueAssets(): Plugin {
-	const build = () => `${JSON.stringify(readProjects())}\n`;
-	return {
-		name: "catalogue-assets",
-		configureServer(server) {
-			const directory = resolve("src/data/projects");
-			server.watcher.add(directory);
-			server.watcher.on("change", (file) => {
-				if (file.startsWith(directory)) server.ws.send({ type: "full-reload" });
-			});
-			server.middlewares.use((request, response, next) => {
-				if (
-					new URL(request.url ?? "/", "http://localhost").pathname !==
-						"/data/projects.json" ||
-					!["GET", "HEAD"].includes(request.method ?? "")
-				)
-					return next();
-				response.setHeader("Content-Type", "application/json; charset=utf-8");
-				response.end(request.method === "HEAD" ? undefined : build());
-			});
-		},
-		generateBundle() {
-			this.emitFile({
-				type: "asset",
-				fileName: "data/projects.json",
-				source: build(),
-			});
-			this.emitFile({
-				type: "asset",
-				fileName: "data/status-targets.json",
-				source: JSON.stringify(statusTargets(readProjects())),
-			});
-		},
-	};
-}
-
-function releaseMetadata(): Plugin {
-	const metadata = JSON.stringify({
+	const liveMetadata = JSON.stringify({
 		status: "ok",
 		name: "hexly.ai",
 		version: manifest.version,
@@ -175,42 +37,172 @@ function releaseMetadata(): Plugin {
 			process.env.GITHUB_SHA ??
 			execFileSync("git", ["rev-parse", "HEAD"], { encoding: "utf8" }).trim(),
 	});
+	const send = (
+		res: ServerResponse,
+		method: string | undefined,
+		type: string,
+		body: string,
+		headers: Record<string, string> = {},
+		status = 200,
+	) => {
+		res.statusCode = status;
+		res.setHeader("Content-Type", type);
+		for (const [k, v] of Object.entries(headers)) res.setHeader(k, v);
+		res.end(method === "HEAD" ? undefined : body);
+	};
 	return {
-		name: "release-metadata",
+		name: "hexly-site",
+		buildStart() {
+			cached = null;
+		},
+		transformIndexHtml: {
+			order: "post",
+			handler(html, ctx) {
+				const pathname = new URL(
+					ctx.originalUrl ?? ctx.path,
+					"http://localhost",
+				).pathname;
+				return applyPageToHtml(html, pageForPath(pathname, projects()));
+			},
+		},
 		configureServer(server) {
-			server.middlewares.use((request, response, next) => {
-				if (
-					new URL(request.url ?? "/", "http://localhost").pathname !==
-						"/api/live" ||
-					!["GET", "HEAD"].includes(request.method ?? "")
-				)
-					return next();
-				response.setHeader("Content-Type", "application/json; charset=utf-8");
-				response.setHeader("Cache-Control", "no-store");
-				response.end(request.method === "HEAD" ? undefined : metadata);
+			const dir = resolve("src/data/projects");
+			server.watcher.add(dir);
+			server.watcher.on("change", (file) => {
+				if (file.startsWith(dir)) {
+					cached = null;
+					server.ws.send({ type: "full-reload" });
+				}
+			});
+			server.middlewares.use((req, res, next) => {
+				const url = new URL(req.url ?? "/", "http://localhost");
+				const redirect = legacyRoute(url.pathname);
+				if (redirect) {
+					url.pathname = redirect.path;
+					if (redirect.anchor) url.hash = redirect.anchor;
+					res.writeHead(301, {
+						Location: `${url.pathname}${url.search}${url.hash}`,
+					});
+					return res.end();
+				}
+				const method = req.method;
+				const getOrHead = method === "GET" || method === "HEAD";
+				if (url.pathname === "/llms.txt")
+					return send(
+						res,
+						method,
+						"text/plain; charset=utf-8",
+						llmsDocument(projects()),
+					);
+				if (url.pathname === "/sitemap.xml")
+					return send(
+						res,
+						method,
+						"application/xml; charset=utf-8",
+						sitemapXml(discoveryPages(projects())),
+					);
+				if (url.pathname === "/data/projects.json" && getOrHead)
+					return send(
+						res,
+						method,
+						"application/json; charset=utf-8",
+						`${JSON.stringify(projects())}\n`,
+					);
+				if (url.pathname === "/api/live" && getOrHead)
+					return send(
+						res,
+						method,
+						"application/json; charset=utf-8",
+						liveMetadata,
+						{
+							"Cache-Control": "no-store",
+						},
+					);
+				if (url.pathname.startsWith("/agents/") && getOrHead) {
+					const file = agentFiles(projects()).find(
+						(item) => `/${item.fileName}` === url.pathname,
+					);
+					return send(
+						res,
+						method,
+						"text/markdown; charset=utf-8",
+						file?.source ?? "Agent guide not found.\n",
+						{},
+						file ? 200 : 404,
+					);
+				}
+				const share = getOrHead
+					? shareFiles(projects()).find(
+							(f) => `/${f.fileName}` === url.pathname,
+						)
+					: undefined;
+				if (share)
+					return send(
+						res,
+						method,
+						"application/json; charset=utf-8",
+						share.source,
+						{
+							"Access-Control-Allow-Origin": "*",
+						},
+					);
+				next();
 			});
 		},
 		generateBundle() {
-			this.emitFile({
-				type: "asset",
-				fileName: "api/live",
-				source: `${metadata}\n`,
-			});
+			const list = projects();
+			const pages = discoveryPages(list);
+			const emit = (fileName: string, source: string) =>
+				this.emitFile({ type: "asset", fileName, source });
+			emit("data/projects.json", `${JSON.stringify(list)}\n`);
+			emit("data/status-targets.json", JSON.stringify(statusTargets(list)));
+			emit("api/live", `${liveMetadata}\n`);
+			emit("llms.txt", llmsDocument(list));
+			emit("sitemap.xml", sitemapXml(pages));
+			for (const f of [...shareFiles(list), ...agentFiles(list)])
+				emit(f.fileName, f.source);
+			const inventory = readInventory();
+			const urls = new Set(
+				inventory.files.map((f) => `${inventory.origin}/${f.key}`),
+			);
+			const repos = new Set<string>();
+			for (const p of list) {
+				const owner = projectOwner(p).toLowerCase();
+				const repo = p.repo.toLowerCase();
+				const key = `${owner}/${repo}`;
+				if (
+					!/^[a-z0-9](?:[a-z0-9-]{0,37}[a-z0-9])?$/.test(owner) ||
+					!/^[a-z0-9_-][a-z0-9._-]{0,99}$/.test(repo) ||
+					repos.has(key)
+				)
+					throw new Error(`Invalid or duplicate API repository: ${key}`);
+				repos.add(key);
+				const response = projectApi(p);
+				for (const logo of response.logos)
+					if (!urls.has(logo.url))
+						throw new Error(`Unregistered API logo: ${logo.url}`);
+				emit(`data/project-api/${key}.json`, JSON.stringify(response));
+			}
+		},
+		writeBundle() {
+			const indexFile = resolve("dist/index.html");
+			const html = readFileSync(indexFile, "utf8");
+			for (const page of discoveryPages(projects())) {
+				const rendered = applyPageToHtml(html, page);
+				const target =
+					page.path === "/"
+						? indexFile
+						: resolve("dist", `${page.path.slice(1)}.html`);
+				mkdirSync(dirname(target), { recursive: true });
+				writeFileSync(target, rendered);
+			}
 		},
 	};
 }
 
 export default defineConfig({
 	publicDir: false,
-	plugins: [
-		siteAssets(),
-		react(),
-		canonicalRoutes(),
-		catalogueAssets(),
-		projectApiAssets(),
-		discoveryAssets(),
-		releaseMetadata(),
-	],
+	plugins: [siteAssets(), react(), hexlySitePlugin()],
 	server: {
 		host: "127.0.0.1",
 		port: 7048,

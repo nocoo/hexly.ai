@@ -1,8 +1,13 @@
 import projectIds from "../data/projects/index.json" with { type: "json" };
 
 export const siteOrigin = "https://hexly.ai";
+export const slugRe = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+export const projectSlugs = new Set(projectIds);
 
-const projects = new Set(projectIds);
+export const agentGuidePath = (pagePath: string) => {
+	const path = new URL(pagePath, siteOrigin).pathname.replace(/\/+$/, "");
+	return `/agents/${path ? path.slice(1) : "index"}.md`;
+};
 
 /** Page aliases only. Logo files and their archived paths are never rewritten. */
 export function legacyRoute(
@@ -14,10 +19,7 @@ export function legacyRoute(
 	const slug = logo?.[1] ?? path.slice(1);
 	if (slug === "hermes-gateway-herdr")
 		return { path: "/projects/hermes-on-herdr", anchor: "brand" };
-	if (projects.has(slug))
-		return {
-			path: `/projects/${slug}`,
-			...(logo ? { anchor: "brand" } : {}),
-		};
-	return undefined;
+	return projectSlugs.has(slug)
+		? { path: `/projects/${slug}`, ...(logo ? { anchor: "brand" } : {}) }
+		: undefined;
 }

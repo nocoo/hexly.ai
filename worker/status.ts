@@ -14,23 +14,31 @@ import {
 type ProbeFetch = (input: string, init: RequestInit) => Promise<Response>;
 const MAX_BODY = 65_536;
 const TIMEOUT = 8_000;
+const jsonHeaders = {
+	"Cross-Origin-Resource-Policy": "same-origin",
+	"X-Content-Type-Options": "nosniff",
+};
+const reportedStatuses: Record<string, [CheckResult["status"], string | null]> =
+	{
+		ok: ["operational", null],
+		healthy: ["operational", null],
+		up: ["operational", null],
+		operational: ["operational", null],
+		degraded: ["degraded", "reported_degraded"],
+		warn: ["degraded", "reported_degraded"],
+		warning: ["degraded", "reported_degraded"],
+		error: ["down", "reported_down"],
+		unhealthy: ["down", "reported_down"],
+		down: ["down", "reported_down"],
+	};
 
 export { STATUS_STATE_KEY, type StatusStore };
 
-function emptyStore(now: number): StatusStore {
-	return { version: 1, updatedAt: now, services: {} };
-}
-
 async function loadStore(kv: KVNamespace, now: number): Promise<StatusStore> {
 	const raw = await kv.get<StatusStore>(STATUS_STATE_KEY, "json");
-	if (
-		raw &&
-		raw.version === 1 &&
-		raw.services &&
-		typeof raw.services === "object"
-	)
-		return raw;
-	return emptyStore(now);
+	return raw?.version === 1 && raw.services && typeof raw.services === "object"
+		? raw
+		: { version: 1, updatedAt: now, services: {} };
 }
 
 async function probe(
@@ -56,7 +64,7 @@ async function probe(
 		version,
 	});
 	try {
-		const response = await fetchImpl(target.endpoint, {
+		const res = await fetchImpl(target.endpoint, {
 			method: "GET",
 			redirect: "manual",
 			cache: "no-store",
@@ -67,9 +75,9 @@ async function probe(
 			},
 			signal: AbortSignal.timeout(TIMEOUT),
 		});
-		httpStatus = response.status;
-		if (!response.ok) {
-			await response.body?.cancel();
+		httpStatus = res.status;
+		if (!res.ok) {
+			await res.body?.cancel();
 			if (httpStatus >= 300 && httpStatus < 400)
 				return result("unconfigured", "redirect");
 			if ([401, 403, 404].includes(httpStatus))
@@ -81,36 +89,37 @@ async function probe(
 		}
 		if (
 			!/\bapplication\/(?:[\w.-]+\+)?json\b/i.test(
-				response.headers.get("content-type") ?? "",
+				res.headers.get("content-type") ?? "",
 			)
 		) {
-			await response.body?.cancel();
+			await res.body?.cancel();
 			return result("unconfigured", "invalid_json");
 		}
-		const reader = response.body?.getReader();
+		const reader = res.body?.getReader();
+		const decoder = new TextDecoder();
 		let bytes = 0;
 		let text = "";
-		const decoder = new TextDecoder();
 		if (reader) {
 			try {
-				while (true) {
-					const { done, value } = await reader.read();
-					if (done) break;
-					bytes += value.byteLength;
+				for (
+					let step = await reader.read();
+					!step.done;
+					step = await reader.read()
+				) {
+					bytes += step.value.byteLength;
 					if (bytes > MAX_BODY) {
 						await reader.cancel();
 						return result("unconfigured", "body_too_large");
 					}
-					text += decoder.decode(value, { stream: true });
+					text += decoder.decode(step.value, { stream: true });
 				}
 			} finally {
 				reader.releaseLock();
 			}
 		}
-		text += decoder.decode();
 		let body: unknown;
 		try {
-			body = JSON.parse(text);
+			body = JSON.parse(text + decoder.decode());
 		} catch {
 			return result("unconfigured", "invalid_json");
 		}
@@ -121,18 +130,15 @@ async function probe(
 			typeof body.status !== "string"
 		)
 			return result("unconfigured", "invalid_health");
-		const status = body.status.toLowerCase();
 		const version =
 			"version" in body && typeof body.version === "string"
 				? body.version.slice(0, 64)
 				: null;
-		if (["ok", "healthy", "up", "operational"].includes(status))
-			return result("operational", null, version);
-		if (["degraded", "warn", "warning"].includes(status))
-			return result("degraded", "reported_degraded", version);
-		if (["error", "unhealthy", "down"].includes(status))
-			return result("down", "reported_down", version);
-		return result("unconfigured", "invalid_health", version);
+		const [status, error] = reportedStatuses[body.status.toLowerCase()] ?? [
+			"unconfigured",
+			"invalid_health",
+		];
+		return result(status, error, version);
 	} catch (error) {
 		return result(
 			"down",
@@ -165,10 +171,9 @@ export async function checkTargets(
 	await Promise.all(
 		Array.from({ length: Math.min(6, targets.length) }, async () => {
 			while (cursor < targets.length) {
-				const index = cursor++;
-				const target = targets[index];
-				if (target)
-					results[index] = await checkEndpoint(target, slot, fetchImpl);
+				const i = cursor++;
+				const target = targets[i];
+				if (target) results[i] = await checkEndpoint(target, slot, fetchImpl);
 			}
 		}),
 	);
@@ -176,11 +181,11 @@ export async function checkTargets(
 }
 
 async function loadTargets(env: Env): Promise<StatusTarget[]> {
-	const response = await env.ASSETS.fetch(
+	const res = await env.ASSETS.fetch(
 		new Request("https://hexly.ai/data/status-targets.json"),
 	);
-	if (!response.ok) throw new Error("Status target manifest unavailable");
-	return response.json<StatusTarget[]>();
+	if (!res.ok) throw new Error("Status target manifest unavailable");
+	return res.json<StatusTarget[]>();
 }
 
 export async function storeChecks(
@@ -188,9 +193,10 @@ export async function storeChecks(
 	checks: CheckResult[],
 	now: number,
 ): Promise<void> {
-	const current = await loadStore(kv, now);
-	const next = mergeChecksIntoStore(current, checks, now);
-	await kv.put(STATUS_STATE_KEY, JSON.stringify(next));
+	await kv.put(
+		STATUS_STATE_KEY,
+		JSON.stringify(mergeChecksIntoStore(await loadStore(kv, now), checks, now)),
+	);
 }
 
 export async function runStatusChecks(
@@ -241,22 +247,20 @@ export async function readStatus(
 					? entry.latest
 					: null;
 			const history: StatusHour[] = (entry?.hours ?? [])
-				.filter(
-					(bucket) =>
-						bucket.maxCheckedAt >= cutoff && bucket.maxCheckedAt <= now,
-				)
-				.map((bucket) => ({
-					hour: bucket.hour,
-					total: bucket.total,
-					passed: bucket.passed,
-					degraded: bucket.degraded,
-					down: bucket.down,
-					unconfigured: bucket.unconfigured,
-					latencyMs:
-						bucket.latencyCount > 0
-							? Math.round(bucket.latencySum / bucket.latencyCount)
-							: null,
-				}));
+				.filter((b) => b.maxCheckedAt >= cutoff && b.maxCheckedAt <= now)
+				.map(
+					({
+						latencySum,
+						latencyCount,
+						slotMask: _,
+						maxCheckedAt: __,
+						...b
+					}) => ({
+						...b,
+						latencyMs:
+							latencyCount > 0 ? Math.round(latencySum / latencyCount) : null,
+					}),
+				);
 			return { ...target, latest, history };
 		}),
 	};
@@ -264,18 +268,17 @@ export async function readStatus(
 
 export async function statusResponse(env: Env): Promise<Response> {
 	try {
+		const live = env.STATUS_MODE === "live";
 		const snapshot = await readStatus(
 			env.STATUS_KV,
 			await loadTargets(env),
 			Date.now(),
-			env.STATUS_MODE === "live" ? "live" : "demo",
+			live ? "live" : "demo",
 		);
 		return Response.json(snapshot, {
 			headers: {
-				"Cache-Control":
-					env.STATUS_MODE === "live" ? "public, max-age=60" : "no-store",
-				"Cross-Origin-Resource-Policy": "same-origin",
-				"X-Content-Type-Options": "nosniff",
+				...jsonHeaders,
+				"Cache-Control": live ? "public, max-age=60" : "no-store",
 			},
 		});
 	} catch (error) {
@@ -287,14 +290,7 @@ export async function statusResponse(env: Env): Promise<Response> {
 		);
 		return Response.json(
 			{ error: "Status data is temporarily unavailable" },
-			{
-				status: 503,
-				headers: {
-					"Cache-Control": "no-store",
-					"Cross-Origin-Resource-Policy": "same-origin",
-					"X-Content-Type-Options": "nosniff",
-				},
-			},
+			{ status: 503, headers: { ...jsonHeaders, "Cache-Control": "no-store" } },
 		);
 	}
 }

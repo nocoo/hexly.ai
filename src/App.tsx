@@ -7,13 +7,12 @@ import { Icon } from "./components/Icon";
 import { ProjectDetail } from "./components/ProjectDetail";
 import { StatusPage } from "./components/StatusPage";
 import { copy } from "./data/copy";
-import { agentGuidePath } from "./model/agent-guide";
 import { filterProjects, loadProjects } from "./model/catalogue";
-import { pageForPath } from "./model/discovery";
 import {
 	type DirectoryState,
 	navigationPath,
 	openProject,
+	pageMeta,
 	parseNavigation,
 	resolveNavigation,
 } from "./model/navigation";
@@ -109,35 +108,26 @@ export function App() {
 	useEffect(() => {
 		if (catalogue.status !== "ready") return;
 		const path = navigationPath(state).split(/[?#]/)[0] ?? "/";
-		const page = pageForPath(path, projects);
-		document.title = page.title;
+		const meta = pageMeta(path, projects);
+		document.title = meta.title;
 		document
 			.querySelector('link[rel="canonical"]')
-			?.setAttribute("href", page.canonical);
+			?.setAttribute("href", meta.canonical);
 		document
 			.querySelector('link[rel="alternate"][type="text/markdown"]')
-			?.setAttribute("href", agentGuidePath(page.path));
+			?.setAttribute("href", meta.guide);
 		for (const [key, value] of [
-			["description", page.description],
-			["og:title", page.title],
-			["og:description", page.description],
-			["og:url", page.canonical],
-			["og:image", page.image],
-			["og:image:alt", page.imageAlt],
-			["twitter:title", page.title],
-			["twitter:description", page.description],
-			["twitter:image", page.image],
-			["twitter:image:alt", page.imageAlt],
+			["description", meta.description],
+			["og:title", meta.title],
+			["og:description", meta.description],
+			["og:url", meta.canonical],
+			["twitter:title", meta.title],
+			["twitter:description", meta.description],
 		] as const) {
 			document
 				.querySelector(`meta[name="${key}"],meta[property="${key}"]`)
 				?.setAttribute("content", value);
 		}
-		const structuredData = document.querySelector(
-			'script[type="application/ld+json"]',
-		);
-		if (structuredData)
-			structuredData.textContent = JSON.stringify(page.jsonLd);
 	}, [catalogue.status, projects, state]);
 
 	useEffect(() => {
