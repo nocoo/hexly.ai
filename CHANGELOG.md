@@ -1,5 +1,15 @@
 # Changelog
 
+## [1.14.1] - 2026-12-09
+
+### Features
+
+- onboard roso and speedo with animal logos and textures ([9a88bf9](https://github.com/nocoo/hexly.ai/commit/9a88bf904deddeebd496d88a338bb20f74d8ed5e))
+
+### Fixes
+
+- record n=1 and httpStatus=200 in v1.0.1 roso/speedo receipts ([aa7f9cc](https://github.com/nocoo/hexly.ai/commit/aa7f9cc839ab8a6d413980d072a6fabd03f8cf3f))
+
 ## [1.14.0] - 2026-12-09
 
 ### Features
