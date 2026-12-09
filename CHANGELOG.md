@@ -1,5 +1,26 @@
 # Changelog
 
+## [1.14.2] - 2026-12-09
+
+### Maintenance
+
+- remove dead files, copy keys, and guards ([65740ea](https://github.com/nocoo/hexly.ai/commit/65740ea21689cb9d8ee2bfe4acfb58bcb6407e43))
+- merge gates, status, and release ([190e70b](https://github.com/nocoo/hexly.ai/commit/190e70bf34188126c78f513c1ebd1d4e517efec5))
+- compact asset and build tooling ([0af6129](https://github.com/nocoo/hexly.ai/commit/0af61290527d9aa78db94453d62d49fc423ef416))
+- shrink model, worker, and vite ([ff78beb](https://github.com/nocoo/hexly.ai/commit/ff78bebacba9a21f7475d57a888b6c912855f1ad))
+- deduplicate components and downloads ([5677d3e](https://github.com/nocoo/hexly.ai/commit/5677d3ef142b705e8513c13b8f25a7a27153558e))
+- consolidate stylesheets and tokens ([dbf5f2a](https://github.com/nocoo/hexly.ai/commit/dbf5f2a3da26beca74c803bcbc7029eb1708c822))
+
+### Tests
+
+- consolidate unit test suite ([a481a81](https://github.com/nocoo/hexly.ai/commit/a481a812e5bc197f4a7e00547f7fce1c99535828))
+- consolidate http, browser, and asset suites ([d1046bf](https://github.com/nocoo/hexly.ai/commit/d1046bf4e13ee97d7b59715a07e260772e9b52e9))
+- merge tooling and media byte suites ([3705901](https://github.com/nocoo/hexly.ai/commit/3705901dcdad2addc3110b8f35bcba0c7d27b5ff))
+
+### Fixes
+
+- harden local gates and vitest config ([f98c210](https://github.com/nocoo/hexly.ai/commit/f98c210a8cc2a5865f9d14f54a756c1a00fa5e70))
+
 ## [1.14.1] - 2026-12-09
 
 ### Features
