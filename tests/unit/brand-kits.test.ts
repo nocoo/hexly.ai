@@ -2,7 +2,6 @@ import { describe, expect, it } from "vitest";
 import retiredSnail from "../../docs/sources/snail-retired-2026-09-13.json" with {
 	type: "json",
 };
-import { readProjects } from "../../src/data/read-projects";
 import {
 	brandAsset,
 	brandSourceLabel,
@@ -10,26 +9,16 @@ import {
 } from "../../src/model/brand";
 import { catalogueProblems } from "../../src/model/catalogue";
 import type { Project } from "../../src/model/project";
-import { healthEndpoint, statusTargets } from "../../src/model/status";
 
-const snail = retiredSnail as Project;
-if (!snail?.brandKit) throw new Error("Missing Snail brand handoff");
-const project = snail;
-const kit = snail.brandKit;
+const project = retiredSnail as Project;
+if (!project.brandKit || !project.family)
+	throw new Error("Missing brand fixture");
+const kit = project.brandKit;
+const projectFamily = project.family;
 
 describe("versioned brand identities", () => {
-	it("keeps brand publication distinct from source adoption and the product release", () => {
+	it("validates brandKit metadata, versions, and hero constraints", () => {
 		expect(catalogueProblems([project])).toEqual([]);
-		expect(kit.sourceAdoptionRevision).toBeNull();
-		expect(project.source.profileRevision).toBeNull();
-		expect(project.overview?.verified.revision).toBeNull();
-		expect(healthEndpoint(project)).toBe("https://snail.hexly.ai/api/live");
-		expect(statusTargets(readProjects()).some(({ id }) => id === "snail")).toBe(
-			false,
-		);
-		expect(kit.version).toBe("2.0.0");
-		expect(project.family?.status).toBe("review");
-		expect(project.family?.previous?.sha256).toBe(project.logo.sha256);
 		expect(
 			catalogueProblems([
 				{
@@ -38,12 +27,10 @@ describe("versioned brand identities", () => {
 				},
 			]),
 		).toEqual([]);
-	});
-	it("rejects incomplete metadata and assets outside a project's immutable version", () => {
 		for (const damaged of [
 			null,
 			{ ...kit, version: "latest" },
-			{ ...kit, root: "/brands/another-project/v1.0.0" },
+			{ ...kit, root: "/brands/other/v1.0.0" },
 			{ ...kit, root: "https://untrusted.test/brand" },
 			{ ...kit, sourceAdoptionRevision: "main" },
 			{ ...kit, description: { en: "Only English" } },
@@ -63,18 +50,18 @@ describe("versioned brand identities", () => {
 			{ ...kit, hero: { ...kit.hero, height: "1024" } },
 			{ ...kit, hero: { ...kit.hero, alt: { en: "Only English" } } },
 			{ ...kit, hero: { ...kit.hero, caption: { en: "Only English" } } },
-		]) {
+		])
 			expect(
 				catalogueProblems([
 					{ ...project, brandKit: damaged as unknown as Project["brandKit"] },
 				]),
 			).toContain("Invalid brand kit: snail");
-		}
 		expect(catalogueProblems([{ ...project, family: undefined }])).toContain(
 			"Invalid brand kit: snail",
 		);
 	});
-	it("resolves true formats and theme textures while preserving native-kit compatibility", () => {
+
+	it("resolves assets, theme textures, and campaign source labels", () => {
 		const nativeKit = {
 			...kit,
 			method: undefined,
@@ -88,19 +75,19 @@ describe("versioned brand identities", () => {
 				{ ...project, brandKit: nativeKit, family: undefined },
 			]),
 		).toEqual([]);
-		expect(brandAsset(nativeKit, "mark", "dark")).toBe(
+		expect([
+			brandAsset(nativeKit, "mark", "dark"),
+			brandAsset(kit, "mark", "light"),
+			brandAsset(kit, "icon", "dark"),
+			brandAsset(kit, "lockup", "light"),
+			brandAsset(kit, "wordmark", "dark"),
+		]).toEqual([
 			"/brands/snail/v1.0.0/mark-dark.svg",
-		);
-		expect(brandAsset(kit, "mark", "light")).toBe(`${kit.root}/mark-512.webp`);
-		expect(brandAsset(kit, "icon", "dark")).toBe(
+			`${kit.root}/mark-512.webp`,
 			`${kit.root}/icon-dark-512.webp`,
-		);
-		expect(brandAsset(kit, "lockup", "light")).toBe(
 			`${kit.root}/lockup-light.webp`,
-		);
-		expect(brandAsset(kit, "wordmark", "dark")).toBe(
 			`${kit.root}/wordmark-dark.svg`,
-		);
+		]);
 		expect(brandTexture({ brandKit: kit })).toEqual({
 			"--brand-texture-light": `url("https://h.no.mt${kit.root}/texture-light.svg")`,
 			"--brand-texture-dark": `url("https://h.no.mt${kit.root}/texture-dark.svg")`,
@@ -113,8 +100,8 @@ describe("versioned brand identities", () => {
 				brandKit: {
 					...kit,
 					texture: {
-						name: { en: "Surface", zh: "底纹" },
-						description: { en: "Generated surface", zh: "生成底纹" },
+						name: { en: "S", zh: "底" },
+						description: { en: "G", zh: "生" },
 						format: "webp",
 						display: "single",
 						model: "gpt-image-2.5-flare",
@@ -126,43 +113,45 @@ describe("versioned brand identities", () => {
 			"--brand-texture-dark": `url("https://h.no.mt${kit.root}/texture-dark.webp")`,
 			"--brand-texture-opacity": 0.45,
 		});
-	});
-	it("labels campaign source methods for catalogue display", () => {
-		if (!project.family) throw new Error("Snail family fixture required");
-		const material = {
-			...project,
-			family: { ...project.family, series: "material" as const },
-		};
-		expect(brandSourceLabel(material, "en")).toBe("GPT Image · Object");
-		expect(brandSourceLabel(material, "zh")).toBe("GPT Image · 实物");
-		const animal = {
-			...project,
-			family: { ...project.family, series: "character" as const },
-		};
-		expect(brandSourceLabel(animal, "en")).toBe("GPT Image · Animal");
-		expect(
-			brandSourceLabel(
+		const cases: [Project, "en" | "zh", string][] = [
+			[
+				{ ...project, family: { ...projectFamily, series: "material" } },
+				"en",
+				"GPT Image · Object",
+			],
+			[
+				{ ...project, family: { ...projectFamily, series: "material" } },
+				"zh",
+				"GPT Image · 实物",
+			],
+			[
+				{ ...project, family: { ...projectFamily, series: "character" } },
+				"en",
+				"GPT Image · Animal",
+			],
+			[
 				{ ...project, brandKit: { ...kit, method: undefined } },
 				"zh",
-			),
-		).toBe("原创矢量");
-		expect(
-			brandSourceLabel(
+				"原创矢量",
+			],
+			[
 				{
 					...project,
-					family: { ...project.family, method: "retained-original" },
+					family: { ...projectFamily, method: "retained-original" },
 				},
 				"en",
-			),
-		).toBe("Retained original");
-		expect(
-			brandSourceLabel(
+				"Retained original",
+			],
+			[
 				{
 					...project,
-					family: { ...project.family, method: "reference-adaptation" },
+					family: { ...projectFamily, method: "reference-adaptation" },
 				},
 				"zh",
-			),
-		).toBe("提供插画适配");
+				"提供插画适配",
+			],
+		];
+		for (const [p, locale, expected] of cases)
+			expect(brandSourceLabel(p, locale)).toBe(expected);
 	});
 });

@@ -12,53 +12,49 @@ const parse = (pathname: string, search = "", hash = "") =>
 	parseNavigation(pathname, search, projects, hash);
 
 describe("shareable directory navigation", () => {
-	it("opens Brand as an independent page and keeps its section anchors", () => {
-		const state = parse("/brand/", "?category=ai&q=pew&sort=az", "#surfaces");
-		expect(state).toMatchObject({
+	it("parses defaults, brand, filters, and rejects invalid routes or params", () => {
+		const home = {
+			view: "directory",
+			category: "all",
+			query: "",
+			sort: "curated",
+			project: "frogie",
+		};
+		expect(parse("/")).toEqual(home);
+		expect(
+			parse(
+				"/",
+				"?view=logos&category=wrong&sort=wrong&project=../bad&media=video",
+			),
+		).toEqual(home);
+		for (const p of ["/projects/../bad", "/projects/UPPER", "/unknown"])
+			expect(parse(p)).toEqual(home);
+		const brand = parse("/brand/", "?category=ai&q=pew&sort=az", "#surfaces");
+		expect(brand).toMatchObject({
 			view: "brand",
 			category: "all",
 			query: "",
 			sort: "curated",
 			anchor: "surfaces",
 		});
-		expect(navigationPath(state)).toBe("/brand#surfaces");
+		expect(navigationPath(brand)).toBe("/brand#surfaces");
 		expect(navigationPath(parse("/brand"))).toBe("/brand");
-		expect(parse("/brand", "", "#surfaces")).toEqual(state);
+		expect(parse("/brand", "", "#surfaces")).toEqual(brand);
 	});
-	it("opens the directory by default and rejects unsupported parameters", () => {
-		expect(parse("/")).toEqual({
-			view: "directory",
-			category: "all",
-			query: "",
-			sort: "curated",
-			project: "frogie",
-		});
-		expect(
-			parse(
-				"/",
-				"?view=logos&category=wrong&sort=wrong&project=../bad&media=video",
-			),
-		).toEqual(parse("/"));
-		for (const path of ["/projects/../bad", "/projects/UPPER", "/unknown"])
-			expect(parse(path)).toEqual(parse("/"));
+
+	it.each([
+		["/projects/pew", "?category=ai&sort=az", ""],
+		["/", "?q=智能体&category=ai&sort=az", ""],
+		["/logos", "?sort=az", ""],
+		["/projects/pew", "", "#brand"],
+		["/projects/pew", "", "#video-introduction"],
+	])("round-trips %s%s%s", (pathname, search, hash) => {
+		const state = parse(pathname, search, hash);
+		const url = new URL(navigationPath(state), "https://hexly.ai");
+		expect(parse(url.pathname, url.search, url.hash)).toEqual(state);
 	});
-	it("round-trips project routes, logo wall, filters and section anchors", () => {
-		for (const state of [
-			parse("/projects/pew", "?category=ai&sort=az"),
-			parse("/", "?q=智能体&category=ai&sort=az"),
-			parse("/logos", "?sort=az"),
-			parse("/projects/pew", "", "#brand"),
-			parse("/projects/pew", "", "#video-introduction"),
-		]) {
-			const url = new URL(navigationPath(state), "https://hexly.ai");
-			expect(parse(url.pathname, url.search, url.hash)).toEqual(state);
-		}
-		expect(parse("/", "?q=智能体").query).toBe("智能体");
-		expect(navigationPath(parse("/projects/pew/"))).toBe("/projects/pew");
-		expect(navigationPath(parse("/logos"))).toBe("/logos");
-		expect(navigationPath(parse("/"))).toBe("/");
-	});
-	it("opens a project and clears incompatible directory filters", () => {
+
+	it("opens active/archived projects, resolves filters, and canonicalizes legacy links", () => {
 		expect(
 			openProject(parse("/", "?q=pew&category=ai"), {
 				id: "backy",
@@ -71,53 +67,45 @@ describe("shareable directory navigation", () => {
 			category: "all",
 			sort: "curated",
 		});
-	});
-	it("opens archived identities from cards and clean direct paths", () => {
 		const archived = { id: "uptime-kuma-skill", archived: true };
 		expect(openProject(parse("/"), archived)).toMatchObject({
 			project: archived.id,
 			view: "project",
 			category: "archive",
 		});
-		expect(parse(`/projects/${archived.id}`)).toMatchObject({
-			project: archived.id,
-			category: "archive",
-		});
+		expect(parse(`/projects/${archived.id}`).category).toBe("archive");
 		expect(
 			parse(`/projects/${archived.id}`, "?category=extensions").category,
 		).toBe("extensions");
-	});
-	it("keeps the path aligned with selection when filtering and handles empty results", () => {
-		const state = parse("/projects/pew");
+		const pew = parse("/projects/pew");
 		expect(
-			resolveNavigation({ ...state, query: "firefly" }, projects).project,
+			resolveNavigation({ ...pew, query: "firefly" }, projects).project,
 		).toBe("firefly");
 		expect(
-			resolveNavigation({ ...state, query: "missing-project" }, projects)
-				.project,
+			resolveNavigation({ ...pew, query: "missing-project" }, projects).project,
 		).toBe("pew");
 		expect(parse("/projects/missing-project").project).toBe("missing-project");
 		expect(parseNavigation("/logos", "", []).project).toBe("frogie");
-	});
-	it("preserves legacy links while using canonical project and template routes", () => {
-		expect(navigationPath(parse("/logos/frogie"))).toBe(
-			"/projects/frogie?category=archive#brand",
-		);
-		expect(navigationPath(parse("/frogie"))).toBe(
-			"/projects/frogie?category=archive",
-		);
-		expect(navigationPath(parse("/projects"))).toBe("/");
-		expect(navigationPath(parse("/logos/hermes-gateway-herdr"))).toBe(
-			"/projects/hermes-on-herdr?category=archive#brand",
-		);
-		expect(navigationPath(parse("/logos/frogie", "", "#overview"))).toBe(
-			"/projects/frogie?category=archive#overview",
-		);
+		for (const [input, expected] of [
+			[parse("/projects/pew/"), "/projects/pew"],
+			[parse("/logos"), "/logos"],
+			[parse("/"), "/"],
+			[parse("/logos/frogie"), "/projects/frogie?category=archive#brand"],
+			[parse("/frogie"), "/projects/frogie?category=archive"],
+			[parse("/projects"), "/"],
+			[
+				parse("/logos/hermes-gateway-herdr"),
+				"/projects/hermes-on-herdr?category=archive#brand",
+			],
+			[
+				parse("/logos/frogie", "", "#overview"),
+				"/projects/frogie?category=archive#overview",
+			],
+			[parse("/logos", "?media=video&sort=az"), "/logos?sort=az"],
+		] as const)
+			expect(navigationPath(input)).toBe(expected);
 		expect(
 			parse("/projects/pew", "?media=invalid", "#../bad").anchor,
 		).toBeUndefined();
-		expect(navigationPath(parse("/logos", "?media=video&sort=az"))).toBe(
-			"/logos?sort=az",
-		);
 	});
 });

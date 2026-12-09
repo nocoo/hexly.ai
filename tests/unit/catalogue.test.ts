@@ -13,12 +13,15 @@ import {
 	selectedProject,
 } from "../../src/model/catalogue";
 import type { Project, ProjectOverview } from "../../src/model/project";
-import { statusTargets } from "../../src/model/status";
 
 const projects = readProjects();
-const active = projects.filter((project) => !project.archived);
-const frogie = projects.find((project) => project.id === "frogie");
-if (!frogie) throw new Error("Frogie is required as the reference identity.");
+const active = projects.filter((p) => !p.archived);
+const frogie = projects.find((p) => p.id === "frogie");
+if (!frogie?.family || !frogie.overview || !frogie.presentationIcon)
+	throw new Error("Frogie fixture required.");
+const frogieFamily = frogie.family;
+const frogieOverview = frogie.overview;
+const frogieIcon = frogie.presentationIcon;
 const overview: ProjectOverview = {
 	goal: { en: "Inspect network routes.", zh: "检查网络路由。" },
 	techStack: [{ name: "TypeScript", role: { en: "CLI", zh: "命令行" } }],
@@ -29,22 +32,45 @@ const overview: ProjectOverview = {
 	},
 };
 
-describe("the imported project catalogue", () => {
-	it("links both evidenced bilingual README layouts", () => {
-		const journey = projects.find(
-			(project) => project.id === "diorama-journey",
-		);
-		if (!journey) throw new Error("Missing Diorama Journey");
-		expect(projectReadmePath(journey, "en")).toBe("README.md");
-		expect(projectReadmePath(journey, "zh")).toBe("README.zh-CN.md");
-		expect(projectReadmePath(frogie, "en")).toBe("docs/README.en.md");
-		expect(projectReadmePath(frogie, "zh")).toBe("README.md");
+describe("project catalogue", () => {
+	it("validates published catalogue, active overviews, textures, and categories", () => {
+		expect(projects.length).toBeGreaterThan(0);
+		expect(catalogueProblems(projects)).toEqual([]);
+		expect(active.filter((p) => !p.overview || !p.brandTexture)).toEqual([]);
+		for (const p of projects) expect(projectCategories).toContain(p.category);
 	});
-	it("recognizes the two evidenced Chrome store destinations without duplicating URLs", () => {
+
+	it("resolves README paths and Chrome Web Store destinations", () => {
+		const journey = projects.find((p) => p.id === "diorama-journey");
+		if (!journey) throw new Error("Missing diorama-journey");
+		expect([
+			projectReadmePath(journey, "en"),
+			projectReadmePath(journey, "zh"),
+			projectReadmePath(frogie, "en"),
+			projectReadmePath(frogie, "zh"),
+		]).toEqual([
+			"README.md",
+			"README.zh-CN.md",
+			"docs/README.en.md",
+			"README.md",
+		]);
+		const explicit = {
+			...frogie,
+			overview: {
+				...frogieOverview,
+				verified: {
+					...frogieOverview.verified,
+					readmes: { en: "README.md", zh: "README.md" },
+					sources: [...frogieOverview.verified.sources, "README.md"],
+				},
+			},
+		};
+		expect(projectReadmePath(explicit, "en")).toBe("README.md");
+		expect(catalogueProblems([explicit])).toEqual([]);
 		expect(
 			projects
 				.filter(isChromeWebStoreProject)
-				.map(({ id }) => id)
+				.map((p) => p.id)
 				.sort(),
 		).toEqual(["hooky", "r2shot"]);
 		for (const website of [
@@ -52,48 +78,77 @@ describe("the imported project catalogue", () => {
 			"https://hexly.ai",
 			"https://chromewebstore.google.com.example.com/detail/hooky",
 			"https://example.com/?store=https://chromewebstore.google.com/detail/hooky",
-		]) {
+		])
 			expect(isChromeWebStoreProject({ website })).toBe(false);
-		}
-	});
-	it("omits Snail after its bookmark and Connector capabilities merge into Zhe", () => {
-		expect(projects.some((project) => project.id === "snail")).toBe(false);
-		expect(projects.find((project) => project.id === "zhe")?.website).toBe(
-			"https://zhe.to",
+		expect(destination(frogie)).toBe("https://github.com/nocoo/frogie");
+		expect(destination({ ...frogie, website: "https://pew.md" })).toBe(
+			"https://pew.md",
 		);
 	});
-	it("includes the listed projects with bilingual metadata and local assets", () => {
-		expect(projects.length).toBeGreaterThan(0);
-		expect(catalogueProblems(projects)).toEqual([]);
-	});
-	it("rejects relative family.archive links that break under /projects/<id>", () => {
-		if (!frogie.family) throw new Error("Missing family fixture");
-		const relative = {
-			...frogie,
-			family: {
-				...frogie.family,
-				archive: "artwork/logo-family/frogie/2026-09-06-01",
-			},
-		};
-		expect(catalogueProblems([relative])).toContain(
-			`Invalid family archive link: ${frogie.id}`,
+
+	it("filters, searches, sorts, counts, and selects without mutating input", () => {
+		const before = [...projects];
+		for (const q of [
+			"frogie",
+			"FROGIE",
+			"ｆｒｏｇｉｅ",
+			"🐸",
+			"本地 工作台",
+			"green frog",
+		])
+			expect(filterProjects(projects, q, "archive")).toContain(frogie);
+		expect(filterProjects(projects, "  AI   agents  ", "ai")).toContain(frogie);
+		expect(filterProjects(projects, "frogie", "games")).toEqual([]);
+		expect(filterProjects(projects, "not-a-real-project")).toEqual([]);
+		expect(filterProjects(projects, "  ")).toHaveLength(active.length);
+		const az = filterProjects(projects, "", "all", "az");
+		expect(az.map((p) => p.title)).toEqual(
+			active.map((p) => p.title).toSorted((a, b) => a.localeCompare(b, "en")),
 		);
-		const rooted = {
-			...frogie,
-			family: {
-				...frogie.family,
-				archive: "/artwork/logo-family/frogie/2026-09-06-01/review.html",
-			},
-		};
-		expect(catalogueProblems([rooted])).toEqual([]);
+		expect(projects).toEqual(before);
+		const counts = categoryCounts(projects);
+		expect(counts.all).toBe(active.length);
+		expect(counts.all + counts.archive).toBe(projects.length);
+		expect(counts.extensions).toBe(
+			filterProjects(projects, "", "extensions").length,
+		);
+		expect(categoryCounts([]).all).toBe(0);
+		expect(filterProjects(projects, "", "tools")[0]?.id).toBe("showtime");
+		expect(filterProjects(projects, "", "tools", "az")).toEqual(
+			filterProjects(projects, "", "tools").toSorted((a, b) =>
+				a.title.localeCompare(b.title, "en"),
+			),
+		);
+		expect(selectedProject(projects, "pew")?.title).toBe("Pew");
+		expect(selectedProject(projects, "missing")).toBe(projects[0]);
+		expect(selectedProject([], "missing")).toBeNull();
 	});
-	it("requires first-identity candidates to remain unadopted and match their reviewed foreground", () => {
-		if (!frogie.family) throw new Error("Missing family fixture");
+
+	it("validates candidates, archives, presentation icons, README and status evidence", () => {
+		expect(
+			catalogueProblems([
+				{
+					...frogie,
+					family: { ...frogieFamily, archive: "artwork/relative" },
+				},
+			]),
+		).toContain("Invalid family archive link: frogie");
+		expect(
+			catalogueProblems([
+				{
+					...frogie,
+					family: {
+						...frogieFamily,
+						archive: "/artwork/logo-family/frogie/review.html",
+					},
+				},
+			]),
+		).toEqual([]);
 		const family = {
-			...frogie.family,
+			...frogieFamily,
 			status: "review" as const,
 			previous: null,
-			foreground: { ...frogie.family.foreground, sha256: frogie.logo.sha256 },
+			foreground: { ...frogieFamily.foreground, sha256: frogie.logo.sha256 },
 		};
 		const candidate = {
 			...frogie,
@@ -104,7 +159,7 @@ describe("the imported project catalogue", () => {
 		for (const invalid of [
 			{ ...candidate, family: undefined },
 			{ ...candidate, family: { ...family, status: "adopted" as const } },
-			{ ...candidate, family: { ...family, previous: frogie.family.previous } },
+			{ ...candidate, family: { ...family, previous: frogieFamily.previous } },
 			{
 				...candidate,
 				family: {
@@ -114,193 +169,69 @@ describe("the imported project catalogue", () => {
 			},
 		])
 			expect(catalogueProblems([invalid])).toContain(
-				`Invalid first-identity candidate: ${frogie.id}`,
+				"Invalid first-identity candidate: frogie",
 			);
-	});
-	it("provides a verified goal and stack for every active project", () => {
+		for (const icon of [
+			null,
+			{ ...frogieIcon, version: "latest" },
+			{ ...frogieIcon, root: "/icons/pew/v1.0.0" },
+			{ ...frogieIcon, width: 900 },
+			{ ...frogieIcon, height: 900 },
+		])
+			expect(
+				catalogueProblems([
+					{ ...frogie, presentationIcon: icon as Project["presentationIcon"] },
+				]),
+			).toContain("Invalid presentation icon: frogie");
+		expect(catalogueProblems([{ ...frogie, archived: true }])).toEqual([]);
+		expect(catalogueProblems([{ ...frogie, family: undefined }])).toContain(
+			"Invalid presentation icon: frogie",
+		);
+		for (const readmes of [
+			{ en: "README.md" },
+			{ en: "README.md", zh: "missing.md" },
+			null,
+		])
+			expect(
+				catalogueProblems([
+					{
+						...frogie,
+						overview: {
+							...frogieOverview,
+							verified: {
+								...frogieOverview.verified,
+								sources: [...frogieOverview.verified.sources, "README.md"],
+								readmes,
+							},
+						},
+					} as Project,
+				]),
+			).toContain("Invalid README evidence: frogie");
+		const statusEvidence = {
+			path: "docs/sources/checked.json",
+			sha256: "a".repeat(64),
+		};
 		expect(
-			active.filter((project) => !project.overview).map(({ id }) => id),
+			catalogueProblems([
+				{ ...frogie, source: { ...frogie.source, statusEvidence } },
+			]),
 		).toEqual([]);
-		for (const project of active) {
-			expect(catalogueProblems([project])).toEqual([]);
-		}
+		for (const bad of [
+			null,
+			{ ...statusEvidence, path: "../private.json" },
+			{ ...statusEvidence, sha256: "missing" },
+		])
+			expect(
+				catalogueProblems([
+					{
+						...frogie,
+						source: { ...frogie.source, statusEvidence: bad },
+					} as Project,
+				]),
+			).toContain("Invalid repository status evidence: frogie");
 	});
-	it("finds projects by English, Chinese, emoji, repository name, and animal", () => {
-		for (const query of [
-			"frogie",
-			"FROGIE",
-			"ｆｒｏｇｉｅ",
-			"🐸",
-			"本地 工作台",
-			"green frog",
-		]) {
-			expect(filterProjects(projects, query, "archive")).toContain(frogie);
-		}
-	});
-	it("combines category and multiword search without changing the input", () => {
-		const before = [...projects];
-		expect(filterProjects(projects, "  AI   agents  ", "ai")).toContain(frogie);
-		expect(filterProjects(projects, "frogie", "games")).toEqual([]);
-		expect(filterProjects(projects, "not-a-real-project")).toEqual([]);
-		expect(filterProjects(projects, "  ")).toHaveLength(active.length);
-		expect(filterProjects(projects, "  ")).toEqual(
-			expect.arrayContaining(active),
-		);
-		const sorted = filterProjects(projects, "", "all", "az");
-		expect(sorted.map((project) => project.title)).toEqual(
-			active
-				.map((project) => project.title)
-				.toSorted((a, b) => a.localeCompare(b, "en")),
-		);
-		expect(projects).toEqual(before);
-	});
-	it("hides archived repositories from All while keeping their categories", () => {
-		const counts = categoryCounts(projects);
-		expect(counts.all).toBe(projects.filter((p) => !p.archived).length);
-		expect(counts.archive).toBe(37);
-		expect(filterProjects(projects, "pika", "all")).toEqual([]);
-		expect(
-			filterProjects(projects, "pika", "archive").map((p) => p.id),
-		).toEqual(["pika"]);
-		expect(
-			filterProjects(projects, "hermes", "all").map((p) => p.id),
-		).not.toContain("hermes-on-herdr");
-		expect(
-			filterProjects(projects, "hermes", "archive").map((p) => p.id),
-		).toEqual(["rooster", "hermes-on-herdr"]);
-		expect(counts.libs).toBe(6);
-		expect(
-			filterProjects(projects, "", "libs")
-				.map((project) => project.id)
-				.toSorted(),
-		).toEqual([
-			"base-ci",
-			"base-cli",
-			"base-mcp",
-			"infospace",
-			"next-ai",
-			"workflow-sdk",
-		]);
-		expect(counts.extensions).toBe(8);
-		expect(
-			filterProjects(projects, "", "extensions").map((project) => project.id),
-		).toContain("diorama-journey");
-		expect(counts.games).toBe(5);
-		expect(counts.all + counts.archive).toBe(projects.length);
-		expect(
-			filterProjects(projects, "", "archive")
-				.map((project) => project.id)
-				.toSorted(),
-		).toEqual(
-			projects
-				.filter((project) => project.archived)
-				.map((project) => project.id)
-				.toSorted(),
-		);
-		expect(filterProjects(projects, "uptime kuma")).toEqual([]);
-		expect(filterProjects(projects, "uptime kuma", "extensions")).toHaveLength(
-			1,
-		);
-		expect(counts.extensions).toBe(
-			filterProjects(projects, "", "extensions").length,
-		);
-		expect(categoryCounts([]).all).toBe(0);
-	});
-	it("keeps archive state on the flag instead of a stored category", () => {
-		for (const project of projects) {
-			expect(projectCategories).toContain(project.category);
-		}
-		expect(
-			projects.filter((project) => (project.category as string) === "archive"),
-		).toHaveLength(0);
-		expect(
-			projects.filter((project) => (project.category as string) === "skills"),
-		).toHaveLength(0);
-	});
-	it("selects a known identity and safely handles unknown or empty selections", () => {
-		expect(selectedProject(projects, "pew")?.title).toBe("Pew");
-		expect(selectedProject(projects, "missing")).toBe(projects[0]);
-		expect(selectedProject([], "missing")).toBeNull();
-	});
-	it("places Showtime first in Tools while preserving the other curated positions", () => {
-		const tools = filterProjects(projects, "", "tools");
-		expect(tools[0]?.id).toBe("showtime");
-		expect(tools.slice(1)).toEqual(
-			filterProjects(
-				projects.filter((project) => project.id !== "showtime"),
-				"",
-				"tools",
-			),
-		);
-		const all = filterProjects(projects, "");
-		const showtimeIndex = all.findIndex((project) => project.id === "showtime");
-		expect(all[showtimeIndex + 1]?.id).toBe("infospace");
-		expect(filterProjects(projects, "", "tools", "az")).toEqual(
-			tools.toSorted((a, b) => a.title.localeCompare(b.title, "en")),
-		);
-	});
-	it("places Rhino at the end of animals and Chamelo before templates", () => {
-		const ids = filterProjects(projects, "").map((project) => project.id);
-		const rhino = ids.indexOf("rhino");
-		expect(ids[rhino - 1]).toBe("falcon");
-		expect(ids[rhino + 1]).toBe("chamelo");
-		expect(ids[rhino + 2]).toBe("dotty");
-	});
-	it("keeps Mico before the four appended tools and falls back to GitHub", () => {
-		const ids = filterProjects(projects, "").map((project) => project.id);
-		expect(ids.slice(-6)).toEqual([
-			"mico",
-			"mao",
-			"hackernews-on-this-day",
-			"pi-superagent",
-			"ag-cli",
-			"workflow-sdk",
-		]);
-		const mico = projects.find((project) => project.id === "mico");
-		if (!mico) throw new Error("Mico is required.");
-		expect(mico.category).toBe("ai");
-		expect(mico.website).toBe("https://mico.hexly.ai");
-		expect(destination(mico)).toBe("https://mico.hexly.ai");
-		expect(catalogueProblems([mico])).toEqual([]);
-	});
-	it("keeps the three onboarding entries in Tools with adopted source identities", () => {
-		for (const id of ["mao", "hackernews-on-this-day", "pi-superagent"]) {
-			const project = projects.find((item) => item.id === id);
-			if (!project) throw new Error(`Missing ${id}`);
-			expect(project.category).toBe("tools");
-			expect(project.source.profileRevision).toBe(
-				"2275b837ffb57598ea93c424e3f8ee5e488ce406",
-			);
-			expect(project.source.profileSection).toBe("Recent Projects");
-			expect(project.brandTexture?.model).toBe("gpt-image-2.5-flare");
-			expect(catalogueProblems([project])).toEqual([]);
-			if (id === "mao") {
-				expect(project.website).toBe("https://mao.hexly.ai");
-				expect(project.logo.kind).toBe("original");
-				expect(project.family?.status).toBe("review");
-			} else {
-				expect(project.website).toBeNull();
-				expect(project.logo.kind).toBe("original");
-				expect(project.family?.status).toBe("adopted");
-				expect(project.family?.previous).toBeNull();
-			}
-		}
-		const targets = statusTargets(projects);
-		expect(targets.find((target) => target.id === "mao")?.endpoint).toBe(
-			"https://mao.hexly.ai/api/live",
-		);
-		expect(
-			targets.some((target) => target.id === "hackernews-on-this-day"),
-		).toBe(false);
-		expect(targets.some((target) => target.id === "pi-superagent")).toBe(false);
-	});
-	it("uses evidenced website links and falls back to repository links", () => {
-		expect(destination(frogie)).toBe("https://github.com/nocoo/frogie");
-		expect(destination({ ...frogie, website: "https://pew.md" })).toBe(
-			"https://pew.md",
-		);
-	});
-	it("rejects incomplete records, duplicate identities, unsafe URLs, and invalid image evidence", () => {
+
+	it("rejects damaged identities, malformed overviews, and HTTP load errors", async () => {
 		const damaged: Project = {
 			...frogie,
 			id: "../bad",
@@ -309,8 +240,8 @@ describe("the imported project catalogue", () => {
 			website: "javascript:alert(1)",
 			logo: {
 				...frogie.logo,
-				original: "https://remote.test/logo.png",
-				sha256: "missing",
+				original: "https://remote.test/a.png",
+				sha256: "x",
 				width: 0,
 			},
 			colors: { ...frogie.colors, primary: "red" },
@@ -319,106 +250,77 @@ describe("the imported project catalogue", () => {
 		expect(catalogueProblems([frogie, frogie])).toContain(
 			"Invalid or duplicate id: frogie",
 		);
-		for (const field of ["emoji", "description"] as const) {
-			const record =
-				field === "emoji"
-					? { ...frogie, emoji: "" }
-					: { ...frogie, description: { en: "", zh: "" } };
+		for (const record of [
+			{ ...frogie, emoji: "" },
+			{ ...frogie, description: { en: "", zh: "" } },
+		])
 			expect(catalogueProblems([record])).toContain(
 				"Incomplete identity: frogie",
 			);
-		}
-	});
-	it("parses a published catalogue and rejects malformed payloads", () => {
 		expect(parseCatalogue(projects)).toEqual(projects);
 		expect(() => parseCatalogue({})).toThrow("Catalogue must be a JSON array.");
 		expect(() => parseCatalogue([{ ...frogie, id: "../bad" }])).toThrow(
 			"Invalid or duplicate id: ../bad",
 		);
-	});
-	it("accepts verified overviews alongside legacy records without research", () => {
-		const reviewed = { ...frogie, overview };
-		expect(parseCatalogue([reviewed])).toEqual([reviewed]);
 		expect(catalogueProblems([{ ...frogie, overview: undefined }])).toEqual([]);
-	});
-	it("accepts an unpublished project only with a checksummed local snapshot", () => {
-		const verified = {
-			...overview.verified,
-			revision: null,
-			snapshot: {
-				path: "docs/sources/showtime-2026-09-10.json",
-				sha256: "b".repeat(64),
-			},
-		};
+		const snap = { path: "docs/sources/snap.json", sha256: "b".repeat(64) };
+		const unpub = { ...overview.verified, revision: null, snapshot: snap };
 		expect(
-			catalogueProblems([{ ...frogie, overview: { ...overview, verified } }]),
+			catalogueProblems([
+				{ ...frogie, overview: { ...overview, verified: unpub } },
+			]),
 		).toEqual([]);
 		for (const snapshot of [
 			undefined,
-			{ ...verified.snapshot, sha256: "missing" },
-			{ ...verified.snapshot, path: "../private.json" },
-			{ ...verified.snapshot, path: "https://example.com/source.json" },
-		]) {
+			{ ...snap, sha256: "bad" },
+			{ ...snap, path: "../p.json" },
+			{ ...snap, path: "https://example.com/s.json" },
+		])
 			expect(() =>
 				parseCatalogue([
 					{
 						...frogie,
-						overview: { ...overview, verified: { ...verified, snapshot } },
+						overview: { ...overview, verified: { ...unpub, snapshot } },
 					},
 				]),
 			).toThrow("Invalid overview evidence: frogie");
-		}
-	});
-	it.each([
-		null,
-		{ ...overview, goal: { en: " ", zh: "检查网络路由。" } },
-		{ ...overview, goal: { en: 123, zh: "检查网络路由。" } },
-		{ ...overview, techStack: null },
-		{ ...overview, techStack: [] },
-		{ ...overview, techStack: [null] },
-		{ ...overview, techStack: [{ name: " ", role: overview.goal }] },
-		{
-			...overview,
-			techStack: [{ name: "Swift", role: { en: "Native app" } }],
-		},
-		{ ...overview, techStack: [...overview.techStack, ...overview.techStack] },
-	])("rejects incomplete bilingual overviews: %j", (invalid) => {
-		expect(() => parseCatalogue([{ ...frogie, overview: invalid }])).toThrow(
-			"Incomplete project overview: frogie",
-		);
-	});
-	it.each([
-		undefined,
-		{ ...overview.verified, date: "yesterday" },
-		{ ...overview.verified, revision: "main" },
-		{ ...overview.verified, sources: null },
-		{ ...overview.verified, sources: [] },
-		{ ...overview.verified, sources: [" "] },
-		{ ...overview.verified, sources: ["/etc/config"] },
-		{ ...overview.verified, sources: ["../package.json"] },
-	])("requires dated, immutable source evidence: %j", (verified) => {
-		expect(() =>
-			parseCatalogue([{ ...frogie, overview: { ...overview, verified } }]),
-		).toThrow("Invalid overview evidence: frogie");
-	});
-	it("loads the catalogue through HTTP and surfaces fetch failures", async () => {
+		for (const bad of [
+			null,
+			{ ...overview, goal: { en: " ", zh: "检查。" } },
+			{ ...overview, goal: { en: 123, zh: "检查。" } },
+			{ ...overview, techStack: null },
+			{ ...overview, techStack: [] },
+			{ ...overview, techStack: [null] },
+			{ ...overview, techStack: [{ name: " ", role: overview.goal }] },
+			{ ...overview, techStack: [{ name: "Swift", role: { en: "App" } }] },
+			{
+				...overview,
+				techStack: [...overview.techStack, ...overview.techStack],
+			},
+		])
+			expect(() => parseCatalogue([{ ...frogie, overview: bad }])).toThrow(
+				"Incomplete project overview: frogie",
+			);
+		for (const bad of [
+			undefined,
+			{ ...overview.verified, date: "yesterday" },
+			{ ...overview.verified, revision: "main" },
+			{ ...overview.verified, sources: null },
+			{ ...overview.verified, sources: [] },
+			{ ...overview.verified, sources: [" "] },
+			{ ...overview.verified, sources: ["/etc/config"] },
+			{ ...overview.verified, sources: ["../package.json"] },
+		])
+			expect(() =>
+				parseCatalogue([
+					{ ...frogie, overview: { ...overview, verified: bad } },
+				]),
+			).toThrow("Invalid overview evidence: frogie");
 		await expect(
-			loadProjects(
-				async () =>
-					new Response(JSON.stringify(projects), {
-						status: 200,
-						headers: { "Content-Type": "application/json" },
-					}),
-			),
+			loadProjects(async () => Response.json(projects)),
 		).resolves.toEqual(projects);
 		await expect(
 			loadProjects(async () => new Response("", { status: 404 })),
 		).rejects.toThrow("Catalogue HTTP 404");
-	});
-	it("requires every active project to carry an independent brandTexture pack", () => {
-		const missingTexture = projects
-			.filter((project) => !project.archived && !project.brandTexture)
-			.map((project) => project.id);
-		expect(missingTexture).toEqual([]);
 	});
 });

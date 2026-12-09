@@ -39,7 +39,7 @@ afterEach(() => {
 });
 
 describe("public endpoint probes", () => {
-	it("requires JSON health and bounds public version data", async () => {
+	it("requires JSON health and bounds version length", async () => {
 		const fetcher = vi.fn(async () => healthy());
 		expect(await checkEndpoint(target, 0, fetcher)).toMatchObject({
 			...target,
@@ -65,80 +65,110 @@ describe("public endpoint probes", () => {
 			).version,
 		).toHaveLength(64);
 	});
+
 	it.each([
 		[
-			() =>
-				new Response("<html>SPA fallback</html>", {
-					headers: { "content-type": "text/html" },
-				}),
+			"html",
+			200,
+			"<html>SPA</html>",
+			"text/html",
 			"unconfigured",
 			"invalid_json",
+			1,
 		],
 		[
-			() =>
-				new Response("{", { headers: { "content-type": "application/json" } }),
+			"bad-json",
+			200,
+			"{",
+			"application/json",
 			"unconfigured",
 			"invalid_json",
+			1,
 		],
 		[
-			() => Response.json({ name: "missing status" }),
+			"no-status",
+			200,
+			'{"name":"x"}',
+			"application/json",
 			"unconfigured",
 			"invalid_health",
+			1,
 		],
 		[
-			() => Response.json({ status: "surprise" }),
+			"unknown",
+			200,
+			'{"status":"surprise"}',
+			"application/json",
 			"unconfigured",
 			"invalid_health",
+			1,
 		],
 		[
-			() => Response.json({ status: "degraded" }),
+			"degraded",
+			200,
+			'{"status":"degraded"}',
+			"application/json",
 			"degraded",
 			"reported_degraded",
+			1,
 		],
-		[() => Response.json({ status: "down" }), "down", "reported_down"],
-		[() => new Response(null, { status: 302 }), "unconfigured", "redirect"],
-		[() => new Response(null, { status: 404 }), "unconfigured", "not_found"],
-		[() => new Response(null, { status: 401 }), "unconfigured", "http_error"],
-		[() => new Response(null, { status: 403 }), "unconfigured", "http_error"],
-		[() => new Response(null, { status: 429 }), "degraded", "http_error"],
-		[() => new Response(null, { status: 503 }), "down", "http_error"],
 		[
-			() =>
-				new Response("x".repeat(65_537), {
-					headers: { "content-type": "application/json" },
-				}),
+			"down",
+			200,
+			'{"status":"down"}',
+			"application/json",
+			"down",
+			"reported_down",
+			2,
+		],
+		["302", 302, null, "", "unconfigured", "redirect", 1],
+		["404", 404, null, "", "unconfigured", "not_found", 1],
+		["401", 401, null, "", "unconfigured", "http_error", 1],
+		["403", 403, null, "", "unconfigured", "http_error", 1],
+		["429", 429, null, "", "degraded", "http_error", 2],
+		["503", 503, null, "", "down", "http_error", 2],
+		[
+			"oversize",
+			200,
+			"x".repeat(65_537),
+			"application/json",
 			"unconfigured",
 			"body_too_large",
+			1,
 		],
 	] as const)(
-		"classifies failed or non-health responses without fake uptime",
-		async (response, status, error) => {
-			const fetcher = vi.fn(async () => response());
+		"classifies %s (%i) -> %s",
+		async (_label, httpStatus, body, type, status, error, calls) => {
+			const fetcher = vi.fn(
+				async () =>
+					new Response(body, {
+						status: httpStatus,
+						headers: type ? { "content-type": type } : undefined,
+					}),
+			);
 			expect(await checkEndpoint(target, 0, fetcher)).toMatchObject({
 				status,
 				error,
 			});
-			expect(fetcher).toHaveBeenCalledTimes(
-				status === "down" || (await response()).status === 429 ? 2 : 1,
-			);
+			expect(fetcher).toHaveBeenCalledTimes(calls);
 		},
 	);
-	it("retries connection failures and timeouts once, without leaking raw errors", async () => {
+
+	it("retries network/timeout errors once without leaking messages and caps concurrency at 6", async () => {
 		for (const name of ["Error", "TimeoutError", "AbortError"]) {
-			const error = new Error("private upstream information");
-			error.name = name;
+			const err = Object.assign(new Error("private upstream"), { name });
 			const fetcher = vi.fn(async () => {
-				throw error;
+				throw err;
 			});
-			const result = await checkEndpoint(target, 0, fetcher);
-			expect(result).toMatchObject({
+			const res = await checkEndpoint(target, 0, fetcher);
+			expect(res).toMatchObject({
 				status: "down",
 				error: name === "Error" ? "network" : "timeout",
 				httpStatus: null,
 				latencyMs: null,
 			});
 			expect(fetcher).toHaveBeenCalledTimes(2);
-			expect(JSON.stringify(result)).not.toContain(error.message);
+			expect(JSON.stringify(res)).not.toContain(err.message);
 		}
 		const recovery = vi
 			.fn()
@@ -147,26 +177,21 @@ describe("public endpoint probes", () => {
 		expect((await checkEndpoint(target, 0, recovery)).status).toBe(
 			"operational",
 		);
-	});
-	it("caps concurrency at six and records one result per target", async () => {
 		let active = 0;
-		let maximum = 0;
-		const fetcher = async () => {
-			maximum = Math.max(maximum, ++active);
-			await new Promise((resolve) => setTimeout(resolve, 5));
+		let max = 0;
+		const targets = Array.from({ length: 20 }, (_, i) => ({
+			...target,
+			id: String(i),
+		}));
+		const results = await checkTargets(targets, 0, async () => {
+			max = Math.max(max, ++active);
+			await new Promise((r) => setTimeout(r, 5));
 			active--;
 			return healthy();
-		};
-		const targets = Array.from({ length: 20 }, (_, index) => ({
-			...target,
-			id: String(index),
-		}));
-		const results = await checkTargets(targets, 0, fetcher);
-		expect(maximum).toBe(6);
-		expect(results.map((result) => result.id)).toEqual(
-			targets.map((entry) => entry.id),
-		);
-		expect(await checkTargets([], 0, fetcher)).toEqual([]);
+		});
+		expect(max).toBe(6);
+		expect(results.map((r) => r.id)).toEqual(targets.map((t) => t.id));
+		expect(await checkTargets([], 0, async () => healthy())).toEqual([]);
 	});
 });
 
@@ -190,12 +215,12 @@ describe("Wrangler KV retention and scheduled writes", () => {
 			STATUS_STATE_KEY,
 			"json",
 		);
-		if (!store) return 0;
-		return Object.values(store.services).reduce(
-			(sum, entry) =>
-				sum + entry.hours.reduce((total, hour) => total + hour.total, 0),
-			0,
-		);
+		return store
+			? Object.values(store.services).reduce(
+					(s, e) => s + e.hours.reduce((t, h) => t + h.total, 0),
+					0,
+				)
+			: 0;
 	};
 	beforeAll(async () => {
 		proxy = await getPlatformProxy<Env>({
@@ -220,7 +245,8 @@ describe("Wrangler KV retention and scheduled writes", () => {
 			},
 		};
 	});
-	it("deduplicates slots, prunes expired rows, and returns real hourly counts", async () => {
+
+	it("deduplicates slots, breaks ties, prunes expired/changed records, and aggregates hours", async () => {
 		await storeChecks(
 			env.STATUS_KV,
 			[
@@ -231,9 +257,9 @@ describe("Wrangler KV retention and scheduled writes", () => {
 			now,
 		);
 		await storeChecks(env.STATUS_KV, [result()], now);
-		const snapshot = await readStatus(env.STATUS_KV, [target], now, "live");
-		expect(snapshot.services[0]?.latest?.status).toBe("down");
-		expect(snapshot.services[0]?.history).toEqual([
+		const snap = await readStatus(env.STATUS_KV, [target], now, "live");
+		expect(snap.services[0]?.latest?.status).toBe("down");
+		expect(snap.services[0]?.history).toEqual([
 			{
 				hour: Math.floor(now / HOUR) * HOUR,
 				total: 2,
@@ -245,12 +271,8 @@ describe("Wrangler KV retention and scheduled writes", () => {
 			},
 		]);
 		expect(await storedSamples()).toBe(2);
-	});
-	it("selects the latest completion and breaks timestamp ties by slot per project", async () => {
-		const latest = result({
-			slot: now - CHECK_INTERVAL,
-			status: "degraded",
-		});
+		await proxy.env.STATUS_KV.delete(STATUS_STATE_KEY);
+		const latest = result({ slot: now - CHECK_INTERVAL, status: "degraded" });
 		const neighbor = result({
 			id: "neighbor",
 			status: "unconfigured",
@@ -266,19 +288,15 @@ describe("Wrangler KV retention and scheduled writes", () => {
 			],
 			now,
 		);
-		const snapshot = await readStatus(
+		const snap2 = await readStatus(
 			env.STATUS_KV,
 			[target, { ...target, id: "neighbor" }],
 			now,
 			"live",
 		);
-		expect(snapshot.services.map((service) => service.latest)).toEqual([
-			latest,
-			neighbor,
-		]);
-		expect(snapshot.services[1]?.history[0]?.latencyMs).toBeNull();
-	});
-	it("excludes expired, future, removed, and changed-endpoint records even before cleanup", async () => {
+		expect(snap2.services.map((s) => s.latest)).toEqual([latest, neighbor]);
+		expect(snap2.services[1]?.history[0]?.latencyMs).toBeNull();
+		await proxy.env.STATUS_KV.delete(STATUS_STATE_KEY);
 		await storeChecks(
 			env.STATUS_KV,
 			[
@@ -290,18 +308,18 @@ describe("Wrangler KV retention and scheduled writes", () => {
 			],
 			now - HOUR,
 		);
-		const snapshot = await readStatus(
+		const snap3 = await readStatus(
 			env.STATUS_KV,
 			[target, { ...target, id: "new" }],
 			now,
 			"live",
 		);
-		expect(snapshot.services).toHaveLength(2);
-		expect(snapshot.services[0]?.history[0]?.total).toBe(1);
-		expect(snapshot.services[1]).toMatchObject({ latest: null, history: [] });
-		expect(snapshot.windowStart).toBe(now - RETENTION);
+		expect(snap3.services[0]?.history[0]?.total).toBe(1);
+		expect(snap3.services[1]).toMatchObject({ latest: null, history: [] });
+		expect(snap3.windowStart).toBe(now - RETENTION);
 	});
-	it("cleans up in test mode and when manifest loading fails, without public probes", async () => {
+
+	it("handles test cleanup, manifest failure, scheduled writes, and read-only feed", async () => {
 		const time = Date.now();
 		const seed = () =>
 			storeChecks(
@@ -319,7 +337,7 @@ describe("Wrangler KV retention and scheduled writes", () => {
 		expect(env.ASSETS.fetch).not.toHaveBeenCalled();
 		await seed();
 		env.STATUS_MODE = "live";
-		vi.mocked(env.ASSETS.fetch).mockResolvedValue(
+		vi.mocked(env.ASSETS.fetch).mockResolvedValueOnce(
 			new Response(null, { status: 503 }),
 		);
 		await expect(runStatusChecks(env, time)).rejects.toThrow(
@@ -327,26 +345,22 @@ describe("Wrangler KV retention and scheduled writes", () => {
 		);
 		expect(await storedSamples()).toBe(0);
 		expect(fetcher).not.toHaveBeenCalled();
-	});
-	it("awaits a scheduled write and exposes a read-only feed", async () => {
-		env.STATUS_MODE = "live";
 		vi.stubGlobal(
 			"fetch",
 			vi.fn(async () => healthy()),
 		);
-		const scheduledTime = Date.now();
-		await runStatusChecks(env, scheduledTime);
-		const response = await statusResponse(env);
-		expect(response.status).toBe(200);
-		expect(response.headers.get("cache-control")).toBe("public, max-age=60");
-		const snapshot = await response.json<{
+		await runStatusChecks(env, time);
+		const res = await statusResponse(env);
+		expect(res.status).toBe(200);
+		expect(res.headers.get("cache-control")).toBe("public, max-age=60");
+		const body = await res.json<{
 			mode: string;
 			services: { latest: CheckResult }[];
 		}>();
-		expect(snapshot.mode).toBe("live");
-		expect(snapshot.services[0]?.latest).toMatchObject({
+		expect(body.mode).toBe("live");
+		expect(body.services[0]?.latest).toMatchObject({
 			status: "operational",
-			slot: Math.floor(scheduledTime / CHECK_INTERVAL) * CHECK_INTERVAL,
+			slot: Math.floor(time / CHECK_INTERVAL) * CHECK_INTERVAL,
 		});
 		env.STATUS_MODE = "demo";
 		expect((await statusResponse(env)).headers.get("cache-control")).toBe(
