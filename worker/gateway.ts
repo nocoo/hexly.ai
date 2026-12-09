@@ -1,75 +1,60 @@
-import projectIds from "../src/data/projects/index.json" with { type: "json" };
 import { assetKeyForPath, assetUrl } from "../src/model/assets";
-import { legacyRoute } from "../src/model/routes";
+import { legacyRoute, projectSlugs } from "../src/model/routes";
 import { projectApiResponse } from "./project-api";
 import { runStatusChecks, statusResponse } from "./status";
 
-const slugs = new Set(projectIds);
+const isKnownHtmlPath = (path: string) =>
+	["/", "/logos", "/brand", "/status"].includes(path) ||
+	projectSlugs.has(
+		/^\/projects\/([a-z0-9]+(?:-[a-z0-9]+)*)$/.exec(path)?.[1] ?? "",
+	) ||
+	/^\/(brands|textures|artwork\/logo-family|logos\/family)\//.test(path);
 
-function isKnownHtmlPath(path: string): boolean {
-	if (
-		path === "/" ||
-		path === "/logos" ||
-		path === "/brand" ||
-		path === "/status"
-	)
-		return true;
-	const project = /^\/projects\/([a-z0-9]+(?:-[a-z0-9]+)*)$/.exec(path)?.[1];
-	if (project && slugs.has(project)) return true;
-	return /^\/(brands|textures|artwork\/logo-family|logos\/family)\//.test(path);
-}
-
-function sameOriginDocument(response: Response): Response {
-	if (!response.headers.get("Content-Type")?.includes("text/html"))
-		return response;
-	const headers = new Headers(response.headers);
-	headers.set("Cross-Origin-Resource-Policy", "same-origin");
-	return new Response(response.body, {
-		status: response.status,
-		headers,
-	});
-}
-
-function notFoundResponse(response: Response, method: string): Response {
-	const headers = new Headers(response.headers);
-	headers.set("Cache-Control", "no-store");
-	headers.set("Cross-Origin-Resource-Policy", "same-origin");
-	headers.set("X-Robots-Tag", "noindex");
-	headers.delete("ETag");
-	return new Response(method === "HEAD" ? null : response.body, {
-		status: 404,
-		headers,
-	});
-}
-
-function noindex(response: Response): Response {
-	const headers = new Headers(response.headers);
-	headers.set("X-Robots-Tag", "noindex");
-	return new Response(response.body, { status: response.status, headers });
-}
-
-function cors(response: Response): Response {
-	const headers = new Headers(response.headers);
-	headers.set("Access-Control-Allow-Origin", "*");
-	headers.set("X-Robots-Tag", "noindex");
-	return new Response(response.body, { status: response.status, headers });
-}
-
-function shareResponse(
-	body: string,
-	status: number,
-	contentType: string,
+function withHeaders(
+	response: Response,
+	set: Record<string, string>,
+	opts?: {
+		status?: number;
+		stripBody?: boolean;
+		delete?: string[];
+		vary?: string;
+	},
 ): Response {
-	return new Response(body, {
-		status,
-		headers: {
-			"Content-Type": contentType,
-			"Access-Control-Allow-Origin": "*",
-			"Cross-Origin-Resource-Policy": "cross-origin",
-			"X-Content-Type-Options": "nosniff",
-			"X-Robots-Tag": "noindex",
-		},
+	const headers = new Headers(response.headers);
+	for (const [k, v] of Object.entries(set)) headers.set(k, v);
+	for (const k of opts?.delete ?? []) headers.delete(k);
+	if (opts?.vary) headers.append("Vary", opts.vary);
+	return new Response(opts?.stripBody ? null : response.body, {
+		status: opts?.status ?? response.status,
+		headers,
 	});
+}
+
+const sameOriginDoc = (res: Response) =>
+	res.headers.get("Content-Type")?.includes("text/html")
+		? withHeaders(res, { "Cross-Origin-Resource-Policy": "same-origin" })
+		: res;
+
+export async function cachedGet(
+	request: Request,
+	key: Request,
+	env: Env,
+	ctx: ExecutionContext | undefined,
+	produce: () => Promise<Response>,
+	onCacheError?: () => void,
+): Promise<Response> {
+	const live = env.STATUS_MODE === "live";
+	const cached = live ? await caches.default.match(key) : undefined;
+	const res = cached ?? (await produce());
+	if (!cached && res.ok && live && ctx)
+		ctx.waitUntil(
+			onCacheError
+				? caches.default.put(key, res.clone()).catch(onCacheError)
+				: caches.default.put(key, res.clone()),
+		);
+	return request.method === "HEAD"
+		? new Response(null, { status: res.status, headers: res.headers })
+		: res;
 }
 
 export default {
@@ -85,11 +70,14 @@ export default {
 		const host = (request.headers.get("Host") ?? url.host)
 			.split(":")[0]
 			?.toLowerCase();
-		let changed = false;
-		if (host === "www.hexly.ai") {
+		const redirectToMain = () => {
 			url.hostname = "hexly.ai";
 			url.protocol = "https:";
 			url.port = "";
+		};
+		let changed = false;
+		if (host === "www.hexly.ai") {
+			redirectToMain();
 			changed = true;
 		}
 		const originalPath = url.pathname.replace(/\/+$/, "") || "/";
@@ -109,9 +97,7 @@ export default {
 		}
 		if (host === "status.hexly.ai" && originalPath === "/") {
 			url.pathname = "/status";
-			return sameOriginDocument(
-				await env.ASSETS.fetch(new Request(url, request)),
-			);
+			return sameOriginDoc(await env.ASSETS.fetch(new Request(url, request)));
 		}
 		const legacy = legacyRoute(originalPath);
 		if (legacy) {
@@ -127,20 +113,18 @@ export default {
 				path === "/brand" ||
 				/^\/projects\/[a-z0-9-]+$/.test(path))
 		) {
-			url.hostname = "hexly.ai";
-			url.protocol = "https:";
-			url.port = "";
+			redirectToMain();
 			return Response.redirect(url.toString(), 301);
 		}
-		if (changed) {
+		if (changed)
 			return new Response(null, {
 				status: 301,
 				headers: { Location: url.toString() },
 			});
-		}
-		if (path === "/api/projects" || path.startsWith("/api/projects/")) {
-			return noindex(await projectApiResponse(request, env, ctx));
-		}
+		if (path === "/api/projects" || path.startsWith("/api/projects/"))
+			return withHeaders(await projectApiResponse(request, env, ctx), {
+				"X-Robots-Tag": "noindex",
+			});
 		if (path === "/api/status") {
 			if (!["GET", "HEAD"].includes(request.method))
 				return Response.json(
@@ -155,22 +139,14 @@ export default {
 						},
 					},
 				);
-			const key = new Request("https://hexly.ai/api/status");
-			const cached =
-				env.STATUS_MODE === "live"
-					? await caches.default.match(key)
-					: undefined;
-			const response = cached ?? (await statusResponse(env));
-			if (!cached && response.ok && env.STATUS_MODE === "live" && ctx)
-				ctx.waitUntil(caches.default.put(key, response.clone()));
-			return noindex(
-				request.method === "HEAD"
-					? new Response(null, {
-							status: response.status,
-							headers: response.headers,
-						})
-					: response,
+			const res = await cachedGet(
+				request,
+				new Request("https://hexly.ai/api/status"),
+				env,
+				ctx,
+				() => statusResponse(env),
 			);
+			return withHeaders(res, { "X-Robots-Tag": "noindex" });
 		}
 		if (path === "/api/share.json" || path.startsWith("/api/share/")) {
 			const id = /^\/api\/share\/([a-z0-9]+(?:-[a-z0-9]+)*)\.json$/.exec(
@@ -178,56 +154,72 @@ export default {
 			)?.[1];
 			if (
 				path !== "/api/share.json" &&
-				(!id || (id !== "site" && !slugs.has(id)))
-			) {
-				return shareResponse(
-					JSON.stringify({ error: "Not found" }),
-					404,
-					"application/json; charset=utf-8",
-				);
-			}
-			return cors(await env.ASSETS.fetch(request));
-		}
-		let response = await env.ASSETS.fetch(request);
-		if (
-			response.status === 200 &&
-			response.headers.get("Content-Type")?.includes("text/html") &&
-			!isKnownHtmlPath(path)
-		) {
-			return notFoundResponse(response, request.method);
-		}
-		const reviewDocument =
-			/^\/(brands|textures|artwork\/logo-family)\//.test(path) &&
-			/\/review(?:\.html)?$/.test(path) &&
-			response.status === 200 &&
-			response.headers.get("Content-Type")?.includes("text/html");
-		if (reviewDocument) {
-			response = new Response(response.body, response);
-			response.headers.append("Vary", "Accept, Sec-Fetch-Dest");
-			response.headers.set("Cross-Origin-Resource-Policy", "same-origin");
-		}
-		if (
-			request.method === "GET" &&
-			reviewDocument &&
-			(request.headers.get("Sec-Fetch-Dest") === "document" ||
-				request.headers.get("Accept")?.includes("text/html")) &&
-			response.status === 200
-		) {
-			// Enhance the browser view, preserving raw fetch/download responses and all frozen source bytes.
-			const enhanced = new HTMLRewriter()
-				.on("body", {
-					element(element) {
-						element.append(
-							'<script type="module" src="/material-downloads.js"></script>',
-							{ html: true },
-						);
+				(!id || (id !== "site" && !projectSlugs.has(id)))
+			)
+				return Response.json(
+					{ error: "Not found" },
+					{
+						status: 404,
+						headers: {
+							"Access-Control-Allow-Origin": "*",
+							"Cross-Origin-Resource-Policy": "cross-origin",
+							"X-Content-Type-Options": "nosniff",
+							"X-Robots-Tag": "noindex",
+						},
 					},
-				})
-				.transform(response);
-			enhanced.headers.delete("ETag");
-			enhanced.headers.set("Cache-Control", "no-store");
-			return enhanced;
+				);
+			return withHeaders(await env.ASSETS.fetch(request), {
+				"Access-Control-Allow-Origin": "*",
+				"X-Robots-Tag": "noindex",
+			});
 		}
-		return sameOriginDocument(response);
+		const response = await env.ASSETS.fetch(request);
+		const isHtml =
+			response.status === 200 &&
+			!!response.headers.get("Content-Type")?.includes("text/html");
+		if (isHtml && !isKnownHtmlPath(path))
+			return withHeaders(
+				response,
+				{
+					"Cache-Control": "no-store",
+					"Cross-Origin-Resource-Policy": "same-origin",
+					"X-Robots-Tag": "noindex",
+				},
+				{ status: 404, stripBody: request.method === "HEAD", delete: ["ETag"] },
+			);
+		if (
+			isHtml &&
+			/^\/(brands|textures|artwork\/logo-family)\//.test(path) &&
+			/\/review(?:\.html)?$/.test(path)
+		) {
+			if (
+				request.method === "GET" &&
+				(request.headers.get("Sec-Fetch-Dest") === "document" ||
+					request.headers.get("Accept")?.includes("text/html"))
+			) {
+				// Enhance browser view while keeping raw fetch/download responses byte-exact.
+				const enhanced = new HTMLRewriter()
+					.on("body", {
+						element(el) {
+							el.append(
+								'<script type="module" src="/material-downloads.js"></script>',
+								{ html: true },
+							);
+						},
+					})
+					.transform(response);
+				enhanced.headers.append("Vary", "Accept, Sec-Fetch-Dest");
+				enhanced.headers.set("Cross-Origin-Resource-Policy", "same-origin");
+				enhanced.headers.set("Cache-Control", "no-store");
+				enhanced.headers.delete("ETag");
+				return enhanced;
+			}
+			return withHeaders(
+				response,
+				{ "Cross-Origin-Resource-Policy": "same-origin" },
+				{ vary: "Accept, Sec-Fetch-Dest" },
+			);
+		}
+		return sameOriginDoc(response);
 	},
 } satisfies ExportedHandler<Env>;

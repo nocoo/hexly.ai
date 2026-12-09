@@ -2,9 +2,9 @@ import { assetUrl, cdnImage } from "./assets";
 import type { Locale, Project } from "./project";
 import { siteOrigin } from "./routes";
 
-export const projectApiPrefix = "/api/projects";
+const sizes = [32, 64, 160, 256, 512, 1024] as const;
 
-export interface ProjectLogoVariant {
+interface LogoVariant {
 	id: string;
 	url: string;
 	width: number;
@@ -16,26 +16,24 @@ export interface ProjectLogoVariant {
 	theme: "any" | "light" | "dark";
 }
 
-export function projectOwner(project: Pick<Project, "repository">) {
-	return new URL(project.repository).pathname.split("/")[1] ?? "";
-}
+export const projectOwner = (project: Pick<Project, "repository">) =>
+	new URL(project.repository).pathname.split("/")[1] ?? "";
 
-export function projectApiPath(project: Pick<Project, "repository" | "repo">) {
-	return `${projectApiPrefix}/${encodeURIComponent(projectOwner(project).toLowerCase())}/${encodeURIComponent(project.repo.toLowerCase())}`;
-}
+export const projectApiPath = (project: Pick<Project, "repository" | "repo">) =>
+	`/api/projects/${encodeURIComponent(projectOwner(project).toLowerCase())}/${encodeURIComponent(project.repo.toLowerCase())}`;
 
 export function projectApi(project: Project) {
-	const logos: ProjectLogoVariant[] = [];
+	const logos: LogoVariant[] = [];
 	const add = (
 		id: string,
 		path: string,
 		width: number,
 		height: number,
-		background: ProjectLogoVariant["background"],
-		role: ProjectLogoVariant["role"],
-		usage: ProjectLogoVariant["usage"],
-		theme: ProjectLogoVariant["theme"] = "any",
-	) => {
+		background: LogoVariant["background"],
+		role: LogoVariant["role"],
+		usage: LogoVariant["usage"],
+		theme: LogoVariant["theme"] = "any",
+	) =>
 		logos.push({
 			id,
 			url: assetUrl(path),
@@ -47,61 +45,67 @@ export function projectApi(project: Project) {
 			usage,
 			theme,
 		});
+	const addSizes = (
+		prefix: string,
+		pathFor: (size: number) => string,
+		background: LogoVariant["background"],
+		role: LogoVariant["role"],
+		usage: LogoVariant["usage"],
+	) => {
+		for (const size of sizes)
+			add(
+				`${prefix}-${size}`,
+				pathFor(size),
+				size,
+				size,
+				background,
+				role,
+				usage,
+			);
 	};
 	const candidate = project.logo.kind === "candidate";
-	const originalPath = cdnImage(project.logo.original, project.logo.display);
-	const originalIsSvg = originalPath.endsWith(".svg");
+	const origPath = cdnImage(project.logo.original, project.logo.display);
+	const origSvg = origPath.endsWith(".svg");
 	add(
 		"original",
-		originalPath,
-		originalIsSvg ? project.logo.width : 1024,
-		originalIsSvg ? project.logo.height : 1024,
+		origPath,
+		origSvg ? project.logo.width : 1024,
+		origSvg ? project.logo.height : 1024,
 		candidate ? "transparent" : "original",
 		candidate ? "hexly-campaign" : "project-identity",
 		"original",
 	);
-	for (const size of [32, 64, 160, 256, 512, 1024]) {
-		add(
-			`identity-${size}`,
-			project.logo.display.replace(/1024\.webp$/, `${size}.webp`),
-			size,
-			size,
-			project.logo.kind === "original" ? "original" : "transparent",
-			candidate ? "hexly-campaign" : "project-identity",
-			"navigation",
-		);
-	}
-	const family = project.family;
-	const presentation = project.presentationIcon;
+	addSizes(
+		"identity",
+		(s) => project.logo.display.replace(/1024\.webp$/, `${s}.webp`),
+		project.logo.kind === "original" ? "original" : "transparent",
+		candidate ? "hexly-campaign" : "project-identity",
+		"navigation",
+	);
+	const { family, presentationIcon: pres } = project;
 	if (family) {
-		const role =
-			!candidate && family.foreground.sha256 === project.logo.sha256
-				? "project-identity"
-				: "hexly-campaign";
 		add(
 			"foreground-1024",
 			family.foreground.display,
 			1024,
 			1024,
 			"transparent",
-			role,
+			!candidate && family.foreground.sha256 === project.logo.sha256
+				? "project-identity"
+				: "hexly-campaign",
 			"navigation",
 		);
-		for (const size of [32, 64, 160, 256, 512, 1024]) {
-			add(
-				`background-${size}`,
-				`${presentation?.root ?? family.root}/icon-${size}.webp`,
-				size,
-				size,
-				"opaque",
-				"hexly-campaign",
-				"presentation",
-			);
-		}
-		if (project.brandKit?.method === "archived-artwork" || presentation) {
+		addSizes(
+			"background",
+			(s) => `${pres?.root ?? family.root}/icon-${s}.webp`,
+			"opaque",
+			"hexly-campaign",
+			"presentation",
+		);
+		if (project.brandKit?.method === "archived-artwork" || pres)
 			add(
 				"apple-touch-icon",
-				`${presentation?.root ?? project.brandKit?.root}/apple-touch-icon.png`,
+				`${pres?.root ?? project.brandKit?.root}/apple-touch-icon.png`,
 				180,
 				180,
 				"opaque",
@@ -109,29 +113,23 @@ export function projectApi(project: Project) {
 				"apple-touch-icon",
 				"light",
 			);
-		}
 	}
-	if (presentation) {
-		for (const size of [32, 64, 160, 256, 512, 1024]) {
-			add(
-				`rounded-${size}`,
-				`${presentation.root}/rounded-${size}.webp`,
-				size,
-				size,
-				"transparent",
-				"hexly-campaign",
-				"presentation",
-			);
-		}
-	}
+	if (pres)
+		addSizes(
+			"rounded",
+			(s) => `${pres.root}/rounded-${s}.webp`,
+			"transparent",
+			"hexly-campaign",
+			"presentation",
+		);
 	const icon = (size: number) =>
-		presentation
-			? assetUrl(`${presentation.root}/rounded-${size}.webp`)
+		pres
+			? assetUrl(`${pres.root}/rounded-${size}.webp`)
 			: (logos.find(
-					(logo) =>
-						logo.width === size &&
-						logo.background === "transparent" &&
-						logo.role === "project-identity",
+					(l) =>
+						l.width === size &&
+						l.background === "transparent" &&
+						l.role === "project-identity",
 				)?.url ?? assetUrl(`/logos/display/${project.id}-${size}.webp`));
 	return {
 		schemaVersion: 1,
@@ -149,9 +147,7 @@ export function projectApi(project: Project) {
 		icons: { small: icon(64), large: icon(512) },
 		logos,
 		brand: {
-			iconManifest: presentation
-				? assetUrl(`${presentation.root}/manifest.json`)
-				: null,
+			iconManifest: pres ? assetUrl(`${pres.root}/manifest.json`) : null,
 			manifest: project.brandKit
 				? assetUrl(`${project.brandKit.root}/manifest.json`)
 				: null,

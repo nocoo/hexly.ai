@@ -2,37 +2,37 @@ import { assetUrl } from "./assets";
 import type { Locale, Project, TextureDescription, Theme } from "./project";
 
 type Kit = NonNullable<Project["brandKit"]>;
+type Asset = "mark" | "wordmark" | "lockup" | "icon";
 
-export function rasterBrand(kit: Kit) {
-	return kit.method === "gpt-image-2" || kit.method === "archived-artwork";
-}
+export const rasterBrand = (kit: Kit) =>
+	kit.method === "gpt-image-2" || kit.method === "archived-artwork";
 
-export function brandFormat(
-	kit: Kit,
-	asset: "mark" | "wordmark" | "lockup" | "icon",
-) {
-	return rasterBrand(kit) && asset !== "wordmark" ? "webp" : "svg";
-}
+export const brandFormat = (kit: Kit, asset: Asset) =>
+	rasterBrand(kit) && asset !== "wordmark" ? "webp" : "svg";
 
-export function brandAsset(
-	kit: Kit,
-	asset: "mark" | "wordmark" | "lockup" | "icon",
-	theme: Theme,
-) {
-	if (!rasterBrand(kit) || asset === "wordmark")
-		return `${kit.root}/${asset}-${theme}.svg`;
-	if (asset === "mark") return `${kit.root}/mark-512.webp`;
-	if (asset === "icon") return `${kit.root}/icon-${theme}-512.webp`;
-	return `${kit.root}/lockup-${theme}.webp`;
-}
+export const brandAsset = (kit: Kit, asset: Asset, theme: Theme) =>
+	!rasterBrand(kit) || asset === "wordmark"
+		? `${kit.root}/${asset}-${theme}.svg`
+		: asset === "mark"
+			? `${kit.root}/mark-512.webp`
+			: asset === "icon"
+				? `${kit.root}/icon-${theme}-512.webp`
+				: `${kit.root}/lockup-${theme}.webp`;
 
-export function projectTexture(
+export const projectTexture = (
 	project: Pick<Project, "brandKit" | "brandTexture">,
-) {
-	if (project.brandTexture) return project.brandTexture;
-	const kit = project.brandKit;
-	return kit?.texture ? { root: kit.root, ...kit.texture } : undefined;
-}
+) =>
+	project.brandTexture ??
+	(project.brandKit?.texture
+		? { root: project.brandKit.root, ...project.brandKit.texture }
+		: undefined);
+
+export const brandTextureAsset = (
+	texture: Pick<TextureDescription, "format"> & { root: string },
+	theme: Theme,
+	preview = false,
+) =>
+	`${texture.root}/texture-${theme}${preview ? "-320" : ""}.${texture.format ?? "svg"}`;
 
 export function brandTexture(
 	project: Pick<Project, "brandKit" | "brandTexture">,
@@ -50,14 +50,6 @@ export function brandTexture(
 				"--brand-texture-opacity": project.brandTexture?.surfaceOpacity ?? 0.45,
 			}
 		: undefined;
-}
-
-export function brandTextureAsset(
-	texture: Pick<TextureDescription, "format"> & { root: string },
-	theme: Theme,
-	preview = false,
-) {
-	return `${texture.root}/texture-${theme}${preview ? "-320" : ""}.${texture.format ?? "svg"}`;
 }
 
 export function brandSourceLabel(project: Project, locale: Locale) {

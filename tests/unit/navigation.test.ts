@@ -3,6 +3,7 @@ import { readProjects } from "../../src/data/read-projects";
 import {
 	navigationPath,
 	openProject,
+	pageMeta,
 	parseNavigation,
 	resolveNavigation,
 } from "../../src/model/navigation";
@@ -107,5 +108,20 @@ describe("shareable directory navigation", () => {
 		expect(
 			parse("/projects/pew", "?media=invalid", "#../bad").anchor,
 		).toBeUndefined();
+		expect([
+			pageMeta("/", projects).title,
+			pageMeta("/brand/", projects).title,
+			pageMeta("/status", projects).title,
+			pageMeta("/logos", projects).title,
+			pageMeta("/projects/pew", projects).title,
+			pageMeta("/projects/missing", projects).title,
+		]).toEqual([
+			"hexly.ai — A little universe of projects",
+			"Brand — hexly.ai",
+			"Service status — hexly.ai",
+			"Logo gallery — hexly.ai",
+			"Pew — hexly.ai",
+			"Project not found — hexly.ai",
+		]);
 	});
 });

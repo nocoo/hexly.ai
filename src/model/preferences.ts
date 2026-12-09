@@ -1,5 +1,4 @@
 import type { Locale, Theme } from "./project";
-import { resolveTimeZone } from "./time-zone";
 
 export const preferenceKeys = {
 	locale: "hexly:locale",
@@ -7,14 +6,31 @@ export const preferenceKeys = {
 	timeZone: "hexly:time-zone",
 };
 
-export function resolveLocale(saved: string | null, language: string): Locale {
-	if (saved === "en" || saved === "zh") return saved;
-	return language.toLowerCase().startsWith("zh") ? "zh" : "en";
-}
+export const resolveLocale = (
+	saved: string | null,
+	language: string,
+): Locale =>
+	saved === "en" || saved === "zh"
+		? saved
+		: language.toLowerCase().startsWith("zh")
+			? "zh"
+			: "en";
 
-export function resolveTheme(saved: string | null, systemDark: boolean): Theme {
-	if (saved === "light" || saved === "dark") return saved;
-	return systemDark ? "dark" : "light";
+export const resolveTheme = (
+	saved: string | null,
+	systemDark: boolean,
+): Theme =>
+	saved === "light" || saved === "dark" ? saved : systemDark ? "dark" : "light";
+
+export function resolveTimeZone(saved: string | null): string {
+	if (!saved || saved === "local") return "local";
+	try {
+		return new Intl.DateTimeFormat("en", {
+			timeZone: saved,
+		}).resolvedOptions().timeZone;
+	} catch {
+		return "local";
+	}
 }
 
 export function readPreferences(
@@ -22,27 +38,18 @@ export function readPreferences(
 	language: string,
 	systemDark: boolean,
 ): { locale: Locale; theme: Theme; timeZone: string } {
-	try {
-		return {
-			locale: resolveLocale(
-				storage?.getItem(preferenceKeys.locale) ?? null,
-				language,
-			),
-			theme: resolveTheme(
-				storage?.getItem(preferenceKeys.theme) ?? null,
-				systemDark,
-			),
-			timeZone: resolveTimeZone(
-				storage?.getItem(preferenceKeys.timeZone) ?? null,
-			),
-		};
-	} catch {
-		return {
-			locale: resolveLocale(null, language),
-			theme: resolveTheme(null, systemDark),
-			timeZone: "local",
-		};
-	}
+	const get = (key: string) => {
+		try {
+			return storage?.getItem(key) ?? null;
+		} catch {
+			return null;
+		}
+	};
+	return {
+		locale: resolveLocale(get(preferenceKeys.locale), language),
+		theme: resolveTheme(get(preferenceKeys.theme), systemDark),
+		timeZone: resolveTimeZone(get(preferenceKeys.timeZone)),
+	};
 }
 
 export function savePreference(
