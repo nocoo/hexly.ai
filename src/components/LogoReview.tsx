@@ -3,12 +3,11 @@ import { categoryLabels, copy } from "../data/copy";
 import { assetUrl, cdnImage } from "../model/assets";
 import { destination } from "../model/catalogue";
 import type { Locale, Project } from "../model/project";
-import { AssetLink } from "./AssetLink";
-import { BrandKit } from "./BrandKit";
-import { BrandTexture } from "./BrandTexture";
+import { BrandKit, BrandTexture } from "./BrandKit";
 import { Icon } from "./Icon";
 import { Logo } from "./Logo";
 import { Palette } from "./Palette";
+import { bi } from "./ui";
 
 export function LogoReview({
 	project,
@@ -47,10 +46,23 @@ export function LogoReview({
 		family?.status === "adopted"
 			? t.approved
 			: project.brandKit?.method === "gpt-image-2"
-				? locale === "zh"
-					? "品牌已选定 · 等待源项目集成"
-					: "Brand selected · Source adoption pending"
+				? bi(
+						locale,
+						"Brand selected · Source adoption pending",
+						"品牌已选定 · 等待源项目集成",
+					)
 				: t.localReview;
+	const comparisonCopy = firstIdentity
+		? t.firstIdentityDescription
+		: family?.method === "retained-original"
+			? t.retainedComparison
+			: family?.method === "reference-adaptation"
+				? t.adaptedComparison
+				: family?.series === "material"
+					? t.materialComparison
+					: family
+						? t.comparisonDescription
+						: t.artwork;
 
 	return (
 		<div className="logo-review" data-presentation={view}>
@@ -60,28 +72,16 @@ export function LogoReview({
 			{(!project.brandKit || family) && (
 				<section aria-label={t.artwork}>
 					<div className="comparison-toolbar">
-						<p>
-							{firstIdentity
-								? t.firstIdentityDescription
-								: family?.method === "retained-original"
-									? t.retainedComparison
-									: family?.method === "reference-adaptation"
-										? t.adaptedComparison
-										: family?.series === "material"
-											? t.materialComparison
-											: family
-												? t.comparisonDescription
-												: t.artwork}
-						</p>
+						<p>{comparisonCopy}</p>
 						<fieldset className="view-switch" aria-label={t.presentation}>
-							{(["icon", "transparent", "white"] as const).map((value) => (
+							{(["icon", "transparent", "white"] as const).map((v) => (
 								<button
 									type="button"
-									key={value}
-									aria-pressed={view === value}
-									onClick={() => setView(value)}
+									key={v}
+									aria-pressed={view === v}
+									onClick={() => setView(v)}
 								>
-									{value === "white" ? t.pureWhite : t[value]}
+									{v === "white" ? t.pureWhite : t[v]}
 								</button>
 							))}
 						</fieldset>
@@ -92,10 +92,10 @@ export function LogoReview({
 						{family?.previous && (
 							<figure className="previous-artwork">
 								<div className="art-well">
-									<AssetLink
+									<a
 										className="review-tile previous-tile"
 										style={tileStyle}
-										href={`${family.root}/previous-1024.webp`}
+										href={assetUrl(`${family.root}/previous-1024.webp`)}
 										target="_blank"
 										rel="noreferrer"
 										aria-label={`${t.openOriginal}: ${t.previousArtwork}`}
@@ -106,30 +106,30 @@ export function LogoReview({
 											width={1024}
 											height={1024}
 										/>
-									</AssetLink>
+									</a>
 								</div>
 								<figcaption>
 									<strong>{t.previousArtwork}</strong>
-									<AssetLink
-										href={
+									<a
+										href={assetUrl(
 											family.previous.sourceUrl.startsWith("/logos/")
 												? `${family.root}/previous-1024.webp`
-												: family.previous.sourceUrl
-										}
+												: family.previous.sourceUrl,
+										)}
 										target="_blank"
 										rel="noreferrer"
 									>
 										{t.previousSource} ↗
-									</AssetLink>
+									</a>
 								</figcaption>
 							</figure>
 						)}
 						<figure className="current-artwork">
 							<div className="art-well">
-								<AssetLink
+								<a
 									className={`review-tile ${family ? "family-tile" : "baseline-tile"} ${project.presentationIcon && view === "icon" ? "composed-tile" : ""}`}
 									style={tileStyle}
-									href={currentDownload}
+									href={assetUrl(currentDownload)}
 									target="_blank"
 									rel="noreferrer"
 									aria-label={t.openOriginal}
@@ -142,7 +142,7 @@ export function LogoReview({
 										alt={`${project.title} — ${family?.foreground.subject?.[locale] ?? project.subject}`}
 										fetchPriority="high"
 									/>
-								</AssetLink>
+								</a>
 							</div>
 							<figcaption>
 								<strong>
@@ -165,10 +165,10 @@ export function LogoReview({
 
 			{family && (
 				<section className="direction-grid" aria-label={t.artDirection}>
-					{family.direction.map((item, index) => (
+					{family.direction.map((item, i) => (
 						<article key={item.aspect}>
 							<p className="eyebrow">
-								0{index + 1} / {t[item.aspect]}
+								0{i + 1} / {t[item.aspect]}
 							</p>
 							<h3>{item.title[locale]}</h3>
 							<p>{item.description[locale]}</p>
@@ -287,39 +287,40 @@ export function LogoReview({
 					<p>{t.alphaDescription}</p>
 				</div>
 				<div className="alpha-grid">
-					{(["light", "dark"] as const).map((surface) => (
-						<figure key={surface}>
-							<AssetLink
-								className={`alpha-well alpha-${surface}`}
-								href={
-									project.brandKit && !family
-										? `${project.brandKit.root}/mark-${surface}.svg`
-										: cdnImage(foreground.original, foreground.display)
-								}
-								target="_blank"
-								rel="noreferrer"
-								aria-label={`${t.openOriginal}: ${surface === "light" ? t.white : t.black}`}
-							>
-								<img
-									src={assetUrl(
-										project.brandKit && !family
-											? `${project.brandKit.root}/mark-${surface}.svg`
-											: foreground.display,
-									)}
-									alt={`${project.title} — ${surface === "light" ? t.lightSetting : t.darkSetting}`}
-									loading="lazy"
-									width={1024}
-									height={1024}
-								/>
-							</AssetLink>
-							<figcaption>
-								<strong>{surface === "light" ? t.white : t.black}</strong>
-								<span>
-									{surface === "light" ? t.lightSetting : t.darkSetting}
-								</span>
-							</figcaption>
-						</figure>
-					))}
+					{(["light", "dark"] as const).map((surface) => {
+						const light = surface === "light";
+						const href =
+							project.brandKit && !family
+								? `${project.brandKit.root}/mark-${surface}.svg`
+								: cdnImage(foreground.original, foreground.display);
+						const src =
+							project.brandKit && !family
+								? `${project.brandKit.root}/mark-${surface}.svg`
+								: foreground.display;
+						return (
+							<figure key={surface}>
+								<a
+									className={`alpha-well alpha-${surface}`}
+									href={assetUrl(href)}
+									target="_blank"
+									rel="noreferrer"
+									aria-label={`${t.openOriginal}: ${light ? t.white : t.black}`}
+								>
+									<img
+										src={assetUrl(src)}
+										alt={`${project.title} — ${light ? t.lightSetting : t.darkSetting}`}
+										loading="lazy"
+										width={1024}
+										height={1024}
+									/>
+								</a>
+								<figcaption>
+									<strong>{light ? t.white : t.black}</strong>
+									<span>{light ? t.lightSetting : t.darkSetting}</span>
+								</figcaption>
+							</figure>
+						);
+					})}
 				</div>
 			</section>
 		</div>

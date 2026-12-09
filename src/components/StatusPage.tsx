@@ -1,5 +1,6 @@
 import {
 	type CSSProperties,
+	type ReactNode,
 	type RefObject,
 	useEffect,
 	useId,
@@ -23,15 +24,14 @@ import {
 	sampleTotals,
 	statusSites,
 } from "../model/status";
-import { HeroArtwork } from "./HeroArtwork";
 import { Icon } from "./Icon";
 import { Logo } from "./Logo";
 import { PageHero } from "./PageHero";
 import { SearchField } from "./SearchField";
+import { plainClick } from "./ui";
 
-function percentage(value: number | null) {
-	return value === null ? "—" : `${value.toFixed(value === 100 ? 0 : 2)}%`;
-}
+const percentage = (v: number | null) =>
+	v === null ? "—" : `${v.toFixed(v === 100 ? 0 : 2)}%`;
 
 function StatusHistory({
 	service,
@@ -57,20 +57,20 @@ function StatusHistory({
 	const slot = slots[index];
 	if (!slot) return null;
 	const date = formatStatusTime(slot.time, locale, timeZone, true);
-	const label = `${date} · ${slot.data ? `${slot.data.passed}/${slot.data.total} ${t.passed}` : t.noData}`;
+	const summary = slot.data
+		? `${slot.data.passed}/${slot.data.total} ${t.passed}`
+		: t.noData;
 	return (
 		<div
 			className="status-history"
-			onPointerMove={(event) => {
-				const rect = event.currentTarget.getBoundingClientRect();
+			onPointerMove={(e) => {
+				const rect = e.currentTarget.getBoundingClientRect();
 				setSelected(
 					Math.max(
 						0,
 						Math.min(
 							slots.length - 1,
-							Math.floor(
-								((event.clientX - rect.left) / rect.width) * slots.length,
-							),
+							Math.floor(((e.clientX - rect.left) / rect.width) * slots.length),
 						),
 					),
 				);
@@ -80,12 +80,12 @@ function StatusHistory({
 			}}
 		>
 			<div className="status-bars" aria-hidden="true">
-				{slots.map(({ time, data }, position) => (
+				{slots.map(({ time, data }, pos) => (
 					<span
 						key={time}
 						className={`status-bar status-${hourStatus(data)}`}
 						data-selected={
-							selected !== null && index === position ? "true" : undefined
+							selected !== null && index === pos ? "true" : undefined
 						}
 					/>
 				))}
@@ -97,9 +97,9 @@ function StatusHistory({
 				max={slots.length - 1}
 				value={index}
 				aria-label={`${t.inspect} ${title}`}
-				aria-valuetext={label}
+				aria-valuetext={`${date} · ${summary}`}
 				aria-describedby={selected !== null ? tooltipId : undefined}
-				onChange={(event) => setSelected(Number(event.target.value))}
+				onChange={(e) => setSelected(Number(e.target.value))}
 				onFocus={() => {
 					focused.current = true;
 					setSelected(slots.length - 1);
@@ -123,11 +123,7 @@ function StatusHistory({
 					<span>
 						<time dateTime={new Date(slot.time).toISOString()}>{date}</time>
 					</span>
-					<strong>
-						{slot.data
-							? `${slot.data.passed}/${slot.data.total} ${t.passed}`
-							: t.noData}
-					</strong>
+					<strong>{summary}</strong>
 				</div>
 			)}
 		</div>
@@ -158,6 +154,30 @@ function ServiceRow({
 	const reason = latest?.error
 		? t.reasons[latest.error as keyof typeof t.reasons]
 		: null;
+	const detailRows: [string, ReactNode][] = [
+		[
+			t.endpoint,
+			<a key="ep" href={service.endpoint} target="_blank" rel="noreferrer">
+				{service.endpoint}
+				<Icon name="arrow" />
+			</a>,
+		],
+		[
+			t.checkedAt,
+			latest ? (
+				<time key="at" dateTime={new Date(latest.checkedAt).toISOString()}>
+					{formatStatusTime(latest.checkedAt, locale, timeZone, true)}
+				</time>
+			) : (
+				t.awaiting
+			),
+		],
+		[
+			t.result,
+			latest?.httpStatus ? `HTTP ${latest.httpStatus}` : t.notAvailable,
+		],
+		[t.version, latest?.version ?? t.notAvailable],
+	];
 	return (
 		<article className="status-service" data-service={site.id}>
 			<div className="status-service-main">
@@ -190,12 +210,10 @@ function ServiceRow({
 					<div className="status-history-meta">
 						<span>
 							<strong>{percentage(totals.percentage)}</strong>{" "}
-							{t.checksPassed
-								.replace(" · 7 days", "")
-								.replace(" · 最近 7 天", "")}
+							{t.checksPassed.replace(/ · (?:7 days|最近 7 天)/, "")}
 						</span>
 						<span>
-							{latest?.latencyMs === null || !latest
+							{latest?.latencyMs == null
 								? "—"
 								: `${Math.round(latest.latencyMs)} ms`}
 						</span>
@@ -225,39 +243,12 @@ function ServiceRow({
 						</p>
 					)}
 					<dl>
-						<div>
-							<dt>{t.endpoint}</dt>
-							<dd>
-								<a href={service.endpoint} target="_blank" rel="noreferrer">
-									{service.endpoint}
-									<Icon name="arrow" />
-								</a>
-							</dd>
-						</div>
-						<div>
-							<dt>{t.checkedAt}</dt>
-							<dd>
-								{latest ? (
-									<time dateTime={new Date(latest.checkedAt).toISOString()}>
-										{formatStatusTime(latest.checkedAt, locale, timeZone, true)}
-									</time>
-								) : (
-									t.awaiting
-								)}
-							</dd>
-						</div>
-						<div>
-							<dt>{t.result}</dt>
-							<dd>
-								{latest?.httpStatus
-									? `HTTP ${latest.httpStatus}`
-									: t.notAvailable}
-							</dd>
-						</div>
-						<div>
-							<dt>{t.version}</dt>
-							<dd>{latest?.version ?? t.notAvailable}</dd>
-						</div>
+						{detailRows.map(([term, value]) => (
+							<div key={term}>
+								<dt>{term}</dt>
+								<dd>{value}</dd>
+							</div>
+						))}
 					</dl>
 				</div>
 			)}
@@ -306,7 +297,7 @@ export function StatusPage({
 					...Intl.supportedValuesOf("timeZone"),
 				]),
 			]
-				.filter((zone) => zone !== "UTC")
+				.filter((z) => z !== "UTC")
 				.sort(),
 		[browserTimeZone, timeZone],
 	);
@@ -319,15 +310,15 @@ export function StatusPage({
 			pending = true;
 			setRefreshing(true);
 			try {
-				const response = await fetch("/api/status", {
+				const res = await fetch("/api/status", {
 					signal: AbortSignal.any([
 						controller.signal,
 						AbortSignal.timeout(15_000),
 					]),
 					cache: "no-cache",
 				});
-				if (!response.ok) throw new Error("Status feed unavailable");
-				const next = parseStatusSnapshot(await response.json());
+				if (!res.ok) throw new Error("Status feed unavailable");
+				const next = parseStatusSnapshot(await res.json());
 				if (!controller.signal.aborted) {
 					setSnapshot(next);
 					setError(false);
@@ -358,104 +349,108 @@ export function StatusPage({
 		};
 	}, []);
 
-	const active = projects.filter((project) => !project.archived);
-	const unmonitored = active.filter((project) => !healthEndpoint(project));
+	const unmonitored = projects.filter((p) => !p.archived && !healthEndpoint(p));
 	const services = statusSites(projects).map((site) => {
 		const service = snapshot?.services.find(
-			(item) => item.id === site.id && item.endpoint === site.endpoint,
+			(s) => s.id === site.id && s.endpoint === site.endpoint,
 		) ?? { id: site.id, endpoint: site.endpoint, latest: null, history: [] };
 		return { site, service, status: currentStatus(service.latest, now) };
 	});
-	const counts = services.reduce<Record<DisplayStatus, number>>(
-		(result, { status }) => {
-			result[status]++;
-			return result;
-		},
-		{ operational: 0, degraded: 0, down: 0, unconfigured: 0, unknown: 0 },
-	);
-	const measured = sampleTotals(
-		services.flatMap(({ service }) => service.history),
-	);
+	const counts: Record<DisplayStatus, number> = {
+		operational: 0,
+		degraded: 0,
+		down: 0,
+		unconfigured: 0,
+		unknown: 0,
+	};
+	for (const { status } of services) counts[status]++;
+	const measured = sampleTotals(services.flatMap((s) => s.service.history));
 	const latestTime = Math.max(
 		0,
-		...services.map(({ service }) => service.latest?.checkedAt ?? 0),
+		...services.map((s) => s.service.latest?.checkedAt ?? 0),
 	);
 	const latencies = services
 		.flatMap(({ service, status }) =>
-			status !== "unknown" &&
-			service.latest?.latencyMs !== null &&
-			service.latest
+			status !== "unknown" && service.latest?.latencyMs != null
 				? [service.latest.latencyMs]
 				: [],
 		)
 		.sort((a, b) => a - b);
-	const mid = Math.floor(latencies.length / 2);
 	const median = latencies.length
-		? ((latencies[mid] ?? 0) +
+		? ((latencies[Math.floor(latencies.length / 2)] ?? 0) +
 				(latencies[Math.floor((latencies.length - 1) / 2)] ?? 0)) /
 			2
 		: null;
 	const hasAttention = counts.down + counts.degraded + counts.unconfigured > 0;
 	const hasUnknown = counts.unknown > 0 || services.length === 0;
-	const summaryStatus = error
-		? "unknown"
-		: hasAttention
-			? "degraded"
-			: hasUnknown
-				? "unknown"
-				: "operational";
-	const heading = error
-		? t.errorTitle
+	const summaryKey = error
+		? "error"
 		: !latestTime
-			? t.waitingTitle
+			? "waiting"
 			: hasAttention
-				? t.attentionTitle
+				? "attention"
 				: hasUnknown
-					? t.staleTitle
-					: t.allGood;
-	const description = error
-		? t.errorDescription
-		: !latestTime
-			? t.waitingDescription
-			: hasAttention
-				? t.attentionDescription
-				: hasUnknown
-					? t.staleDescription
-					: t.allGoodDescription;
+					? "stale"
+					: "ok";
+	const summary = (
+		{
+			error: ["unknown", "clock", t.errorTitle, t.errorDescription],
+			waiting: ["unknown", "clock", t.waitingTitle, t.waitingDescription],
+			attention: [
+				"degraded",
+				"activity",
+				t.attentionTitle,
+				t.attentionDescription,
+			],
+			stale: ["unknown", "clock", t.staleTitle, t.staleDescription],
+			ok: ["operational", "check", t.allGood, t.allGoodDescription],
+		} as const
+	)[summaryKey];
+	const [summaryStatus, summaryIcon, heading, description] = summary;
+	const q = query.trim().toLocaleLowerCase();
 	const visible = services.filter(
 		({ site, status }) =>
 			(filter === "all" || status !== "operational") &&
 			`${site.title} ${site.website} ${site.project.description[locale]}`
 				.toLocaleLowerCase()
-				.includes(query.trim().toLocaleLowerCase()),
+				.includes(q),
 	);
-	const attention = services.length - counts.operational;
+	const metrics: [string, ReactNode, string][] = [
+		[
+			t.responding,
+			<>
+				{latestTime ? counts.operational : "—"}
+				<span className="status-metric-denominator"> / {services.length}</span>
+			</>,
+			t.endpoints,
+		],
+		[
+			t.checksPassed,
+			percentage(measured.percentage),
+			`${measured.total.toLocaleString(locale)} ${t.observations}`,
+		],
+		[
+			t.response,
+			<>
+				{median === null ? "—" : Math.round(median)}
+				<span className="status-metric-unit"> ms</span>
+			</>,
+			t.responseNote,
+		],
+	];
 
 	return (
 		<main id="main-content" className="shell status-page">
 			<PageHero
+				page="status"
+				theme={theme}
+				locale={locale}
 				className="status-intro"
 				headingId="status-title"
 				eyebrow={t.eyebrow}
-				title={
-					<>
-						{t.heroFirst}
-						<br />
-						<span className="outline-word">{t.heroSecond}</span>
-						<span className="headline-period">
-							{locale === "zh" ? "。" : "."}
-						</span>
-					</>
-				}
+				first={t.heroFirst}
+				second={t.heroSecond}
 				description={t.description}
-				artwork={
-					<div
-						className="hero-art hero-art-diorama hero-art-status-diorama"
-						aria-hidden="true"
-					>
-						<HeroArtwork page="status" theme={theme} />
-					</div>
-				}
 			>
 				<div className="status-timezone">
 					<label htmlFor="status-timezone">
@@ -466,7 +461,7 @@ export function StatusPage({
 						className="control-select status-timezone-control"
 						id="status-timezone"
 						value={timeZonePreference}
-						onChange={(event) => onTimeZone(event.target.value)}
+						onChange={(e) => onTimeZone(e.target.value)}
 					>
 						<option value="local">
 							{t.localTime} · {browserTimeZone.replaceAll("_", " ")}
@@ -481,12 +476,12 @@ export function StatusPage({
 						</optgroup>
 					</select>
 				</div>
-				{snapshot ? (
+				{snapshot && (
 					<p className="hero-observation-note">
 						{snapshot.mode === "demo" ? t.demo : t.live} · {t.cadence} ·{" "}
 						{t.retention}
 					</p>
-				) : null}
+				)}
 			</PageHero>
 
 			{snapshot?.mode === "demo" && (
@@ -503,15 +498,7 @@ export function StatusPage({
 			>
 				<div className="status-summary">
 					<div className="status-summary-icon">
-						<Icon
-							name={
-								summaryStatus === "operational"
-									? "check"
-									: summaryStatus === "degraded"
-										? "activity"
-										: "clock"
-							}
-						/>
+						<Icon name={summaryIcon} />
 					</div>
 					<div>
 						<h2>{heading}</h2>
@@ -522,32 +509,13 @@ export function StatusPage({
 					</span>
 				</div>
 				<div className="status-metrics">
-					<div>
-						<span className="status-metric-label">{t.responding}</span>
-						<strong>
-							{latestTime ? counts.operational : "—"}
-							<span className="status-metric-denominator">
-								{" "}
-								/ {services.length}
-							</span>
-						</strong>
-						<span>{t.endpoints}</span>
-					</div>
-					<div>
-						<span className="status-metric-label">{t.checksPassed}</span>
-						<strong>{percentage(measured.percentage)}</strong>
-						<span>
-							{measured.total.toLocaleString(locale)} {t.observations}
-						</span>
-					</div>
-					<div>
-						<span className="status-metric-label">{t.response}</span>
-						<strong>
-							{median === null ? "—" : Math.round(median)}
-							<span className="status-metric-unit"> ms</span>
-						</strong>
-						<span>{t.responseNote}</span>
-					</div>
+					{metrics.map(([label, value, note]) => (
+						<div key={label}>
+							<span className="status-metric-label">{label}</span>
+							<strong>{value}</strong>
+							<span>{note}</span>
+						</div>
+					))}
 				</div>
 			</section>
 
@@ -580,9 +548,7 @@ export function StatusPage({
 							disabled={refreshing}
 							aria-label={refreshing ? t.refreshing : t.refresh}
 							title={t.refresh}
-							onClick={() => {
-								void refresh.current?.();
-							}}
+							onClick={() => void refresh.current?.()}
 						>
 							<Icon name="refresh" />
 						</button>
@@ -590,22 +556,26 @@ export function StatusPage({
 				</div>
 				<div className="status-toolbar">
 					<fieldset className="status-filters" aria-label={t.systems}>
-						<button
-							type="button"
-							aria-pressed={filter === "all"}
-							onClick={() => setFilter("all")}
-						>
-							{t.all}
-							<span>{services.length}</span>
-						</button>
-						<button
-							type="button"
-							aria-pressed={filter === "attention"}
-							onClick={() => setFilter("attention")}
-						>
-							{t.attention}
-							<span>{attention}</span>
-						</button>
+						{(
+							[
+								["all", t.all, services.length],
+								[
+									"attention",
+									t.attention,
+									services.length - counts.operational,
+								],
+							] as const
+						).map(([key, label, count]) => (
+							<button
+								key={key}
+								type="button"
+								aria-pressed={filter === key}
+								onClick={() => setFilter(key)}
+							>
+								{label}
+								<span>{count}</span>
+							</button>
+						))}
 					</fieldset>
 					<SearchField
 						value={query}
@@ -626,20 +596,21 @@ export function StatusPage({
 						)}
 					</div>
 					<fieldset className="status-period" aria-label={t.history}>
-						<button
-							type="button"
-							aria-pressed={hours === 24}
-							onClick={() => setHours(24)}
-						>
-							{t.day}
-						</button>
-						<button
-							type="button"
-							aria-pressed={hours === 168}
-							onClick={() => setHours(168)}
-						>
-							{t.week}
-						</button>
+						{(
+							[
+								[24, t.day],
+								[168, t.week],
+							] as const
+						).map(([h, label]) => (
+							<button
+								key={h}
+								type="button"
+								aria-pressed={hours === h}
+								onClick={() => setHours(h)}
+							>
+								{label}
+							</button>
+						))}
 					</fieldset>
 				</div>
 				<div className="status-service-list">
@@ -699,25 +670,14 @@ export function StatusPage({
 					<div className="status-coverage-content">
 						<p>{t.coverageNote}</p>
 						<div>
-							{unmonitored.map((project) => (
+							{unmonitored.map((p) => (
 								<a
-									key={project.id}
-									href={`/projects/${project.id}`}
-									onClick={(event) => {
-										if (
-											event.button !== 0 ||
-											event.metaKey ||
-											event.ctrlKey ||
-											event.shiftKey ||
-											event.altKey
-										)
-											return;
-										event.preventDefault();
-										onProject(project.id);
-									}}
+									key={p.id}
+									href={`/projects/${p.id}`}
+									onClick={plainClick(() => onProject(p.id))}
 								>
-									<Logo project={project} size={24} />
-									<span>{project.title}</span>
+									<Logo project={p} size={24} />
+									<span>{p.title}</span>
 									<Icon name="arrow" />
 								</a>
 							))}

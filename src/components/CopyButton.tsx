@@ -13,33 +13,29 @@ export function CopyButton({
 	label: string;
 }) {
 	const [result, setResult] = useState<{ text: string; ok: boolean }>();
-	const resetTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
-	const announceTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+	const timers = useRef<ReturnType<typeof setTimeout>[]>([]);
 	const current = result?.text === text ? result : undefined;
 	const t = copy[locale];
-
-	useEffect(() => {
-		return () => {
-			if (resetTimer.current) clearTimeout(resetTimer.current);
-			if (announceTimer.current) clearTimeout(announceTimer.current);
-		};
-	}, []);
-
+	const clear = () => {
+		for (const id of timers.current) clearTimeout(id);
+		timers.current = [];
+	};
+	useEffect(
+		() => () => {
+			for (const id of timers.current) clearTimeout(id);
+		},
+		[],
+	);
 	const updateResult = (ok: boolean) => {
-		if (resetTimer.current) clearTimeout(resetTimer.current);
-		if (announceTimer.current) clearTimeout(announceTimer.current);
+		clear();
 		const apply = () => {
 			setResult({ text, ok });
-			resetTimer.current = setTimeout(() => setResult(undefined), 2500);
+			timers.current.push(setTimeout(() => setResult(undefined), 2500));
 		};
-		if (current) {
-			setResult(undefined);
-			announceTimer.current = setTimeout(apply, 20);
-		} else {
-			apply();
-		}
+		if (!current) return apply();
+		setResult(undefined);
+		timers.current.push(setTimeout(apply, 20));
 	};
-
 	return (
 		<span className="copy-control">
 			<button

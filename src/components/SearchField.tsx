@@ -29,9 +29,9 @@ export function SearchField({
 				placeholder={t.searchPlaceholder}
 				autoComplete="off"
 				value={value}
-				onChange={(event) => onChange(event.target.value)}
-				onKeyDown={(event) => {
-					if (event.key === "Escape") onChange("");
+				onChange={(e) => onChange(e.target.value)}
+				onKeyDown={(e) => {
+					if (e.key === "Escape") onChange("");
 				}}
 			/>
 			{value ? (

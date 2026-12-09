@@ -1,43 +1,10 @@
-export type IconName =
-	| "arrow"
-	| "search"
-	| "sun"
-	| "moon"
-	| "close"
-	| "download"
-	| "link"
-	| "copy"
-	| "check"
-	| "chevron"
-	| "github"
-	| "globe"
-	| "expand"
-	| "folder"
-	| "settings"
-	| "left"
-	| "right"
-	| "languages"
-	| "grid"
-	| "image"
-	| "activity"
-	| "refresh"
-	| "sort-az"
-	| "clock"
-	| "play"
-	| "info"
-	| "files"
-	| "file-text"
-	| "shield-check"
-	| "menu";
-
-const paths: Record<IconName, string> = {
+const paths = {
 	files:
 		"M15 2h-4a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V8 M16.706 2.706A2.4 2.4 0 0 0 15 2v5a1 1 0 0 0 1 1h5a2.4 2.4 0 0 0-.706-1.706z M5 7a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h8a2 2 0 0 0 1.732-1",
 	"file-text":
 		"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z M14 2v5a1 1 0 0 0 1 1h5 M10 9H8 M16 13H8 M16 17H8",
 	"shield-check":
 		"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z m9 12 2 2 4-4",
-
 	arrow: "M5 19 19 5M5 5h14v14",
 	search: "m21 21-4.3-4.3M19 11a8 8 0 1 1-16 0 8 8 0 0 1 16 0",
 	sun: "M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5M17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0",
@@ -55,8 +22,6 @@ const paths: Record<IconName, string> = {
 	expand: "M8 3H3v5m13-5h5v5M3 16v5h5m8 0h5v-5",
 	folder:
 		"M3 7V5a1 1 0 0 1 1-1h5l2 3h9a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V7Z",
-	settings:
-		"M12 8a4 4 0 1 1 0 8 4 4 0 0 1 0-8M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2",
 	left: "m14 6-6 6 6 6",
 	right: "m10 6 6 6-6 6",
 	languages: "m5 8 6 6M4 14l6-6 2-3M2 5h12M7 2h1M22 22l-5-10-5 10M14 18h6",
@@ -71,7 +36,9 @@ const paths: Record<IconName, string> = {
 	play: "m9 5 11 7-11 7V5ZM4 4v16",
 	info: "M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0M12 11v6M12 7h.01",
 	menu: "M4 7h16M4 12h16M4 17h16",
-};
+} as const;
+
+export type IconName = keyof typeof paths;
 
 export function Icon({
 	name,

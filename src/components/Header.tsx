@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState } from "react";
 import { copy } from "../data/copy";
+import { surfaceHref, surfaceIds } from "../data/surfaces";
 import type { Locale, Theme, View } from "../model/project";
 import { BrandMark, BrandWordmark } from "./BrandIdentity";
-import { Icon } from "./Icon";
-import { SurfaceLinks } from "./SurfaceLinks";
+import { Icon, type IconName } from "./Icon";
+import { plainClick } from "./ui";
 
 export function Header({
 	view,
@@ -26,7 +27,6 @@ export function Header({
 	const [menuOpen, setMenuOpen] = useState(false);
 	const headerRef = useRef<HTMLElement>(null);
 	const menuButtonRef = useRef<HTMLButtonElement>(null);
-	const prevViewRef = useRef(view);
 
 	const selectView = (next: View) => {
 		setMenuOpen(false);
@@ -35,75 +35,58 @@ export function Header({
 	const home = () => selectView("directory");
 
 	useEffect(() => {
-		if (prevViewRef.current === view) return;
-		prevViewRef.current = view;
-		setMenuOpen(false);
+		if (view) setMenuOpen(false);
 	}, [view]);
 
 	useEffect(() => {
 		if (!menuOpen) return;
-		const onKeyDown = (event: KeyboardEvent) => {
-			if (event.key !== "Escape") return;
+		const onKey = (e: KeyboardEvent) => {
+			if (e.key !== "Escape") return;
 			setMenuOpen(false);
 			menuButtonRef.current?.focus();
 		};
-		const onPointerDown = (event: PointerEvent) => {
-			const target = event.target;
-			if (target instanceof Node && headerRef.current?.contains(target)) {
+		const onPointer = (e: PointerEvent) => {
+			if (e.target instanceof Node && headerRef.current?.contains(e.target))
 				return;
-			}
 			setMenuOpen(false);
 		};
-		document.addEventListener("keydown", onKeyDown);
-		document.addEventListener("pointerdown", onPointerDown);
+		document.addEventListener("keydown", onKey);
+		document.addEventListener("pointerdown", onPointer);
 		return () => {
-			document.removeEventListener("keydown", onKeyDown);
-			document.removeEventListener("pointerdown", onPointerDown);
+			document.removeEventListener("keydown", onKey);
+			document.removeEventListener("pointerdown", onPointer);
 		};
 	}, [menuOpen]);
 
-	const navItems: {
-		view: View;
-		href: string;
-		icon: "grid" | "folder" | "activity";
-		label: string;
-		active: boolean;
-	}[] = [
-		{
-			view: "directory",
-			href: homeHref,
-			icon: "grid",
-			label: t.directory,
-			active: ["directory", "logos", "project"].includes(view),
-		},
-		{
-			view: "brand",
-			href: homeHref === "/" ? "/brand" : "https://hexly.ai/brand",
-			icon: "folder",
-			label: t.brandPage,
-			active: view === "brand",
-		},
-		{
-			view: "status",
-			href: homeHref === "/" ? "/status" : "/",
-			icon: "activity",
-			label: t.status,
-			active: view === "status",
-		},
+	const navItems: [View, string, IconName, string, boolean][] = [
+		[
+			"directory",
+			homeHref,
+			"grid",
+			t.directory,
+			["directory", "logos", "project"].includes(view),
+		],
+		[
+			"brand",
+			homeHref === "/" ? "/brand" : "https://hexly.ai/brand",
+			"folder",
+			t.brandPage,
+			view === "brand",
+		],
+		[
+			"status",
+			homeHref === "/" ? "/status" : "/",
+			"activity",
+			t.status,
+			view === "status",
+		],
 	];
 
 	return (
 		<header className="site-header" ref={headerRef}>
 			<div className="site-header-bar">
 				<div className="site-header-inner shell">
-					<a
-						href={homeHref}
-						className="brand"
-						onClick={(event) => {
-							event.preventDefault();
-							home();
-						}}
-					>
+					<a href={homeHref} className="brand" onClick={plainClick(home)}>
 						<BrandMark />
 						<BrandWordmark />
 					</a>
@@ -119,35 +102,36 @@ export function Header({
 						data-open={menuOpen ? "true" : "false"}
 					>
 						<nav className="view-links" aria-label={t.views}>
-							{navItems.map((item) => (
+							{navItems.map(([v, href, icon, label, active]) => (
 								<a
-									key={item.view}
-									href={item.href}
-									aria-current={item.active ? "page" : undefined}
-									title={item.label}
-									onClick={(event) => {
-										if (
-											event.button ||
-											event.metaKey ||
-											event.ctrlKey ||
-											event.shiftKey ||
-											event.altKey
-										)
-											return;
-										event.preventDefault();
-										selectView(item.view);
-									}}
+									key={v}
+									href={href}
+									aria-current={active ? "page" : undefined}
+									title={label}
+									onClick={plainClick(() => selectView(v))}
 								>
-									<Icon name={item.icon} />
-									<span className="view-link-label">{item.label}</span>
+									<Icon name={icon} />
+									<span className="view-link-label">{label}</span>
 								</a>
 							))}
 						</nav>
-						<SurfaceLinks
-							locale={locale}
-							portfolioHref={homeHref}
-							onPortfolio={home}
-						/>
+						<nav className="surface-links" aria-label={t.surfaces}>
+							{surfaceIds.map((id) => {
+								const current = id === "portfolio";
+								return (
+									<a
+										key={id}
+										href={current ? homeHref : surfaceHref(id, locale)}
+										data-surface-link={id}
+										aria-current={current ? "true" : undefined}
+										lang={locale === "zh" ? "zh-CN" : "en"}
+										onClick={current ? plainClick(home) : undefined}
+									>
+										{t[id]}
+									</a>
+								);
+							})}
+						</nav>
 					</div>
 					<div className="preferences">
 						<button

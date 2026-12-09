@@ -225,6 +225,8 @@ export default defineConfig({
 					chunk.name === "material-downloads"
 						? "material-downloads.js"
 						: "assets/[name]-[hash].js",
+				manualChunks: (id) =>
+					id.includes("asset-routes.json") ? "asset-routes" : undefined,
 			},
 		},
 	},
