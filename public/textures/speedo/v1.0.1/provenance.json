@@ -1,0 +1,111 @@
+{
+	"project": "speedo",
+	"version": "1.0.1",
+	"scope": {
+		"id": "hexly-campaign",
+		"productUIChanged": false,
+		"officialIdentityChanged": false,
+		"officialIdentityRecolored": false,
+		"campaignReplacesOfficialIdentity": false
+	},
+	"design": {
+		"identityType": "animal",
+		"language": "Habitat foliage",
+		"name": { "en": "Savanna red-oat grass", "zh": "东非草原红燕麦草" },
+		"description": {
+			"en": "Wind-swept savanna red-oat grass blades and arching seed panicles sweep along the right margin of quiet matte mineral paper.",
+			"zh": "随风舒展的东非稀树草原红燕麦草叶与弧形草穗沿安静的矿物纸面右侧入画，与猎豹徽标的草原栖息地相呼应。"
+		},
+		"motif": "Asymmetric gray-sage savanna red-oat grass blades, arching seed panicles and fine wild meadow stalks impressed along the right and lower-right margins.",
+		"rationale": "Matches Speedo's East African savanna cheetah habitat with wind-swept right-margin grass silhouettes and quiet left 62% typography space, distinct from other animal leaves."
+	},
+	"productEvidence": {
+		"source": "src/data/projects/speedo.json",
+		"purpose": {
+			"en": "Local-first dual-track ASR evaluation, statistical comparison and audio diagnostic workbench.",
+			"zh": "本地优先的双轨（Batch & Streaming）语音识别评估、统计显著性对比与听音诊断工作台。"
+		},
+		"inspectedRevision": "b023416cdd2a3616584ef0b104b21e421a1716b9"
+	},
+	"officialProjectIdentity": {
+		"path": "/logos/originals/speedo-family-2026-12-09-02-01.png",
+		"sha256": "066a44ea6948160e7bb4b9ae40ab7750d0c26f6c57548510721c17411ab15375",
+		"rgbaSha256": "c7f611967100fc4123fc59d24bfc0c97bc7e92b11639827498c6a33934e70f65",
+		"source": "https://github.com/nocoo/speedo/blob/b023416cdd2a3616584ef0b104b21e421a1716b9/logo.png",
+		"bytes": 810027,
+		"width": 1024,
+		"height": 1024,
+		"kind": "original"
+	},
+	"existingKit": null,
+	"sourceInventory": "docs/brand-textures/2026-12-09-roso-speedo/inventory.json",
+	"sourceInventorySha256": "ff65f21ec162d9bfb18cb299d474ce986de6ec3e348b19a4fbc8cfd5e207de18",
+	"siteBaseline": null,
+	"tokenSource": "src/styles/base.css",
+	"generations": [
+		{
+			"theme": "light",
+			"model": "gpt-image-2.5-flare",
+			"provider": "Azure OpenAI",
+			"requestId": null,
+			"source": "artwork/brands/speedo/texture-studies/2026-12-09-gpt-01/light",
+			"request": "/textures/speedo/v1.0.1/source-light-request.json",
+			"response": "/textures/speedo/v1.0.1/source-light-response.json",
+			"prompt": "/textures/speedo/v1.0.1/texture-light-prompt.txt",
+			"approval": "/textures/speedo/v1.0.1/source-light-raw-review.json",
+			"raw": {
+				"path": "/textures/speedo/v1.0.1/texture-light.png",
+				"sha256": "835cd0ee26c784a717d522c134a7385ac10438a760c4d2fdd778fe2dbf6d004b",
+				"bytes": 1961159,
+				"width": 1024,
+				"height": 1024
+			},
+			"acceptance": "owner",
+			"ownerReviewedExactBytes": true,
+			"crop": false,
+			"recolor": false
+		},
+		{
+			"theme": "dark",
+			"model": "gpt-image-2.5-flare",
+			"provider": "Azure OpenAI",
+			"requestId": null,
+			"source": "artwork/brands/speedo/texture-studies/2026-12-09-gpt-01/dark",
+			"request": "/textures/speedo/v1.0.1/source-dark-request.json",
+			"response": "/textures/speedo/v1.0.1/source-dark-response.json",
+			"prompt": "/textures/speedo/v1.0.1/texture-dark-prompt.txt",
+			"approval": "/textures/speedo/v1.0.1/source-dark-raw-review.json",
+			"raw": {
+				"path": "/textures/speedo/v1.0.1/texture-dark.png",
+				"sha256": "0ae7e966bea25f31c1ece01b1c270ca0f30276076840e1e7fcf95417e93403e9",
+				"bytes": 1852223,
+				"width": 1024,
+				"height": 1024
+			},
+			"acceptance": "owner",
+			"ownerReviewedExactBytes": true,
+			"crop": false,
+			"recolor": false
+		}
+	],
+	"rights": "Owner-commissioned Azure OpenAI generated decoration under applicable provider terms. No third-party reference image or font was submitted. Existing Logo, font and product rights are unchanged. Do not describe raster output as handmade SVG or assert exclusive trademark rights.",
+	"delivery": {
+		"nativeSize": [1024, 1024],
+		"webpQuality": 90,
+		"cardSize": [320, 320],
+		"cardWebpQuality": 84,
+		"effort": 6,
+		"crop": false,
+		"recolor": false,
+		"repeat": false,
+		"surfaceOpacity": 0.31
+	},
+	"contrast": {
+		"method": "WCAG relative luminance on every native RGBA pixel composited over actual Hexly normal/hover surfaces, before the left-edge mask. Text remains fully opaque.",
+		"lightMinimum": 5.367681446635487,
+		"darkMinimum": 4.730110151018455,
+		"target": 4.7
+	},
+	"recordedAt": "2026-12-09T06:22:10.291Z",
+	"publication": "Export-time record. Upload receipts and the site release establish subsequent publication."
+}

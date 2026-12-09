@@ -33,12 +33,12 @@ Provide a local-first, backend-neutral ASR evaluation and bad-case diagnostic wo
 
 ## Current logo
 
-![Speedo source identity](https://hexly.ai/logos/display/speedo-family-2026-12-09-160.webp)
+![Speedo source identity](https://h.no.mt/projects/speedo/identity/v1.0.0/speedo-family-2026-12-09-160-f4dfdabcdd1d.webp)
 
 - Type: Owner-approved GPT Image raster identity; source-adopted bytes and generation provenance preserved
 - Subject: Low-poly faceted poised adult cheetah portrait
 - [Source](https://github.com/nocoo/speedo/blob/b023416cdd2a3616584ef0b104b21e421a1716b9/logo.png): `logo.png`
-- [Preserved asset](https://hexly.ai/logos/display/speedo-family-2026-12-09-1024.webp)
+- [Preserved asset](https://h.no.mt/projects/speedo/identity/v1.0.0/speedo-family-2026-12-09-1024-8a311702a350.webp)
 - Original dimensions: 1024 × 1024
 - Original size: 810027 bytes
 - SHA-256: `066a44ea6948160e7bb4b9ae40ab7750d0c26f6c57548510721c17411ab15375`
@@ -58,10 +58,10 @@ Theme tokens take precedence. Additional colors are sampled from the preserved a
 
 ## Current textured icons
 
-![Speedo current icon](https://h.no.mt/projects/speedo/icons/v1.0.0/rounded-160.webp)
+![Speedo current icon](https://h.no.mt/projects/speedo/icons/v1.0.1/rounded-160.webp)
 
-- [1024 px square WebP](https://h.no.mt/projects/speedo/icons/v1.0.0/icon-1024.webp) · [1024 px rounded WebP](https://h.no.mt/projects/speedo/icons/v1.0.0/rounded-1024.webp) · [Favicon ICO](https://h.no.mt/projects/speedo/icons/v1.0.0/favicon.ico) · [Apple touch](https://h.no.mt/projects/speedo/icons/v1.0.0/apple-touch-icon.png)
-- [Manifest and checksums](https://h.no.mt/projects/speedo/icons/v1.0.0/manifest.json) · [Usage, resampling and source rights](https://h.no.mt/projects/speedo/icons/v1.0.0/guide.md)
+- [1024 px square WebP](https://h.no.mt/projects/speedo/icons/v1.0.1/icon-1024.webp) · [1024 px rounded WebP](https://h.no.mt/projects/speedo/icons/v1.0.1/rounded-1024.webp) · [Favicon ICO](https://h.no.mt/projects/speedo/icons/v1.0.1/favicon.ico) · [Apple touch](https://h.no.mt/projects/speedo/icons/v1.0.1/apple-touch-icon.png)
+- [Manifest and checksums](https://h.no.mt/projects/speedo/icons/v1.0.1/manifest.json) · [Usage, resampling and source rights](https://h.no.mt/projects/speedo/icons/v1.0.1/guide.md)
 - Native canvas 1024 × 1024; zero new image generation. Unchanged foreground colors over the approved light texture at 70% opacity. Continuous corners are already rendered for site use; use the square master for iOS. Smaller delivery sizes are resampled from the native master.
 - Hexly presentation is adopted on this site. Source repositories retain their own recorded adoption state. Original identity archives below remain available.
 
@@ -70,9 +70,9 @@ Theme tokens take precedence. Additional colors are sampled from the preserved a
 - Savanna red-oat grass / 东非草原红燕麦草: Wind-swept savanna red-oat grass blades and arching seed panicles sweep along the right margin of quiet matte mineral paper.
 - 随风舒展的东非稀树草原红燕麦草叶与弧形草穗沿安静的矿物纸面右侧入画，与猎豹徽标的草原栖息地相呼应。
 - Model: `gpt-image-2.5-flare`; independently generated light/dark full canvases, no crop or repeat.
-- Independent texture pack v1.0.0; the original identity kit and its historical surfaces remain unchanged. Text-bearing surfaces use a separate layer at opacity 0.31.
-- [Paper WebP](https://h.no.mt/projects/speedo/textures/v1.0.0/texture-light.webp) · [Night WebP](https://h.no.mt/projects/speedo/textures/v1.0.0/texture-dark.webp) · [Exact paper prompt](https://h.no.mt/projects/speedo/textures/v1.0.0/texture-light-prompt.txt) · [Exact night prompt](https://h.no.mt/projects/speedo/textures/v1.0.0/texture-dark-prompt.txt)
-- [Manifest and hashes](https://h.no.mt/projects/speedo/textures/v1.0.0/manifest.json) · [Usage/rights](https://h.no.mt/projects/speedo/textures/v1.0.0/guide.md) · [Full-canvas specimens](https://hexly.ai/textures/speedo/v1.0.0/review.html)
+- Independent texture pack v1.0.1; the original identity kit and its historical surfaces remain unchanged. Text-bearing surfaces use a separate layer at opacity 0.31.
+- [Paper WebP](https://h.no.mt/projects/speedo/textures/v1.0.1/texture-light.webp) · [Night WebP](https://h.no.mt/projects/speedo/textures/v1.0.1/texture-dark.webp) · [Exact paper prompt](https://h.no.mt/projects/speedo/textures/v1.0.1/texture-light-prompt.txt) · [Exact night prompt](https://h.no.mt/projects/speedo/textures/v1.0.1/texture-dark-prompt.txt)
+- [Manifest and hashes](https://h.no.mt/projects/speedo/textures/v1.0.1/manifest.json) · [Usage/rights](https://h.no.mt/projects/speedo/textures/v1.0.1/guide.md) · [Full-canvas specimens](https://hexly.ai/textures/speedo/v1.0.1/review.html)
 - Hexly pages and promotional materials only. Preserve official Logo bytes/colors, product UI, and archived status. Reuse the files directly; no per-campaign generation is required.
 
 ## Refined identity
@@ -85,8 +85,8 @@ Theme tokens take precedence. Additional colors are sampled from the preserved a
 - Site path: `/projects/speedo#brand`; [local gallery](https://index.dev.hexly.ai/projects/speedo#brand)
 - [Static review HTML](../../artwork/logo-family/speedo/2026-12-09-02/review.html)
 - [Full process archive](https://github.com/nocoo/hexly.ai/tree/main/artwork/logo-family/speedo/2026-12-09-02)
-- [Transparent foreground](https://h.no.mt/logos/family/speedo/2026-12-09-02/01/transparent-1024.webp); SHA-256: `066a44ea6948160e7bb4b9ae40ab7750d0c26f6c57548510721c17411ab15375`
-- [Square icon WebP](https://h.no.mt/logos/family/speedo/2026-12-09-02/01/icon-1024.webp), [rounded icon WebP](https://h.no.mt/logos/family/speedo/2026-12-09-02/01/rounded-1024.webp), [transparent foreground WebP](https://h.no.mt/logos/family/speedo/2026-12-09-02/01/transparent-1024.webp)
+- [Transparent foreground](https://h.no.mt/projects/speedo/identity/v1.0.0/speedo-family-2026-12-09-1024-8a311702a350.webp); SHA-256: `066a44ea6948160e7bb4b9ae40ab7750d0c26f6c57548510721c17411ab15375`
+- [Square icon WebP](https://h.no.mt/logos/family/speedo/2026-12-09-02/01/icon-1024.webp), [rounded icon WebP](https://h.no.mt/logos/family/speedo/2026-12-09-02/01/rounded-1024.webp), [transparent foreground WebP](https://h.no.mt/projects/speedo/identity/v1.0.0/speedo-family-2026-12-09-1024-8a311702a350.webp)
 - [Exact prompt](https://h.no.mt/logos/family/speedo/2026-12-09-02/01/prompt.txt), [public asset checksums](https://h.no.mt/logos/family/speedo/2026-12-09-02/01/manifest.json) (raw `raw.png` master cold-archived in Google Drive `My Drive/hexly.ai/04-masters-png/`)
 - First project identity; no earlier independent Logo existed at intake.
 - Generation: gpt-image-2.5-sunburst, native 1024 × 1024; transparent extraction and presentation are separate finishing steps.

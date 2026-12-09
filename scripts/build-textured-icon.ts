@@ -84,8 +84,10 @@ const project = JSON.parse(
 ) as Project;
 assert(project.family, `Project ${projectId} requires project.family`);
 
+const textureRoot =
+	project.brandTexture?.root ?? `/textures/${projectId}/v1.0.0`;
 const textureManifest = JSON.parse(
-	await readFile(`public/textures/${projectId}/v1.0.0/manifest.json`, "utf8"),
+	await readFile(`public${textureRoot}/manifest.json`, "utf8"),
 ) as {
 	catalogue: { root: string };
 	generations: {
