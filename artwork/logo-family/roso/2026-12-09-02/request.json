@@ -1,0 +1,40 @@
+{
+	"startedAt": "2026-12-09T01:52:50.702438+00:00",
+	"provider": "Magpie (system0-image-generation-gpt)",
+	"endpoint": "http://127.0.0.1:3425/v1/images/edits",
+	"method": "POST",
+	"contentType": "multipart/form-data",
+	"parameters": {
+		"model": "group/gpt-image",
+		"size": "2048x2048",
+		"quality": "high",
+		"n": 1,
+		"background": "opaque"
+	},
+	"promptFile": "prompt.txt",
+	"promptSha256": "df407e6b2075201b4f3e53707ae4467a0f1efa5940984c13370b8e600739520a",
+	"images": [
+		{
+			"index": 1,
+			"path": "../../references/ref01.jpeg",
+			"sha256": "b6ffbf6a769a73aacca94b0fcbd4d8c8ffa59ce9f18b48775e3dcd57897044ff",
+			"bytes": 370854,
+			"mime": "image/jpeg"
+		},
+		{
+			"index": 2,
+			"path": "../../noheir/2026-09-07-02/finishing/02/exports/noheir-white-2048.png",
+			"sha256": "e908fb86b4058ade71550c62a769e1550d04485b9ee94b1b9dcce6445b37936c",
+			"bytes": 3593038,
+			"mime": "image/png"
+		},
+		{
+			"index": 3,
+			"path": "../../rhino/2026-10-09-03/finishing/02/exports/rhino-white-2048.png",
+			"sha256": "a9cb9f388ba88306b3412bb61de8e2d1151183954acc60ec781845cfc5f77640",
+			"bytes": 2595673,
+			"mime": "image/png"
+		}
+	],
+	"tool": "~/.agents/skills/system0-image-generation-gpt/scripts/generate.py"
+}

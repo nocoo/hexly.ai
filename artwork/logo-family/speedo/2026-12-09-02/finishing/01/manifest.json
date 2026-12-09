@@ -1,0 +1,363 @@
+{
+	"createdAt": "2026-12-09T02:16:12.692Z",
+	"pass": "01",
+	"tool": "artwork/logo-family/tools/finish_study.mjs",
+	"toolSha256": "3e68fac6f8c8f55721d15b50ca5b6eddb6ab1176f121ca341333699c7056ab88",
+	"sharp": "0.35.6",
+	"input": {
+		"path": "../../raw/generated.png",
+		"sha256": "b0f50243eba0847bb18e2e95faa107e9a13c389f4cd88c28ac905b55b3d4490b",
+		"width": 2048,
+		"height": 2048
+	},
+	"method": "Border-connected near-white extraction with optional recorded interior background seeds and pale-anatomy protection; recipe-specific edge alpha matting and color decontamination. No global white deletion. Whole-group placement is recorded separately.",
+	"settings": {
+		"project": "speedo",
+		"series": "character",
+		"sourceMode": "isolated-white",
+		"cornerRadius": 0.23,
+		"exportSizes": [
+			2048,
+			1024,
+			512,
+			256,
+			128,
+			64,
+			48,
+			32,
+			24,
+			16
+		],
+		"upscaledExportSizes": [],
+		"matte": {
+			"minimumChannel": 239,
+			"maximumChroma": 14,
+			"backgroundRgb": [
+				252,
+				252,
+				253
+			],
+			"edgeBand": 2,
+			"interiorDistance": 4,
+			"searchRadius": 7,
+			"minimumColorAlignment": 0.98,
+			"maximumMatteEnergy": 500,
+			"minimumComponentPixels": 0,
+			"backgroundSeedsAt2048": [],
+			"calibrationNote": "Border matte sampled from native 2048x2048 PNG, modal near-white (252,252,253), chroma <= 3. Exterior-connected flood fill at minimumChannel 239 / maximumChroma 14 protects warm ivory muzzle facets (low >= 202, chroma >= 49) without component deletion."
+		},
+		"background": {
+			"base": "#dfd7c4",
+			"light": "#f2ece0",
+			"shade": "#c5ba9f",
+			"motif": "#8e7d5f",
+			"grainAmplitude": 0.65,
+			"grainSeed": 2026120902,
+			"motifOpacity": 0.16,
+			"highlightOpacity": 0.26,
+			"ribbonOpacity": 0.12,
+			"pattern": {
+				"name": "Savanna red-oat grass",
+				"description": "Wind-swept savanna red-oat grass stems and small oat spikelets drifting across the upper-left negative space, echoing the cheetah grassland habitat.",
+				"layers": [
+					{
+						"d": "M-12 296Q118 258 214 166Q268 114 316 42 M138 228Q218 218 296 172 M48 442Q132 396 202 328",
+						"tone": "motif",
+						"strokeWidth": 1.8
+					},
+					{
+						"d": "M186 184Q214 148 242 152Q228 182 192 192Z M256 122Q274 88 302 96Q288 124 260 130Z M122 384Q148 352 174 358Q162 384 128 390Z",
+						"tone": "ribbon"
+					},
+					{
+						"d": "M162 210l-14-18 m78-68l-12-16 m-88 268l-14-14",
+						"tone": "highlight",
+						"strokeWidth": 1.2
+					}
+				]
+			}
+		},
+		"framing": {
+			"scale": 1,
+			"offsetAt2048": [
+				0,
+				0
+			],
+			"intentionalEdges": [
+				"right",
+				"bottom"
+			],
+			"note": "Native 2048x2048 portrait retained without scaling or recoloring; lower-right shoulder enters intentionally while ears, brow, muzzle and upper-left negative space stay open."
+		},
+		"shadows": [
+			{
+				"color": [
+					82,
+					62,
+					40
+				],
+				"opacity": 0.11,
+				"blurAt2048": 28,
+				"offsetAt2048": [
+					-8,
+					18
+				]
+			},
+			{
+				"color": [
+					64,
+					48,
+					30
+				],
+				"opacity": 0.08,
+				"blurAt2048": 7,
+				"offsetAt2048": [
+					-2,
+					6
+				]
+			}
+		]
+	},
+	"statistics": {
+		"backgroundPixels": 2608786,
+		"foregroundPixels": 1585518,
+		"softEdgePixels": 6731,
+		"removedComponents": 0,
+		"removedComponentPixels": 0,
+		"bounds": {
+			"left": 698,
+			"top": 577,
+			"right": 2047,
+			"bottom": 2047
+		}
+	},
+	"placement": {
+		"scale": 1,
+		"offsetAt2048": [
+			0,
+			0
+		],
+		"bounds": {
+			"left": 698,
+			"top": 577,
+			"right": 2047,
+			"bottom": 2047
+		},
+		"visibleAlphaThreshold": 16,
+		"minimumRoundedEdgeClearance": -194.40404963903603,
+		"clippedPixels": 47610
+	},
+	"emission": [],
+	"files": [
+		{
+			"path": "settings.json",
+			"bytes": 2208,
+			"sha256": "e8fb8fa3062859466ddc22347e6c37df30493f820b808c6357be3c6691bdf48a"
+		},
+		{
+			"path": "raw-review.json",
+			"bytes": 456,
+			"sha256": "33070e49d3157299304b30c415bf6635eb55b674877c1d7bbf801cafcd4be734"
+		},
+		{
+			"path": "tool-snapshot.mjs",
+			"bytes": 29501,
+			"sha256": "3e68fac6f8c8f55721d15b50ca5b6eddb6ab1176f121ca341333699c7056ab88"
+		},
+		{
+			"path": "extracted-foreground.png",
+			"bytes": 2522252,
+			"sha256": "9192c4d4402446ee946543ec4389852c63269588ea0ce8cb6ed8771b33440d29"
+		},
+		{
+			"path": "alpha-mask.png",
+			"bytes": 45974,
+			"sha256": "5f077d5307e825c39aa454f7550cf3ec151747130e3b245053b184aa1e0f40b4"
+		},
+		{
+			"path": "background.svg",
+			"bytes": 857,
+			"sha256": "4bcacc316379779bb3d7d8a84749c884fd958fc08c86e9afa7b3a141d3d8420a"
+		},
+		{
+			"path": "background.png",
+			"bytes": 1597182,
+			"sha256": "3387d695af5a3d5bc786a8052dd5bd4423102819e0b31f3d6a0fae1b81c4d82b"
+		},
+		{
+			"path": "shadow-1.png",
+			"bytes": 134623,
+			"sha256": "6066eaa357d1ffb6659752082053b6911f470f9a0bd234980f010fa8a50416a9"
+		},
+		{
+			"path": "shadow-2.png",
+			"bytes": 98019,
+			"sha256": "f0092dc6c0560f718a3db0675ab73ecbcee0077e69313b27c0a9c97711f0e7d6"
+		},
+		{
+			"path": "exports/speedo-transparent-2048.png",
+			"bytes": 2522252,
+			"sha256": "9192c4d4402446ee946543ec4389852c63269588ea0ce8cb6ed8771b33440d29"
+		},
+		{
+			"path": "exports/speedo-icon-2048.png",
+			"bytes": 3690292,
+			"sha256": "068b68172fd93e59171a40d65e419ed57f8b81a6a79fbed56dec2a75b8276701"
+		},
+		{
+			"path": "exports/speedo-rounded-2048.png",
+			"bytes": 3597229,
+			"sha256": "3ea9de8b504d5a1768d02d15d983a97f739a8a2fa11da08f5b2430cab4523aff"
+		},
+		{
+			"path": "exports/speedo-transparent-1024.png",
+			"bytes": 810027,
+			"sha256": "066a44ea6948160e7bb4b9ae40ab7750d0c26f6c57548510721c17411ab15375"
+		},
+		{
+			"path": "exports/speedo-icon-1024.png",
+			"bytes": 1004738,
+			"sha256": "aa8a2d98c9055a8d9cd9712b736f22a5fcb34963d3bbc888be989b1777ade001"
+		},
+		{
+			"path": "exports/speedo-rounded-1024.png",
+			"bytes": 997126,
+			"sha256": "54f5fedb9108946baaac1d623700de7053e3a68196b8770e5576d7d95a422cc7"
+		},
+		{
+			"path": "exports/speedo-transparent-512.png",
+			"bytes": 248304,
+			"sha256": "73685b452d03fb0da683fbfc56a831d03b41ebd33e652203181c0f4b929920a4"
+		},
+		{
+			"path": "exports/speedo-icon-512.png",
+			"bytes": 335691,
+			"sha256": "4664f164c3937658d2d1eeb9104c6cbb78f427b3e7f1c21d879ee80a9ee5ed5d"
+		},
+		{
+			"path": "exports/speedo-rounded-512.png",
+			"bytes": 335007,
+			"sha256": "f942c9e995db72015b3901ad5a51b542a3d7a6d36fc3bb61b9365d09b4c3fcf4"
+		},
+		{
+			"path": "exports/speedo-transparent-256.png",
+			"bytes": 75366,
+			"sha256": "5594781dfd78d5c42e1c001e6406adb9cb655159a7a717f458d75c948551f757"
+		},
+		{
+			"path": "exports/speedo-icon-256.png",
+			"bytes": 86777,
+			"sha256": "c68ed5478150585f2177c6bbe85758a9da771c3f0041c1450c844aef44a00774"
+		},
+		{
+			"path": "exports/speedo-rounded-256.png",
+			"bytes": 88751,
+			"sha256": "15801dd4379996f2f69172fcb64f7700686fafbe34af1ac6ecc09ad3cf464434"
+		},
+		{
+			"path": "exports/speedo-transparent-128.png",
+			"bytes": 22028,
+			"sha256": "09388db2c092fc5766120f2b4918d5c699a675e29d741f627564f429dc490cf8"
+		},
+		{
+			"path": "exports/speedo-icon-128.png",
+			"bytes": 26326,
+			"sha256": "2b0d5bb38abd535577369cc0363937b5b415e424509811cca4d8bdf79f586848"
+		},
+		{
+			"path": "exports/speedo-rounded-128.png",
+			"bytes": 27645,
+			"sha256": "75382aa8c830a08e15f82f1c4cc31d13e0c8ffc9d455c4836b49d447cc3c9ad3"
+		},
+		{
+			"path": "exports/speedo-transparent-64.png",
+			"bytes": 6291,
+			"sha256": "fb10a5d141c1162c9ce69ded9eecf8d7947fdba3f6c482013937e7e2d12e063e"
+		},
+		{
+			"path": "exports/speedo-icon-64.png",
+			"bytes": 8286,
+			"sha256": "336ff80e1cd73d47b488df23cee4d2e638205ee17f075ac11d690a9736135427"
+		},
+		{
+			"path": "exports/speedo-rounded-64.png",
+			"bytes": 8863,
+			"sha256": "4b5689e2f52035469222ba60f2919dbc5bf12abc101aba5b4cd7686b06b78c25"
+		},
+		{
+			"path": "exports/speedo-transparent-48.png",
+			"bytes": 3776,
+			"sha256": "9552a86188efc28d0f7facae1c015ca1f31a8a50e699e515a6a2f6095d6b3748"
+		},
+		{
+			"path": "exports/speedo-icon-48.png",
+			"bytes": 5011,
+			"sha256": "15569ab6d1f8981372a20f02c34a609f8574c6d6535d27e46d902398c91c8877"
+		},
+		{
+			"path": "exports/speedo-rounded-48.png",
+			"bytes": 5431,
+			"sha256": "7385f0506378cbc7aa3cf38ecfe048a20d21837168b26cfb98699a90c035e3d5"
+		},
+		{
+			"path": "exports/speedo-transparent-32.png",
+			"bytes": 1898,
+			"sha256": "e6d75bf40f5d5bae3c66a7999aa19ef877ff7e8dd3b50b5c5c1c2c699b7898e2"
+		},
+		{
+			"path": "exports/speedo-icon-32.png",
+			"bytes": 2637,
+			"sha256": "6b5fef5240e39656c92449bf2f341e73657b5bbf80b573474353d59fcffd0576"
+		},
+		{
+			"path": "exports/speedo-rounded-32.png",
+			"bytes": 2828,
+			"sha256": "f21389354067006d3331ec4d28737a1137ecc1f8a07524174c19394eecd15d81"
+		},
+		{
+			"path": "exports/speedo-transparent-24.png",
+			"bytes": 1227,
+			"sha256": "d7e9dc37476a3202c1226c04543afab60e05bc6881585e1d43b9aaa5e5a4c8e6"
+		},
+		{
+			"path": "exports/speedo-icon-24.png",
+			"bytes": 1656,
+			"sha256": "f3bf93e077519493460c2af4cc815fa21271118df77d14c90e1cd51eb24ac9f5"
+		},
+		{
+			"path": "exports/speedo-rounded-24.png",
+			"bytes": 1819,
+			"sha256": "d5515a437f6cb76ac868ec8e31fcb73cb1305943f9982499bb8d35749ce7357a"
+		},
+		{
+			"path": "exports/speedo-transparent-16.png",
+			"bytes": 679,
+			"sha256": "0f8a12581650188882847983daaa3493d4db519facfe9bd990a84971f7c6b90b"
+		},
+		{
+			"path": "exports/speedo-icon-16.png",
+			"bytes": 904,
+			"sha256": "a514f58ae8bacd8fe36953d7bd4917fccfd39a97eff495dd871a933485a801b3"
+		},
+		{
+			"path": "exports/speedo-rounded-16.png",
+			"bytes": 963,
+			"sha256": "49272024216797085bd1501455c74210508074d199215d3e72190d008c829e93"
+		},
+		{
+			"path": "exports/speedo-white-2048.png",
+			"bytes": 2399653,
+			"sha256": "6827ffb158c9eb135214214bd49ebc74cf3074e58f76c97b49d19571427f0be2"
+		},
+		{
+			"path": "previews/on-light-1024.png",
+			"bytes": 783310,
+			"sha256": "83039aedccd9506703a2c4775514c66e7a9a1246557e7aeb2374054944b3b9af"
+		},
+		{
+			"path": "previews/on-dark-1024.png",
+			"bytes": 787615,
+			"sha256": "2df4a5860e38bdb0c7b25a6094354b47c4a92b2dceae665702e14b48f8de490e"
+		}
+	]
+}

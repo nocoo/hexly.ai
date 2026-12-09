@@ -1,6 +1,6 @@
 # Project profiles
 
-100 projects are listed in the catalogue, including hexly.ai. Project metadata is maintained in `src/data/projects/`; run `bun run docs:profiles` after editing it. Existing profile filenames stay stable when entries are added, removed, or reordered.
+102 projects are listed in the catalogue, including hexly.ai. Project metadata is maintained in `src/data/projects/`; run `bun run docs:profiles` after editing it. Existing profile filenames stay stable when entries are added, removed, or reordered.
 
 | Project | Catalogue artwork | Source primary | Source background |
 | --- | --- | --- | --- |
@@ -104,3 +104,5 @@
 | [📮 ag-cli](99-ag-cli.md) | Adopted family | #213866 | #dde4e8 |
 | [🔀 Workflow SDK](100-workflow-sdk.md) | Adopted family | #333331 | #ebe8e1 |
 | [🐿️ Squirrel](101-squirrel.md) | Adopted family | #db7706 | #f2f2f2 |
+| [🦊 Rosō](102-roso.md) | Adopted family | #745be9 | #f2f2f2 |
+| [🐆 Speedo](103-speedo.md) | Adopted family | #3b82f6 | #f2f2f2 |

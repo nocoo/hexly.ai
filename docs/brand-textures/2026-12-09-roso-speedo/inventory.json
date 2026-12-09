@@ -1,0 +1,94 @@
+{
+	"date": "2026-12-09",
+	"scope": "Independent campaign textures and textured presentation icons for roso and speedo",
+	"model": "gpt-image-2.5-flare",
+	"generationAuthorization": "Owner authorized habitat texture generation via Magpie group/gpt-image (gpt-image-2.5-flare) for roso and speedo on Orca item 5.",
+	"acceptanceAuthorization": "Exact-byte owner approval recorded for all four light and dark raw outputs on Orca item 5 (event e36).",
+	"publicationAuthorization": "Owner authorized full onboarding, cold backup, R2 publication and release workflow on Orca item 5 (event e36).",
+	"projects": [
+		{
+			"id": "roso",
+			"title": "Rosō",
+			"archived": false,
+			"action": "generate",
+			"root": "/textures/roso/v1.0.0",
+			"version": "1.0.0",
+			"study": "artwork/brands/roso/texture-studies/2026-12-09-gpt-01",
+			"officialProjectIdentity": {
+				"path": "/logos/originals/roso-family-2026-12-09-02-01.png",
+				"sha256": "187df46184bba8ea77411105fea2ba84e77821ecb4c7b9329b18e8a9ed471a76",
+				"rgbaSha256": "7a084725a1da615ec62da390010d819d58416852d9ca97235eedca909979c197",
+				"source": "https://github.com/nocoo/roso/blob/cc4cef897992bf6933089f797fad1b7ebed93b68/logo.png",
+				"bytes": 722249,
+				"width": 1024,
+				"height": 1024,
+				"kind": "original"
+			},
+			"existingKit": null,
+			"design": {
+				"identityType": "animal",
+				"language": "Habitat foliage",
+				"name": {
+					"en": "Desert acacia & tamarisk",
+					"zh": "沙漠金合欢与柽柳叶"
+				},
+				"description": {
+					"en": "Feathery desert acacia leaflets, curving tamarisk sprigs and dry desert-sage leaves rest along the right margin of quiet matte mineral paper.",
+					"zh": "羽状沙漠金合欢小叶、细弯柽柳枝与干燥荒漠鼠尾草叶沿安静的矿物纸面右侧入画，与耳廓狐徽标的荒漠栖息地相呼应。"
+				},
+				"motif": "Asymmetric gray-sage desert acacia leaflets, slender tamarisk sprigs and small sage leaves impressed along the right and lower-right margins.",
+				"rationale": "Matches Rosō's North African desert oasis and steppe fennec-fox habitat with right-margin composition and quiet left 62% typography space, distinct from other animal leaves."
+			},
+			"productEvidence": {
+				"source": "src/data/projects/roso.json",
+				"purpose": {
+					"en": "Local-first personal meeting intelligence workspace with dual-track transcription, timeline and plugins.",
+					"zh": "AI 时代的本地个人会议智能基座，支持双轨实时转录、结构化时间线与多语言跨会议插件。"
+				},
+				"inspectedRevision": "cc4cef897992bf6933089f797fad1b7ebed93b68"
+			}
+		},
+		{
+			"id": "speedo",
+			"title": "Speedo",
+			"archived": false,
+			"action": "generate",
+			"root": "/textures/speedo/v1.0.0",
+			"version": "1.0.0",
+			"study": "artwork/brands/speedo/texture-studies/2026-12-09-gpt-01",
+			"officialProjectIdentity": {
+				"path": "/logos/originals/speedo-family-2026-12-09-02-01.png",
+				"sha256": "066a44ea6948160e7bb4b9ae40ab7750d0c26f6c57548510721c17411ab15375",
+				"rgbaSha256": "c7f611967100fc4123fc59d24bfc0c97bc7e92b11639827498c6a33934e70f65",
+				"source": "https://github.com/nocoo/speedo/blob/b023416cdd2a3616584ef0b104b21e421a1716b9/logo.png",
+				"bytes": 810027,
+				"width": 1024,
+				"height": 1024,
+				"kind": "original"
+			},
+			"existingKit": null,
+			"design": {
+				"identityType": "animal",
+				"language": "Habitat foliage",
+				"name": {
+					"en": "Savanna red-oat grass",
+					"zh": "东非草原红燕麦草"
+				},
+				"description": {
+					"en": "Wind-swept savanna red-oat grass blades and arching seed panicles sweep along the right margin of quiet matte mineral paper.",
+					"zh": "随风舒展的东非稀树草原红燕麦草叶与弧形草穗沿安静的矿物纸面右侧入画，与猎豹徽标的草原栖息地相呼应。"
+				},
+				"motif": "Asymmetric gray-sage savanna red-oat grass blades, arching seed panicles and fine wild meadow stalks impressed along the right and lower-right margins.",
+				"rationale": "Matches Speedo's East African savanna cheetah habitat with wind-swept right-margin grass silhouettes and quiet left 62% typography space, distinct from other animal leaves."
+			},
+			"productEvidence": {
+				"source": "src/data/projects/speedo.json",
+				"purpose": {
+					"en": "Local-first dual-track ASR evaluation, statistical comparison and audio diagnostic workbench.",
+					"zh": "本地优先的双轨（Batch & Streaming）语音识别评估、统计显著性对比与听音诊断工作台。"
+				},
+				"inspectedRevision": "b023416cdd2a3616584ef0b104b21e421a1716b9"
+			}
+		}
+	]
+}

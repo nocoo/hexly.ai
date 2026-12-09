@@ -1,0 +1,111 @@
+{
+	"project": "roso",
+	"version": "1.0.0",
+	"scope": {
+		"id": "hexly-campaign",
+		"productUIChanged": false,
+		"officialIdentityChanged": false,
+		"officialIdentityRecolored": false,
+		"campaignReplacesOfficialIdentity": false
+	},
+	"design": {
+		"identityType": "animal",
+		"language": "Habitat foliage",
+		"name": { "en": "Desert acacia & tamarisk", "zh": "沙漠金合欢与柽柳叶" },
+		"description": {
+			"en": "Feathery desert acacia leaflets, curving tamarisk sprigs and dry desert-sage leaves rest along the right margin of quiet matte mineral paper.",
+			"zh": "羽状沙漠金合欢小叶、细弯柽柳枝与干燥荒漠鼠尾草叶沿安静的矿物纸面右侧入画，与耳廓狐徽标的荒漠栖息地相呼应。"
+		},
+		"motif": "Asymmetric gray-sage desert acacia leaflets, slender tamarisk sprigs and small sage leaves impressed along the right and lower-right margins.",
+		"rationale": "Matches Rosō's North African desert oasis and steppe fennec-fox habitat with right-margin composition and quiet left 62% typography space, distinct from other animal leaves."
+	},
+	"productEvidence": {
+		"source": "src/data/projects/roso.json",
+		"purpose": {
+			"en": "Local-first personal meeting intelligence workspace with dual-track transcription, timeline and plugins.",
+			"zh": "AI 时代的本地个人会议智能基座，支持双轨实时转录、结构化时间线与多语言跨会议插件。"
+		},
+		"inspectedRevision": "cc4cef897992bf6933089f797fad1b7ebed93b68"
+	},
+	"officialProjectIdentity": {
+		"path": "/logos/originals/roso-family-2026-12-09-02-01.png",
+		"sha256": "187df46184bba8ea77411105fea2ba84e77821ecb4c7b9329b18e8a9ed471a76",
+		"rgbaSha256": "7a084725a1da615ec62da390010d819d58416852d9ca97235eedca909979c197",
+		"source": "https://github.com/nocoo/roso/blob/cc4cef897992bf6933089f797fad1b7ebed93b68/logo.png",
+		"bytes": 722249,
+		"width": 1024,
+		"height": 1024,
+		"kind": "original"
+	},
+	"existingKit": null,
+	"sourceInventory": "docs/brand-textures/2026-12-09-roso-speedo/inventory.json",
+	"sourceInventorySha256": "549d84c7130c3a37b716b42d9e76e6ca36878887b8c170ff36d32c6023199192",
+	"siteBaseline": null,
+	"tokenSource": "src/styles/base.css",
+	"generations": [
+		{
+			"theme": "light",
+			"model": "gpt-image-2.5-flare",
+			"provider": "Azure OpenAI",
+			"requestId": null,
+			"source": "artwork/brands/roso/texture-studies/2026-12-09-gpt-01/light",
+			"request": "/textures/roso/v1.0.0/source-light-request.json",
+			"response": "/textures/roso/v1.0.0/source-light-response.json",
+			"prompt": "/textures/roso/v1.0.0/texture-light-prompt.txt",
+			"approval": "/textures/roso/v1.0.0/source-light-raw-review.json",
+			"raw": {
+				"path": "/textures/roso/v1.0.0/texture-light.png",
+				"sha256": "8044a3c0d8ee079739dc45c572f0fa28756b8ab6090248e6bdc12d5a6336092a",
+				"bytes": 2007220,
+				"width": 1024,
+				"height": 1024
+			},
+			"acceptance": "owner",
+			"ownerReviewedExactBytes": true,
+			"crop": false,
+			"recolor": false
+		},
+		{
+			"theme": "dark",
+			"model": "gpt-image-2.5-flare",
+			"provider": "Azure OpenAI",
+			"requestId": null,
+			"source": "artwork/brands/roso/texture-studies/2026-12-09-gpt-01/dark",
+			"request": "/textures/roso/v1.0.0/source-dark-request.json",
+			"response": "/textures/roso/v1.0.0/source-dark-response.json",
+			"prompt": "/textures/roso/v1.0.0/texture-dark-prompt.txt",
+			"approval": "/textures/roso/v1.0.0/source-dark-raw-review.json",
+			"raw": {
+				"path": "/textures/roso/v1.0.0/texture-dark.png",
+				"sha256": "ab12f770813bfcde72ef94bfd116510eb2dbed9167d9524e0f89078fe05ad36d",
+				"bytes": 1947134,
+				"width": 1024,
+				"height": 1024
+			},
+			"acceptance": "owner",
+			"ownerReviewedExactBytes": true,
+			"crop": false,
+			"recolor": false
+		}
+	],
+	"rights": "Owner-commissioned Azure OpenAI generated decoration under applicable provider terms. No third-party reference image or font was submitted. Existing Logo, font and product rights are unchanged. Do not describe raster output as handmade SVG or assert exclusive trademark rights.",
+	"delivery": {
+		"nativeSize": [1024, 1024],
+		"webpQuality": 90,
+		"cardSize": [320, 320],
+		"cardWebpQuality": 84,
+		"effort": 6,
+		"crop": false,
+		"recolor": false,
+		"repeat": false,
+		"surfaceOpacity": 0.31
+	},
+	"contrast": {
+		"method": "WCAG relative luminance on every native RGBA pixel composited over actual Hexly normal/hover surfaces, before the left-edge mask. Text remains fully opaque.",
+		"lightMinimum": 5.344128440961517,
+		"darkMinimum": 4.723196046185519,
+		"target": 4.7
+	},
+	"recordedAt": "2026-12-09T06:09:55.062Z",
+	"publication": "Export-time record. Upload receipts and the site release establish subsequent publication."
+}

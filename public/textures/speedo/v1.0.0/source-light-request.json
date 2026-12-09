@@ -1,0 +1,19 @@
+{
+	"startedAt": "2026-12-09T02:49:45.833566+00:00",
+	"provider": "Magpie (system0-image-generation-gpt)",
+	"endpointPath": "/v1/images/generations",
+	"method": "POST",
+	"parameters": {
+		"model": "gpt-image-2.5-flare",
+		"size": "1024x1024",
+		"quality": "high",
+		"background": "opaque",
+		"magpieRoute": "group/gpt-image"
+	},
+	"promptPath": "artwork/brands/speedo/texture-studies/2026-12-09-gpt-01/light/prompt.txt",
+	"promptSha256": "cd60d94f88b20061cd901543170e919b22b033b17f837d69e6b3c2d04b0eacb2",
+	"referenceImages": [],
+	"attempt": 1,
+	"helper": "system0/skills/system0-image-generation-gpt/scripts/generate.py",
+	"recordedAt": "2026-12-09T02:49:45.833566+00:00"
+}
