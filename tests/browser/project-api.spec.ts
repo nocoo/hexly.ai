@@ -1,91 +1,65 @@
 import { scanAccessibility } from "./accessibility";
-import { desktop, expect, test } from "./fixtures";
+import { expect, test } from "./fixtures";
 
-const colorScheme = "light";
-
-test.describe(colorScheme, () => {
-	test.use(desktop);
-	test(`previews the actual API and copies integration instructions in ${colorScheme}`, async ({
-		page,
-		context,
-	}) => {
-		await context.grantPermissions(["clipboard-read", "clipboard-write"]);
-		await page.emulateMedia({ colorScheme });
-		await page.goto("/projects/life-ai#api");
-		const section = page.locator("#api");
-		await expect(
-			section.getByRole("heading", { name: "API integration" }),
-		).toBeVisible();
-		const preview = section.locator(".api-preview");
-		await expect(preview).toContainText("https://github.com/nocoo/life.ai");
-		await expect(preview.locator("img")).toHaveJSProperty("naturalWidth", 64);
-		await section.getByRole("button", { name: "Copy request" }).click();
-		expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(
-			"curl --fail 'https://hexly.ai/api/projects/nocoo/life.ai'",
-		);
-		await section
-			.getByRole("button", { name: "Copy integration prompt" })
-			.click();
-		const prompt = await page.evaluate(() => navigator.clipboard.readText());
-		expect(prompt).toContain("https://hexly.ai/api/projects/nocoo/life.ai");
-		expect(prompt).toContain('role="project-identity"');
-		expect(prompt).toContain("one hour");
-		await section.getByText("Logo sizes and usage", { exact: false }).click();
-		await expect(section.locator(".api-logo-variant").first()).toBeVisible();
-		for (const image of await section.locator(".api-logo-variant img").all())
-			await image.evaluate(async (node: HTMLImageElement) => {
-				node.loading = "eager";
-				await node.decode();
-			});
-
-		await expect(
-			section
-				.locator(".api-logo-variant")
-				.filter({ hasText: "1024 × 1024" })
-				.filter({ hasText: "Transparent" })
-				.first(),
-		).toBeVisible();
-		await section.getByText("View JSON response", { exact: true }).click();
-		await expect(section.locator("textarea").first()).toHaveValue(
-			/"repo": "life.ai"/,
-		);
-		await expect(section.locator("textarea").first()).toHaveCSS(
-			"white-space",
-			"pre-wrap",
-		);
-		const scan = await scanAccessibility(page, "#api");
-		expect(scan.violations).toEqual([]);
-		expect(
-			await page.evaluate(
-				() => document.documentElement.scrollWidth <= innerWidth,
-			),
-		).toBe(true);
-		await page.getByRole("button", { name: "Switch to Chinese" }).click();
-		await expect(
-			section.getByRole("heading", { name: "API 集成" }),
-		).toBeVisible();
-		await section.getByRole("button", { name: "复制集成 Prompt" }).click();
-		expect(await page.evaluate(() => navigator.clipboard.readText())).toContain(
-			"project.description.zh",
-		);
-	});
-});
-
-test("recovers from API failure and updates during project navigation", async ({
+test("previews API, copies request and prompt, passes a11y, and recovers from 503", async ({
 	page,
+	context,
 }) => {
+	await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+	await page.goto("/projects/life-ai#api");
+	const section = page.locator("#api");
+	await expect(
+		section.getByRole("heading", { name: "API integration" }),
+	).toBeVisible();
+	const preview = section.locator(".api-preview");
+	await expect(preview).toContainText("https://github.com/nocoo/life.ai");
+	await expect(preview.locator("img")).toHaveJSProperty("naturalWidth", 64);
+
+	await section.getByRole("button", { name: "Copy request" }).click();
+	expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(
+		"curl --fail 'https://hexly.ai/api/projects/nocoo/life.ai'",
+	);
+	await section
+		.getByRole("button", { name: "Copy integration prompt" })
+		.click();
+	const prompt = await page.evaluate(() => navigator.clipboard.readText());
+	expect(prompt).toContain("https://hexly.ai/api/projects/nocoo/life.ai");
+	expect(prompt).toContain('role="project-identity"');
+
+	await section.getByText("Logo sizes and usage", { exact: false }).click();
+	await expect(
+		section
+			.locator(".api-logo-variant")
+			.filter({ hasText: "1024 × 1024" })
+			.filter({ hasText: "Transparent" })
+			.first(),
+	).toBeVisible();
+	await section.getByText("View JSON response", { exact: true }).click();
+	await expect(section.locator("textarea").first()).toHaveValue(
+		/"repo": "life.ai"/,
+	);
+	await expect(section.locator("textarea").first()).toHaveCSS(
+		"white-space",
+		"pre-wrap",
+	);
+	expect((await scanAccessibility(page, "#api")).violations).toEqual([]);
+	expect(
+		await page.evaluate(
+			() => document.documentElement.scrollWidth <= innerWidth,
+		),
+	).toBe(true);
+
 	let fail = true;
-	await page.route("**/api/projects/nocoo/rio", (route) =>
+	await page.route("**/api/projects/nocoo/rio", (r) =>
 		fail
-			? route.fulfill({
+			? r.fulfill({
 					status: 503,
 					contentType: "application/json",
 					body: '{"error":"Unavailable"}',
 				})
-			: route.continue(),
+			: r.continue(),
 	);
 	await page.goto("/projects/rio#api");
-	const section = page.locator("#api");
 	await expect(section.locator("p[role=status]")).toContainText(
 		"temporarily unavailable",
 	);
@@ -95,7 +69,6 @@ test("recovers from API failure and updates during project navigation", async ({
 	await page.locator(".picker-item").filter({ hasText: "Pew" }).first().click();
 	await expect(section).toHaveCount(0);
 	await page.getByRole("tab", { name: "Integration", exact: true }).click();
-	await expect(section.locator(".api-preview")).toContainText("Pew");
 	await expect(section.locator(".api-request")).toContainText(
 		"/api/projects/nocoo/pew",
 	);

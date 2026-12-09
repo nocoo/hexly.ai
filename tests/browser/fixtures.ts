@@ -10,7 +10,6 @@ const posters = new Set(
 	),
 );
 
-/** Exercise production CDN URLs using verified local bytes; no live service dependency. */
 export const test = base.extend<{ assetFixtures: undefined }>({
 	assetFixtures: [
 		async ({ page }, use) => {
@@ -28,7 +27,7 @@ export const test = base.extend<{ assetFixtures: undefined }>({
 							})
 						: route.fulfill({
 								status: 404,
-								body: "Unregistered local CDN fixture. Playback tests must provide their own clips.",
+								body: "Unregistered local CDN fixture.",
 							});
 				await route.fulfill({
 					path: file.source,
@@ -50,14 +49,6 @@ export const test = base.extend<{ assetFixtures: undefined }>({
 });
 export { expect };
 
-// Browser selection is worker-scoped; describes only override context options.
-export const desktop = {
-	userAgent: devices["Desktop Chrome"].userAgent,
-	viewport: { width: 1440, height: 1000 },
-	deviceScaleFactor: 1,
-	isMobile: false,
-	hasTouch: false,
-};
 export const touch = {
 	userAgent: devices["iPhone 13"].userAgent,
 	viewport: devices["iPhone 13"].viewport,
