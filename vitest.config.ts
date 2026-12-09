@@ -4,6 +4,7 @@ export default defineConfig({
 	test: {
 		maxWorkers: 4,
 		allowOnly: false,
+		passWithNoTests: false,
 		setupFiles: ["tests/unit/guard-no-assets.ts"],
 		include: ["tests/unit/**/*.test.ts"],
 		forceRerunTriggers: [
@@ -19,6 +20,8 @@ export default defineConfig({
 			provider: "v8",
 			include: ["src/model/**/*.ts", "worker/**/*.ts"],
 			exclude: [
+				// Pure TypeScript types; no runtime statements.
+				"src/model/project.ts",
 				// Byte, fingerprint and manifest integrity: tests/assets + verify-assets.
 				"src/model/brand-manifest.ts",
 				"src/model/social-card.ts",
