@@ -1,11 +1,37 @@
+import type { ReactNode } from "react";
 import { brandCopy, brandSizes } from "../data/brand-copy";
 import { agentGuide } from "../model/agent-guide";
 import type { Locale, Project, Theme } from "../model/project";
 import { BrandMark, BrandWordmark } from "./BrandIdentity";
 import { CopyButton } from "./CopyButton";
-import { HeroArtwork } from "./HeroArtwork";
 import { PageHero } from "./PageHero";
 import "../styles/brand-page.css";
+
+function BrandSection({
+	id,
+	title,
+	hint,
+	children,
+}: {
+	id: string;
+	title: string;
+	hint: string;
+	children: ReactNode;
+}) {
+	return (
+		<section
+			className="brand-section"
+			id={id}
+			aria-labelledby={`brand-${id}-title`}
+		>
+			<div className="brand-section-heading">
+				<h2 id={`brand-${id}-title`}>{title}</h2>
+				<p>{hint}</p>
+			</div>
+			{children}
+		</section>
+	);
+}
 
 export function BrandPage({
 	locale,
@@ -18,49 +44,62 @@ export function BrandPage({
 }) {
 	const t = brandCopy[locale];
 	const guide = agentGuide("/brand", projects, locale);
+	const lockups: [string, ReactNode][] = [
+		[
+			t.horizontal,
+			<div className="brand-lockup" key="h">
+				<BrandMark size={64} />
+				<span className="brand-wordmark">
+					<BrandWordmark />
+				</span>
+			</div>,
+		],
+		[
+			t.stacked,
+			<div className="brand-lockup brand-lockup-stacked" key="s">
+				<BrandMark size={128} />
+				<span className="brand-wordmark">
+					<BrandWordmark />
+				</span>
+			</div>,
+		],
+		[
+			t.wordmark,
+			<span className="brand-wordmark brand-wordmark-alone" key="w">
+				<BrandWordmark />
+			</span>,
+		],
+	];
 	return (
 		<main className="shell brand-page" id="main-content">
 			<PageHero
+				page="brand"
+				theme={theme}
+				locale={locale}
 				className="brand-intro"
 				headingId="brand-title"
 				eyebrow={t.eyebrow}
-				title={
-					<>
-						{t.heroFirst}
-						<br />
-						<span className="outline-word">{t.heroSecond}</span>
-						<span className="headline-period">
-							{locale === "zh" ? "。" : "."}
-						</span>
-					</>
-				}
+				first={t.heroFirst}
+				second={t.heroSecond}
 				description={t.description}
-				artwork={
-					<div
-						className="hero-art hero-art-diorama hero-art-brand-diorama"
-						aria-hidden="true"
-					>
-						<HeroArtwork page="brand" theme={theme} />
-					</div>
-				}
 			>
 				<nav className="brand-section-links" aria-label={t.title}>
-					<a href="#sizes">{t.sizes}</a>
-					<a href="#lockups">{t.lockups}</a>
-					<a href="#app-icons">{t.appIcons}</a>
-					<a href="#surfaces">{t.surfaces}</a>
+					{(
+						[
+							["sizes", t.sizes],
+							["lockups", t.lockups],
+							["app-icons", t.appIcons],
+							["surfaces", t.surfaces],
+						] as const
+					).map(([id, label]) => (
+						<a key={id} href={`#${id}`}>
+							{label}
+						</a>
+					))}
 				</nav>
 			</PageHero>
 
-			<section
-				className="brand-section"
-				id="sizes"
-				aria-labelledby="brand-sizes-title"
-			>
-				<div className="brand-section-heading">
-					<h2 id="brand-sizes-title">{t.sizes}</h2>
-					<p>{t.sizesHint}</p>
-				</div>
+			<BrandSection id="sizes" title={t.sizes} hint={t.sizesHint}>
 				<div className="brand-size-grid">
 					{brandSizes.map((size) => (
 						<figure
@@ -77,118 +116,68 @@ export function BrandPage({
 						</figure>
 					))}
 				</div>
-			</section>
+			</BrandSection>
 
-			<section
-				className="brand-section"
-				id="lockups"
-				aria-labelledby="brand-lockups-title"
-			>
-				<div className="brand-section-heading">
-					<h2 id="brand-lockups-title">{t.lockups}</h2>
-					<p>{t.lockupsHint}</p>
-				</div>
+			<BrandSection id="lockups" title={t.lockups} hint={t.lockupsHint}>
 				<div className="brand-lockup-grid">
-					<figure className="brand-specimen">
-						<div className="brand-lockup-stage">
-							<div className="brand-lockup">
-								<BrandMark size={64} />
-								<span className="brand-wordmark">
-									<BrandWordmark />
-								</span>
-							</div>
-						</div>
-						<figcaption>{t.horizontal}</figcaption>
-					</figure>
-					<figure className="brand-specimen">
-						<div className="brand-lockup-stage">
-							<div className="brand-lockup brand-lockup-stacked">
-								<BrandMark size={128} />
-								<span className="brand-wordmark">
-									<BrandWordmark />
-								</span>
-							</div>
-						</div>
-						<figcaption>{t.stacked}</figcaption>
-					</figure>
-					<figure className="brand-specimen">
-						<div className="brand-lockup-stage">
-							<span className="brand-wordmark brand-wordmark-alone">
-								<BrandWordmark />
-							</span>
-						</div>
-						<figcaption>{t.wordmark}</figcaption>
-					</figure>
+					{lockups.map(([caption, content]) => (
+						<figure className="brand-specimen" key={caption}>
+							<div className="brand-lockup-stage">{content}</div>
+							<figcaption>{caption}</figcaption>
+						</figure>
+					))}
 				</div>
-			</section>
+			</BrandSection>
 
-			<section
-				className="brand-section"
-				id="app-icons"
-				aria-labelledby="brand-app-icons-title"
-			>
-				<div className="brand-section-heading">
-					<h2 id="brand-app-icons-title">{t.appIcons}</h2>
-					<p>{t.appIconsHint}</p>
-				</div>
+			<BrandSection id="app-icons" title={t.appIcons} hint={t.appIconsHint}>
 				<div className="brand-app-grid">
-					{(["light", "dark"] as const).flatMap((theme) =>
+					{(["light", "dark"] as const).flatMap((mode) =>
 						(["square", "rounded"] as const).map((shape) => (
-							<figure className="brand-specimen" key={`${theme}-${shape}`}>
+							<figure className="brand-specimen" key={`${mode}-${shape}`}>
 								<div className="brand-app-stage">
 									<div
 										className="brand-app-icon"
-										data-theme={theme}
+										data-theme={mode}
 										data-shape={shape}
 									>
 										<BrandMark size={160} />
 									</div>
 								</div>
 								<figcaption>
-									{t[theme]} · {t[shape]}
+									{t[mode]} · {t[shape]}
 								</figcaption>
 							</figure>
 						)),
 					)}
 				</div>
-			</section>
+			</BrandSection>
 
-			<section
-				className="brand-section"
-				id="surfaces"
-				aria-labelledby="brand-surfaces-title"
-			>
-				<div className="brand-section-heading">
-					<h2 id="brand-surfaces-title">{t.surfaces}</h2>
-					<p>{t.surfacesHint}</p>
-				</div>
+			<BrandSection id="surfaces" title={t.surfaces} hint={t.surfacesHint}>
 				<div className="brand-surface-grid">
-					{(["paper", "ivory", "night", "transparent"] as const).map(
-						(surface) => (
-							<figure className="brand-specimen" key={surface}>
-								<div
-									className={`brand-surface brand-surface-${surface}`}
-									data-theme={
-										surface === "night"
-											? "dark"
-											: surface === "transparent"
-												? undefined
-												: "light"
-									}
-								>
-									<div className="brand-lockup brand-lockup-stacked">
-										<BrandMark size={128} />
-										<span className="brand-wordmark">
-											<BrandWordmark />
-										</span>
-									</div>
+					{(["paper", "ivory", "night", "transparent"] as const).map((s) => (
+						<figure className="brand-specimen" key={s}>
+							<div
+								className={`brand-surface brand-surface-${s}`}
+								data-theme={
+									s === "night"
+										? "dark"
+										: s === "transparent"
+											? undefined
+											: "light"
+								}
+							>
+								<div className="brand-lockup brand-lockup-stacked">
+									<BrandMark size={128} />
+									<span className="brand-wordmark">
+										<BrandWordmark />
+									</span>
 								</div>
-								<figcaption>{t[surface]}</figcaption>
-							</figure>
-						),
-					)}
+							</div>
+							<figcaption>{t[s]}</figcaption>
+						</figure>
+					))}
 				</div>
-			</section>
+			</BrandSection>
 
 			<section
 				className="brand-section brand-usage"

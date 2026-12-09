@@ -16,50 +16,47 @@ export function Palette({
 }) {
 	const t = copy[locale];
 	const swatches = Array.from(
-		new Map(colors.map((swatch) => [JSON.stringify(swatch), swatch])),
+		new Map(colors.map((s) => [JSON.stringify(s), s])),
 	);
 	if (compact)
 		return (
 			<span
 				className="palette-mini"
 				role="img"
-				aria-label={`${t.palette}: ${swatches.map(([, swatch]) => swatch.color).join(", ")}`}
+				aria-label={`${t.palette}: ${swatches.map(([, s]) => s.color).join(", ")}`}
 			>
-				{swatches.map(([key, swatch]) => (
+				{swatches.map(([key, s]) => (
 					<span
 						key={key}
-						className={swatch.color === "transparent" ? "checkerboard" : ""}
-						style={{ backgroundColor: swatch.color }}
-						title={swatch.color}
+						className={s.color === "transparent" ? "checkerboard" : ""}
+						style={{ backgroundColor: s.color }}
+						title={s.color}
 					/>
 				))}
 			</span>
 		);
 	return (
 		<div className="palette-swatches">
-			{swatches.map(([key, swatch]) => {
-				const value =
-					swatch.color === "transparent" ? t.transparent : swatch.color;
-				const role = swatch.label?.[locale] ?? t[swatch.role];
-				return (
-					<button
-						type="button"
-						key={key}
-						className="palette-swatch"
-						onClick={() => onCopy?.(swatch.color)}
-						title={swatch.source}
-					>
-						<span
-							className={`swatch-color ${swatch.color === "transparent" ? "checkerboard" : ""}`}
-							style={{ backgroundColor: swatch.color }}
-							aria-hidden="true"
-						/>
-						<span className="sr-only">{`${t.copyColor} `}</span>
-						<span className="swatch-value">{value}</span>
-						<span className="swatch-role">{role}</span>
-					</button>
-				);
-			})}
+			{swatches.map(([key, s]) => (
+				<button
+					type="button"
+					key={key}
+					className="palette-swatch"
+					onClick={() => onCopy?.(s.color)}
+					title={s.source}
+				>
+					<span
+						className={`swatch-color ${s.color === "transparent" ? "checkerboard" : ""}`}
+						style={{ backgroundColor: s.color }}
+						aria-hidden="true"
+					/>
+					<span className="sr-only">{`${t.copyColor} `}</span>
+					<span className="swatch-value">
+						{s.color === "transparent" ? t.transparent : s.color}
+					</span>
+					<span className="swatch-role">{s.label?.[locale] ?? t[s.role]}</span>
+				</button>
+			))}
 		</div>
 	);
 }

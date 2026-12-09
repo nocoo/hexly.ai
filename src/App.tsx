@@ -6,6 +6,7 @@ import { Header } from "./components/Header";
 import { Icon } from "./components/Icon";
 import { ProjectDetail } from "./components/ProjectDetail";
 import { StatusPage } from "./components/StatusPage";
+import { EmptyState } from "./components/ui";
 import { copy } from "./data/copy";
 import { filterProjects, loadProjects } from "./model/catalogue";
 import {
@@ -16,7 +17,11 @@ import {
 	parseNavigation,
 	resolveNavigation,
 } from "./model/navigation";
-import { readPreferences, savePreference } from "./model/preferences";
+import {
+	type preferenceKeys,
+	readPreferences,
+	savePreference,
+} from "./model/preferences";
 import type { Project, View } from "./model/project";
 import "./styles/base.css";
 import "./styles/directory.css";
@@ -30,43 +35,36 @@ type CatalogueState =
 	| { status: "error" }
 	| { status: "ready"; projects: Project[] };
 
-function browserStorage(): Storage | null {
+const browserStorage = () => {
 	try {
 		return window.localStorage;
 	} catch {
 		return null;
 	}
-}
-
-function isStatusDomain() {
-	return window.location.hostname === "status.hexly.ai";
-}
-
-function locationPath() {
-	return isStatusDomain() && window.location.pathname === "/"
+};
+const isStatusDomain = () => window.location.hostname === "status.hexly.ai";
+const locationPath = () =>
+	isStatusDomain() && window.location.pathname === "/"
 		? "/status"
 		: window.location.pathname;
-}
-
-function viewPath(next: DirectoryState) {
-	return isStatusDomain() && next.view === "status"
+const readRoute = (projects: Project[]) =>
+	parseNavigation(
+		locationPath(),
+		window.location.search,
+		projects,
+		window.location.hash,
+	);
+const viewPath = (next: DirectoryState) =>
+	isStatusDomain() && next.view === "status"
 		? navigationPath(next).replace(/^\/status/, "/")
 		: navigationPath(next);
-}
 
 export function App() {
 	const statusDomain = isStatusDomain();
 	const [catalogue, setCatalogue] = useState<CatalogueState>({
 		status: "loading",
 	});
-	const [state, setState] = useState(() =>
-		parseNavigation(
-			locationPath(),
-			window.location.search,
-			[],
-			window.location.hash,
-		),
-	);
+	const [state, setState] = useState(() => readRoute([]));
 	const [preferences, setPreferences] = useState(() =>
 		readPreferences(
 			browserStorage(),
@@ -88,11 +86,9 @@ export function App() {
 	useLayoutEffect(() => {
 		document.documentElement.lang = locale === "zh" ? "zh-CN" : "en";
 		document.documentElement.dataset.theme = theme;
-		const themeMeta = document.querySelector('meta[name="theme-color"]');
-		themeMeta?.setAttribute(
-			"content",
-			theme === "dark" ? "#1e2824" : "#f0f0e9",
-		);
+		document
+			.querySelector('meta[name="theme-color"]')
+			?.setAttribute("content", theme === "dark" ? "#1e2824" : "#f0f0e9");
 	}, [locale, theme]);
 
 	useLayoutEffect(() => {
@@ -123,11 +119,10 @@ export function App() {
 			["og:url", meta.canonical],
 			["twitter:title", meta.title],
 			["twitter:description", meta.description],
-		] as const) {
+		] as const)
 			document
 				.querySelector(`meta[name="${key}"],meta[property="${key}"]`)
 				?.setAttribute("content", value);
-		}
 	}, [catalogue.status, projects, state]);
 
 	useEffect(() => {
@@ -136,14 +131,7 @@ export function App() {
 			.then((loaded) => {
 				if (cancelled) return;
 				setCatalogue({ status: "ready", projects: loaded });
-				setState(
-					parseNavigation(
-						locationPath(),
-						window.location.search,
-						loaded,
-						window.location.hash,
-					),
-				);
+				setState(readRoute(loaded));
 			})
 			.catch(() => {
 				if (!cancelled) setCatalogue({ status: "error" });
@@ -163,19 +151,19 @@ export function App() {
 			window.history.replaceState(null, "", path);
 	}, [catalogue.status, state]);
 
-	const previousScrollState = useRef<DirectoryState | undefined>(undefined);
+	const prevScroll = useRef<DirectoryState | undefined>(undefined);
 	useEffect(() => {
 		if (catalogue.status !== "ready") return;
-		const previous = previousScrollState.current;
-		previousScrollState.current = state;
+		const prev = prevScroll.current;
+		prevScroll.current = state;
 		const projectChanged =
 			state.view === "project" &&
-			previous?.view === "project" &&
-			previous.project !== state.project;
+			prev?.view === "project" &&
+			prev.project !== state.project;
 		const tabChanged =
 			state.view === "project" &&
-			previous?.view === "project" &&
-			previous.project === state.project &&
+			prev?.view === "project" &&
+			prev.project === state.project &&
 			["detail", "downloads", "integration"].includes(state.anchor ?? "");
 		if (projectChanged) {
 			const frame = requestAnimationFrame(() =>
@@ -185,58 +173,48 @@ export function App() {
 		}
 		if (tabChanged || !state.anchor) return;
 		const anchor = state.anchor;
-		if (!anchor) return;
-		// CSS owns smooth scrolling and the prefers-reduced-motion fallback.
 		const frame = requestAnimationFrame(() =>
 			document
 				.getElementById(anchor)
-				?.scrollIntoView({ block: "start", behavior: "auto" }),
+				?.scrollIntoView({ behavior: "auto", block: "start" }),
 		);
 		return () => cancelAnimationFrame(frame);
 	}, [catalogue.status, state]);
 
 	useEffect(() => {
-		const onKeyDown = (event: KeyboardEvent) => {
-			const target = event.target;
+		const onKey = (e: KeyboardEvent) => {
+			const target = e.target;
 			if (
-				event.key === "/" &&
-				!event.isComposing &&
-				!event.altKey &&
-				!event.metaKey &&
-				!event.ctrlKey &&
+				e.key === "/" &&
+				!e.isComposing &&
+				!e.altKey &&
+				!e.metaKey &&
+				!e.ctrlKey &&
 				!(
 					target instanceof HTMLElement &&
 					(target.isContentEditable ||
 						["INPUT", "TEXTAREA", "SELECT"].includes(target.tagName))
 				)
 			) {
-				event.preventDefault();
+				e.preventDefault();
 				searchRef.current?.focus();
 			}
 		};
-		window.addEventListener("keydown", onKeyDown);
+		window.addEventListener("keydown", onKey);
 		return () => {
-			window.removeEventListener("keydown", onKeyDown);
+			window.removeEventListener("keydown", onKey);
 			if (toastTimer.current) clearTimeout(toastTimer.current);
 		};
 	}, []);
 
 	useEffect(() => {
 		if (catalogue.status !== "ready") return;
-		const onPopState = () =>
-			setState(
-				parseNavigation(
-					locationPath(),
-					window.location.search,
-					projects,
-					window.location.hash,
-				),
-			);
-		window.addEventListener("popstate", onPopState);
-		window.addEventListener("hashchange", onPopState);
+		const onPop = () => setState(readRoute(projects));
+		window.addEventListener("popstate", onPop);
+		window.addEventListener("hashchange", onPop);
 		return () => {
-			window.removeEventListener("popstate", onPopState);
-			window.removeEventListener("hashchange", onPopState);
+			window.removeEventListener("popstate", onPop);
+			window.removeEventListener("hashchange", onPop);
 		};
 	}, [catalogue, projects]);
 
@@ -261,21 +239,21 @@ export function App() {
 		)
 			window.scrollTo({ top: 0, behavior: "instant" });
 	};
-	const change = (patch: Partial<DirectoryState>) =>
+	const change = (patch: Partial<DirectoryState>) => {
+		const merged = {
+			...state,
+			...(patch.view ? { anchor: undefined } : {}),
+			...patch,
+		};
+		const resolved = resolveNavigation(merged, projects);
 		navigate(
-			{
-				...state,
-				...(patch.view ? { anchor: undefined } : {}),
-				...patch,
-				...(state.view === "project" &&
-				resolveNavigation({ ...state, ...patch }, projects).project !==
-					state.project
-					? { anchor: "detail" }
-					: {}),
-			},
+			state.view === "project" && resolved.project !== state.project
+				? { ...resolved, anchor: "detail" }
+				: resolved,
 			"query" in patch,
 		);
-	const view = (next: View) => {
+	};
+	const view = (next: View) =>
 		navigate({
 			...state,
 			view: next,
@@ -283,21 +261,16 @@ export function App() {
 			query: "",
 			anchor: undefined,
 		});
-		window.scrollTo({ top: 0, behavior: "instant" });
+	const setPref = <K extends keyof typeof preferenceKeys>(
+		key: K,
+		value: (typeof preferences)[K],
+	) => {
+		savePreference(browserStorage(), key, value);
+		setPreferences((cur) => ({ ...cur, [key]: value }));
 	};
-	const switchLocale = () => {
-		const next = locale === "en" ? "zh" : "en";
-		savePreference(browserStorage(), "locale", next);
-		setPreferences((current) => ({ ...current, locale: next }));
-	};
-	const switchTheme = () => {
-		const next = theme === "light" ? "dark" : "light";
-		savePreference(browserStorage(), "theme", next);
-		setPreferences((current) => ({ ...current, theme: next }));
-	};
-	const switchTimeZone = (next: string) => {
-		savePreference(browserStorage(), "timeZone", next);
-		setPreferences((current) => ({ ...current, timeZone: next }));
+	const selectProject = (id: string, anchor?: string) => {
+		const project = projects.find((item) => item.id === id);
+		if (project) navigate(openProject(state, project, anchor));
 	};
 	const copyValue = async (value: string) => {
 		try {
@@ -321,26 +294,21 @@ export function App() {
 				locale={locale}
 				theme={theme}
 				onView={view}
-				onLocale={switchLocale}
-				onTheme={switchTheme}
+				onLocale={() => setPref("locale", locale === "en" ? "zh" : "en")}
+				onTheme={() => setPref("theme", theme === "light" ? "dark" : "light")}
 			/>
 			{catalogue.status !== "ready" ? (
 				<main id="main-content" className="shell">
-					<div className="empty-state">
-						<h2>{catalogue.status === "error" ? t.loadFailed : t.loading}</h2>
-						{catalogue.status === "error" ? (
-							<>
-								<p>{t.loadFailedDescription}</p>
-								<button
-									type="button"
-									className="button button-primary"
-									onClick={() => window.location.reload()}
-								>
-									{t.reload}
-								</button>
-							</>
-						) : null}
-					</div>
+					<EmptyState
+						heading="h2"
+						primary
+						title={catalogue.status === "error" ? t.loadFailed : t.loading}
+						description={
+							catalogue.status === "error" ? t.loadFailedDescription : undefined
+						}
+						actionLabel={catalogue.status === "error" ? t.reload : undefined}
+						onAction={() => window.location.reload()}
+					/>
 				</main>
 			) : state.view === "brand" ? (
 				<BrandPage locale={locale} theme={theme} projects={projects} />
@@ -350,14 +318,11 @@ export function App() {
 					locale={locale}
 					theme={theme}
 					timeZonePreference={timeZone}
-					onTimeZone={switchTimeZone}
+					onTimeZone={(z) => setPref("timeZone", z)}
 					query={state.query}
 					searchRef={searchRef}
 					onQuery={(query) => change({ query })}
-					onProject={(id) => {
-						const project = projects.find((item) => item.id === id);
-						if (project) navigate(openProject(state, project));
-					}}
+					onProject={selectProject}
 				/>
 			) : state.view === "directory" || state.view === "logos" ? (
 				<Directory
@@ -368,10 +333,7 @@ export function App() {
 					theme={theme}
 					searchRef={searchRef}
 					onChange={change}
-					onProject={(id, anchor) => {
-						const project = projects.find((item) => item.id === id);
-						if (project) navigate(openProject(state, project, anchor));
-					}}
+					onProject={selectProject}
 				/>
 			) : (
 				<ProjectDetail
@@ -381,9 +343,7 @@ export function App() {
 					locale={locale}
 					searchRef={searchRef}
 					onChange={change}
-					onCopy={(value) => {
-						void copyValue(value);
-					}}
+					onCopy={(v) => void copyValue(v)}
 				/>
 			)}
 			<Footer locale={locale} />

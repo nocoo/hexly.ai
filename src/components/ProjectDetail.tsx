@@ -1,31 +1,23 @@
-import {
-	type CSSProperties,
-	type RefObject,
-	useCallback,
-	useEffect,
-	useLayoutEffect,
-	useRef,
-} from "react";
+import { type RefObject, useEffect, useLayoutEffect, useRef } from "react";
 import { categoryLabels, copy } from "../data/copy";
 import { assetUrl, cdnImage } from "../model/assets";
-import { brandSourceLabel, brandTexture } from "../model/brand";
+import { brandSourceLabel } from "../model/brand";
 import {
 	categories,
 	categoryCounts,
 	isChromeWebStoreProject,
+	projectReadmePath,
 } from "../model/catalogue";
 import type { DirectoryState } from "../model/navigation";
 import type { Category, Locale, Project } from "../model/project";
-import { AssetLink } from "./AssetLink";
-import { BrandDownloads, BrandHero } from "./BrandKit";
+import { BrandDownloads, BrandHero, LogoArchive } from "./BrandKit";
 import { Icon } from "./Icon";
 import { Logo } from "./Logo";
-import { LogoArchive } from "./LogoArchive";
 import { LogoReview } from "./LogoReview";
 import { ProjectApi } from "./ProjectApi";
 import { ProjectMedia } from "./ProjectMedia";
-import { ProjectOverview } from "./ProjectOverview";
 import { SearchField } from "./SearchField";
+import { EmptyState, plainClick, projectSurface } from "./ui";
 
 export function ProjectDetail({
 	projects,
@@ -53,19 +45,26 @@ export function ProjectDetail({
 				? "api"
 				: "brand";
 	const tabs = [
-		{ id: "brand", label: t.projectDetail, icon: "image" },
-		{ id: "downloads", label: t.downloadsTab, icon: "download" },
-		{ id: "api", label: t.integrationTab, icon: "link" },
+		{ id: "brand", anchor: "detail", label: t.projectDetail, icon: "image" },
+		{
+			id: "downloads",
+			anchor: "downloads",
+			label: t.downloadsTab,
+			icon: "download",
+		},
+		{
+			id: "api",
+			anchor: "integration",
+			label: t.integrationTab,
+			icon: "link",
+		},
 	] as const;
-	const selectTab = (id: string) =>
-		onChange({
-			anchor: id === "api" ? "integration" : id === "brand" ? "detail" : id,
-		});
 	const counts = categoryCounts(projects);
 	const foreground = project?.family?.foreground ?? project?.logo;
 	const chromeStore = project ? isChromeWebStoreProject(project) : false;
 	const selectedIndex = visible.findIndex((item) => item.id === project?.id);
 	const pickerRef = useRef<HTMLDivElement>(null);
+
 	useLayoutEffect(() => {
 		const picker = pickerRef.current;
 		if (!picker) return;
@@ -75,7 +74,6 @@ export function ProjectDetail({
 		const first = items[0];
 		const last = items[visible.length - 1];
 		if (!current || !first || !last) return;
-
 		const alignCurrent = () => {
 			// Both edge projects need enough space to sit at the carousel's center.
 			picker.style.setProperty(
@@ -118,19 +116,7 @@ export function ProjectDetail({
 			root.style.removeProperty("--project-tabs-height");
 		};
 	}, [selectedIndex, visible]);
-	const move = useCallback(
-		(offset: number) => {
-			if (visible.length < 2) return;
-			const next =
-				visible[(selectedIndex + offset + visible.length) % visible.length];
-			if (next)
-				onChange({
-					project: next.id,
-					anchor: "detail",
-				});
-		},
-		[visible, selectedIndex, onChange],
-	);
+
 	useEffect(() => {
 		const onKeyDown = (event: KeyboardEvent) => {
 			if (
@@ -154,11 +140,16 @@ export function ProjectDetail({
 			)
 				return;
 			event.preventDefault();
-			move(event.key === "ArrowLeft" ? -1 : 1);
+			const offset = event.key === "ArrowLeft" ? -1 : 1;
+			const next =
+				visible[(selectedIndex + offset + visible.length) % visible.length];
+			if (next) onChange({ project: next.id, anchor: "detail" });
 		};
 		window.addEventListener("keydown", onKeyDown);
 		return () => window.removeEventListener("keydown", onKeyDown);
-	}, [move, visible.length]);
+	}, [visible, selectedIndex, onChange]);
+
+	const overview = project?.overview;
 	return (
 		<main id="main-content" className="shell gallery-main project-detail-main">
 			<div className="picker-heading">
@@ -173,16 +164,16 @@ export function ProjectDetail({
 						className="control-select picker-category"
 						aria-label={t.categories}
 						value={state.category}
-						onChange={(event) =>
+						onChange={(e) =>
 							onChange({
-								category: event.target.value as Category,
+								category: e.target.value as Category,
 								anchor: undefined,
 							})
 						}
 					>
-						{categories.map((category) => (
-							<option key={category} value={category}>
-								{categoryLabels[locale][category]} · {counts[category]}
+						{categories.map((c) => (
+							<option key={c} value={c}>
+								{categoryLabels[locale][c]} · {counts[c]}
 							</option>
 						))}
 					</select>
@@ -195,23 +186,14 @@ export function ProjectDetail({
 				</div>
 			</div>
 			{visible.length === 0 && (
-				<div className="empty-state">
-					<h3>{t.noResults}</h3>
-					<p>{t.noResultsDescription}</p>
-					<button
-						type="button"
-						className="button button-secondary"
-						onClick={() =>
-							onChange({
-								category: "all",
-								query: "",
-								anchor: undefined,
-							})
-						}
-					>
-						{t.reset}
-					</button>
-				</div>
+				<EmptyState
+					title={t.noResults}
+					description={t.noResultsDescription}
+					actionLabel={t.reset}
+					onAction={() =>
+						onChange({ category: "all", query: "", anchor: undefined })
+					}
+				/>
 			)}
 			<nav className="gallery-selector" aria-label={t.selectProject}>
 				<div className="project-picker" ref={pickerRef}>
@@ -239,12 +221,7 @@ export function ProjectDetail({
 				<section
 					className="identity-detail"
 					aria-labelledby="identity-title"
-					data-project={project.id}
-					data-brand-artwork={project.brandKit?.method}
-					data-texture-display={
-						project.brandTexture?.display ?? project.brandKit?.texture?.display
-					}
-					style={brandTexture(project) as CSSProperties}
+					{...projectSurface(project)}
 				>
 					<div className="identity-heading">
 						<Logo project={project} size={72} framed={false} eager />
@@ -269,7 +246,7 @@ export function ProjectDetail({
 						<div className="identity-meta">
 							<div className="identity-links">
 								{project.website && (
-									<AssetLink
+									<a
 										className={
 											chromeStore
 												? "identity-chrome-store"
@@ -298,9 +275,9 @@ export function ProjectDetail({
 												<Icon name="arrow" />
 											</>
 										)}
-									</AssetLink>
+									</a>
 								)}
-								<AssetLink
+								<a
 									className="button button-secondary identity-github"
 									href={project.repository}
 									target="_blank"
@@ -310,7 +287,7 @@ export function ProjectDetail({
 									<Icon name="github" />
 									GitHub
 									<Icon name="arrow" />
-								</AssetLink>
+								</a>
 							</div>
 						</div>
 					</div>
@@ -322,28 +299,17 @@ export function ProjectDetail({
 						{tabs.map((tab, index) => (
 							<a
 								key={tab.id}
-								href={`#${tab.id === "api" ? "integration" : tab.id === "brand" ? "detail" : tab.id}`}
+								href={`#${tab.anchor}`}
 								role="tab"
 								id={`tab-${tab.id}`}
 								aria-selected={activeTab === tab.id}
 								aria-controls={`panel-${tab.id}`}
 								tabIndex={activeTab === tab.id ? 0 : -1}
-								onClick={(event) => {
-									if (
-										event.button ||
-										event.metaKey ||
-										event.ctrlKey ||
-										event.shiftKey ||
-										event.altKey
-									)
-										return;
-									event.preventDefault();
-									selectTab(tab.id);
-								}}
+								onClick={plainClick(() => onChange({ anchor: tab.anchor }))}
 								onKeyDown={(event) => {
 									if (event.key === " ") {
 										event.preventDefault();
-										selectTab(tab.id);
+										onChange({ anchor: tab.anchor });
 										return;
 									}
 									const offset =
@@ -363,7 +329,7 @@ export function ProjectDetail({
 									if (!next) return;
 									event.preventDefault();
 									event.stopPropagation();
-									selectTab(next.id);
+									onChange({ anchor: next.anchor });
 									document
 										.getElementById(`tab-${next.id}`)
 										?.focus({ preventScroll: true });
@@ -385,7 +351,7 @@ export function ProjectDetail({
 							{project.brandKit?.hero && (
 								<BrandHero kit={project.brandKit} locale={locale} />
 							)}
-							{(project.overview ||
+							{(overview ||
 								project.media?.videos?.length ||
 								project.media?.screenshots?.length) && (
 								<section
@@ -396,7 +362,44 @@ export function ProjectDetail({
 									<div className="detail-section-heading">
 										<h2 id="overview-title">{t.overview}</h2>
 									</div>
-									<ProjectOverview project={project} locale={locale} />
+									{overview && (
+										<section
+											className="project-overview"
+											aria-labelledby="project-goal-title"
+										>
+											<div className="project-goal">
+												<h2 id="project-goal-title">{t.projectGoal}</h2>
+												<p>{overview.goal[locale]}</p>
+												{overview.verified.revision && (
+													<a
+														className="project-readme"
+														href={`${project.repository}/blob/main/${projectReadmePath(project, locale)}`}
+														target="_blank"
+														rel="noreferrer"
+													>
+														{t.readReadme}
+														<Icon name="arrow" />
+													</a>
+												)}
+											</div>
+											<div className="project-stack">
+												<h2 id="project-stack-title">{t.techStack}</h2>
+												<ul
+													className="tech-badges"
+													aria-labelledby="project-stack-title"
+												>
+													{overview.techStack.map((tech) => (
+														<li className="tech-badge" key={tech.name}>
+															<span className="tech-name">{tech.name}</span>
+															<span className="tech-role">
+																{tech.role[locale]}
+															</span>
+														</li>
+													))}
+												</ul>
+											</div>
+										</section>
+									)}
 									<ProjectMedia
 										key={`media-${project.id}`}
 										project={project}
@@ -434,7 +437,6 @@ export function ProjectDetail({
 										</span>
 									</div>
 								</div>
-
 								<LogoReview
 									key={project.id}
 									project={project}
@@ -444,7 +446,6 @@ export function ProjectDetail({
 							</section>
 						</div>
 					</div>
-
 					<div
 						id="panel-downloads"
 						className="project-tab-panel"
@@ -485,22 +486,21 @@ export function ProjectDetail({
 										: project.logo.kind === "candidate"
 											? t.candidateNote
 											: t.emojiNote}
-									<AssetLink
-										href={project.logo.sourceUrl}
+									<a
+										href={assetUrl(project.logo.sourceUrl)}
 										target="_blank"
 										rel="noreferrer"
 									>
 										{t.sourceAsset}
 										<Icon name="arrow" />
-									</AssetLink>
+									</a>
 								</p>
 								<div className="identity-actions">
 									{!project.family && (
-										<AssetLink
+										<a
 											className="button button-secondary"
-											href={cdnImage(
-												project.logo.original,
-												project.logo.display,
+											href={assetUrl(
+												cdnImage(project.logo.original, project.logo.display),
 											)}
 											download
 										>
@@ -508,7 +508,7 @@ export function ProjectDetail({
 											{project.logo.kind === "original"
 												? t.download
 												: t.downloadEmoji}
-										</AssetLink>
+										</a>
 									)}
 								</div>
 							</div>
@@ -540,28 +540,17 @@ export function ProjectDetail({
 					</div>
 				</section>
 			) : (
-				<div className="empty-state gallery-empty">
-					<Icon name="search" />
-					<h1>
-						{projects.some((item) => item.id === state.project)
-							? t.noResults
-							: t.projectNotFound}
-					</h1>
-					<p>{t.noResultsDescription}</p>
-					<button
-						className="button button-secondary"
-						type="button"
-						onClick={() =>
-							onChange({
-								view: "directory",
-								query: "",
-								category: "all",
-							})
-						}
-					>
-						{t.reset}
-					</button>
-				</div>
+				<EmptyState
+					className="gallery-empty"
+					icon
+					heading="h1"
+					title={t.projectNotFound}
+					description={t.noResultsDescription}
+					actionLabel={t.reset}
+					onAction={() =>
+						onChange({ view: "directory", query: "", category: "all" })
+					}
+				/>
 			)}
 		</main>
 	);

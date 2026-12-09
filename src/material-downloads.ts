@@ -1,8 +1,23 @@
-import { downloadAsset } from "./components/download-asset";
-import storage from "./data/media-storage.json" with { type: "json" };
 import { assetUrl } from "./model/assets";
 
-// Browser-only enhancement; the archived HTML/JS and raw HTTP bytes stay untouched.
+async function downloadAsset(url: string, filename?: string) {
+	const resource = new URL(url);
+	// Keep explicit downloads separate from Chromium's reserved favicon request.
+	resource.searchParams.set("download", "1");
+	const res = await fetch(resource, { signal: AbortSignal.timeout(120_000) });
+	if (!res.ok) throw new Error(`HTTP ${res.status}`);
+	const objectUrl = URL.createObjectURL(await res.blob());
+	const a = document.createElement("a");
+	a.href = objectUrl;
+	a.download = filename || resource.pathname.split("/").pop() || "asset";
+	a.hidden = true;
+	document.body.append(a);
+	a.click();
+	a.remove();
+	window.setTimeout(() => URL.revokeObjectURL(objectUrl), 10_000);
+}
+
+// Browser-only enhancement for cross-origin CDN downloads; archived HTML/bytes stay untouched.
 document.addEventListener("click", async (event) => {
 	const link =
 		event.target instanceof Element
@@ -24,20 +39,30 @@ document.addEventListener("click", async (event) => {
 			? `${original.pathname}${original.search}`
 			: original.href,
 	);
-	if (!url.startsWith(`${storage.origin}/`)) return;
+	if (!url.startsWith("https://") || new URL(url).origin === location.origin)
+		return;
 	event.preventDefault();
 	if (link.getAttribute("aria-busy") === "true") return;
 	link.setAttribute("aria-busy", "true");
+	if (link.nextElementSibling?.hasAttribute("data-download-error"))
+		link.nextElementSibling.remove();
 	try {
-		await downloadAsset(url, link.download);
+		await downloadAsset(url, link.download || undefined);
 	} catch (error) {
 		console.error("Asset download failed", error);
-		const message = document.createElement("span");
-		message.setAttribute("role", "status");
-		message.textContent = document.documentElement.lang.startsWith("zh")
-			? "下载失败，请重试。"
-			: "Download failed. Please retry.";
-		link.after(message);
+		const span = document.createElement("span");
+		span.setAttribute("role", "status");
+		span.setAttribute("data-download-error", "");
+		span.textContent = document.documentElement.lang.startsWith("zh")
+			? "下载失败，可打开原文件重试。 "
+			: "Download failed. Open the file to retry. ";
+		const fallback = document.createElement("a");
+		fallback.href = url;
+		fallback.target = "_blank";
+		fallback.rel = "noreferrer";
+		fallback.textContent = "↗";
+		span.append(fallback);
+		link.after(span);
 	} finally {
 		link.removeAttribute("aria-busy");
 	}

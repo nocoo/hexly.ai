@@ -1,14 +1,18 @@
 import type { RefObject } from "react";
 import { categoryLabels, copy } from "../data/copy";
-import { categories, categoryCounts } from "../model/catalogue";
-import type { DirectoryState } from "../model/navigation";
-import { navigationPath } from "../model/navigation";
+import {
+	categories,
+	categoryCounts,
+	isChromeWebStoreProject,
+} from "../model/catalogue";
+import { type DirectoryState, navigationPath } from "../model/navigation";
 import type { Locale, Project, Theme } from "../model/project";
-import { HeroArtwork } from "./HeroArtwork";
 import { Icon } from "./Icon";
+import { Logo } from "./Logo";
 import { PageHero } from "./PageHero";
-import { ProjectCard } from "./ProjectCard";
+import { Palette } from "./Palette";
 import { SearchField } from "./SearchField";
+import { EmptyState, plainClick, projectSurface } from "./ui";
 
 export function Directory({
 	projects,
@@ -35,27 +39,14 @@ export function Directory({
 	return (
 		<main id="main-content" className="shell directory-main">
 			<PageHero
+				page="projects"
+				theme={theme}
+				locale={locale}
 				headingId="hero-title"
 				eyebrow={t.eyebrow}
-				title={
-					<>
-						{t.heroFirst}
-						<br />
-						<span className="outline-word">{t.heroSecond}</span>
-						<span className="headline-period">
-							{locale === "zh" ? "。" : "."}
-						</span>
-					</>
-				}
+				first={t.heroFirst}
+				second={t.heroSecond}
 				description={t.heroDescription}
-				artwork={
-					<div
-						className="hero-art hero-art-candidate hero-art-diorama"
-						aria-hidden="true"
-					>
-						<HeroArtwork page="projects" theme={theme} />
-					</div>
-				}
 			/>
 			<section
 				className="collection"
@@ -106,18 +97,9 @@ export function Directory({
 										anchor: "collection",
 									})}
 									aria-current={state.view === view ? "page" : undefined}
-									onClick={(event) => {
-										if (
-											event.button ||
-											event.metaKey ||
-											event.ctrlKey ||
-											event.shiftKey ||
-											event.altKey
-										)
-											return;
-										event.preventDefault();
-										onChange({ view, anchor: undefined });
-									}}
+									onClick={plainClick(() =>
+										onChange({ view, anchor: undefined }),
+									)}
 								>
 									<Icon name={view === "logos" ? "image" : "grid"} />
 									{view === "logos" ? t.gallery : t.directory}
@@ -140,30 +122,83 @@ export function Directory({
 				</div>
 				{visible.length ? (
 					<div className={logos ? "logo-wall" : "project-grid"}>
-						{visible.map((project, index) => (
-							<ProjectCard
-								key={project.id}
-								project={project}
-								locale={locale}
-								onProject={onProject}
-								artworkOnly={logos}
-								eager={index < 3}
-							/>
-						))}
+						{visible.map((p, index) => {
+							const chromeStore = isChromeWebStoreProject(p);
+							const extLabel = `${chromeStore ? t.addToChrome : t.source}: ${p.title}`;
+							return (
+								<article
+									key={p.id}
+									className="project-card"
+									{...projectSurface(p)}
+								>
+									<a
+										className="card-main"
+										href={`/projects/${p.id}${logos ? "#brand" : ""}`}
+										onClick={plainClick(() =>
+											onProject(p.id, logos ? "brand" : undefined),
+										)}
+									>
+										<div className="card-logo">
+											<Logo
+												project={p}
+												size={logos ? 256 : 96}
+												eager={index < 3}
+											/>
+											<span className="inspect-hint">
+												<Icon name="expand" />
+											</span>
+										</div>
+										<div className="card-body">
+											<h3 title={p.title}>{p.title}</h3>
+											{!logos && (
+												<p
+													className="project-description"
+													title={p.description[locale]}
+												>
+													{p.description[locale]}
+												</p>
+											)}
+										</div>
+										<div className="card-meta">
+											<span className="card-category">
+												{categoryLabels[locale][p.category]}
+												{p.archived && ` · ${categoryLabels[locale].archive}`}
+											</span>
+											<Palette
+												project={p}
+												locale={locale}
+												colors={p.family?.palette}
+												compact
+											/>
+										</div>
+									</a>
+									{!logos && (
+										<a
+											className="card-external"
+											href={
+												chromeStore ? (p.website ?? p.repository) : p.repository
+											}
+											target="_blank"
+											rel="noreferrer"
+											title={extLabel}
+											aria-label={extLabel}
+										>
+											<Icon name={chromeStore ? "download" : "github"} />
+											{chromeStore ? "Chrome" : "GitHub"}
+										</a>
+									)}
+								</article>
+							);
+						})}
 					</div>
 				) : (
-					<div className="empty-state">
-						<Icon name="search" />
-						<h3>{t.noResults}</h3>
-						<p>{t.noResultsDescription}</p>
-						<button
-							className="button button-secondary"
-							type="button"
-							onClick={() => onChange({ category: "all", query: "" })}
-						>
-							{t.reset}
-						</button>
-					</div>
+					<EmptyState
+						icon
+						title={t.noResults}
+						description={t.noResultsDescription}
+						actionLabel={t.reset}
+						onAction={() => onChange({ category: "all", query: "" })}
+					/>
 				)}
 			</section>
 		</main>

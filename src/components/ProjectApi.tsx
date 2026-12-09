@@ -8,7 +8,14 @@ import {
 } from "../model/project-api";
 import { siteOrigin } from "../model/routes";
 import { CopyButton } from "./CopyButton";
+import { bi } from "./ui";
 import "../styles/project-api.css";
+
+const bgLabels = {
+	transparent: ["Transparent", "透明"],
+	opaque: ["Opaque", "带背景"],
+	original: ["Original background", "保留原底"],
+} as const;
 
 export function ProjectApi({
 	project,
@@ -23,7 +30,7 @@ export function ProjectApi({
 	const path = projectApiPath(project);
 	const endpoint = `${siteOrigin}${path}`;
 	const prompt = projectApiPrompt(project, locale);
-	const zh = locale === "zh";
+
 	useEffect(() => {
 		const controller = new AbortController();
 		setFailed(false);
@@ -32,9 +39,9 @@ export function ProjectApi({
 			signal: controller.signal,
 			cache: attempt > 0 ? "reload" : "default",
 		})
-			.then(async (response) => {
-				if (!response.ok) throw new Error(`HTTP ${response.status}`);
-				const data: ApiResult = await response.json();
+			.then(async (res) => {
+				if (!res.ok) throw new Error(`HTTP ${res.status}`);
+				const data: ApiResult = await res.json();
 				if (
 					data.schemaVersion !== 1 ||
 					data.repo.toLowerCase() !== project.repo.toLowerCase() ||
@@ -48,6 +55,7 @@ export function ProjectApi({
 			});
 		return () => controller.abort();
 	}, [path, project.repo, project.repository, attempt]);
+
 	return (
 		<section
 			id="api"
@@ -56,17 +64,21 @@ export function ProjectApi({
 		>
 			<div className="detail-section-heading">
 				<div>
-					<h2 id="project-api-title">{zh ? "API 集成" : "API integration"}</h2>
+					<h2 id="project-api-title">
+						{bi(locale, "API integration", "API 集成")}
+					</h2>
 					<p>
-						{zh
-							? "用 GitHub 用户名与仓库名连接项目资料及 Logo。单项目查询，无需密钥，缓存一小时。"
-							: "Connect project details and logos by GitHub owner/repository. One project per request, no key, cached for one hour."}
+						{bi(
+							locale,
+							"Connect project details and logos by GitHub owner/repository. One project per request, no key, cached for one hour.",
+							"用 GitHub 用户名与仓库名连接项目资料及 Logo。单项目查询，无需密钥，缓存一小时。",
+						)}
 					</p>
 				</div>
 				<CopyButton
 					text={prompt}
 					locale={locale}
-					label={zh ? "复制集成 Prompt" : "Copy integration prompt"}
+					label={bi(locale, "Copy integration prompt", "复制集成 Prompt")}
 				/>
 			</div>
 			<div className="api-request">
@@ -79,18 +91,18 @@ export function ProjectApi({
 				<CopyButton
 					text={`curl --fail '${endpoint}'`}
 					locale={locale}
-					label={zh ? "复制请求" : "Copy request"}
+					label={bi(locale, "Copy request", "复制请求")}
 				/>
 			</div>
 			{!result && (
 				<p role="status">
 					{failed
-						? zh
-							? "API 暂时不可用，请重试。"
-							: "The API is temporarily unavailable. Please retry."
-						: zh
-							? "正在请求项目 API…"
-							: "Requesting the project API…"}
+						? bi(
+								locale,
+								"The API is temporarily unavailable. Please retry.",
+								"API 暂时不可用，请重试。",
+							)
+						: bi(locale, "Requesting the project API…", "正在请求项目 API…")}
 				</p>
 			)}
 			{failed && (
@@ -99,14 +111,14 @@ export function ProjectApi({
 					className="button button-secondary"
 					onClick={() => setAttempt(attempt + 1)}
 				>
-					{zh ? "重试" : "Retry"}
+					{bi(locale, "Retry", "重试")}
 				</button>
 			)}
 			{result && (
 				<>
 					<section
 						className="api-preview"
-						aria-label={zh ? "API 返回预览" : "API response preview"}
+						aria-label={bi(locale, "API response preview", "API 返回预览")}
 					>
 						<img
 							src={assetUrl(result.icons.small)}
@@ -124,13 +136,15 @@ export function ProjectApi({
 					</section>
 					<details className="api-logos">
 						<summary>
-							{zh ? "Logo 尺寸与用途" : "Logo sizes and usage"} ·{" "}
+							{bi(locale, "Logo sizes and usage", "Logo 尺寸与用途")} ·{" "}
 							{result.logos.length}
 						</summary>
 						<p>
-							{zh
-								? "透明原标用于导航、侧栏和 favicon；带背景素材用于 README、卡片和宣传展示。Hexly 宣发图不自动替代产品原标。“保留原底”不保证透明。"
-								: "Transparent project marks suit navigation, sidebars and favicons. Background artwork suits READMEs, cards and promotional displays. Campaign artwork does not automatically replace the product identity. Original backgrounds are not guaranteed transparent."}
+							{bi(
+								locale,
+								"Transparent project marks suit navigation, sidebars and favicons. Background artwork suits READMEs, cards and promotional displays. Campaign artwork does not automatically replace the product identity. Original backgrounds are not guaranteed transparent.",
+								"透明原标用于导航、侧栏和 favicon；带背景素材用于 README、卡片和宣传展示。Hexly 宣发图不自动替代产品原标。“保留原底”不保证透明。",
+							)}
 						</p>
 						<div className="api-logo-grid">
 							{result.logos.map((logo) => (
@@ -153,27 +167,13 @@ export function ProjectApi({
 											{logo.width} × {logo.height} · {logo.format.toUpperCase()}
 										</strong>
 										<span>
-											{logo.background === "transparent"
-												? zh
-													? "透明"
-													: "Transparent"
-												: logo.background === "opaque"
-													? zh
-														? "带背景"
-														: "Opaque"
-													: zh
-														? "保留原底"
-														: "Original background"}{" "}
-											· {logo.theme}
+											{bgLabels[logo.background][locale === "zh" ? 1 : 0]} ·{" "}
+											{logo.theme}
 										</span>
 										<span>
 											{logo.role === "project-identity"
-												? zh
-													? "产品原标"
-													: "Project identity"
-												: zh
-													? "Hexly 宣发"
-													: "Hexly campaign"}
+												? bi(locale, "Project identity", "产品原标")
+												: bi(locale, "Hexly campaign", "Hexly 宣发")}
 										</span>
 									</span>
 								</a>
@@ -181,25 +181,33 @@ export function ProjectApi({
 						</div>
 					</details>
 					<details>
-						<summary>{zh ? "查看 JSON 返回" : "View JSON response"}</summary>
+						<summary>
+							{bi(locale, "View JSON response", "查看 JSON 返回")}
+						</summary>
 						<textarea
 							className="agent-instructions"
 							readOnly
 							rows={14}
-							aria-label={zh ? "JSON 返回内容" : "JSON response content"}
+							aria-label={bi(locale, "JSON response content", "JSON 返回内容")}
 							value={JSON.stringify(result, null, 2)}
 						/>
 					</details>
 				</>
 			)}
 			<details>
-				<summary>{zh ? "阅读集成 Prompt" : "Read integration prompt"}</summary>
+				<summary>
+					{bi(locale, "Read integration prompt", "阅读集成 Prompt")}
+				</summary>
 				<textarea
 					className="agent-instructions"
 					lang="en"
 					readOnly
 					rows={14}
-					aria-label={zh ? "集成 Prompt 内容" : "Integration prompt content"}
+					aria-label={bi(
+						locale,
+						"Integration prompt content",
+						"集成 Prompt 内容",
+					)}
 					value={prompt}
 				/>
 			</details>
