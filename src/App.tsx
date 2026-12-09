@@ -25,10 +25,8 @@ import {
 import type { Project, View } from "./model/project";
 import "./styles/base.css";
 import "./styles/directory.css";
-import "./styles/gallery.css";
+import "./styles/project-detail.css";
 import "./styles/status.css";
-import "./styles/projects.css";
-import "./styles/agents.css";
 
 type CatalogueState =
 	| { status: "loading" }
