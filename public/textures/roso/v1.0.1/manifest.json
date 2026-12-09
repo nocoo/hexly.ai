@@ -1,0 +1,203 @@
+{
+	"$schema": "https://hexly.ai/textures/schema-v1.json",
+	"schemaVersion": 1,
+	"kind": "hexly-project-texture",
+	"project": "roso",
+	"version": "1.0.1",
+	"root": "/textures/roso/v1.0.1",
+	"canonical": "https://hexly.ai/projects/roso#texture",
+	"scope": {
+		"id": "hexly-campaign",
+		"productUIChanged": false,
+		"officialIdentityChanged": false,
+		"officialIdentityRecolored": false,
+		"campaignReplacesOfficialIdentity": false
+	},
+	"catalogue": {
+		"root": "/textures/roso/v1.0.1",
+		"version": "1.0.1",
+		"scope": "hexly-campaign",
+		"name": { "en": "Desert acacia & tamarisk", "zh": "沙漠金合欢与柽柳叶" },
+		"description": {
+			"en": "Feathery desert acacia leaflets, curving tamarisk sprigs and dry desert-sage leaves rest along the right margin of quiet matte mineral paper.",
+			"zh": "羽状沙漠金合欢小叶、细弯柽柳枝与干燥荒漠鼠尾草叶沿安静的矿物纸面右侧入画，与耳廓狐徽标的荒漠栖息地相呼应。"
+		},
+		"format": "webp",
+		"display": "single",
+		"model": "gpt-image-2.5-flare",
+		"surfaceOpacity": 0.31
+	},
+	"officialProjectIdentity": {
+		"path": "/logos/originals/roso-family-2026-12-09-02-01.png",
+		"sha256": "187df46184bba8ea77411105fea2ba84e77821ecb4c7b9329b18e8a9ed471a76",
+		"rgbaSha256": "7a084725a1da615ec62da390010d819d58416852d9ca97235eedca909979c197",
+		"source": "https://github.com/nocoo/roso/blob/cc4cef897992bf6933089f797fad1b7ebed93b68/logo.png",
+		"bytes": 722249,
+		"width": 1024,
+		"height": 1024,
+		"kind": "original"
+	},
+	"existingKit": null,
+	"generations": [
+		{
+			"theme": "light",
+			"model": "gpt-image-2.5-flare",
+			"provider": "Azure OpenAI",
+			"requestId": null,
+			"source": "artwork/brands/roso/texture-studies/2026-12-09-gpt-01/light",
+			"request": "/textures/roso/v1.0.1/source-light-request.json",
+			"response": "/textures/roso/v1.0.1/source-light-response.json",
+			"prompt": "/textures/roso/v1.0.1/texture-light-prompt.txt",
+			"approval": "/textures/roso/v1.0.1/source-light-raw-review.json",
+			"raw": {
+				"path": "/textures/roso/v1.0.1/texture-light.png",
+				"sha256": "8044a3c0d8ee079739dc45c572f0fa28756b8ab6090248e6bdc12d5a6336092a",
+				"bytes": 2007220,
+				"width": 1024,
+				"height": 1024
+			},
+			"acceptance": "owner",
+			"ownerReviewedExactBytes": true,
+			"crop": false,
+			"recolor": false
+		},
+		{
+			"theme": "dark",
+			"model": "gpt-image-2.5-flare",
+			"provider": "Azure OpenAI",
+			"requestId": null,
+			"source": "artwork/brands/roso/texture-studies/2026-12-09-gpt-01/dark",
+			"request": "/textures/roso/v1.0.1/source-dark-request.json",
+			"response": "/textures/roso/v1.0.1/source-dark-response.json",
+			"prompt": "/textures/roso/v1.0.1/texture-dark-prompt.txt",
+			"approval": "/textures/roso/v1.0.1/source-dark-raw-review.json",
+			"raw": {
+				"path": "/textures/roso/v1.0.1/texture-dark.png",
+				"sha256": "ab12f770813bfcde72ef94bfd116510eb2dbed9167d9524e0f89078fe05ad36d",
+				"bytes": 1947134,
+				"width": 1024,
+				"height": 1024
+			},
+			"acceptance": "owner",
+			"ownerReviewedExactBytes": true,
+			"crop": false,
+			"recolor": false
+		}
+	],
+	"files": [
+		{
+			"path": "/textures/roso/v1.0.1/texture-light.png",
+			"role": "Untouched native GPT Image Flare PNG; full canvas and metadata preserved",
+			"bytes": 2007220,
+			"sha256": "8044a3c0d8ee079739dc45c572f0fa28756b8ab6090248e6bdc12d5a6336092a"
+		},
+		{
+			"path": "/textures/roso/v1.0.1/texture-light.webp",
+			"role": "Full-size 1024-square WebP; complete canvas, no crop or recolor",
+			"bytes": 290162,
+			"sha256": "76756abeed30a3d13b6cd22d98451dc228649a2f72e4245fd5c77722028d6be7"
+		},
+		{
+			"path": "/textures/roso/v1.0.1/texture-light-320.webp",
+			"role": "320-square lightweight card derivative; complete canvas, no crop or recolor",
+			"bytes": 11898,
+			"sha256": "5bc575b0d5eb174a4080e69442a261048bba5a0bc42f47d6582c3d4d6d1304f0"
+		},
+		{
+			"path": "/textures/roso/v1.0.1/texture-light-prompt.txt",
+			"role": "Exact archived generation/acceptance record; no credentials",
+			"bytes": 1801,
+			"sha256": "94e39510fed0f0f425b63a78f927335e68a94f03e76e4252f3bc3859ba818d1e"
+		},
+		{
+			"path": "/textures/roso/v1.0.1/source-light-request.json",
+			"role": "Exact archived generation/acceptance record; no credentials",
+			"bytes": 681,
+			"sha256": "a8671b26f0221a36c59b7115f9853d79e12d3f32ab2603ddadc7080675513ba7"
+		},
+		{
+			"path": "/textures/roso/v1.0.1/source-light-response.json",
+			"role": "Exact archived generation/acceptance record; no credentials",
+			"bytes": 436,
+			"sha256": "131ce7fe25d9f7b2eec662952c495ecf8decd0a1691cc4b0137956d4a098fed4"
+		},
+		{
+			"path": "/textures/roso/v1.0.1/source-light-raw-review.json",
+			"role": "Exact archived generation/acceptance record; no credentials",
+			"bytes": 765,
+			"sha256": "f9422f12271e8d289dcdb1a7be3230491213dce43b1301802a39316dab0890c0"
+		},
+		{
+			"path": "/textures/roso/v1.0.1/texture-dark.png",
+			"role": "Untouched native GPT Image Flare PNG; full canvas and metadata preserved",
+			"bytes": 1947134,
+			"sha256": "ab12f770813bfcde72ef94bfd116510eb2dbed9167d9524e0f89078fe05ad36d"
+		},
+		{
+			"path": "/textures/roso/v1.0.1/texture-dark.webp",
+			"role": "Full-size 1024-square WebP; complete canvas, no crop or recolor",
+			"bytes": 270384,
+			"sha256": "e2654602a5c32fb64ec042834e0d19617f7771bf11c67c3381547ecfd2661162"
+		},
+		{
+			"path": "/textures/roso/v1.0.1/texture-dark-320.webp",
+			"role": "320-square lightweight card derivative; complete canvas, no crop or recolor",
+			"bytes": 11928,
+			"sha256": "d4af2f2f421ac4c4b4c5f04ca4dcf328d44bd63fc65cdab2759c78fe231cf757"
+		},
+		{
+			"path": "/textures/roso/v1.0.1/texture-dark-prompt.txt",
+			"role": "Exact archived generation/acceptance record; no credentials",
+			"bytes": 1798,
+			"sha256": "13614ba1e25913d4154cba3548c86d62bb93870df21dee7c8266688ea4904828"
+		},
+		{
+			"path": "/textures/roso/v1.0.1/source-dark-request.json",
+			"role": "Exact archived generation/acceptance record; no credentials",
+			"bytes": 680,
+			"sha256": "c4b8d3d6e6a0c37bfc53e1e54e391bdd9666ac5a56938e615ea005ca772f0190"
+		},
+		{
+			"path": "/textures/roso/v1.0.1/source-dark-response.json",
+			"role": "Exact archived generation/acceptance record; no credentials",
+			"bytes": 436,
+			"sha256": "deeb50f25d42490b5f25e2b5f7af3f7b3066be72d89ab29f0a3526db653e1452"
+		},
+		{
+			"path": "/textures/roso/v1.0.1/source-dark-raw-review.json",
+			"role": "Exact archived generation/acceptance record; no credentials",
+			"bytes": 763,
+			"sha256": "d24a345e0bfeb7e09c4ac7e1dccd5ff7afabbd13248d021dad5ed5ce4ed94029"
+		},
+		{
+			"path": "/textures/roso/v1.0.1/provenance.json",
+			"role": "Design evidence, provider provenance, unchanged identity hashes, derivative and contrast recipe",
+			"bytes": 4694,
+			"sha256": "365c89622fbfea1399d31d08d5e5f32e3b8a2adcb72374d66c0d20bccae30f13"
+		},
+		{
+			"path": "/textures/roso/v1.0.1/brief.md",
+			"role": "Original product-specific design brief",
+			"bytes": 341,
+			"sha256": "639cf3b5f61bf9ea1a2101de7b0c5d4778e346438e943c4f2fe121510ccfcb1b"
+		},
+		{
+			"path": "/textures/roso/v1.0.1/license.txt",
+			"role": "Generated-output terms, MIT authored material, separate original identity and font rights",
+			"bytes": 1764,
+			"sha256": "06f80077d6f873fe48efaf2b518375c9553b65f8482cabed030f38fd29b9dd02"
+		},
+		{
+			"path": "/textures/roso/v1.0.1/guide.md",
+			"role": "Reusable surface and theme guidance, exact generation discovery, independent version maintenance",
+			"bytes": 2645,
+			"sha256": "bdd2e04328f937e9d18ce29e186525c98d834cb9f63a15e398254b56471e4c2e"
+		},
+		{
+			"path": "/textures/roso/v1.0.1/review.html",
+			"role": "Responsive whole-canvas review document; material downloads served by R2",
+			"bytes": 3630,
+			"sha256": "d88601cc3b2785622aa7fe3805cc2b264722616475cb1603935963bed1e9bb5a"
+		}
+	]
+}

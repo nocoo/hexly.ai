@@ -1,0 +1,203 @@
+{
+	"$schema": "https://hexly.ai/textures/schema-v1.json",
+	"schemaVersion": 1,
+	"kind": "hexly-project-texture",
+	"project": "speedo",
+	"version": "1.0.1",
+	"root": "/textures/speedo/v1.0.1",
+	"canonical": "https://hexly.ai/projects/speedo#texture",
+	"scope": {
+		"id": "hexly-campaign",
+		"productUIChanged": false,
+		"officialIdentityChanged": false,
+		"officialIdentityRecolored": false,
+		"campaignReplacesOfficialIdentity": false
+	},
+	"catalogue": {
+		"root": "/textures/speedo/v1.0.1",
+		"version": "1.0.1",
+		"scope": "hexly-campaign",
+		"name": { "en": "Savanna red-oat grass", "zh": "东非草原红燕麦草" },
+		"description": {
+			"en": "Wind-swept savanna red-oat grass blades and arching seed panicles sweep along the right margin of quiet matte mineral paper.",
+			"zh": "随风舒展的东非稀树草原红燕麦草叶与弧形草穗沿安静的矿物纸面右侧入画，与猎豹徽标的草原栖息地相呼应。"
+		},
+		"format": "webp",
+		"display": "single",
+		"model": "gpt-image-2.5-flare",
+		"surfaceOpacity": 0.31
+	},
+	"officialProjectIdentity": {
+		"path": "/logos/originals/speedo-family-2026-12-09-02-01.png",
+		"sha256": "066a44ea6948160e7bb4b9ae40ab7750d0c26f6c57548510721c17411ab15375",
+		"rgbaSha256": "c7f611967100fc4123fc59d24bfc0c97bc7e92b11639827498c6a33934e70f65",
+		"source": "https://github.com/nocoo/speedo/blob/b023416cdd2a3616584ef0b104b21e421a1716b9/logo.png",
+		"bytes": 810027,
+		"width": 1024,
+		"height": 1024,
+		"kind": "original"
+	},
+	"existingKit": null,
+	"generations": [
+		{
+			"theme": "light",
+			"model": "gpt-image-2.5-flare",
+			"provider": "Azure OpenAI",
+			"requestId": null,
+			"source": "artwork/brands/speedo/texture-studies/2026-12-09-gpt-01/light",
+			"request": "/textures/speedo/v1.0.1/source-light-request.json",
+			"response": "/textures/speedo/v1.0.1/source-light-response.json",
+			"prompt": "/textures/speedo/v1.0.1/texture-light-prompt.txt",
+			"approval": "/textures/speedo/v1.0.1/source-light-raw-review.json",
+			"raw": {
+				"path": "/textures/speedo/v1.0.1/texture-light.png",
+				"sha256": "835cd0ee26c784a717d522c134a7385ac10438a760c4d2fdd778fe2dbf6d004b",
+				"bytes": 1961159,
+				"width": 1024,
+				"height": 1024
+			},
+			"acceptance": "owner",
+			"ownerReviewedExactBytes": true,
+			"crop": false,
+			"recolor": false
+		},
+		{
+			"theme": "dark",
+			"model": "gpt-image-2.5-flare",
+			"provider": "Azure OpenAI",
+			"requestId": null,
+			"source": "artwork/brands/speedo/texture-studies/2026-12-09-gpt-01/dark",
+			"request": "/textures/speedo/v1.0.1/source-dark-request.json",
+			"response": "/textures/speedo/v1.0.1/source-dark-response.json",
+			"prompt": "/textures/speedo/v1.0.1/texture-dark-prompt.txt",
+			"approval": "/textures/speedo/v1.0.1/source-dark-raw-review.json",
+			"raw": {
+				"path": "/textures/speedo/v1.0.1/texture-dark.png",
+				"sha256": "0ae7e966bea25f31c1ece01b1c270ca0f30276076840e1e7fcf95417e93403e9",
+				"bytes": 1852223,
+				"width": 1024,
+				"height": 1024
+			},
+			"acceptance": "owner",
+			"ownerReviewedExactBytes": true,
+			"crop": false,
+			"recolor": false
+		}
+	],
+	"files": [
+		{
+			"path": "/textures/speedo/v1.0.1/texture-light.png",
+			"role": "Untouched native GPT Image Flare PNG; full canvas and metadata preserved",
+			"bytes": 1961159,
+			"sha256": "835cd0ee26c784a717d522c134a7385ac10438a760c4d2fdd778fe2dbf6d004b"
+		},
+		{
+			"path": "/textures/speedo/v1.0.1/texture-light.webp",
+			"role": "Full-size 1024-square WebP; complete canvas, no crop or recolor",
+			"bytes": 283552,
+			"sha256": "45c626c4727ab2d36c6e4fc51f5a2e2f28791cb1c029c1d9e2ae74c9f9e9d6b4"
+		},
+		{
+			"path": "/textures/speedo/v1.0.1/texture-light-320.webp",
+			"role": "320-square lightweight card derivative; complete canvas, no crop or recolor",
+			"bytes": 11386,
+			"sha256": "d33b18ebbee4648aa5a925192439aa82633e6cf3d608f24a35ea77141220e8d0"
+		},
+		{
+			"path": "/textures/speedo/v1.0.1/texture-light-prompt.txt",
+			"role": "Exact archived generation/acceptance record; no credentials",
+			"bytes": 1788,
+			"sha256": "cd60d94f88b20061cd901543170e919b22b033b17f837d69e6b3c2d04b0eacb2"
+		},
+		{
+			"path": "/textures/speedo/v1.0.1/source-light-request.json",
+			"role": "Exact archived generation/acceptance record; no credentials",
+			"bytes": 683,
+			"sha256": "8472aaf6f20a35e3e96c8c08de7aa63d02614cae8e77dfa4ac53919608ea1990"
+		},
+		{
+			"path": "/textures/speedo/v1.0.1/source-light-response.json",
+			"role": "Exact archived generation/acceptance record; no credentials",
+			"bytes": 436,
+			"sha256": "a526579c2d17d4c710648ad334e54c255fcbef45e18010e3f283a49af3de3afd"
+		},
+		{
+			"path": "/textures/speedo/v1.0.1/source-light-raw-review.json",
+			"role": "Exact archived generation/acceptance record; no credentials",
+			"bytes": 769,
+			"sha256": "5b1fbd17316a8435b371464dab813a6f50264871e922d79a0570ca44bf5f7b86"
+		},
+		{
+			"path": "/textures/speedo/v1.0.1/texture-dark.png",
+			"role": "Untouched native GPT Image Flare PNG; full canvas and metadata preserved",
+			"bytes": 1852223,
+			"sha256": "0ae7e966bea25f31c1ece01b1c270ca0f30276076840e1e7fcf95417e93403e9"
+		},
+		{
+			"path": "/textures/speedo/v1.0.1/texture-dark.webp",
+			"role": "Full-size 1024-square WebP; complete canvas, no crop or recolor",
+			"bytes": 248634,
+			"sha256": "0aabe87646990854ddfa2f05b6ef40a6a5f8085b55987d157e880e3389357847"
+		},
+		{
+			"path": "/textures/speedo/v1.0.1/texture-dark-320.webp",
+			"role": "320-square lightweight card derivative; complete canvas, no crop or recolor",
+			"bytes": 9562,
+			"sha256": "a41351d1e2171db2675a9cecb7b163db707510bd183a3c2becd952b8aec1b1ae"
+		},
+		{
+			"path": "/textures/speedo/v1.0.1/texture-dark-prompt.txt",
+			"role": "Exact archived generation/acceptance record; no credentials",
+			"bytes": 1792,
+			"sha256": "8673261fa1cecb7ff1ad3f9805b47ca68f3a2e9a2bca3c350fc5cde4d4a8acf1"
+		},
+		{
+			"path": "/textures/speedo/v1.0.1/source-dark-request.json",
+			"role": "Exact archived generation/acceptance record; no credentials",
+			"bytes": 682,
+			"sha256": "cd424cfba58842c0ea23f5f93621db8ce0a485c5d1a5c0a10fd7ebcc2541c77a"
+		},
+		{
+			"path": "/textures/speedo/v1.0.1/source-dark-response.json",
+			"role": "Exact archived generation/acceptance record; no credentials",
+			"bytes": 435,
+			"sha256": "0bbd260730661e6002640383b82bb2175a8cfcb0f4c9637eeeff0cfb35e292de"
+		},
+		{
+			"path": "/textures/speedo/v1.0.1/source-dark-raw-review.json",
+			"role": "Exact archived generation/acceptance record; no credentials",
+			"bytes": 767,
+			"sha256": "cb11eede46f1c98dd2c5134b1d851020720e38cb490eae019e67a98f95761d1a"
+		},
+		{
+			"path": "/textures/speedo/v1.0.1/provenance.json",
+			"role": "Design evidence, provider provenance, unchanged identity hashes, derivative and contrast recipe",
+			"bytes": 4681,
+			"sha256": "0242d0ce72821452f6b3cc1c4a43d628fc5eb4c279305893a49d6bd8525a2044"
+		},
+		{
+			"path": "/textures/speedo/v1.0.1/brief.md",
+			"role": "Original product-specific design brief",
+			"bytes": 333,
+			"sha256": "52e30f05bb999e9f3351bcd2dbf36e07226ce4ca9b357499d42e5df2815d7ca2"
+		},
+		{
+			"path": "/textures/speedo/v1.0.1/license.txt",
+			"role": "Generated-output terms, MIT authored material, separate original identity and font rights",
+			"bytes": 1765,
+			"sha256": "18642edc817b2da1ee5e1ba10f75b6f381e9dc0b2ba25ea62a7616b94315c74a"
+		},
+		{
+			"path": "/textures/speedo/v1.0.1/guide.md",
+			"role": "Reusable surface and theme guidance, exact generation discovery, independent version maintenance",
+			"bytes": 2616,
+			"sha256": "7ce543eeb9fdf13b2d64aafd8a60f430fcbd1cf426dd07971c841c901d5e9590"
+		},
+		{
+			"path": "/textures/speedo/v1.0.1/review.html",
+			"role": "Responsive whole-canvas review document; material downloads served by R2",
+			"bytes": 3606,
+			"sha256": "2e4ca5d2288c5d016e5214a17993f1dd8a5bf9208d91b0c134e2365a655625b6"
+		}
+	]
+}
