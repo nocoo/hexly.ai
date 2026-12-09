@@ -4,8 +4,7 @@ import { catalogueProblems, parseCatalogue } from "../../src/model/catalogue";
 import type { Project } from "../../src/model/project";
 import { screenshotFixture, videoFixture } from "../fixtures/project-media";
 
-const projects = readProjects();
-const base = projects.find((project) => project.id === "pew");
+const base = readProjects().find((p) => p.id === "pew");
 if (!base) throw new Error("Pew is required.");
 const withMedia: Project = {
 	...base,
@@ -13,7 +12,7 @@ const withMedia: Project = {
 };
 
 describe("optional project media", () => {
-	it("accepts projects with or without media", () => {
+	it("accepts valid media, safe origins, and portrait screenshots", () => {
 		expect(
 			parseCatalogue([
 				base,
@@ -30,74 +29,10 @@ describe("optional project media", () => {
 		expect(
 			catalogueProblems([{ ...base, media: { videos: [], screenshots: [] } }]),
 		).toEqual([]);
-	});
-	it.each([
-		["missing id", { id: undefined }],
-		["numeric id", { id: 1 }],
-		["unsafe id", { id: "../bad" }],
-		["empty title", { title: { en: "", zh: "示例" } }],
-		["missing translation", { title: { en: "Sample" } }],
-		["zero duration", { durationSeconds: 0 }],
-		["infinite duration", { durationSeconds: Number.POSITIVE_INFINITY }],
-		["missing language", { language: "" }],
-		["missing version", { version: "" }],
-		["missing source", { source: "" }],
-		["invalid checksum", { sha256: "not-a-hash" }],
-		["invalid burned-in flag", { captionsBurnedIn: "yes" }],
-		["missing poster", { poster: "" }],
-		["invalid captions", { captions: {} }],
-		["empty caption", { captions: [null] }],
-		[
-			"caption URL",
-			{
-				captions: [
-					{ src: "javascript:alert(1)", language: "en", label: "English" },
-				],
-			},
-		],
-		[
-			"caption language",
-			{ captions: [{ src: "/captions.vtt", language: "", label: "English" }] },
-		],
-		[
-			"caption label",
-			{ captions: [{ src: "/captions.vtt", language: "en", label: "" }] },
-		],
-	])("rejects invalid video metadata: %s", (_label, patch) => {
-		const candidate = {
-			...withMedia,
-			media: { videos: [{ ...videoFixture, ...patch }] },
-		} as Project;
-		expect(catalogueProblems([candidate])).toContain(
-			"Invalid project videos: pew",
-		);
-	});
-	it.each([
-		"javascript:alert(1)",
-		"http://h.no.mt/movie.mp4",
-		"https://unapproved.example/movie.mp4",
-		"https://media.hexly.ai/movie.mp4",
-		"https://h.no.mt.evil.example/movie.mp4",
-		"//h.no.mt/movie.mp4",
-		"https://h.no.mt@evil.example/movie.mp4",
-		"https://user:pass@h.no.mt/movie.mp4",
-		"https://h.no.mt/movie.mp4#fragment",
-		"/\\evil.example/movie.mp4",
-		"/has space.mp4",
-		"https://[invalid",
-		undefined,
-	])("rejects video sources outside the explicit asset boundary: %s", (src) => {
-		expect(() =>
-			parseCatalogue([
-				{ ...withMedia, media: { videos: [{ ...videoFixture, src }] } },
-			]),
-		).toThrow("Invalid project videos");
-	});
-	it("accepts safe local files and the media origin, including query strings", () => {
 		for (const src of [
 			"/recordings/clip.mp4",
 			"https://h.no.mt/projects/clip.mp4?v=1",
-		]) {
+		])
 			expect(
 				catalogueProblems([
 					{
@@ -106,8 +41,66 @@ describe("optional project media", () => {
 					},
 				]),
 			).toEqual([]);
-		}
+		const shot = {
+			...screenshotFixture,
+			width: 900,
+			height: 1800,
+			preview: "/test-media/portrait.webp",
+			thumbnail: "/test-media/portrait-thumb.webp",
+			source: "docs/assets/pew/screenshots/portrait/v1.0.0.json",
+		};
+		expect(
+			catalogueProblems([
+				{ ...base, media: { screenshots: [shot] } } as Project,
+			]),
+		).toEqual([]);
 	});
+
+	it.each([
+		{ id: undefined },
+		{ id: 1 },
+		{ id: "../bad" },
+		{ title: { en: "", zh: "示例" } },
+		{ title: { en: "Sample" } },
+		{ durationSeconds: 0 },
+		{ durationSeconds: Number.POSITIVE_INFINITY },
+		{ language: "" },
+		{ version: "" },
+		{ source: "" },
+		{ sha256: "bad" },
+		{ captionsBurnedIn: "yes" },
+		{ poster: "" },
+		{ captions: {} },
+		{ captions: [null] },
+		{ captions: [{ src: "javascript:alert(1)", language: "en", label: "En" }] },
+		{ captions: [{ src: "/c.vtt", language: "", label: "En" }] },
+		{ captions: [{ src: "/c.vtt", language: "en", label: "" }] },
+		...[
+			"javascript:alert(1)",
+			"http://h.no.mt/m.mp4",
+			"https://unapproved.example/m.mp4",
+			"https://media.hexly.ai/m.mp4",
+			"https://h.no.mt.evil.example/m.mp4",
+			"//h.no.mt/m.mp4",
+			"https://h.no.mt@evil.example/m.mp4",
+			"https://user:pass@h.no.mt/m.mp4",
+			"https://h.no.mt/m.mp4#frag",
+			"/\\evil.example/m.mp4",
+			"/has space.mp4",
+			"https://[invalid",
+			undefined,
+		].map((src) => ({ src })),
+	])("rejects invalid video patch: %j", (patch) => {
+		expect(
+			catalogueProblems([
+				{
+					...withMedia,
+					media: { videos: [{ ...videoFixture, ...patch }] },
+				} as Project,
+			]),
+		).toContain("Invalid project videos: pew");
+	});
+
 	it.each([
 		null,
 		[],
@@ -121,10 +114,10 @@ describe("optional project media", () => {
 			{ id: undefined },
 			{ id: "BAD" },
 			{ src: "https://other.example/a.png" },
-			{ preview: "https://other.example/preview.webp" },
+			{ preview: "https://other.example/p.webp" },
 			{ preview: "" },
 			{ thumbnail: "javascript:alert(1)" },
-			{ thumbnail: "//h.no.mt/thumb.webp" },
+			{ thumbnail: "//h.no.mt/t.webp" },
 			{ source: "docs/assets/../secret.json" },
 			{ source: "" },
 			{ alt: {} },
@@ -133,21 +126,9 @@ describe("optional project media", () => {
 			{ width: 1.5 },
 			{ height: "540" },
 		].map((patch) => ({ screenshots: [{ ...screenshotFixture, ...patch }] })),
-	])("rejects malformed or duplicate media", (media) => {
+	])("rejects malformed media: %j", (media) => {
 		expect(() => parseCatalogue([{ ...base, media }])).toThrow(
 			/Invalid project (media|videos|screenshots)/,
 		);
-	});
-	it("accepts uncropped portrait previews", () => {
-		const shot = {
-			...screenshotFixture,
-			width: 900,
-			height: 1800,
-			preview: "/test-media/portrait.webp",
-			thumbnail: "/test-media/portrait-thumb.webp",
-			source: "docs/assets/pew/screenshots/portrait/v1.0.0.json",
-		};
-		const project = { ...base, media: { screenshots: [shot] } } as Project;
-		expect(catalogueProblems([project])).toEqual([]);
 	});
 });
