@@ -1,5 +1,15 @@
 # Changelog
 
+## [1.13.4] - 2026-12-09
+
+### Fixes
+
+- watch unified pipeline.yml workflow instead of legacy ci/release ([f2a2ab7](https://github.com/nocoo/hexly.ai/commit/f2a2ab7db2fac4fb54889674f3e1a45a30fb3a02))
+
+### Documentation
+
+- normalize agents.md and repo skills to v3 ([5b8f94e](https://github.com/nocoo/hexly.ai/commit/5b8f94eda771f3840ce232ab83805cdc22e4dddd))
+
 ## [1.13.3] - 2026-12-08
 
 ### Maintenance
