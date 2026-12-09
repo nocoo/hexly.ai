@@ -9,7 +9,6 @@ import {
 import { siteOrigin } from "../model/routes";
 import { CopyButton } from "./CopyButton";
 import { bi } from "./ui";
-import "../styles/project-api.css";
 
 const bgLabels = {
 	transparent: ["Transparent", "透明"],
