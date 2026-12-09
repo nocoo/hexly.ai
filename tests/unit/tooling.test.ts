@@ -1,6 +1,9 @@
-import { readFileSync } from "node:fs";
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import {
+	assertToolchain,
 	capture,
 	GateFailure,
 	historyRange,
@@ -76,6 +79,26 @@ describe("local gates and test isolation", () => {
 		expect(historyRange({ localOid: oid("a"), remoteOid: null })).toBe(
 			`${oid("a")} --not --remotes`,
 		);
+	});
+
+	it("verifies declared bun and node toolchain constraints", () => {
+		expect(() => assertToolchain(process.cwd())).not.toThrow();
+		const dir = mkdtempSync(join(tmpdir(), "hexly-tc-"));
+		try {
+			for (const [pkg, msg] of [
+				[{}, /packageManager/],
+				[{ packageManager: "bun@99.0.0", engines: { node: ">=20" } }, /Bun /],
+				[
+					{ packageManager: "bun@1.4.4", engines: { node: ">=999" } },
+					/engines\.node/,
+				],
+			] as const) {
+				writeFileSync(join(dir, "package.json"), JSON.stringify(pkg));
+				expect(() => assertToolchain(dir)).toThrowError(msg);
+			}
+		} finally {
+			rmSync(dir, { recursive: true, force: true });
+		}
 	});
 
 	it("validates isolated local KV environments and rejects unsafe bindings", () => {

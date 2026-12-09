@@ -11,7 +11,7 @@ import {
 	textureManifestProblems,
 } from "../src/model/brand-manifest";
 import { siteSocialImage } from "../src/model/discovery";
-import { digest, readInventory } from "./asset-storage";
+import { digest, pool, readInventory } from "./asset-storage";
 
 const socialCards = socialCardsJson as {
 	projects: Record<string, { path: string }>;
@@ -178,6 +178,16 @@ for (const p of projects) {
 await assertImage(`public${siteSocialImage}`, 1200, 630, "jpeg");
 if ((await readFile(`public${siteSocialImage}`)).byteLength > 400_000)
 	throw new Error("Home social image too large");
+const inventory = readInventory();
+await pool(
+	inventory.files,
+	async (file) => {
+		const data = await readFile(file.source);
+		if (data.length !== file.bytes || digest(data) !== file.sha256)
+			throw new Error(`CDN asset checksum mismatch: ${file.source}`);
+	},
+	16,
+);
 console.info(
-	`Verified ${projects.length} projects and ${readInventory().files.length} inventory entries.`,
+	`Verified ${projects.length} projects and ${inventory.files.length} inventory entries.`,
 );

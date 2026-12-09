@@ -1,5 +1,6 @@
 import { execFileSync, spawn } from "node:child_process";
 import {
+	cpSync,
 	existsSync,
 	mkdirSync,
 	mkdtempSync,
@@ -128,6 +129,35 @@ function gateEnv(snapshot: string): Record<string, string> {
 	});
 }
 
+export function assertToolchain(target: string): void {
+	const manifest = JSON.parse(
+		readFileSync(join(target, "package.json"), "utf8"),
+	) as { packageManager?: string; engines?: Record<string, string> };
+	const declared = /^bun@(\S+)$/.exec(manifest.packageManager ?? "")?.[1];
+	if (!declared)
+		throw new GateFailure(
+			"package.json must declare packageManager bun@<version>.",
+		);
+	const installed = capture(["bun", "--version"]);
+	const parts = declared.split(".");
+	const compatible =
+		installed === declared ||
+		(parts.length < 3 && installed.startsWith(`${declared}.`)) ||
+		installed.split(".").slice(0, 2).join(".") === parts.slice(0, 2).join(".");
+	if (!compatible)
+		throw new GateFailure(
+			`Bun ${installed} does not match declared bun@${declared}.`,
+		);
+	const minimum = Number(
+		/(\d+)/.exec(manifest.engines?.node ?? "")?.[1] ?? Number.NaN,
+	);
+	const major = Number(process.versions.node.split(".")[0]);
+	if (!Number.isFinite(minimum) || major < minimum)
+		throw new GateFailure(
+			`Node ${process.versions.node} does not satisfy engines.node ${manifest.engines?.node ?? "(missing)"}.`,
+		);
+}
+
 async function prepareDeps(repo: string, snapshot: string) {
 	if (!existsSync(join(repo, "node_modules")))
 		throw new GateFailure(
@@ -218,15 +248,37 @@ async function runGate(group: string) {
 			...(cwd ?? {}),
 		});
 	};
+	const retainEvidence = (snapshot: string, revision: string) => {
+		const dir = join(
+			repo,
+			".wrangler/gate-evidence",
+			`${new Date().toISOString().replace(/[:.]/g, "-")}-${revision.slice(0, 7)}`,
+		);
+		const kept: string[] = [];
+		for (const name of [".test-results", "coverage"]) {
+			const src = join(snapshot, name);
+			if (!existsSync(src)) continue;
+			cpSync(src, join(dir, name), { recursive: true });
+			kept.push(name);
+		}
+		if (kept.length) console.error(`Gate: kept ${kept.join(", ")} at ${dir}`);
+	};
 	const withSnapshot = async (
+		revision: string,
 		create: () => string,
 		run: (snapshot: string) => Promise<void>,
 	) => {
 		const snapshot = create();
+		let failed = false;
 		try {
+			assertToolchain(snapshot);
 			await prepareDeps(repo, snapshot);
 			await run(snapshot);
+		} catch (error) {
+			failed = true;
+			throw error;
 		} finally {
+			if (failed) retainEvidence(snapshot, revision);
 			rmSync(snapshot, { recursive: true, force: true });
 		}
 	};
@@ -251,6 +303,7 @@ async function runGate(group: string) {
 			timeout: 60,
 		});
 		await withSnapshot(
+			"index",
 			() => {
 				const dir = mkdtempSync(join(tmpdir(), "hexly-index-"));
 				capture(["git", "checkout-index", "--all", `--prefix=${dir}/`], repo);
@@ -283,20 +336,34 @@ async function runGate(group: string) {
 		);
 	} else if (group === "push") {
 		const refs = parsePushRefs(await new Response(Bun.stdin.stream()).text());
+		if (!refs.length) {
+			console.info("Gate: no pushed commit to verify (deleted refs only).");
+			return;
+		}
 		for (const ref of refs) {
 			stageStarted = performance.now();
-			if (ref.remoteOid)
-				capture(
-					["git", "rev-parse", "--verify", `${ref.remoteOid}^{commit}`],
-					repo,
-				);
+			if (ref.remoteOid) {
+				try {
+					capture(
+						["git", "rev-parse", "--verify", `${ref.remoteOid}^{commit}`],
+						repo,
+					);
+				} catch {
+					throw new GateFailure(
+						`Cannot verify ${ref.localOid}: remote commit ${ref.remoteOid} is not available locally`,
+					);
+				}
+			}
 			const commits = Number(
 				capture(
 					["git", "rev-list", "--count", ...historyRange(ref).split(" ")],
 					repo,
 				),
 			);
+			if (!Number.isInteger(commits))
+				throw new GateFailure(`Cannot count commits pushed by ${ref.localOid}`);
 			await withSnapshot(
+				ref.localOid,
 				() => {
 					const dir = mkdtempSync(join(tmpdir(), "hexly-push-"));
 					const tar = join(dir, ".source.tar");
@@ -305,6 +372,10 @@ async function runGate(group: string) {
 						repo,
 					);
 					capture(["tar", "-xf", tar, "-C", dir]);
+					if (!existsSync(join(dir, "package.json")))
+						throw new GateFailure(
+							`Commit ${ref.localOid} has no package.json.`,
+						);
 					return dir;
 				},
 				async (snapshot) => {
@@ -395,7 +466,7 @@ async function runGate(group: string) {
 						],
 						[
 							{
-								label: "deploy dry run (B1)",
+								label: "deploy dry run (P1)",
 								command: ["bun", "run", "deploy:check"],
 								timeout: 120,
 							},
@@ -404,7 +475,13 @@ async function runGate(group: string) {
 						[
 							{
 								label: "integration (L3)",
-								command: ["bun", "run", "test:http"],
+								command: [
+									"bunx",
+									"playwright",
+									"test",
+									"--config",
+									"playwright.http.config.ts",
+								],
 								timeout: 180,
 							},
 							cwd,
@@ -412,7 +489,7 @@ async function runGate(group: string) {
 						[
 							{
 								label: "e2e (L4)",
-								command: ["bun", "run", "test:browser"],
+								command: ["bunx", "playwright", "test"],
 								timeout: 240,
 							},
 							cwd,
