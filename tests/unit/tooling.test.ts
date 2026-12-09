@@ -1,0 +1,123 @@
+import { readFileSync } from "node:fs";
+import { describe, expect, it } from "vitest";
+import {
+	capture,
+	GateFailure,
+	historyRange,
+	parsePushRefs,
+	runPhase,
+} from "../../scripts/gates";
+import { assertLocalIsolation } from "../../scripts/isolation";
+
+const oid = (c: string) => c.repeat(40);
+const config = () => JSON.parse(readFileSync("wrangler.jsonc", "utf8"));
+
+describe("local gates and test isolation", () => {
+	it("runs phases, captures output, enforces timeouts, and reports spawn errors", async () => {
+		await expect(
+			runPhase({
+				label: "probe",
+				command: ["sh", "-c", "exit 0"],
+				timeout: 30,
+			}),
+		).resolves.toBeUndefined();
+		await expect(
+			runPhase({
+				label: "probe",
+				command: ["sh", "-c", "exit 7"],
+				timeout: 30,
+			}),
+		).rejects.toThrowError(/probe failed \(exit 7\)/);
+		const started = performance.now();
+		const failure = await runPhase({
+			label: "probe",
+			command: ["sh", "-c", "sleep 30 & sleep 30"],
+			timeout: 1,
+		}).catch((e: unknown) => e);
+		expect(failure).toBeInstanceOf(GateFailure);
+		expect((failure as Error).message).toMatch(/exceeded its 1s timeout/);
+		expect(performance.now() - started).toBeLessThan(10_000);
+		expect(capture(["sh", "-c", "printf ' value \\n'"])).toBe("value");
+		expect(() => capture(["sh", "-c", "echo boom >&2; exit 3"])).toThrowError(
+			/failed: boom$/,
+		);
+		await expect(
+			runPhase({
+				label: "probe",
+				command: ["definitely-not-a-real-binary"],
+				timeout: 5,
+			}),
+		).rejects.toThrowError(/could not start/);
+	});
+
+	it("parses pre-push refs and computes commit ranges", () => {
+		expect(
+			parsePushRefs(
+				[
+					`refs/heads/main ${oid("a")} refs/heads/main ${oid("b")}`,
+					`refs/heads/feature ${oid("a")} refs/heads/feature ${oid("0")}`,
+					`(delete) ${oid("0")} refs/heads/old ${oid("c")}`,
+					"garbage",
+					"refs/heads/x",
+				].join("\n"),
+			),
+		).toEqual([{ localOid: oid("a"), remoteOid: oid("b") }]);
+		expect(
+			parsePushRefs(`refs/heads/new ${oid("d")} refs/heads/new ${oid("0")}`),
+		).toEqual([{ localOid: oid("d"), remoteOid: null }]);
+		expect(
+			parsePushRefs(
+				`refs/heads/main ${oid("a")} refs/heads/main ${oid("0")}\nrefs/tags/v1 ${oid("a")} refs/tags/v1 ${oid("b")}`,
+			),
+		).toEqual([{ localOid: oid("a"), remoteOid: oid("b") }]);
+		expect(historyRange({ localOid: oid("a"), remoteOid: oid("b") })).toBe(
+			`${oid("b")}..${oid("a")}`,
+		);
+		expect(historyRange({ localOid: oid("a"), remoteOid: null })).toBe(
+			`${oid("a")} --not --remotes`,
+		);
+	});
+
+	it("validates isolated local KV environments and rejects unsafe bindings", () => {
+		expect(() => assertLocalIsolation(config())).not.toThrow();
+		for (const binding of [
+			"r2_buckets",
+			"d1_databases",
+			"services",
+			"durable_objects",
+			"remote",
+		])
+			expect(() =>
+				assertLocalIsolation({ ...config(), [binding]: [] }),
+			).toThrow("must not bind");
+		expect(() =>
+			assertLocalIsolation({ ...config(), main: "worker/other.ts" }),
+		).toThrow("reviewed gateway");
+		expect(() => assertLocalIsolation({ ...config(), env: undefined })).toThrow(
+			"must be isolated",
+		);
+		for (const patch of [
+			{ name: "hexly-ai" },
+			{ workers_dev: true },
+			{ routes: undefined },
+			{ routes: ["hexly.ai"] },
+			{ triggers: undefined },
+			{ triggers: { crons: ["*/5 * * * *"] } },
+			{ vars: undefined },
+			{ vars: { STATUS_MODE: "live" } },
+			{ kv_namespaces: undefined },
+			{ kv_namespaces: [] },
+			{ kv_namespaces: [{}] },
+			{
+				kv_namespaces: [
+					{ binding: "OTHER", id: "00000000000000000000000000000005" },
+				],
+			},
+			{ kv_namespaces: [{ binding: "STATUS_KV", id: "production-id" }] },
+		]) {
+			const value = config();
+			Object.assign(value.env.test, patch);
+			expect(() => assertLocalIsolation(value)).toThrow();
+		}
+	});
+});

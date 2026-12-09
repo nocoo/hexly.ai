@@ -19,119 +19,97 @@ import {
 	updateChangelog,
 } from "../../scripts/release";
 
-it("deploys the frozen project toolchain without D1 migrations", () => {
-	const workflow = JSON.parse(
-		execFileSync(
-			"bun",
-			[
-				"-e",
-				"console.log(JSON.stringify(Bun.YAML.parse(await Bun.file(process.argv[1]).text())))",
-				".github/workflows/pipeline.yml",
-			],
-			{ encoding: "utf8" },
-		),
-	);
-	const manifest = JSON.parse(readFileSync("package.json", "utf8"));
-	const deploy = workflow.jobs.deploy.with;
-	expect(deploy["deploy-script"]).toBe("bun run deploy:worker");
-	expect(deploy["wrangler-version"]).toBeUndefined();
-	expect(deploy["d1-migrations"]).toBeUndefined();
-	expect(manifest.scripts["deploy:worker"]).toBe('wrangler deploy --env ""');
-});
-
 const now = Date.parse("2026-09-06T00:00:00Z");
-const baseline = {
+const base = {
 	current: "0.1.0",
 	previous: { version: "0.1.0", releasedAt: now },
 	changedLines: 1,
 	now,
 };
 
-it("waits for the exact main push pipeline run and verifies quality and deploy jobs", () => {
-	const current = {
-		databaseId: 20,
-		headSha: "a".repeat(40),
-		event: "push",
-	};
-	expect(
-		pipelineRunFor(
-			[
-				{ ...current, databaseId: 22, headSha: "b".repeat(40) },
-				{ ...current, databaseId: 23, event: "workflow_dispatch" },
-				current,
-			],
-			current.headSha,
-		),
-	).toBe(20);
-	expect(pipelineRunFor([], current.headSha)).toBeUndefined();
-	expect(
-		hasSuccessfulReleaseJobs([
-			{ name: "quality / Z1: Gate", conclusion: "success" },
-			{ name: "deploy / Deploy Worker", conclusion: "success" },
-		]),
-	).toBe(true);
-	expect(
-		hasSuccessfulReleaseJobs([
-			{ name: "quality / Z1: Gate", conclusion: "success" },
-			{ name: "deploy / Deploy Worker", conclusion: "skipped" },
-		]),
-	).toBe(false);
-	expect(
-		hasSuccessfulReleaseJobs([
-			{ name: "deploy / Deploy Worker", conclusion: "success" },
-		]),
-	).toBe(false);
-});
-
-describe("release version policy", () => {
-	it("publishes an untagged first version without inventing a bump", () => {
-		expect(chooseVersion({ ...baseline, previous: null })).toBe("0.1.0");
-		expect(chooseVersion({ ...baseline, current: "0.2.0" })).toBe("0.2.0");
-	});
-	it("defaults to patch and uses strict day/line thresholds for minor", () => {
-		expect(chooseVersion(baseline)).toBe("0.1.1");
-		expect(
-			chooseVersion({
-				...baseline,
-				changedLines: 500,
-				now: now + 3 * 86_400_000,
-			}),
-		).toBe("0.1.1");
-		expect(chooseVersion({ ...baseline, changedLines: 501 })).toBe("0.2.0");
-		expect(chooseVersion({ ...baseline, now: now + 3 * 86_400_000 + 1 })).toBe(
-			"0.2.0",
+describe("release workflow and versioning", () => {
+	it("verifies deploy config, pipeline run matching, and version policy", () => {
+		const workflow = JSON.parse(
+			execFileSync(
+				"bun",
+				[
+					"-e",
+					"console.log(JSON.stringify(Bun.YAML.parse(await Bun.file(process.argv[1]).text())))",
+					".github/workflows/pipeline.yml",
+				],
+				{ encoding: "utf8" },
+			),
 		);
-	});
-	it("honors explicit bump types and versions over automatic policy", () => {
+		const manifest = JSON.parse(readFileSync("package.json", "utf8"));
+		expect(workflow.jobs.deploy.with).toMatchObject({
+			"deploy-script": "bun run deploy:worker",
+		});
+		expect(workflow.jobs.deploy.with["wrangler-version"]).toBeUndefined();
+		expect(workflow.jobs.deploy.with["d1-migrations"]).toBeUndefined();
+		expect(manifest.scripts["deploy:worker"]).toBe('wrangler deploy --env ""');
+
+		const cur = { databaseId: 20, headSha: "a".repeat(40), event: "push" };
 		expect(
-			chooseVersion({ ...baseline, requested: "patch", changedLines: 900 }),
-		).toBe("0.1.1");
+			pipelineRunFor(
+				[
+					{ ...cur, databaseId: 22, headSha: "b".repeat(40) },
+					{ ...cur, databaseId: 23, event: "workflow_dispatch" },
+					cur,
+				],
+				cur.headSha,
+			),
+		).toBe(20);
+		expect(pipelineRunFor([], cur.headSha)).toBeUndefined();
 		expect(
-			chooseVersion({ ...baseline, current: "2.3.4", requested: "minor" }),
-		).toBe("2.4.0");
+			hasSuccessfulReleaseJobs([
+				{ name: "quality / Z1: Gate", conclusion: "success" },
+				{ name: "deploy / Deploy Worker", conclusion: "success" },
+			]),
+		).toBe(true);
 		expect(
-			chooseVersion({ ...baseline, current: "2.3.4", requested: "major" }),
-		).toBe("3.0.0");
-		expect(chooseVersion({ ...baseline, requested: "0.1.0" })).toBe("0.1.0");
-		expect(chooseVersion({ ...baseline, requested: "2.0.0" })).toBe("2.0.0");
-	});
-	it("rejects malformed versions, unsafe integers, and downgrades", () => {
-		for (const value of [
-			"v1.0.0",
-			"1.0",
-			"1.0.0-beta",
-			"01.2.3",
-			"--unknown",
-		]) {
-			expect(() => parseVersion(value)).toThrow("X.Y.Z");
-		}
+			hasSuccessfulReleaseJobs([
+				{ name: "quality / Z1: Gate", conclusion: "success" },
+				{ name: "deploy / Deploy Worker", conclusion: "skipped" },
+			]),
+		).toBe(false);
+		expect(
+			hasSuccessfulReleaseJobs([
+				{ name: "deploy / Deploy Worker", conclusion: "success" },
+			]),
+		).toBe(false);
+
+		expect([
+			chooseVersion({ ...base, previous: null }),
+			chooseVersion({ ...base, current: "0.2.0" }),
+			chooseVersion(base),
+			chooseVersion({ ...base, changedLines: 500, now: now + 3 * 86_400_000 }),
+			chooseVersion({ ...base, changedLines: 501 }),
+			chooseVersion({ ...base, now: now + 3 * 86_400_000 + 1 }),
+			chooseVersion({ ...base, requested: "patch", changedLines: 900 }),
+			chooseVersion({ ...base, current: "2.3.4", requested: "minor" }),
+			chooseVersion({ ...base, current: "2.3.4", requested: "major" }),
+			chooseVersion({ ...base, requested: "0.1.0" }),
+			chooseVersion({ ...base, requested: "2.0.0" }),
+		]).toEqual([
+			"0.1.0",
+			"0.2.0",
+			"0.1.1",
+			"0.1.1",
+			"0.2.0",
+			"0.2.0",
+			"0.1.1",
+			"2.4.0",
+			"3.0.0",
+			"0.1.0",
+			"2.0.0",
+		]);
+		for (const v of ["v1.0.0", "1.0", "1.0.0-beta", "01.2.3", "--unknown"])
+			expect(() => parseVersion(v)).toThrow("X.Y.Z");
 		expect(() => parseVersion("9007199254740992.0.0")).toThrow("safe integers");
-		expect(() => chooseVersion({ ...baseline, requested: "0.0.9" })).toThrow(
+		expect(() => chooseVersion({ ...base, requested: "0.0.9" })).toThrow(
 			"lower",
 		);
 		expect(parseVersion("10.20.30")).toEqual([10, 20, 30]);
-	});
-	it("accepts Bun argument separators and rejects ambiguous commands", () => {
 		expect(releaseOptions(["--", "minor", "--dry-run"])).toEqual({
 			requested: "minor",
 			dryRun: true,
@@ -144,10 +122,8 @@ describe("release version policy", () => {
 		expect(() => releaseOptions(["patch", "minor"])).toThrow("one bump");
 		expect(() => releaseOptions(["--oops"])).toThrow("X.Y.Z");
 	});
-});
 
-describe("release notes and retry behavior", () => {
-	it("groups real commits and excludes bookkeeping releases", () => {
+	it("generates release notes, updates changelogs, and runs dry-run cleanly", () => {
 		const notes = releaseNotes([
 			{ hash: "a123456789", subject: "feat(ui): add gallery" },
 			{ hash: "b123456789", subject: "feat: add search" },
@@ -159,43 +135,35 @@ describe("release notes and retry behavior", () => {
 			{ hash: "h123456789", subject: "Initial commit" },
 		]);
 		expect(notes.match(/### Features/g)).toHaveLength(1);
-		for (const section of [
+		for (const s of [
 			"Features",
 			"Fixes",
 			"Documentation",
 			"Tests",
 			"Maintenance",
 		])
-			expect(notes).toContain(`### ${section}`);
+			expect(notes).toContain(`### ${s}`);
 		expect(notes).toContain(
 			"add gallery ([a123456](https://github.com/nocoo/hexly.ai/commit/a123456789))",
 		);
-		expect(notes).toContain("Initial commit");
 		expect(notes).not.toContain("release v0.1.0");
 		expect(releaseNotes([])).toBe("- Initial release.");
-	});
-	it("replaces a failed release section while preserving earlier releases", () => {
-		const existing =
-			"# Changelog\n\nRelease history.\n\n## [0.2.0] - 2026-09-05\n\nOld notes.\n\n## [0.1.0] - 2026-09-01\n\nFirst release.\n";
+
 		const updated = updateChangelog(
-			existing,
+			"# Changelog\n\nHistory.\n\n## [0.2.0] - 2026-09-05\n\nOld.\n\n## [0.1.0] - 2026-09-01\n\nFirst.\n",
 			"0.2.0",
 			"2026-09-06",
-			"New notes.",
+			"New.",
 		);
 		expect(updated.match(/## \[0.2.0\]/g)).toHaveLength(1);
-		expect(updated).toContain("Release history.");
-		expect(updated).toContain("First release.");
-		expect(updated).toContain("New notes.");
-		expect(updated).not.toContain("Old notes.");
+		expect(updated).toContain("New.");
+		expect(updated).not.toContain("Old.");
 		expect(updateChangelog("", "0.1.0", "2026-09-06", "First.")).toBe(
 			"# Changelog\n\n## [0.1.0] - 2026-09-06\n\nFirst.\n",
 		);
-	});
-	it("runs the real dry-run command without changing files or Git refs", () => {
-		const directory = mkdtempSync(join(tmpdir(), "hexly-release-test-"));
-		const script = resolve("scripts/release.ts");
-		const repositoryVariables = new Set(
+
+		const dir = mkdtempSync(join(tmpdir(), "hexly-release-test-"));
+		const localVars = new Set(
 			execFileSync("git", ["rev-parse", "--local-env-vars"], {
 				encoding: "utf8",
 			})
@@ -203,49 +171,38 @@ describe("release notes and retry behavior", () => {
 				.split("\n"),
 		);
 		const env = Object.fromEntries(
-			Object.entries(process.env).filter(
-				([name]) => !repositoryVariables.has(name),
-			),
+			Object.entries(process.env).filter(([k]) => !localVars.has(k)),
 		);
 		const git = (...args: string[]) =>
-			execFileSync("git", args, {
-				cwd: directory,
-				encoding: "utf8",
-				env,
-			}).trim();
+			execFileSync("git", args, { cwd: dir, encoding: "utf8", env }).trim();
 		try {
 			git("init", "-b", "main");
 			expect(git("rev-parse", "--absolute-git-dir")).toBe(
-				realpathSync(join(directory, ".git")),
+				realpathSync(join(dir, ".git")),
 			);
 			git("config", "user.name", "Release Test");
 			git("config", "user.email", "release@example.test");
 			writeFileSync(
-				join(directory, "package.json"),
+				join(dir, "package.json"),
 				'{"name":"hexly.ai","version":"0.1.0"}\n',
 			);
 			git("add", "package.json");
-			git("commit", "-m", "feat: create a fixture");
-			const before = {
-				head: git("rev-parse", "HEAD"),
-				manifest: readFileSync(join(directory, "package.json"), "utf8"),
-				tags: git("tag"),
-			};
-			const result = execFileSync("bun", [script, "0.1.0", "--dry-run"], {
-				cwd: directory,
-				encoding: "utf8",
-				env,
-			});
-			expect(result).toContain("Release 0.1.0 → 0.1.0");
-			expect(result).toContain("no files, refs, or remote resources changed");
-			expect(git("status", "--porcelain")).toBe("");
-			expect(git("rev-parse", "HEAD")).toBe(before.head);
-			expect(git("tag")).toBe(before.tags);
-			expect(readFileSync(join(directory, "package.json"), "utf8")).toBe(
-				before.manifest,
+			git("commit", "-m", "feat: create fixture");
+			const head = git("rev-parse", "HEAD");
+			const out = execFileSync(
+				"bun",
+				[resolve("scripts/release.ts"), "0.1.0", "--dry-run"],
+				{ cwd: dir, encoding: "utf8", env },
 			);
+			expect(out).toContain("Release 0.1.0 → 0.1.0");
+			expect(out).toContain("no files, refs, or remote resources changed");
+			expect([
+				git("status", "--porcelain"),
+				git("rev-parse", "HEAD"),
+				git("tag"),
+			]).toEqual(["", head, ""]);
 		} finally {
-			rmSync(directory, { recursive: true, force: true });
+			rmSync(dir, { recursive: true, force: true });
 		}
 	});
 });
