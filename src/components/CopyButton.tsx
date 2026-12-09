@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { agentCopy } from "../data/agent-copy";
+import { copy } from "../data/copy";
 import type { Locale } from "../model/project";
 import { Icon } from "./Icon";
 
@@ -16,7 +16,7 @@ export function CopyButton({
 	const resetTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 	const announceTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 	const current = result?.text === text ? result : undefined;
-	const t = agentCopy[locale];
+	const t = copy[locale];
 
 	useEffect(() => {
 		return () => {
@@ -62,7 +62,7 @@ export function CopyButton({
 				className={current && !current.ok ? "copy-failure" : "sr-only"}
 				role="status"
 			>
-				{current ? (current.ok ? t.copied : t.failed) : ""}
+				{current ? (current.ok ? t.copied : t.copyActionFailed) : ""}
 			</span>
 		</span>
 	);

@@ -1,4 +1,4 @@
-import { readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import type { Project } from "../model/project";
 
@@ -33,20 +33,4 @@ export function readProjects(): Project[] {
 		if (project.id !== id) throw new Error(`Project id mismatch: ${id}`);
 		return project;
 	});
-}
-
-export function writeProjects(projects: Project[]): void {
-	const ids = readProjectIndex();
-	const byId = new Map(projects.map((project) => [project.id, project]));
-	if (ids.length !== byId.size || ids.some((id) => !byId.has(id))) {
-		throw new Error("Project write set must match index.json.");
-	}
-	for (const id of ids) {
-		const project = byId.get(id);
-		if (!project) throw new Error(`Missing project: ${id}`);
-		writeFileSync(
-			join(projectsDirectory, `${id}.json`),
-			`${JSON.stringify(project, null, "\t")}\n`,
-		);
-	}
 }

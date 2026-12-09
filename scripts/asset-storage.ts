@@ -1,12 +1,6 @@
 import { execFileSync } from "node:child_process";
 import { createHash, randomUUID } from "node:crypto";
-import {
-	constants,
-	existsSync,
-	readdirSync,
-	readFileSync,
-	statSync,
-} from "node:fs";
+import { constants, existsSync, readdirSync, readFileSync } from "node:fs";
 import {
 	appendFile,
 	copyFile,
@@ -154,52 +148,6 @@ export function filesIn(directory: string): string[] {
 		.sort();
 }
 
-export function referencedReviewFiles(): string[] {
-	const reviewPages: string[] = JSON.parse(
-		readFileSync("src/data/logo-review-pages.json", "utf8"),
-	);
-	const files = new Set([
-		"artwork/logo-family/review.css",
-		"artwork/logo-family/review.mjs",
-		...reviewPages,
-	]);
-	const queue = [...reviewPages];
-	const scanned = new Set<string>();
-	while (queue.length > 0) {
-		const page = queue.shift();
-		if (!page || scanned.has(page)) continue;
-		scanned.add(page);
-		for (const match of readFileSync(page, "utf8").matchAll(
-			/(?:href|src|data-source)="([^"]+)"/g,
-		)) {
-			const url = new URL(match[1] ?? "", `https://hexly.ai/${page}`);
-			const source = url.pathname.slice(1);
-			if (
-				url.origin === "https://hexly.ai" &&
-				source.startsWith("artwork/") &&
-				existsSync(source) &&
-				statSync(source).isFile()
-			) {
-				files.add(source);
-				if (source.endsWith(".html") && !scanned.has(source))
-					queue.push(source);
-			}
-		}
-	}
-	return [...files].sort();
-}
-
-export function reviewFiles(): string[] {
-	const reviewPages: string[] = JSON.parse(
-		readFileSync("src/data/logo-review-pages.json", "utf8"),
-	);
-	const files = new Set([
-		...referencedReviewFiles(),
-		...reviewPages.flatMap((page) => filesIn(dirname(page))),
-	]);
-	return [...files].sort();
-}
-
 /** Published package-relative paths remain byte compatible; loose assets and optimized icon WebPs get content-hashed keys. */
 export function assetKey(path: string, sha256: string, project: string) {
 	const extension = extname(path).toLowerCase();
@@ -255,9 +203,6 @@ export async function inventory(options: { prune?: boolean } = {}) {
 	const retiredSources = new Set(retired.map((file) => file.source));
 	const retiredKeys = new Set(retired.map((file) => file.key));
 	const sources = new Map<string, string | undefined>();
-	for (const source of reviewFiles())
-		if (binary.test(source) || source.endsWith(".svg"))
-			sources.set(source, `/${source}`);
 	for (const source of filesIn("public"))
 		if (!appFiles.has(source.slice(7)) && !/\.(html|css|js)$/.test(source))
 			sources.set(source, `/${source.slice(7)}`);

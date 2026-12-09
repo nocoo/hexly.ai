@@ -112,55 +112,14 @@ function sameManifests(repo: string, snapshot: string) {
 	});
 }
 
-/** Workspace packages resolve to the snapshot's own sources, never to the worktree. */
-export function workspacePackages(
-	repo: string,
-): { name: string; directory: string }[] {
-	const manifest = JSON.parse(
-		readFileSync(join(repo, "package.json"), "utf8"),
-	) as { workspaces?: string[] | { packages?: string[] } };
-	const patterns = Array.isArray(manifest.workspaces)
-		? manifest.workspaces
-		: (manifest.workspaces?.packages ?? []);
-	const packages: { name: string; directory: string }[] = [];
-	for (const pattern of patterns) {
-		const root = pattern.replace(/\/\*$/, "");
-		const candidates = existsSync(join(repo, root, "package.json"))
-			? [root]
-			: readdirSync(join(repo, root)).map((entry) => join(root, entry));
-		for (const directory of candidates) {
-			const path = join(repo, directory, "package.json");
-			if (!existsSync(path)) continue;
-			const name = (JSON.parse(readFileSync(path, "utf8")) as { name?: string })
-				.name;
-			if (name) packages.push({ name, directory });
-		}
-	}
-	return packages;
-}
-
 function linkInstalledPackages(repo: string, snapshot: string) {
 	const installed = join(repo, "node_modules");
-	const workspaces = workspacePackages(repo);
-	const local = new Set(
-		workspaces.map(({ name }) => name.split("/")[0] ?? name),
-	);
 	mkdirSync(join(snapshot, "node_modules"), { recursive: true });
 	for (const entry of readdirSync(installed)) {
-		if (entry.startsWith(".") || local.has(entry)) continue;
+		if (entry.startsWith(".")) continue;
 		symlinkSync(join(installed, entry), join(snapshot, "node_modules", entry));
 	}
 	symlinkSync(join(installed, ".bin"), join(snapshot, "node_modules/.bin"));
-	for (const { name, directory } of workspaces) {
-		const target = join(snapshot, "node_modules", name);
-		mkdirSync(join(target, ".."), { recursive: true });
-		symlinkSync(join(snapshot, directory), target);
-		const dependencies = join(repo, directory, "node_modules");
-		if (existsSync(dependencies) && !existsSync(join(snapshot, directory)))
-			mkdirSync(join(snapshot, directory), { recursive: true });
-		if (existsSync(dependencies))
-			symlinkSync(dependencies, join(snapshot, directory, "node_modules"));
-	}
 	mkdirSync(join(snapshot, ".cache"), { recursive: true });
 	mkdirSync(join(snapshot, "node_modules/.vite"), { recursive: true });
 	mkdirSync(join(snapshot, "node_modules/.vitest"), { recursive: true });

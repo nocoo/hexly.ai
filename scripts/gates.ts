@@ -154,11 +154,6 @@ async function commit() {
 			const cwd = { cwd: snapshot, env: gateEnv(snapshot) };
 			for (const phase of [
 				{
-					label: "test focus guard",
-					command: ["bun", "run", "check:focus"],
-					timeout: 30,
-				},
-				{
 					label: "purity guard",
 					command: ["bun", "run", "check:purity"],
 					timeout: 30,

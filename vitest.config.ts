@@ -5,10 +5,7 @@ export default defineConfig({
 		maxWorkers: 4,
 		allowOnly: false,
 		setupFiles: ["tests/unit/guard-no-assets.ts"],
-		include: [
-			"tests/unit/**/*.test.ts",
-			"packages/video-kit/tests/**/*.test.ts",
-		],
+		include: ["tests/unit/**/*.test.ts"],
 		forceRerunTriggers: [
 			...configDefaults.forceRerunTriggers,
 			"**/bun.lock",
@@ -19,8 +16,6 @@ export default defineConfig({
 			"**/scripts/release.ts",
 			"**/artwork/logo-family/tools/**",
 			"**/public/logos/originals/hexly-ai.*",
-			"**/packages/video-kit/public/**",
-			"**/packages/video-kit/vendor/**",
 		],
 		coverage: {
 			provider: "v8",
@@ -31,8 +26,6 @@ export default defineConfig({
 				"scripts/gate-runtime.ts",
 				"scripts/isolation.ts",
 				"scripts/release-model.ts",
-				"scripts/test-focus.ts",
-				"scripts/test-focus-files.ts",
 			],
 			exclude: [
 				// Byte, fingerprint and manifest integrity: tests/assets + verify-assets.

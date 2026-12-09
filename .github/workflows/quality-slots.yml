@@ -190,9 +190,6 @@ jobs:
           node-version: "26.12.1"
           install-policy: project
 
-      - name: "L1: Focus guard"
-        run: bun run check:focus
-
       - name: "L1: Unit"
         run: bun run test:coverage
 
@@ -248,9 +245,6 @@ jobs:
 
       - name: Verify current asset bytes and profiles
         run: bun scripts/verify-assets.ts
-
-      - name: Verify share cards
-        run: bun run social:check
 
       - name: Run asset suite
         run: bun run test:assets

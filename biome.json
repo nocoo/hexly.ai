@@ -39,6 +39,10 @@
 			"preset": "recommended",
 			"style": {
 				"noDescendingSpecificity": "off"
+			},
+			"suspicious": {
+				"noFocusedTests": "error",
+				"noSkippedTests": "error"
 			}
 		}
 	},
