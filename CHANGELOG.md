@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.14.0] - 2026-12-09
+
+### Features
+
+- onboard roso and speedo with animal logos and textures ([9a88bf9](https://github.com/nocoo/hexly.ai/commit/9a88bf904deddeebd496d88a338bb20f74d8ed5e))
+
 ## [1.13.4] - 2026-12-09
 
 ### Fixes
