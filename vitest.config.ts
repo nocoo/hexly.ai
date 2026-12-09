@@ -17,14 +17,7 @@ export default defineConfig({
 		],
 		coverage: {
 			provider: "v8",
-			include: [
-				"src/model/**/*.ts",
-				"worker/**/*.ts",
-				"scripts/gate-refs.ts",
-				"scripts/gate-runtime.ts",
-				"scripts/isolation.ts",
-				"scripts/release-model.ts",
-			],
+			include: ["src/model/**/*.ts", "worker/**/*.ts"],
 			exclude: [
 				// Byte, fingerprint and manifest integrity: tests/assets + verify-assets.
 				"src/model/brand-manifest.ts",

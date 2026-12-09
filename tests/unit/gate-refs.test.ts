@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { historyRange, parsePushRefs } from "../../scripts/gate-refs";
+import { historyRange, parsePushRefs } from "../../scripts/gates";
 
 const oid = (character: string) => character.repeat(40);
 
