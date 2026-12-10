@@ -251,7 +251,7 @@ async function runGate(group: string) {
 	const retainEvidence = (snapshot: string, revision: string) => {
 		const dir = join(
 			repo,
-			".wrangler/gate-evidence",
+			".cloudflare/gate-evidence",
 			`${new Date().toISOString().replace(/[:.]/g, "-")}-${revision.slice(0, 7)}`,
 		);
 		const kept: string[] = [];

@@ -2,6 +2,7 @@ import { execFileSync } from "node:child_process";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import type { ServerResponse } from "node:http";
 import { dirname, resolve } from "node:path";
+import { cloudflare } from "@cloudflare/vite-plugin";
 import react from "@vitejs/plugin-react";
 import { defineConfig, type Plugin } from "vite";
 import manifest from "./package.json" with { type: "json" };
@@ -150,6 +151,7 @@ function hexlySitePlugin(): Plugin {
 			});
 		},
 		generateBundle() {
+			if (this.environment && this.environment.name !== "client") return;
 			const list = projects();
 			const pages = discoveryPages(list);
 			const emit = (fileName: string, source: string) =>
@@ -184,15 +186,17 @@ function hexlySitePlugin(): Plugin {
 				emit(`data/project-api/${key}.json`, JSON.stringify(response));
 			}
 		},
-		writeBundle() {
-			const indexFile = resolve("dist/index.html");
+		writeBundle(options) {
+			if (this.environment && this.environment.name !== "client") return;
+			const outDir = options.dir ?? resolve("dist");
+			const indexFile = resolve(outDir, "index.html");
 			const html = readFileSync(indexFile, "utf8");
 			for (const page of discoveryPages(projects())) {
 				const rendered = applyPageToHtml(html, page);
 				const target =
 					page.path === "/"
 						? indexFile
-						: resolve("dist", `${page.path.slice(1)}.html`);
+						: resolve(outDir, `${page.path.slice(1)}.html`);
 				mkdirSync(dirname(target), { recursive: true });
 				writeFileSync(target, rendered);
 			}
@@ -202,7 +206,7 @@ function hexlySitePlugin(): Plugin {
 
 export default defineConfig({
 	publicDir: false,
-	plugins: [siteAssets(), react(), hexlySitePlugin()],
+	plugins: [siteAssets(), react(), hexlySitePlugin(), cloudflare()],
 	server: {
 		host: "127.0.0.1",
 		port: 7048,
@@ -215,18 +219,24 @@ export default defineConfig({
 	},
 	build: {
 		target: "es2022",
-		rolldownOptions: {
-			input: {
-				index: resolve("index.html"),
-				"material-downloads": resolve("src/material-downloads.ts"),
-			},
-			output: {
-				entryFileNames: (chunk) =>
-					chunk.name === "material-downloads"
-						? "material-downloads.js"
-						: "assets/[name]-[hash].js",
-				manualChunks: (id) =>
-					id.includes("asset-routes.json") ? "asset-routes" : undefined,
+	},
+	environments: {
+		client: {
+			build: {
+				rolldownOptions: {
+					input: {
+						index: resolve("index.html"),
+						"material-downloads": resolve("src/material-downloads.ts"),
+					},
+					output: {
+						entryFileNames: (chunk) =>
+							chunk.name === "material-downloads"
+								? "material-downloads.js"
+								: "assets/[name]-[hash].js",
+						manualChunks: (id) =>
+							id.includes("asset-routes.json") ? "asset-routes" : undefined,
+					},
+				},
 			},
 		},
 	},

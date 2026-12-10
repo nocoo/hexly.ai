@@ -34,3 +34,7 @@ playwright-report/
 *.mov
 *.m4v
 *.mkv
+
+!.dev.vars.example
+!.env.example
+.cloudflare/

@@ -1,3 +1,4 @@
+import { Miniflare } from "miniflare";
 import {
 	afterAll,
 	afterEach,
@@ -8,7 +9,6 @@ import {
 	it,
 	vi,
 } from "vitest";
-import { getPlatformProxy, type PlatformProxy } from "wrangler";
 import {
 	CHECK_INTERVAL,
 	type CheckResult,
@@ -195,8 +195,9 @@ describe("public endpoint probes", () => {
 	});
 });
 
-describe("Wrangler KV retention and scheduled writes", () => {
-	let proxy: PlatformProxy<Env>;
+describe("Cloudflare KV retention and scheduled writes", () => {
+	let mf: Miniflare;
+	let kv: KVNamespace;
 	let env: Env;
 	const now = Date.UTC(2026, 8, 11, 12, 30);
 	const result = (patch: Partial<CheckResult> = {}): CheckResult => ({
@@ -223,19 +224,41 @@ describe("Wrangler KV retention and scheduled writes", () => {
 			: 0;
 	};
 	beforeAll(async () => {
-		proxy = await getPlatformProxy<Env>({
-			environment: "test",
-			remoteBindings: false,
-			persist: false,
+		mf = new Miniflare({
+			workers: [
+				{
+					config: {
+						name: "hexly-ai-test",
+						compatibilityDate: "2026-09-06",
+						manifest: {
+							mainModule: "index.js",
+							modules: {
+								"index.js": {
+									type: "esm",
+									contents:
+										"export default { fetch() { return new Response('ok'); } };",
+								},
+							},
+						},
+						env: {
+							STATUS_KV: {
+								type: "kv",
+								id: "00000000000000000000000000000005",
+							},
+						},
+					},
+				},
+			],
 		});
+		kv = (await mf.getKVNamespace("STATUS_KV")) as unknown as KVNamespace;
 	}, 30_000);
 	afterAll(async () => {
-		await proxy?.dispose();
+		await mf?.dispose();
 	});
 	beforeEach(async () => {
-		await proxy.env.STATUS_KV.delete(STATUS_STATE_KEY);
+		await kv.delete(STATUS_STATE_KEY);
 		env = {
-			...proxy.env,
+			STATUS_KV: kv,
 			STATUS_MODE: "test",
 			ASSETS: {
 				fetch: vi.fn(async () => Response.json([target])),
@@ -271,7 +294,7 @@ describe("Wrangler KV retention and scheduled writes", () => {
 			},
 		]);
 		expect(await storedSamples()).toBe(2);
-		await proxy.env.STATUS_KV.delete(STATUS_STATE_KEY);
+		await kv.delete(STATUS_STATE_KEY);
 		const latest = result({ slot: now - CHECK_INTERVAL, status: "degraded" });
 		const neighbor = result({
 			id: "neighbor",
@@ -296,7 +319,7 @@ describe("Wrangler KV retention and scheduled writes", () => {
 		);
 		expect(snap2.services.map((s) => s.latest)).toEqual([latest, neighbor]);
 		expect(snap2.services[1]?.history[0]?.latencyMs).toBeNull();
-		await proxy.env.STATUS_KV.delete(STATUS_STATE_KEY);
+		await kv.delete(STATUS_STATE_KEY);
 		await storeChecks(
 			env.STATUS_KV,
 			[

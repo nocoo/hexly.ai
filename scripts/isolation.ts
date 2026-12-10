@@ -1,44 +1,76 @@
 import { lstatSync, readFileSync, realpathSync } from "node:fs";
 import { basename, dirname, join } from "node:path";
+import cloudflareConfig from "../cloudflare.config";
 
-export function assertLocalIsolation(config: Record<string, unknown>): void {
-	if (
-		/"(?:r2_buckets|d1_databases|services|durable_objects|remote)"/.test(
-			JSON.stringify(config),
-		)
-	)
-		throw new Error(
-			"Local tests must not bind remote resources or unreviewed storage.",
-		);
-	if (config.main !== "worker/gateway.ts")
-		throw new Error("Only the reviewed gateway may run in local tests.");
-	const envs = config.env as
-		| Record<string, Record<string, unknown>>
-		| undefined;
+export type LocalModeConfigs = Record<"dev" | "test", Record<string, unknown>>;
+
+export function loadLocalConfigs(): LocalModeConfigs {
+	const evaluate =
+		typeof cloudflareConfig === "function"
+			? cloudflareConfig
+			: () => cloudflareConfig;
+	return {
+		dev: evaluate({ mode: "dev", isPreview: false }) as Record<string, unknown>,
+		test: evaluate({ mode: "test", isPreview: false }) as Record<
+			string,
+			unknown
+		>,
+	};
+}
+
+export function assertLocalIsolation(configs: LocalModeConfigs): void {
 	for (const name of ["dev", "test"] as const) {
-		const env = envs?.[name];
-		if (env?.name !== `hexly-ai-${name}` || env.workers_dev !== false)
+		const entry = configs?.[name] as
+			| { worker?: Record<string, unknown> }
+			| undefined;
+		const worker = entry?.worker;
+		if (
+			/"(?:r2|d1|service|durableObject|remote)"/.test(
+				JSON.stringify(worker ?? {}),
+			)
+		)
+			throw new Error(
+				"Local tests must not bind remote resources or unreviewed storage.",
+			);
+		if (worker?.entrypoint !== "worker/gateway.ts")
+			throw new Error("Only the reviewed gateway may run in local tests.");
+		if (worker.name !== `hexly-ai-${name}` || worker.workersDev !== false)
 			throw new Error(
 				`The ${name} environment must be isolated as hexly-ai-${name}.`,
 			);
-		if (!Array.isArray(env.routes) || env.routes.length !== 0)
-			throw new Error("Local environments must not have production routes.");
-		const triggers = env.triggers as { crons?: unknown[] } | undefined;
-		const vars = env.vars as Record<string, unknown> | undefined;
 		if (
-			!Array.isArray(triggers?.crons) ||
-			triggers.crons.length !== 0 ||
-			vars?.STATUS_MODE !== (name === "dev" ? "demo" : "test")
+			(worker.domains !== undefined &&
+				(!Array.isArray(worker.domains) || worker.domains.length !== 0)) ||
+			(worker.routes !== undefined &&
+				(!Array.isArray(worker.routes) || worker.routes.length !== 0))
+		)
+			throw new Error("Local environments must not have production routes.");
+		if (
+			worker.triggers !== undefined &&
+			(!Array.isArray(worker.triggers) || worker.triggers.length !== 0)
 		)
 			throw new Error(
 				"Local environments must disable live probing and Cron triggers.",
 			);
-		const kv = env.kv_namespaces as Record<string, unknown>[] | undefined;
+		const env = worker.env as
+			| Record<string, Record<string, unknown>>
+			| undefined;
+		const statusMode = env?.STATUS_MODE;
 		if (
-			!Array.isArray(kv) ||
-			kv.length !== 1 ||
-			kv[0]?.binding !== "STATUS_KV" ||
-			kv[0].id !== `0000000000000000000000000000000${name === "dev" ? 4 : 5}`
+			statusMode?.type !== "text" ||
+			statusMode.value !== (name === "dev" ? "demo" : "test")
+		)
+			throw new Error(
+				"Local environments must disable live probing and Cron triggers.",
+			);
+		const kvEntries = Object.entries(env ?? {}).filter(
+			([, binding]) => binding?.type === "kv",
+		);
+		if (
+			kvEntries.length !== 1 ||
+			kvEntries[0]?.[0] !== "STATUS_KV" ||
+			kvEntries[0]?.[1]?.id !==
+				`0000000000000000000000000000000${name === "dev" ? 4 : 5}`
 		)
 			throw new Error(
 				"Local KV requires a dedicated binding and a local-only namespace ID.",
@@ -99,7 +131,7 @@ export async function stopProcessGroup(pid: number, timeout = 2000) {
 }
 
 if (import.meta.main) {
-	assertLocalIsolation(JSON.parse(readFileSync("wrangler.jsonc", "utf8")));
+	assertLocalIsolation(loadLocalConfigs());
 	console.info(
 		"Isolation: local KV, separate persistence directories, no production bindings or live probes.",
 	);

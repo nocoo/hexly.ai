@@ -1,4 +1,3 @@
-import { type ChildProcess, spawn } from "node:child_process";
 import { randomUUID } from "node:crypto";
 import {
 	existsSync,
@@ -9,9 +8,10 @@ import {
 	rmSync,
 	writeFileSync,
 } from "node:fs";
-import { copyFile, link, mkdir, rm, writeFile } from "node:fs/promises";
+import { copyFile, link, mkdir, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
+import { Miniflare } from "miniflare";
 import { readProjects } from "../src/data/read-projects";
 import {
 	CHECK_INTERVAL,
@@ -28,7 +28,7 @@ import {
 	assertMarker,
 	assertOwnedTest,
 	assertTestCredentials,
-	stopProcessGroup,
+	loadLocalConfigs,
 } from "./isolation";
 
 const profiles = {
@@ -38,7 +38,9 @@ const profiles = {
 	browser: { env: "test", port: 27048, inspector: 28048 },
 } as const;
 
-const wranglerJs = "node_modules/wrangler/bin/wrangler.js";
+const WORKER_OUTPUT_DIR = ".cloudflare/output/v1/workers/default";
+const WORKER_BUNDLE = `${WORKER_OUTPUT_DIR}/bundle/index.js`;
+const WORKER_ASSETS = `${WORKER_OUTPUT_DIR}/assets`;
 
 async function localAssets(profile: string, dir: string, owned = false) {
 	if (owned) await mkdir(dir);
@@ -46,7 +48,10 @@ async function localAssets(profile: string, dir: string, owned = false) {
 	const inv =
 		profile === "browser" ? [] : readInventory().files.filter((f) => f.path);
 	const files = [
-		...filesIn("dist").map((s) => ({ s, p: s.slice(4) })),
+		...filesIn(WORKER_ASSETS).map((s) => ({
+			s,
+			p: s.slice(WORKER_ASSETS.length),
+		})),
 		...inv.map((f) => ({ s: f.source, p: f.path ?? "" })),
 		...inv.map((f) => ({ s: f.source, p: `/${f.key}` })),
 	];
@@ -119,34 +124,64 @@ export function buildDemoStore(now = Date.now()) {
 	);
 }
 
-async function seed(
-	env: string,
-	dir: string,
-	exec: (args: string[]) => Promise<unknown>,
-) {
-	const file = `${dir}/status-demo.json`;
-	await writeFile(file, JSON.stringify(buildDemoStore()));
-	await exec([
-		"kv",
-		"key",
-		"put",
-		STATUS_STATE_KEY,
-		"--binding",
-		"STATUS_KV",
-		"--env",
-		env,
-		"--local",
-		"--persist-to",
-		dir,
-		"--path",
-		file,
-	]);
+function createWorkerInstance(opts: {
+	scriptPath: string;
+	assetsDir: string;
+	persistDir: string;
+	port: number;
+	inspector: number;
+	mode: "demo" | "test";
+	kvId: string;
+	compatibilityDate: string;
+	compatibilityFlags: string[];
+}) {
+	return new Miniflare({
+		host: "127.0.0.1",
+		port: opts.port,
+		inspectorPort: opts.inspector,
+		resourcePersistencePath: opts.persistDir,
+		workers: [
+			{
+				config: {
+					name: "hexly-ai",
+					compatibilityDate: opts.compatibilityDate,
+					compatibilityFlags: opts.compatibilityFlags,
+					manifest: {
+						mainModule: "index.js",
+						modules: {
+							"index.js": {
+								type: "esm",
+								contents: readFileSync(opts.scriptPath, "utf8"),
+							},
+						},
+					},
+					env: {
+						STATUS_MODE: { type: "text", value: opts.mode },
+						STATUS_KV: { type: "kv", id: opts.kvId },
+						ASSETS: { type: "assets" },
+					},
+					assets: {
+						directory: opts.assetsDir,
+						hasUserWorker: true,
+						htmlHandling: "auto-trailing-slash",
+						notFoundHandling: "single-page-application",
+						runWorkerFirst: true,
+					},
+				},
+			},
+		],
+	});
 }
 
 async function runTestStatus(profile: "http" | "browser") {
 	assertTestCredentials(process.env);
-	const source = JSON.parse(readFileSync("wrangler.jsonc", "utf8"));
-	assertLocalIsolation(source);
+	const configs = loadLocalConfigs();
+	assertLocalIsolation(configs);
+	const testWorker = configs.test.worker as {
+		compatibilityDate: string;
+		compatibilityFlags: string[];
+		env: { STATUS_KV: { id: string } };
+	};
 	const checkout = realpathSync(process.cwd());
 	const parent = realpathSync(tmpdir());
 	const runId = randomUUID();
@@ -157,56 +192,7 @@ async function runTestStatus(profile: "http" | "browser") {
 	process.once("SIGTERM", interrupt);
 	const owned = () => assertOwnedTest(root, parent, runId);
 	const dir = join(root, "persist");
-	const config = join(root, "wrangler.json");
-	const env = Object.assign(
-		Object.fromEntries(
-			Object.entries(process.env).filter(([k]) =>
-				["PATH", "HOME", "TMPDIR", "LANG", "LC_ALL", "SystemRoot"].includes(k),
-			),
-		),
-		{
-			CI: "true",
-			WRANGLER_SEND_METRICS: "false",
-			CLOUDFLARE_LOAD_DEV_VARS_FROM_DOT_ENV: "false",
-			XDG_CONFIG_HOME: join(root, "config"),
-			CHOKIDAR_USEPOLLING: "1",
-			CHOKIDAR_INTERVAL: "1000",
-		},
-	);
-	const wrangler = join(checkout, wranglerJs);
-	const run = async (args: string[], cleanup = false) => {
-		owned();
-		if (!cleanup) controller.signal.throwIfAborted();
-		const proc = Bun.spawn(["node", wrangler, ...args, "--config", config], {
-			cwd: root,
-			env,
-			stdout: "pipe",
-			stderr: "inherit",
-		});
-		const out = await new Response(proc.stdout).text();
-		if ((await proc.exited) !== 0)
-			throw new Error(`Local command failed: ${out}`);
-		return out;
-	};
-	const kvArgs = [
-		"--binding",
-		"STATUS_KV",
-		"--env",
-		"test",
-		"--local",
-		"--persist-to",
-		dir,
-	];
-	const verifyMarker = async (cleanup = false) =>
-		assertMarker(
-			JSON.parse(
-				(
-					await run(["kv", "key", "get", "_test_marker", ...kvArgs], cleanup)
-				).trim(),
-			),
-			runId,
-		);
-	let child: ChildProcess | undefined;
+	let mf: Miniflare | undefined;
 	let marked = false;
 	let failure: unknown;
 	try {
@@ -215,71 +201,41 @@ async function runTestStatus(profile: "http" | "browser") {
 		mkdirSync(dir, { recursive: true });
 		const assetsDir =
 			profile === "browser"
-				? resolve(checkout, "dist")
+				? resolve(checkout, WORKER_ASSETS)
 				: await localAssets(profile, join(root, "assets"), true);
-		writeFileSync(
-			config,
-			JSON.stringify({
-				name: "hexly-ai-test",
-				main: resolve(checkout, source.main),
-				compatibility_date: source.compatibility_date,
-				compatibility_flags: source.compatibility_flags,
-				assets: { ...source.assets, directory: assetsDir },
-				workers_dev: false,
-				routes: [],
-				triggers: { crons: [] },
-				env: { test: { ...source.env.test } },
-			}),
-			{ mode: 0o600, flag: "wx" },
-		);
-		await run([
-			"kv",
-			"key",
-			"put",
+		const { port, inspector } = profiles[profile];
+		mf = createWorkerInstance({
+			scriptPath: resolve(checkout, WORKER_BUNDLE),
+			assetsDir,
+			persistDir: dir,
+			port,
+			inspector,
+			mode: "test",
+			kvId: testWorker.env.STATUS_KV.id,
+			compatibilityDate: testWorker.compatibilityDate,
+			compatibilityFlags: testWorker.compatibilityFlags,
+		});
+		const kv = await mf.getKVNamespace("STATUS_KV");
+		const verifyMarker = async () =>
+			assertMarker(await kv.get("_test_marker", "json"), runId);
+		await kv.put(
 			"_test_marker",
 			JSON.stringify({ env: "test", run_id: runId }),
-			...kvArgs,
-		]);
+		);
 		await verifyMarker();
 		marked = true;
-		await seed("test", dir, (args) => run(args));
+		await kv.put(STATUS_STATE_KEY, JSON.stringify(buildDemoStore()));
 		await verifyMarker();
 		controller.signal.throwIfAborted();
-		const { port, inspector } = profiles[profile];
-		child = spawn(
-			"node",
-			[
-				wrangler,
-				"dev",
-				"--config",
-				config,
-				"--env",
-				"test",
-				"--local",
-				"--ip",
-				"127.0.0.1",
-				"--port",
-				String(port),
-				"--inspector-port",
-				String(inspector),
-				"--persist-to",
-				dir,
-				"--test-scheduled",
-			],
-			{ cwd: root, env, stdio: "inherit", detached: true },
-		);
+		await mf.ready;
 		console.info(`Owned ${profile} state: ${root}; run ${runId}`);
-		await new Promise<void>((accept, reject) => {
-			child?.once("error", reject);
-			child?.once("exit", (code) =>
-				code === 0
-					? accept()
-					: reject(new Error(`Local Worker exited: ${code}`)),
-			);
+		await new Promise<void>((accept) => {
+			if (controller.signal.aborted) return accept();
 			controller.signal.addEventListener("abort", () => accept(), {
 				once: true,
 			});
 		});
+		await verifyMarker();
 	} catch (err) {
 		failure = err;
 	} finally {
@@ -287,14 +243,13 @@ async function runTestStatus(profile: "http" | "browser") {
 		process.removeListener("SIGTERM", interrupt);
 		let stopped = true;
 		try {
-			if (child?.pid) await stopProcessGroup(child.pid, 1500);
+			await mf?.dispose();
 		} catch (err) {
 			failure ??= err;
 			stopped = false;
 		}
 		if (marked && stopped) {
 			try {
-				await verifyMarker(true);
 				owned();
 				if (!failure) rmSync(root, { recursive: true });
 			} catch (err) {
@@ -315,70 +270,65 @@ async function runDevOrPreview(profile: "dev" | "preview") {
 		});
 		if ((await build.exited) !== 0) process.exit(1);
 	}
-	const { env, port, inspector } = profiles[profile];
-	const dir = `.wrangler/${profile}`;
+	const configs = loadLocalConfigs();
+	assertLocalIsolation(configs);
+	const devWorker = configs.dev.worker as {
+		compatibilityDate: string;
+		compatibilityFlags: string[];
+		env: { STATUS_KV: { id: string } };
+	};
+	const { port, inspector } = profiles[profile];
+	const dir = `.cloudflare/state/${profile}`;
 	const assetsDir =
 		profile === "dev"
-			? "dist"
-			: await localAssets(profile, `.wrangler/${profile}-assets`);
+			? resolve(WORKER_ASSETS)
+			: await localAssets(profile, `.cloudflare/state/${profile}-assets`);
 	await mkdir(dir, { recursive: true });
-	const runWrangler = async (args: string[]) => {
-		const proc = Bun.spawn(["node", wranglerJs, ...args], {
-			stdout: "pipe",
-			stderr: "inherit",
-			env: { ...process.env, CI: "true", WRANGLER_SEND_METRICS: "false" },
-		});
-		const out = await new Response(proc.stdout).text();
-		if ((await proc.exited) !== 0) throw new Error(out);
-	};
-	await seed(env, dir, runWrangler);
+	const mf = createWorkerInstance({
+		scriptPath: resolve(WORKER_BUNDLE),
+		assetsDir,
+		persistDir: resolve(dir),
+		port,
+		inspector,
+		mode: "demo",
+		kvId: devWorker.env.STATUS_KV.id,
+		compatibilityDate: devWorker.compatibilityDate,
+		compatibilityFlags: devWorker.compatibilityFlags,
+	});
+	const kv = await mf.getKVNamespace("STATUS_KV");
+	const seedKv = () =>
+		kv.put(STATUS_STATE_KEY, JSON.stringify(buildDemoStore()));
+	await seedKv();
+	await mf.ready;
 	console.info(
 		`Local KV ready (${dir}); seven days of demo data, no live probes.`,
 	);
-	const worker = Bun.spawn(
-		[
-			"node",
-			wranglerJs,
-			"dev",
-			"--env",
-			env,
-			"--local",
-			"--assets",
-			assetsDir,
-			"--ip",
-			"127.0.0.1",
-			"--port",
-			String(port),
-			"--inspector-port",
-			String(inspector),
-			"--persist-to",
-			dir,
-			"--test-scheduled",
-		],
-		{
-			stdout: "inherit",
-			stderr: "inherit",
-			env: { ...process.env, WRANGLER_SEND_METRICS: "false" },
-		},
-	);
 	const timer = setInterval(
-		() => void seed(env, dir, runWrangler).catch(console.error),
+		() => void seedKv().catch(console.error),
 		CHECK_INTERVAL,
 	);
-	void worker.exited.then(() => clearInterval(timer));
 	const vite =
 		profile === "dev"
 			? Bun.spawn(["bunx", "vite"], { stdout: "inherit", stderr: "inherit" })
 			: undefined;
+	const controller = new AbortController();
 	const stop = () => {
-		worker.kill();
+		clearInterval(timer);
 		vite?.kill();
+		controller.abort();
 	};
-	for (const s of ["SIGINT", "SIGTERM"] as const) process.on(s, stop);
+	for (const s of ["SIGINT", "SIGTERM"] as const) process.once(s, stop);
 	const code = vite
-		? await Promise.race([worker.exited, vite.exited])
-		: await worker.exited;
-	stop();
+		? await vite.exited
+		: await new Promise<number>((accept) => {
+				if (controller.signal.aborted) return accept(0);
+				controller.signal.addEventListener("abort", () => accept(0), {
+					once: true,
+				});
+			});
+	clearInterval(timer);
+	vite?.kill();
+	await mf.dispose();
 	process.exit(code);
 }
 

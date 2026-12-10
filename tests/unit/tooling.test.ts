@@ -1,4 +1,4 @@
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
@@ -10,10 +10,13 @@ import {
 	parsePushRefs,
 	runPhase,
 } from "../../scripts/gates";
-import { assertLocalIsolation } from "../../scripts/isolation";
+import {
+	assertLocalIsolation,
+	loadLocalConfigs,
+} from "../../scripts/isolation";
 
 const oid = (c: string) => c.repeat(40);
-const config = () => JSON.parse(readFileSync("wrangler.jsonc", "utf8"));
+const config = () => structuredClone(loadLocalConfigs());
 
 describe("local gates and test isolation", () => {
 	it("runs phases, captures output, enforces timeouts, and reports spawn errors", async () => {
@@ -103,43 +106,45 @@ describe("local gates and test isolation", () => {
 
 	it("validates isolated local KV environments and rejects unsafe bindings", () => {
 		expect(() => assertLocalIsolation(config())).not.toThrow();
-		for (const binding of [
-			"r2_buckets",
-			"d1_databases",
-			"services",
-			"durable_objects",
-			"remote",
-		])
-			expect(() =>
-				assertLocalIsolation({ ...config(), [binding]: [] }),
-			).toThrow("must not bind");
-		expect(() =>
-			assertLocalIsolation({ ...config(), main: "worker/other.ts" }),
-		).toThrow("reviewed gateway");
-		expect(() => assertLocalIsolation({ ...config(), env: undefined })).toThrow(
-			"must be isolated",
-		);
+		for (const binding of ["r2", "d1", "service", "durableObject", "remote"]) {
+			const value = config();
+			(value.test.worker as Record<string, unknown>)[binding] = true;
+			expect(() => assertLocalIsolation(value)).toThrow("must not bind");
+		}
+		{
+			const value = config();
+			(value.test.worker as Record<string, unknown>).entrypoint =
+				"worker/other.ts";
+			expect(() => assertLocalIsolation(value)).toThrow("reviewed gateway");
+		}
 		for (const patch of [
 			{ name: "hexly-ai" },
-			{ workers_dev: true },
-			{ routes: undefined },
+			{ workersDev: true },
+			{ domains: ["hexly.ai"] },
 			{ routes: ["hexly.ai"] },
-			{ triggers: undefined },
-			{ triggers: { crons: ["*/5 * * * *"] } },
-			{ vars: undefined },
-			{ vars: { STATUS_MODE: "live" } },
-			{ kv_namespaces: undefined },
-			{ kv_namespaces: [] },
-			{ kv_namespaces: [{}] },
+			{ triggers: [{ type: "scheduled", schedule: "*/5 * * * *" }] },
+			{ env: undefined },
+			{ env: { STATUS_MODE: { type: "text", value: "live" } } },
 			{
-				kv_namespaces: [
-					{ binding: "OTHER", id: "00000000000000000000000000000005" },
-				],
+				env: {
+					STATUS_MODE: { type: "text", value: "test" },
+				},
 			},
-			{ kv_namespaces: [{ binding: "STATUS_KV", id: "production-id" }] },
+			{
+				env: {
+					STATUS_MODE: { type: "text", value: "test" },
+					OTHER: { type: "kv", id: "00000000000000000000000000000005" },
+				},
+			},
+			{
+				env: {
+					STATUS_MODE: { type: "text", value: "test" },
+					STATUS_KV: { type: "kv", id: "production-id" },
+				},
+			},
 		]) {
 			const value = config();
-			Object.assign(value.env.test, patch);
+			Object.assign(value.test.worker as Record<string, unknown>, patch);
 			expect(() => assertLocalIsolation(value)).toThrow();
 		}
 	});

@@ -5,7 +5,8 @@ Docs: [README](README.md) · [Docs](docs/README.md) · [Identity](docs/02-identi
 
 ## Commands & Pitfalls
 
-- Dev: `bun run dev` (`https://index.dev.hexly.ai`, `7048` + Worker `37048`, demo KV); restart after catalogue edits.
+- Dev: `bun run dev` (`https://index.dev.hexly.ai`, `7048` + local Miniflare Worker `37048`, demo KV); restart after catalogue edits.
+- Cloudflare CLI (`cf@1.0.0`, `cloudflare.config.ts`): `bun run types` (`cf workers types` → `.cloudflare/types/index.d.ts`), `bun run build` (`cf build` → `.cloudflare/output/v1/workers/default/`), `bun run deploy:check` (`cf deploy --prebuilt --dry-run`), `bun run deploy:worker` (`cf deploy --prebuilt`).
 - Tests: run `bun run assets:prepare-test` before `test:assets`; `test:browser` needs full Chromium (not `--only-shell`).
 - Temp-repo tests must strip `git rev-parse --local-env-vars`; single cards need `social:build -- --project <id>`.
 
@@ -21,7 +22,7 @@ Docs: [README](README.md) · [Docs](docs/README.md) · [Identity](docs/02-identi
 
 Follows `system1-quality` ([quality-slots.yml](.github/workflows/quality-slots.yml); `quality / Z1: Gate` on `main`; `.husky/`).
 
-- `L1 Unit`: 2 jobs (`L1` >=90/85% asset-free + `Catalogue & Media`); `L2 Runtime`: `N/A` (KV in `L1`); `P1`: `deploy:check`.
+- `L1 Unit`: 2 jobs (`L1` >=90/85% asset-free + `Catalogue & Media`); `L2 Runtime`: `N/A` (KV via Miniflare in `L1`); `B1`: `.cloudflare/output`; `P1`: `deploy:check` (`cf deploy --prebuilt --dry-run`).
 
 ## Skills
 

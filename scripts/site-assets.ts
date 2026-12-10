@@ -116,6 +116,7 @@ export function siteAssets(): Plugin {
 			});
 		},
 		generateBundle() {
+			if (this.environment && this.environment.name !== "client") return;
 			for (const file of applicationPublicFiles())
 				this.emitFile({
 					type: "asset",
@@ -126,9 +127,11 @@ export function siteAssets(): Plugin {
 		writeBundle: {
 			order: "post",
 			sequential: true,
-			handler() {
+			handler(options) {
+				if (this.environment && this.environment.name !== "client") return;
+				const outDir = options.dir ?? "dist";
 				let bytes = 0;
-				for (const path of filesIn("dist")) {
+				for (const path of filesIn(outDir)) {
 					if (binaryRe.test(path) || path.endsWith(".svg"))
 						throw new Error(`Material leaked into Worker deploy: ${path}`);
 					bytes += readFileSync(path).byteLength;
