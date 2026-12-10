@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.14.3] - 2026-12-10
+
+### Fixes
+
+- align footer safe area and dev links ([97c6132](https://github.com/nocoo/hexly.ai/commit/97c6132f8dc23abe30065a959401c154dd6d9295))
+
 ## [1.14.2] - 2026-12-09
 
 ### Maintenance
