@@ -767,7 +767,8 @@ select.control-select optgroup {
 	letter-spacing: 0.03em;
 }
 .site-footer-bottom .site-footer-inner {
-	padding-block: var(--space-16) var(--space-24);
+	padding-block: var(--space-16)
+		max(var(--space-24), env(safe-area-inset-bottom, 0px));
 }
 .location-signature {
 	display: inline-flex;
@@ -1064,8 +1065,7 @@ select.control-select optgroup {
 	.site-footer-body {
 		flex-wrap: nowrap;
 		gap: var(--space-16);
-		padding-block: var(--space-24)
-			max(var(--space-24), env(safe-area-inset-bottom, 0px));
+		padding-block: var(--space-24);
 	}
 	.site-footer-identity {
 		display: block;
