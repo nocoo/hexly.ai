@@ -11,9 +11,6 @@ permissions:
 
 env:
   CI: "true"
-  WRANGLER_SEND_METRICS: "false"
-  WRANGLER_LOG_PATH: ".wrangler/verification.log"
-  WRANGLER_LOG_SANITIZE: "true"
 
 jobs:
   s1-types:
@@ -161,8 +158,8 @@ jobs:
       - name: Upload build artifact
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a  # v7.0.1
         with:
-          name: b1-dist
-          path: dist
+          name: b1-cf-output
+          path: .cloudflare/output
           retention-days: 1
 
       - name: Record SHA
@@ -233,7 +230,7 @@ jobs:
         env:
           SEGMENT_DOWNLOAD_TIMEOUT_MINS: "1"
         with:
-          path: .wrangler/asset-cache
+          path: .cloudflare/asset-cache
           key: fixtures-v2-${{ runner.os }}-${{ hashFiles('docs/assets/inventory.json', 'scripts/prepare-test-assets.ts') }}
           restore-keys: fixtures-v2-${{ runner.os }}-
 
@@ -260,9 +257,7 @@ jobs:
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a  # v7.0.1
         with:
           name: catalogue-verification-failure
-          path: |
-            .test-results/
-            .wrangler/verification.log
+          path: .test-results/
           retention-days: 7
 
       - name: Record SHA
@@ -276,7 +271,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - run: echo "L2 is not applicable; KV binding is exercised in L1 via getPlatformProxy."
+      - run: echo "L2 is not applicable; KV binding is exercised in L1 via Miniflare."
 
   l3-integration:
     name: "L3: Integration"
@@ -303,15 +298,15 @@ jobs:
       - name: Download build artifact
         uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c  # v8.0.1
         with:
-          name: b1-dist
-          path: dist
+          name: b1-cf-output
+          path: .cloudflare/output
 
       - name: Restore verified asset fixtures
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9  # v6.1.0
         env:
           SEGMENT_DOWNLOAD_TIMEOUT_MINS: "1"
         with:
-          path: .wrangler/asset-cache
+          path: .cloudflare/asset-cache
           key: fixtures-v2-${{ runner.os }}-${{ hashFiles('docs/assets/inventory.json', 'scripts/prepare-test-assets.ts') }}
           restore-keys: fixtures-v2-${{ runner.os }}-
 
@@ -360,8 +355,8 @@ jobs:
       - name: Download build artifact
         uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c  # v8.0.1
         with:
-          name: b1-dist
-          path: dist
+          name: b1-cf-output
+          path: .cloudflare/output
 
       - name: Setup Playwright
         uses: nocoo/base-ci/.github/actions/setup-playwright@88a1b548af2b2243e4e5a6b0e9f083868a2f746f # v2026.26
@@ -374,7 +369,7 @@ jobs:
         env:
           SEGMENT_DOWNLOAD_TIMEOUT_MINS: "1"
         with:
-          path: .wrangler/asset-cache
+          path: .cloudflare/asset-cache
           key: fixtures-v2-${{ runner.os }}-${{ hashFiles('docs/assets/inventory.json', 'scripts/prepare-test-assets.ts') }}
           restore-keys: fixtures-v2-${{ runner.os }}-
 
@@ -423,8 +418,8 @@ jobs:
       - name: Download build artifact
         uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c  # v8.0.1
         with:
-          name: b1-dist
-          path: dist
+          name: b1-cf-output
+          path: .cloudflare/output
 
       - name: "P1: Package"
         run: bun run deploy:check

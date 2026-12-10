@@ -42,11 +42,14 @@ describe("release workflow and versioning", () => {
 		);
 		const manifest = JSON.parse(readFileSync("package.json", "utf8"));
 		expect(workflow.jobs.deploy.with).toMatchObject({
+			"deploy-cli": "cf",
+			"cf-version": "1.0.0",
+			"artifact-path": ".cloudflare/output",
 			"deploy-script": "bun run deploy:worker",
 		});
 		expect(workflow.jobs.deploy.with["wrangler-version"]).toBeUndefined();
 		expect(workflow.jobs.deploy.with["d1-migrations"]).toBeUndefined();
-		expect(manifest.scripts["deploy:worker"]).toBe('wrangler deploy --env ""');
+		expect(manifest.scripts["deploy:worker"]).toBe("cf deploy --prebuilt");
 
 		const cur = { databaseId: 20, headSha: "a".repeat(40), event: "push" };
 		expect(

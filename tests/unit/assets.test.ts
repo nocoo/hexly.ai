@@ -90,7 +90,7 @@ describe("R2 material delivery", () => {
 
 	it("forbids L1 unit tests from reading hydrated asset files", () => {
 		const forbidden =
-			/readFile(?:Sync)?\([^)]*[`'"](?:public\/|\.\.\/.*public|src\/fonts\/|\.wrangler\/asset-cache\/)|sharp\([^)]*[`'"]public|artwork\/logo-family\/[^'"`]+\/raw\//;
+			/readFile(?:Sync)?\([^)]*[`'"](?:public\/|\.\.\/.*public|src\/fonts\/|\.cloudflare\/asset-cache\/)|sharp\([^)]*[`'"]public|artwork\/logo-family\/[^'"`]+\/raw\//;
 		const violations = readdirSync("tests/unit")
 			.filter((f) => f.endsWith(".test.ts") && f !== "assets.test.ts")
 			.filter((f) => forbidden.test(readFileSync(`tests/unit/${f}`, "utf8")));

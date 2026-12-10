@@ -24,7 +24,7 @@ if (import.meta.main) {
 		options: {
 			project: { type: "string" },
 			folder: { type: "string", default: "futureColdBackups" },
-			outDir: { type: "string", default: ".wrangler/cold-backup" },
+			outDir: { type: "string", default: ".cloudflare/cold-backup" },
 			upload: { type: "boolean", default: false },
 		},
 	});

@@ -123,24 +123,24 @@ export async function publishMedia(
 		);
 	if (existing.status === 404) {
 		const res = spawnSync(
-			"wrangler",
+			"cf",
 			[
 				"r2",
-				"object",
+				"objects",
 				"put",
-				`${asset.bucket}/${asset.key}`,
+				asset.key,
+				"--bucket-name",
+				asset.bucket,
 				"--file",
 				file,
-				"--remote",
 				"--content-type",
 				asset.contentType,
-				"--cache-control",
-				asset.cacheControl,
 			],
 			{ cwd: root, stdio: "inherit", timeout: 120_000 },
 		);
 		if (res.error) throw res.error;
-		if (res.status !== 0) throw new Error("Wrangler upload failed; stopped.");
+		if (res.status !== 0)
+			throw new Error("Cloudflare CLI upload failed; stopped.");
 	}
 	const res = await fetch(asset.url, {
 		redirect: "error",

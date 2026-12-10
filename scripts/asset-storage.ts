@@ -448,32 +448,27 @@ export async function pool<T>(
 }
 
 function credentials() {
-	const run = (args: string[]) =>
-		JSON.parse(
-			execFileSync(
-				"node",
-				["node_modules/wrangler/bin/wrangler.js", ...args, "--json"],
-				{
-					encoding: "utf8",
-					stdio: ["ignore", "pipe", "pipe"],
-					env: {
-						...process.env,
-						WRANGLER_SEND_METRICS: "false",
-						WRANGLER_LOG_LEVEL: "error",
-					},
-				},
-			),
+	const token = process.env.CLOUDFLARE_API_TOKEN;
+	let account = process.env.CLOUDFLARE_ACCOUNT_ID;
+	if (!account) {
+		const whoami = JSON.parse(
+			execFileSync("cf", ["auth", "whoami", "--json"], {
+				encoding: "utf8",
+				stdio: ["ignore", "pipe", "pipe"],
+			}),
+		) as {
+			account?: { id?: string };
+			accounts?: { id: string }[];
+		};
+		account =
+			whoami.account?.id ??
+			(whoami.accounts?.length === 1 ? whoami.accounts[0]?.id : undefined);
+	}
+	if (!token || !account)
+		throw new Error(
+			"Set CLOUDFLARE_API_TOKEN and authenticate via `cf auth login` (or set CLOUDFLARE_ACCOUNT_ID).",
 		);
-	const user = run(["whoami"]) as { accounts: { id: string }[] };
-	const auth = run(["auth", "token"]) as { token?: string };
-	const account = process.env.CLOUDFLARE_ACCOUNT_ID ?? user.accounts[0]?.id;
-	if (
-		!auth.token ||
-		!account ||
-		(!process.env.CLOUDFLARE_ACCOUNT_ID && user.accounts.length !== 1)
-	)
-		throw new Error("Select an authenticated Cloudflare account.");
-	return { token: auth.token, account };
+	return { token, account };
 }
 
 export async function authenticatedRequest(
@@ -521,8 +516,8 @@ function makeR2Client() {
 }
 
 export async function publish(files: StoredAsset[], concurrency: number) {
-	await mkdir(".wrangler", { recursive: true });
-	const lockPath = ".wrangler/assets-publish.lock";
+	await mkdir(".cloudflare", { recursive: true });
+	const lockPath = ".cloudflare/assets-publish.lock";
 	const lock = await open(lockPath, "wx");
 	await lock.writeFile(String(process.pid));
 	try {
@@ -592,7 +587,7 @@ export async function publish(files: StoredAsset[], concurrency: number) {
 }
 
 export async function hydrate(files: StoredAsset[], concurrency: number) {
-	const cache = ".wrangler/asset-cache";
+	const cache = ".cloudflare/asset-cache";
 	await mkdir(cache, { recursive: true });
 	const byHash = new Map<string, StoredAsset[]>();
 	for (const f of files)
@@ -628,7 +623,7 @@ export async function hydrate(files: StoredAsset[], concurrency: number) {
 }
 
 export async function pruneAssetCache(validHashes: Set<string>) {
-	const cache = ".wrangler/asset-cache";
+	const cache = ".cloudflare/asset-cache";
 	if (!existsSync(cache)) return 0;
 	const stale = readdirSync(cache).filter((n) => !validHashes.has(n));
 	await pool(stale, (n) => rm(`${cache}/${n}`, { force: true }), 32);

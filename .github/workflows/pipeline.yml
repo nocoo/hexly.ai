@@ -33,8 +33,10 @@ jobs:
       runtime-version: "1.4.4"
       node-version: "26.12.1"
       install-policy: project
-      artifact-name: b1-dist
-      artifact-path: dist
+      deploy-cli: cf
+      cf-version: "1.0.0"
+      artifact-name: b1-cf-output
+      artifact-path: .cloudflare/output
       deploy-script: "bun run deploy:worker"
       environment: production
       concurrency-group: hexly-ai-production
