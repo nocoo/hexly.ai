@@ -3,31 +3,18 @@
 ## Profile
 
 - Repository: [nocoo/node-image-uploader](https://github.com/nocoo/node-image-uploader)
-- Website: No current website verified; navigation opens the repository.
-- Website evidence: Not applicable
-- Category: tools
-- Archived repository: Yes; [repository status evidence](../sources/repository-status-2026-09-06.json)
+- Website: None (opens repository)
+- Category: tools · Archived: Yes
 - English: A small Node.js utility for uploading images.
 - Chinese: 一个用于上传图片的 Node.js 小工具。
-- Profile section: Legacy Projects
-- Profile revision: `9a7ad63e1e96428f9dcd12214bcdbd470b3b51c6`
-- Repository revision inspected: `e1fb7864d92d3bb48244a59809f30c700c00ca4b`
 
 ## Current logo
 
-![Image Uploader source identity](https://h.no.mt/projects/image-stitch/identity/v1.0.0/image-stitch-160-62abc087836b.webp)
+![Image Uploader](https://h.no.mt/projects/image-stitch/identity/v1.0.0/image-stitch-160-62abc087836b.webp)
 
-- Type: Existing GitHub-profile emoji rendered as a portable PNG; no independent project logo was found
-- Subject: Existing profile emoji
-- [Source](https://github.com/nocoo/nocoo/blob/9a7ad63e1e96428f9dcd12214bcdbd470b3b51c6/README.md): `nocoo/nocoo README.md — existing project emoji`
-- [Preserved asset](https://h.no.mt/projects/image-stitch/identity/v1.0.0/image-stitch-1024-00d7c8d9d188.webp)
-- Original dimensions: 1024 × 1024
-- Original size: 559822 bytes
-- SHA-256: `a8577c72f3b0bd47fa19cbbbbedac3347c0bfb39960777b37a3fd32c45acf6f4`
-- Locally modified source: No
-- Display derivatives: 32, 64, 160, and 1024 px WebP; contain-fit, transparent padding, no recoloring or cropping.
-
-## Current palette
+- Kind: emoji · Subject: Existing profile emoji
+- [Source](https://github.com/nocoo/nocoo/blob/9a7ad63e1e96428f9dcd12214bcdbd470b3b51c6/README.md): `nocoo/nocoo README.md — existing project emoji` · [Preserved asset](https://h.no.mt/projects/image-stitch/identity/v1.0.0/image-stitch-1024-00d7c8d9d188.webp)
+- 1024 × 1024 · 559822 bytes · SHA-256: `a8577c72f3b0bd47fa19cbbbbedac3347c0bfb39960777b37a3fd32c45acf6f4`
 
 | Role | Value | Evidence |
 | --- | --- | --- |
@@ -36,9 +23,3 @@
 | accent | `#61c02e` | Existing profile emoji glyph, sampled pixel |
 | accent | `#c4dbe5` | Existing profile emoji glyph, sampled pixel |
 | accent | `#a76c1a` | Existing profile emoji glyph, sampled pixel |
-
-Theme tokens take precedence. Additional colors are sampled from the preserved artwork. A transparent background means the source does not define an opaque background; the gallery's surrounding paper is not part of the project palette.
-
-## Archive maintenance
-
-Basic support only. Preserve archived state, existing pages, links, downloads, licenses, provenance and completed artwork. Exclude this project from bulk redesign, new brand/media generation and gap-filling unless the owner explicitly requests it by name.
