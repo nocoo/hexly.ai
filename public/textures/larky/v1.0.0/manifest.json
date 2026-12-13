@@ -1,0 +1,203 @@
+{
+	"$schema": "https://hexly.ai/textures/schema-v1.json",
+	"schemaVersion": 1,
+	"kind": "hexly-project-texture",
+	"project": "larky",
+	"version": "1.0.0",
+	"root": "/textures/larky/v1.0.0",
+	"canonical": "https://hexly.ai/projects/larky#texture",
+	"scope": {
+		"id": "hexly-campaign",
+		"productUIChanged": false,
+		"officialIdentityChanged": false,
+		"officialIdentityRecolored": false,
+		"campaignReplacesOfficialIdentity": false
+	},
+	"catalogue": {
+		"root": "/textures/larky/v1.0.0",
+		"version": "1.0.0",
+		"scope": "hexly-campaign",
+		"name": { "en": "Meadow ryegrass & clover", "zh": "草甸黑麦草与三叶草" },
+		"description": {
+			"en": "Slender meadow ryegrass stalks, nodding brome seed plumes and wild three-leaf clover sprigs rest along the right margin of quiet matte mineral paper.",
+			"zh": "纤细的草甸黑麦草茎、微垂草穗与野生三叶草枝沿安静的矿物纸面右侧入画，与彩虹羽冠云雀徽标的开阔草原栖息地相呼应。"
+		},
+		"format": "webp",
+		"display": "single",
+		"model": "gpt-image-2.5-flare",
+		"surfaceOpacity": 0.37
+	},
+	"officialProjectIdentity": {
+		"path": "/logos/originals/larky-family-2026-12-13-03-01.png",
+		"sha256": "5c51a1f015815ccb0ca328fc4577ce93da2462e8dc780836b824fcaec09fc3e4",
+		"rgbaSha256": "8986dd402dac6ecc66348cc304dd0115ee2e83523aae6c5311c8895b92d0c97c",
+		"source": "https://github.com/nocoo/larky/blob/5e1f85286585d3fe3966c16151917d3e4ea7d2cb/logo.png",
+		"bytes": 1004190,
+		"width": 1024,
+		"height": 1024,
+		"kind": "original"
+	},
+	"existingKit": null,
+	"generations": [
+		{
+			"theme": "light",
+			"model": "gpt-image-2.5-flare",
+			"provider": "Azure OpenAI",
+			"requestId": null,
+			"source": "artwork/brands/larky/texture-studies/2026-12-13-gpt-01/light",
+			"request": "/textures/larky/v1.0.0/source-light-request.json",
+			"response": "/textures/larky/v1.0.0/source-light-response.json",
+			"prompt": "/textures/larky/v1.0.0/texture-light-prompt.txt",
+			"approval": "/textures/larky/v1.0.0/source-light-raw-review.json",
+			"raw": {
+				"path": "/textures/larky/v1.0.0/texture-light.png",
+				"sha256": "8e9801a4b431994a858cc5046189318ad6ad7f6e3a76f4454c4142b3e488e8b8",
+				"bytes": 1998231,
+				"width": 1024,
+				"height": 1024
+			},
+			"acceptance": "delegated-agent",
+			"ownerReviewedExactBytes": false,
+			"crop": false,
+			"recolor": false
+		},
+		{
+			"theme": "dark",
+			"model": "gpt-image-2.5-flare",
+			"provider": "Azure OpenAI",
+			"requestId": null,
+			"source": "artwork/brands/larky/texture-studies/2026-12-13-gpt-01/dark",
+			"request": "/textures/larky/v1.0.0/source-dark-request.json",
+			"response": "/textures/larky/v1.0.0/source-dark-response.json",
+			"prompt": "/textures/larky/v1.0.0/texture-dark-prompt.txt",
+			"approval": "/textures/larky/v1.0.0/source-dark-raw-review.json",
+			"raw": {
+				"path": "/textures/larky/v1.0.0/texture-dark.png",
+				"sha256": "0cc24de0021956cac04f79374b21e007ca177af93d3b0819eb9276520dd2ffd7",
+				"bytes": 1832277,
+				"width": 1024,
+				"height": 1024
+			},
+			"acceptance": "delegated-agent",
+			"ownerReviewedExactBytes": false,
+			"crop": false,
+			"recolor": false
+		}
+	],
+	"files": [
+		{
+			"path": "/textures/larky/v1.0.0/texture-light.png",
+			"role": "Untouched native GPT Image Flare PNG; full canvas and metadata preserved",
+			"bytes": 1998231,
+			"sha256": "8e9801a4b431994a858cc5046189318ad6ad7f6e3a76f4454c4142b3e488e8b8"
+		},
+		{
+			"path": "/textures/larky/v1.0.0/texture-light.webp",
+			"role": "Full-size 1024-square WebP; complete canvas, no crop or recolor",
+			"bytes": 287960,
+			"sha256": "579511d3f02be5b5dd5c90bcf050588cd45f82d8dd677427a29bc6e5b3148045"
+		},
+		{
+			"path": "/textures/larky/v1.0.0/texture-light-320.webp",
+			"role": "320-square lightweight card derivative; complete canvas, no crop or recolor",
+			"bytes": 11942,
+			"sha256": "51565889653e5c55c9ddd398ab3d99545da8fdceb6a51e2c2688a24e693fc728"
+		},
+		{
+			"path": "/textures/larky/v1.0.0/texture-light-prompt.txt",
+			"role": "Exact archived generation/acceptance record; no credentials",
+			"bytes": 1810,
+			"sha256": "0e6db4207a8bfeae494f496e874cd1ffb9c677f75751f7e0780ab5e99cccbd99"
+		},
+		{
+			"path": "/textures/larky/v1.0.0/source-light-request.json",
+			"role": "Exact archived generation/acceptance record; no credentials",
+			"bytes": 682,
+			"sha256": "1e2026772677f40de3c32b16dcd261ac5e6cb19af5eb28baad546d3a58e961a8"
+		},
+		{
+			"path": "/textures/larky/v1.0.0/source-light-response.json",
+			"role": "Exact archived generation/acceptance record; no credentials",
+			"bytes": 436,
+			"sha256": "086b4787bfd0d85f67e0bb15f37667c4b494b5fcd1424e2224d92853996fb3fd"
+		},
+		{
+			"path": "/textures/larky/v1.0.0/source-light-raw-review.json",
+			"role": "Exact archived generation/acceptance record; no credentials",
+			"bytes": 983,
+			"sha256": "df51d5f39d762ca718ce59baf3ee46f85c3ae6276073c30474d1582240151e44"
+		},
+		{
+			"path": "/textures/larky/v1.0.0/texture-dark.png",
+			"role": "Untouched native GPT Image Flare PNG; full canvas and metadata preserved",
+			"bytes": 1832277,
+			"sha256": "0cc24de0021956cac04f79374b21e007ca177af93d3b0819eb9276520dd2ffd7"
+		},
+		{
+			"path": "/textures/larky/v1.0.0/texture-dark.webp",
+			"role": "Full-size 1024-square WebP; complete canvas, no crop or recolor",
+			"bytes": 205214,
+			"sha256": "c55e8d5916d3829ca4f9b2f13daaf45342f4a3441f867a78ef77c6e01bcb37d3"
+		},
+		{
+			"path": "/textures/larky/v1.0.0/texture-dark-320.webp",
+			"role": "320-square lightweight card derivative; complete canvas, no crop or recolor",
+			"bytes": 8348,
+			"sha256": "7d28caa86bf4a233d830696f8c6532c8127aa64d6d5a0b3e5273cdb9ddaf9e70"
+		},
+		{
+			"path": "/textures/larky/v1.0.0/texture-dark-prompt.txt",
+			"role": "Exact archived generation/acceptance record; no credentials",
+			"bytes": 1800,
+			"sha256": "24819fd90fc4c187706e63ba6e464164bf0a1dec91076af0dbc02cad37761cec"
+		},
+		{
+			"path": "/textures/larky/v1.0.0/source-dark-request.json",
+			"role": "Exact archived generation/acceptance record; no credentials",
+			"bytes": 681,
+			"sha256": "8b2d64535a94a56544e309bfdd92ddefa59d6e92c54744860219153dac847d06"
+		},
+		{
+			"path": "/textures/larky/v1.0.0/source-dark-response.json",
+			"role": "Exact archived generation/acceptance record; no credentials",
+			"bytes": 436,
+			"sha256": "47364044d75570091dd971e4ede21c883933163f610c002ea710d318fa8d9d3c"
+		},
+		{
+			"path": "/textures/larky/v1.0.0/source-dark-raw-review.json",
+			"role": "Exact archived generation/acceptance record; no credentials",
+			"bytes": 980,
+			"sha256": "e43875b2dbd7013bd28a97a42b2b7f00fe457a60e5fff4d135acb6c1604fb554"
+		},
+		{
+			"path": "/textures/larky/v1.0.0/provenance.json",
+			"role": "Design evidence, provider provenance, unchanged identity hashes, derivative and contrast recipe",
+			"bytes": 4729,
+			"sha256": "057d4920ef08048c3a3fcaf36490edf160d53690c19dd2887c66e3d1ebb8df4e"
+		},
+		{
+			"path": "/textures/larky/v1.0.0/brief.md",
+			"role": "Original product-specific design brief",
+			"bytes": 345,
+			"sha256": "5c26b8012d0c689b0786b3c936916a53e774a24fd94745db8b4acab0bc52dae2"
+		},
+		{
+			"path": "/textures/larky/v1.0.0/license.txt",
+			"role": "Generated-output terms, MIT authored material, separate original identity and font rights",
+			"bytes": 1764,
+			"sha256": "05bb33be47eedeb68cba3d2a461e45ac5b9ac3711ebdc7ca4f0824fd61e320cf"
+		},
+		{
+			"path": "/textures/larky/v1.0.0/guide.md",
+			"role": "Reusable surface and theme guidance, exact generation discovery, independent version maintenance",
+			"bytes": 2731,
+			"sha256": "362d20757ed968006711a3ebd4f4eb678267afe4bdab284273fc262d5408a76e"
+		},
+		{
+			"path": "/textures/larky/v1.0.0/review.html",
+			"role": "Responsive whole-canvas review document; material downloads served by R2",
+			"bytes": 3656,
+			"sha256": "c800e256dbc7c468806b5ed962576cc872c44ee7d3b92e6e33270480085f53fe"
+		}
+	]
+}

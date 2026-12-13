@@ -1,0 +1,20 @@
+{
+	"startedAt": "2026-12-13T05:10:47.102472+00:00",
+	"provider": "Magpie (system0-image-generation-gpt)",
+	"endpointPath": "/v1/images/generations",
+	"method": "POST",
+	"parameters": {
+		"model": "gpt-image-2.5-flare",
+		"magpieRoute": "group/gpt-image",
+		"size": "1024x1024",
+		"quality": "high",
+		"background": "opaque",
+		"n": 1
+	},
+	"promptPath": "artwork/brands/larky/texture-studies/2026-12-13-gpt-01/dark/prompt.txt",
+	"promptSha256": "24819fd90fc4c187706e63ba6e464164bf0a1dec91076af0dbc02cad37761cec",
+	"referenceImages": [],
+	"attempt": 1,
+	"helper": "system0/skills/system0-image-generation-gpt/scripts/generate.py",
+	"recordedAt": "2026-12-13T05:10:47.102472+00:00"
+}

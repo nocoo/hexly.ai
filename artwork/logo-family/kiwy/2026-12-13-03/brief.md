@@ -1,0 +1,7 @@
+# Kiwy Logo Study 2026-12-13-03
+
+- **Project**: `nocoo/kiwy` — Local-first self-hosted STT & TTS model management platform and OpenAI-compatible loopback gateway ("audio Magpie" for self-hosted speech models).
+- **Series**: `hexly-birds`.
+- **Revision from Study 02**: Owner confirmed the direction (natural plumage + one vivid multicolored focal highlight like Pew), but rejected Study 02 because both birds holding something in their beaks felt mechanical ("不应的都用叼着一个东西").
+- **Organic Focal Accent Design**: Directly inspired by **Frogie** (singing frog + vivid faceted musical notes in open space) and **Kiwy's real product purpose (STT & TTS speech/voice gateway)**: the brown kiwi enters naturally from the bottom-right with its iconic long gently curved pale ivory bill sweeping into the open left space—beak **completely empty** (holding nothing)—and **3 to 4 crisp, playful, faceted multicolored musical notes / tiny geometric speech-chime accents** (coral-pink, sunny amber, mint-cyan, sky blue, violet) floating organically in the quiet negative space just above and around its bill/head as if it is chirping or listening to voices!
+- **Color**: Natural rich warm chestnut, cinnamon umber, warm earth taupe plumage and pale ivory-cream long bill on the kiwi itself (broad calm facets, zero rainbow splattered on the bird's body), with the small crisp cluster of vibrant multicolored faceted musical notes/acoustic chimes supplying the joyful Pew/Frogie-level focal highlight.

@@ -1,0 +1,72 @@
+{
+	"project": "larky",
+	"series": "character",
+	"sourceMode": "isolated-white",
+	"cornerRadius": 0.23,
+	"exportSizes": [2048, 1024, 512, 256, 128, 64, 48, 32, 24, 16],
+	"upscaledExportSizes": [],
+	"matte": {
+		"minimumChannel": 239,
+		"maximumChroma": 14,
+		"backgroundRgb": [252, 252, 252],
+		"edgeBand": 2,
+		"interiorDistance": 4,
+		"searchRadius": 7,
+		"minimumColorAlignment": 0.98,
+		"maximumMatteEnergy": 500,
+		"minimumComponentPixels": 0,
+		"backgroundSeedsAt2048": [],
+		"calibrationNote": "Border matte sampled from native 2048x2048 PNG, modal near-white (252,252,252), chroma <= 3. Exterior-connected flood fill at minimumChannel 239 / maximumChroma 14 protects cream throat/eyebrow facets and prismatic crest highlights cleanly."
+	},
+	"background": {
+		"base": "#e2ddd0",
+		"light": "#f3efe4",
+		"shade": "#c8c0ac",
+		"motif": "#8f856d",
+		"grainAmplitude": 0.65,
+		"grainSeed": 2026121303,
+		"motifOpacity": 0.16,
+		"highlightOpacity": 0.26,
+		"ribbonOpacity": 0.12,
+		"pattern": {
+			"name": "Meadow ryegrass and clover",
+			"description": "Airy meadow grass stems, wild clover leaves and slender seed plumes sweeping through the upper-right negative space, recalling the skylark grassland habitat.",
+			"layers": [
+				{
+					"d": "M752 88Q808 176 898 248Q958 296 1036 318 M848 198Q916 144 998 124 M794 446Q868 386 958 362",
+					"tone": "motif",
+					"strokeWidth": 1.8
+				},
+				{
+					"d": "M812 154Q802 122 826 112Q840 138 824 164Z M896 176Q922 142 948 152Q934 182 900 188Z M882 400Q910 364 938 374Q924 402 888 408Z",
+					"tone": "ribbon"
+				},
+				{
+					"d": "M866 238l18-16 m20 20l16-14 m-78 142l18-12",
+					"tone": "highlight",
+					"strokeWidth": 1.2
+				}
+			]
+		}
+	},
+	"framing": {
+		"scale": 1,
+		"offsetAt2048": [0, 0],
+		"intentionalEdges": ["left", "bottom"],
+		"note": "Native 2048x2048 skylark portrait retained without scaling or recoloring; lower-left shoulder enters intentionally while rainbow crown crest, open singing beak and upper-right space stay open."
+	},
+	"shadows": [
+		{
+			"color": [86, 66, 46],
+			"opacity": 0.11,
+			"blurAt2048": 28,
+			"offsetAt2048": [8, 18]
+		},
+		{
+			"color": [68, 50, 34],
+			"opacity": 0.08,
+			"blurAt2048": 7,
+			"offsetAt2048": [2, 6]
+		}
+	]
+}

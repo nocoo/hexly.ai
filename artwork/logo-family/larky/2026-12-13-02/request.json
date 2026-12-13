@@ -1,0 +1,34 @@
+{
+	"startedAt": "2026-12-13T04:53:48.567292+00:00",
+	"provider": "Magpie (system0-image-generation-gpt)",
+	"endpointPath": "/v1/images/edits",
+	"method": "POST",
+	"parameters": {
+		"model": "gpt-image-2.5-sunburst",
+		"magpieRoute": "group/gpt-image",
+		"size": "2048x2048",
+		"quality": "high",
+		"background": "opaque",
+		"n": 1
+	},
+	"promptPath": "artwork/logo-family/larky/2026-12-13-02/prompt.txt",
+	"promptSha256": "7fceef3becbb91a9e6f41eafbb54ddd99db90955febd4c03899a199907b6ba22",
+	"references": [
+		{
+			"index": 1,
+			"path": "artwork/logo-family/references/ref01.jpeg",
+			"sha256": "b6ffbf6a769a73aacca94b0fcbd4d8c8ffa59ce9f18b48775e3dcd57897044ff"
+		},
+		{
+			"index": 2,
+			"path": "artwork/logo-family/pew/2026-09-06-01/finishing/04/exports/pew-white-2048.png",
+			"sha256": "5d489e823c135d7e3725292d35a5bfa0d53b4eb3e8b0852d4f1a552d54e58f83"
+		},
+		{
+			"index": 3,
+			"path": "artwork/logo-family/eagle/2026-09-19-01/finishing/02/exports/eagle-white-2048.png",
+			"sha256": "0af1bab789ef9b9878c64b098edf9a11d1fb9d0f1b902ed959e51219cb0de9b6"
+		}
+	],
+	"helper": "system0/skills/system0-image-generation-gpt/scripts/generate.py"
+}

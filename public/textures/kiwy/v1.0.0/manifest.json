@@ -1,0 +1,206 @@
+{
+	"$schema": "https://hexly.ai/textures/schema-v1.json",
+	"schemaVersion": 1,
+	"kind": "hexly-project-texture",
+	"project": "kiwy",
+	"version": "1.0.0",
+	"root": "/textures/kiwy/v1.0.0",
+	"canonical": "https://hexly.ai/projects/kiwy#texture",
+	"scope": {
+		"id": "hexly-campaign",
+		"productUIChanged": false,
+		"officialIdentityChanged": false,
+		"officialIdentityRecolored": false,
+		"campaignReplacesOfficialIdentity": false
+	},
+	"catalogue": {
+		"root": "/textures/kiwy/v1.0.0",
+		"version": "1.0.0",
+		"scope": "hexly-campaign",
+		"name": {
+			"en": "Silver fern & koru understory",
+			"zh": "新西兰银蕨与卷芽林底"
+		},
+		"description": {
+			"en": "Graceful New Zealand silver fern fronds and coiled koru fiddleheads rest along the right margin of quiet matte mineral paper.",
+			"zh": "舒展的新西兰银蕨羽叶与温润卷曲的蕨类嫩芽（Koru）沿安静的矿物纸面右侧入画，与彩虹长喙几维鸟徽标的温带林底栖息地相呼应。"
+		},
+		"format": "webp",
+		"display": "single",
+		"model": "gpt-image-2.5-flare",
+		"surfaceOpacity": 0.3
+	},
+	"officialProjectIdentity": {
+		"path": "/logos/originals/kiwy-family-2026-12-13-04-01.png",
+		"sha256": "b96c26417779ab73ab2543eca79220b037446021efda85dcae94739a8bb2f7df",
+		"rgbaSha256": "53ece38a24b9a420d7b8d5b81a02dbd9937cb7b9cc333853911c3296de65e464",
+		"source": "https://github.com/nocoo/kiwy/blob/839553778c1a266f7fea00853e64356183d33c6f/logo.png",
+		"bytes": 1012590,
+		"width": 1024,
+		"height": 1024,
+		"kind": "original"
+	},
+	"existingKit": null,
+	"generations": [
+		{
+			"theme": "light",
+			"model": "gpt-image-2.5-flare",
+			"provider": "Azure OpenAI",
+			"requestId": null,
+			"source": "artwork/brands/kiwy/texture-studies/2026-12-13-gpt-01/light",
+			"request": "/textures/kiwy/v1.0.0/source-light-request.json",
+			"response": "/textures/kiwy/v1.0.0/source-light-response.json",
+			"prompt": "/textures/kiwy/v1.0.0/texture-light-prompt.txt",
+			"approval": "/textures/kiwy/v1.0.0/source-light-raw-review.json",
+			"raw": {
+				"path": "/textures/kiwy/v1.0.0/texture-light.png",
+				"sha256": "3e11db885dc26911316fea24bbce039aad190095460a43602228c215a0962a6f",
+				"bytes": 1981368,
+				"width": 1024,
+				"height": 1024
+			},
+			"acceptance": "delegated-agent",
+			"ownerReviewedExactBytes": false,
+			"crop": false,
+			"recolor": false
+		},
+		{
+			"theme": "dark",
+			"model": "gpt-image-2.5-flare",
+			"provider": "Azure OpenAI",
+			"requestId": null,
+			"source": "artwork/brands/kiwy/texture-studies/2026-12-13-gpt-01/dark",
+			"request": "/textures/kiwy/v1.0.0/source-dark-request.json",
+			"response": "/textures/kiwy/v1.0.0/source-dark-response.json",
+			"prompt": "/textures/kiwy/v1.0.0/texture-dark-prompt.txt",
+			"approval": "/textures/kiwy/v1.0.0/source-dark-raw-review.json",
+			"raw": {
+				"path": "/textures/kiwy/v1.0.0/texture-dark.png",
+				"sha256": "cb1354ca7c2adcda31b17b4d9e6f81cd68a0e5a52ffef310e398b75ff93e0bdd",
+				"bytes": 1943305,
+				"width": 1024,
+				"height": 1024
+			},
+			"acceptance": "delegated-agent",
+			"ownerReviewedExactBytes": false,
+			"crop": false,
+			"recolor": false
+		}
+	],
+	"files": [
+		{
+			"path": "/textures/kiwy/v1.0.0/texture-light.png",
+			"role": "Untouched native GPT Image Flare PNG; full canvas and metadata preserved",
+			"bytes": 1981368,
+			"sha256": "3e11db885dc26911316fea24bbce039aad190095460a43602228c215a0962a6f"
+		},
+		{
+			"path": "/textures/kiwy/v1.0.0/texture-light.webp",
+			"role": "Full-size 1024-square WebP; complete canvas, no crop or recolor",
+			"bytes": 259278,
+			"sha256": "faeb8a1662640110db3a9b251f5a68c00aafa4bb7ca1e54b977473ab93871fc5"
+		},
+		{
+			"path": "/textures/kiwy/v1.0.0/texture-light-320.webp",
+			"role": "320-square lightweight card derivative; complete canvas, no crop or recolor",
+			"bytes": 12662,
+			"sha256": "acb1c804e8127958beb23afd958440797c50351181975163343ead33979a5799"
+		},
+		{
+			"path": "/textures/kiwy/v1.0.0/texture-light-prompt.txt",
+			"role": "Exact archived generation/acceptance record; no credentials",
+			"bytes": 1863,
+			"sha256": "ca6fb57504fd1550460452d430f4d1af09cdacb88891944dc3d1dedd29b50a54"
+		},
+		{
+			"path": "/textures/kiwy/v1.0.0/source-light-request.json",
+			"role": "Exact archived generation/acceptance record; no credentials",
+			"bytes": 681,
+			"sha256": "e20bd84e9f58547d13d3c832f6b389e2d2e1e695a498bd36ef2a0d5adb623bcd"
+		},
+		{
+			"path": "/textures/kiwy/v1.0.0/source-light-response.json",
+			"role": "Exact archived generation/acceptance record; no credentials",
+			"bytes": 436,
+			"sha256": "f38041d837300c9d4d1c245bf29cd78306f15c919d33c39f40c377af4cb7213d"
+		},
+		{
+			"path": "/textures/kiwy/v1.0.0/source-light-raw-review.json",
+			"role": "Exact archived generation/acceptance record; no credentials",
+			"bytes": 985,
+			"sha256": "bc7cd3e2608a1c7fd9b7f01ba024557d6dd162f591234e664446a73297a95d15"
+		},
+		{
+			"path": "/textures/kiwy/v1.0.0/texture-dark.png",
+			"role": "Untouched native GPT Image Flare PNG; full canvas and metadata preserved",
+			"bytes": 1943305,
+			"sha256": "cb1354ca7c2adcda31b17b4d9e6f81cd68a0e5a52ffef310e398b75ff93e0bdd"
+		},
+		{
+			"path": "/textures/kiwy/v1.0.0/texture-dark.webp",
+			"role": "Full-size 1024-square WebP; complete canvas, no crop or recolor",
+			"bytes": 278242,
+			"sha256": "875ddcead8d2b5b43929cef6573e7d43a4da29b5d23f36f6b7d1bb5cea38ba28"
+		},
+		{
+			"path": "/textures/kiwy/v1.0.0/texture-dark-320.webp",
+			"role": "320-square lightweight card derivative; complete canvas, no crop or recolor",
+			"bytes": 11618,
+			"sha256": "5fc7914e3f651f39e756dd4b6fee04e3fcb74d5fae06c05a686098a4adabc553"
+		},
+		{
+			"path": "/textures/kiwy/v1.0.0/texture-dark-prompt.txt",
+			"role": "Exact archived generation/acceptance record; no credentials",
+			"bytes": 1878,
+			"sha256": "2a94ca206d08d3a274460697a744bf5d1b941ed10fc43228f75180240a06f1c7"
+		},
+		{
+			"path": "/textures/kiwy/v1.0.0/source-dark-request.json",
+			"role": "Exact archived generation/acceptance record; no credentials",
+			"bytes": 680,
+			"sha256": "3e9054e0ccfe3102f93473c525c3da267f47a7e62e6079dd860e079eba6cc641"
+		},
+		{
+			"path": "/textures/kiwy/v1.0.0/source-dark-response.json",
+			"role": "Exact archived generation/acceptance record; no credentials",
+			"bytes": 436,
+			"sha256": "7767d34835ddd1c7ebc136617900f351351a909fb0173a2aaaa8cbf711222ee5"
+		},
+		{
+			"path": "/textures/kiwy/v1.0.0/source-dark-raw-review.json",
+			"role": "Exact archived generation/acceptance record; no credentials",
+			"bytes": 982,
+			"sha256": "89199aa3e0576b8470e927189c190d9d7bf63c08d840e106143134c75c1fb15e"
+		},
+		{
+			"path": "/textures/kiwy/v1.0.0/provenance.json",
+			"role": "Design evidence, provider provenance, unchanged identity hashes, derivative and contrast recipe",
+			"bytes": 4686,
+			"sha256": "5ab5876a221db95753fd73b00165b44f12e8ae45655fb9b35941c3299a594813"
+		},
+		{
+			"path": "/textures/kiwy/v1.0.0/brief.md",
+			"role": "Original product-specific design brief",
+			"bytes": 347,
+			"sha256": "c32f1a8d444fc84506928f5c7cdbfe52993ca779508c367d8e792f2db85af39a"
+		},
+		{
+			"path": "/textures/kiwy/v1.0.0/license.txt",
+			"role": "Generated-output terms, MIT authored material, separate original identity and font rights",
+			"bytes": 1763,
+			"sha256": "ab8e7b290fe4c30002b31b84cc6ce77819090ec2c86f3866f5aee7e282044d61"
+		},
+		{
+			"path": "/textures/kiwy/v1.0.0/guide.md",
+			"role": "Reusable surface and theme guidance, exact generation discovery, independent version maintenance",
+			"bytes": 2731,
+			"sha256": "3d75be135fca8708c9f7df4779c188fa8ffb2ef6b1eec2afafe9c7efbda6d095"
+		},
+		{
+			"path": "/textures/kiwy/v1.0.0/review.html",
+			"role": "Responsive whole-canvas review document; material downloads served by R2",
+			"bytes": 3643,
+			"sha256": "0b950eff5c7eb807646003aece40e9714cf22015a13185e0e558cddb5a214853"
+		}
+	]
+}

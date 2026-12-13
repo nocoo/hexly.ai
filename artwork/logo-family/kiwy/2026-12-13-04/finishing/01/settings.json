@@ -1,0 +1,72 @@
+{
+	"project": "kiwy",
+	"series": "character",
+	"sourceMode": "isolated-white",
+	"cornerRadius": 0.23,
+	"exportSizes": [2048, 1024, 512, 256, 128, 64, 48, 32, 24, 16],
+	"upscaledExportSizes": [],
+	"matte": {
+		"minimumChannel": 239,
+		"maximumChroma": 14,
+		"backgroundRgb": [252, 252, 252],
+		"edgeBand": 2,
+		"interiorDistance": 4,
+		"searchRadius": 7,
+		"minimumColorAlignment": 0.98,
+		"maximumMatteEnergy": 500,
+		"minimumComponentPixels": 0,
+		"backgroundSeedsAt2048": [],
+		"calibrationNote": "Border matte sampled from native 2048x2048 PNG, modal near-white (252,252,252), chroma <= 3. Exterior-connected flood fill at minimumChannel 239 / maximumChroma 14 protects warm golden bill base and chestnut plumage edges cleanly."
+	},
+	"background": {
+		"base": "#dce0d2",
+		"light": "#eff2e7",
+		"shade": "#bfc6b2",
+		"motif": "#6c7c5e",
+		"grainAmplitude": 0.65,
+		"grainSeed": 2026121304,
+		"motifOpacity": 0.16,
+		"highlightOpacity": 0.26,
+		"ribbonOpacity": 0.12,
+		"pattern": {
+			"name": "Silver fern and forest moss",
+			"description": "Unfurling New Zealand silver fern fronds and quiet woodland stems arcing gently across the upper-left negative space, echoing the brown kiwi forest habitat.",
+			"layers": [
+				{
+					"d": "M-10 278Q120 242 222 154Q276 106 322 36 M132 216Q214 206 292 162 M44 434Q128 388 198 320",
+					"tone": "motif",
+					"strokeWidth": 1.8
+				},
+				{
+					"d": "M180 176Q208 140 236 146Q222 176 186 184Z M252 114Q272 82 298 90Q284 118 256 124Z M116 376Q144 344 170 352Q156 378 122 384Z",
+					"tone": "ribbon"
+				},
+				{
+					"d": "M156 202l-14-18 m78-68l-12-16 m-88 264l-14-14",
+					"tone": "highlight",
+					"strokeWidth": 1.2
+				}
+			]
+		}
+	},
+	"framing": {
+		"scale": 1,
+		"offsetAt2048": [0, 0],
+		"intentionalEdges": ["right", "bottom"],
+		"note": "Native 2048x2048 brown kiwi portrait retained without scaling or recoloring; lower-right shoulder enters intentionally while prismatic curved bill and upper-left negative space stay open."
+	},
+	"shadows": [
+		{
+			"color": [74, 52, 34],
+			"opacity": 0.11,
+			"blurAt2048": 28,
+			"offsetAt2048": [-8, 18]
+		},
+		{
+			"color": [58, 40, 26],
+			"opacity": 0.08,
+			"blurAt2048": 7,
+			"offsetAt2048": [-2, 6]
+		}
+	]
+}
