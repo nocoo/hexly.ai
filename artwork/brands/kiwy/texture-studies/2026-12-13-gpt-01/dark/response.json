@@ -1,0 +1,20 @@
+{
+	"status": "succeeded",
+	"httpStatus": 200,
+	"finishedAt": "2026-12-13T05:11:53.553598+00:00",
+	"elapsedSeconds": 21.94,
+	"model": "gpt-image-2.5-flare",
+	"magpieRoute": "group/gpt-image",
+	"requestId": null,
+	"outputs": [
+		{
+			"path": "raw.png",
+			"width": 1024,
+			"height": 1024,
+			"bytes": 1943305,
+			"sha256": "cb1354ca7c2adcda31b17b4d9e6f81cd68a0e5a52ffef310e398b75ff93e0bdd",
+			"format": "PNG",
+			"mode": "RGB"
+		}
+	]
+}

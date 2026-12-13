@@ -1,0 +1,111 @@
+{
+	"project": "larky",
+	"version": "1.0.0",
+	"scope": {
+		"id": "hexly-campaign",
+		"productUIChanged": false,
+		"officialIdentityChanged": false,
+		"officialIdentityRecolored": false,
+		"campaignReplacesOfficialIdentity": false
+	},
+	"design": {
+		"identityType": "bird",
+		"language": "Habitat foliage",
+		"name": { "en": "Meadow ryegrass & clover", "zh": "草甸黑麦草与三叶草" },
+		"description": {
+			"en": "Slender meadow ryegrass stalks, nodding brome seed plumes and wild three-leaf clover sprigs rest along the right margin of quiet matte mineral paper.",
+			"zh": "纤细的草甸黑麦草茎、微垂草穗与野生三叶草枝沿安静的矿物纸面右侧入画，与彩虹羽冠云雀徽标的开阔草原栖息地相呼应。"
+		},
+		"motif": "Asymmetric gray-sage meadow ryegrass stems, nodding brome seed plumes and small wild clover sprigs pressed along the right and lower-right margins.",
+		"rationale": "Matches Larky's open European meadow skylark habitat with right-margin composition and quiet left 62% typography space, distinct from other bird foliage."
+	},
+	"productEvidence": {
+		"source": "src/data/projects/larky.json",
+		"purpose": {
+			"en": "Universal Azure AI identity-translating reverse proxy gateway with zero-buffering pass-through and Managed Identity auth.",
+			"zh": "通用 Azure AI 身份转换反向代理网关，支持全协议零缓冲直通与托管身份签发。"
+		},
+		"inspectedRevision": "5e1f85286585d3fe3966c16151917d3e4ea7d2cb"
+	},
+	"officialProjectIdentity": {
+		"path": "/logos/originals/larky-family-2026-12-13-03-01.png",
+		"sha256": "5c51a1f015815ccb0ca328fc4577ce93da2462e8dc780836b824fcaec09fc3e4",
+		"rgbaSha256": "8986dd402dac6ecc66348cc304dd0115ee2e83523aae6c5311c8895b92d0c97c",
+		"source": "https://github.com/nocoo/larky/blob/5e1f85286585d3fe3966c16151917d3e4ea7d2cb/logo.png",
+		"bytes": 1004190,
+		"width": 1024,
+		"height": 1024,
+		"kind": "original"
+	},
+	"existingKit": null,
+	"sourceInventory": "docs/brand-textures/2026-12-13-larky-kiwy/inventory.json",
+	"sourceInventorySha256": "307b78f7d849023f8f0fe20ea63f8e9bf80a159d3d3f8c0e688bc877b41828c7",
+	"siteBaseline": null,
+	"tokenSource": "src/styles/base.css",
+	"generations": [
+		{
+			"theme": "light",
+			"model": "gpt-image-2.5-flare",
+			"provider": "Azure OpenAI",
+			"requestId": null,
+			"source": "artwork/brands/larky/texture-studies/2026-12-13-gpt-01/light",
+			"request": "/textures/larky/v1.0.0/source-light-request.json",
+			"response": "/textures/larky/v1.0.0/source-light-response.json",
+			"prompt": "/textures/larky/v1.0.0/texture-light-prompt.txt",
+			"approval": "/textures/larky/v1.0.0/source-light-raw-review.json",
+			"raw": {
+				"path": "/textures/larky/v1.0.0/texture-light.png",
+				"sha256": "8e9801a4b431994a858cc5046189318ad6ad7f6e3a76f4454c4142b3e488e8b8",
+				"bytes": 1998231,
+				"width": 1024,
+				"height": 1024
+			},
+			"acceptance": "delegated-agent",
+			"ownerReviewedExactBytes": false,
+			"crop": false,
+			"recolor": false
+		},
+		{
+			"theme": "dark",
+			"model": "gpt-image-2.5-flare",
+			"provider": "Azure OpenAI",
+			"requestId": null,
+			"source": "artwork/brands/larky/texture-studies/2026-12-13-gpt-01/dark",
+			"request": "/textures/larky/v1.0.0/source-dark-request.json",
+			"response": "/textures/larky/v1.0.0/source-dark-response.json",
+			"prompt": "/textures/larky/v1.0.0/texture-dark-prompt.txt",
+			"approval": "/textures/larky/v1.0.0/source-dark-raw-review.json",
+			"raw": {
+				"path": "/textures/larky/v1.0.0/texture-dark.png",
+				"sha256": "0cc24de0021956cac04f79374b21e007ca177af93d3b0819eb9276520dd2ffd7",
+				"bytes": 1832277,
+				"width": 1024,
+				"height": 1024
+			},
+			"acceptance": "delegated-agent",
+			"ownerReviewedExactBytes": false,
+			"crop": false,
+			"recolor": false
+		}
+	],
+	"rights": "Owner-commissioned Azure OpenAI generated decoration under applicable provider terms. No third-party reference image or font was submitted. Existing Logo, font and product rights are unchanged. Do not describe raster output as handmade SVG or assert exclusive trademark rights.",
+	"delivery": {
+		"nativeSize": [1024, 1024],
+		"webpQuality": 90,
+		"cardSize": [320, 320],
+		"cardWebpQuality": 84,
+		"effort": 6,
+		"crop": false,
+		"recolor": false,
+		"repeat": false,
+		"surfaceOpacity": 0.37
+	},
+	"contrast": {
+		"method": "WCAG relative luminance on every native RGBA pixel composited over actual Hexly normal/hover surfaces, before the left-edge mask. Text remains fully opaque.",
+		"lightMinimum": 4.804140548078169,
+		"darkMinimum": 4.729158456625128,
+		"target": 4.7
+	},
+	"recordedAt": "2026-12-13T05:16:14.508Z",
+	"publication": "Export-time record. Upload receipts and the site release establish subsequent publication."
+}

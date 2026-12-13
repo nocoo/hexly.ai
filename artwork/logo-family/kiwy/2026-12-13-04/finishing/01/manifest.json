@@ -1,0 +1,363 @@
+{
+	"createdAt": "2026-12-13T05:09:43.528Z",
+	"pass": "01",
+	"tool": "artwork/logo-family/tools/finish_study.mjs",
+	"toolSha256": "3e68fac6f8c8f55721d15b50ca5b6eddb6ab1176f121ca341333699c7056ab88",
+	"sharp": "0.35.6",
+	"input": {
+		"path": "../../raw/generated.png",
+		"sha256": "46aa4c10833b52cd325e13b9a5945e6c5e4c3086a748a64e630cd4926b5d40e0",
+		"width": 2048,
+		"height": 2048
+	},
+	"method": "Border-connected near-white extraction with optional recorded interior background seeds and pale-anatomy protection; recipe-specific edge alpha matting and color decontamination. No global white deletion. Whole-group placement is recorded separately.",
+	"settings": {
+		"project": "kiwy",
+		"series": "character",
+		"sourceMode": "isolated-white",
+		"cornerRadius": 0.23,
+		"exportSizes": [
+			2048,
+			1024,
+			512,
+			256,
+			128,
+			64,
+			48,
+			32,
+			24,
+			16
+		],
+		"upscaledExportSizes": [],
+		"matte": {
+			"minimumChannel": 239,
+			"maximumChroma": 14,
+			"backgroundRgb": [
+				252,
+				252,
+				252
+			],
+			"edgeBand": 2,
+			"interiorDistance": 4,
+			"searchRadius": 7,
+			"minimumColorAlignment": 0.98,
+			"maximumMatteEnergy": 500,
+			"minimumComponentPixels": 0,
+			"backgroundSeedsAt2048": [],
+			"calibrationNote": "Border matte sampled from native 2048x2048 PNG, modal near-white (252,252,252), chroma <= 3. Exterior-connected flood fill at minimumChannel 239 / maximumChroma 14 protects warm golden bill base and chestnut plumage edges cleanly."
+		},
+		"background": {
+			"base": "#dce0d2",
+			"light": "#eff2e7",
+			"shade": "#bfc6b2",
+			"motif": "#6c7c5e",
+			"grainAmplitude": 0.65,
+			"grainSeed": 2026121304,
+			"motifOpacity": 0.16,
+			"highlightOpacity": 0.26,
+			"ribbonOpacity": 0.12,
+			"pattern": {
+				"name": "Silver fern and forest moss",
+				"description": "Unfurling New Zealand silver fern fronds and quiet woodland stems arcing gently across the upper-left negative space, echoing the brown kiwi forest habitat.",
+				"layers": [
+					{
+						"d": "M-10 278Q120 242 222 154Q276 106 322 36 M132 216Q214 206 292 162 M44 434Q128 388 198 320",
+						"tone": "motif",
+						"strokeWidth": 1.8
+					},
+					{
+						"d": "M180 176Q208 140 236 146Q222 176 186 184Z M252 114Q272 82 298 90Q284 118 256 124Z M116 376Q144 344 170 352Q156 378 122 384Z",
+						"tone": "ribbon"
+					},
+					{
+						"d": "M156 202l-14-18 m78-68l-12-16 m-88 264l-14-14",
+						"tone": "highlight",
+						"strokeWidth": 1.2
+					}
+				]
+			}
+		},
+		"framing": {
+			"scale": 1,
+			"offsetAt2048": [
+				0,
+				0
+			],
+			"intentionalEdges": [
+				"right",
+				"bottom"
+			],
+			"note": "Native 2048x2048 brown kiwi portrait retained without scaling or recoloring; lower-right shoulder enters intentionally while prismatic curved bill and upper-left negative space stay open."
+		},
+		"shadows": [
+			{
+				"color": [
+					74,
+					52,
+					34
+				],
+				"opacity": 0.11,
+				"blurAt2048": 28,
+				"offsetAt2048": [
+					-8,
+					18
+				]
+			},
+			{
+				"color": [
+					58,
+					40,
+					26
+				],
+				"opacity": 0.08,
+				"blurAt2048": 7,
+				"offsetAt2048": [
+					-2,
+					6
+				]
+			}
+		]
+	},
+	"statistics": {
+		"backgroundPixels": 2526052,
+		"foregroundPixels": 1668252,
+		"softEdgePixels": 8479,
+		"removedComponents": 0,
+		"removedComponentPixels": 0,
+		"bounds": {
+			"left": 122,
+			"top": 318,
+			"right": 2047,
+			"bottom": 2047
+		}
+	},
+	"placement": {
+		"scale": 1,
+		"offsetAt2048": [
+			0,
+			0
+		],
+		"bounds": {
+			"left": 122,
+			"top": 318,
+			"right": 2047,
+			"bottom": 2047
+		},
+		"visibleAlphaThreshold": 16,
+		"minimumRoundedEdgeClearance": -194.40404963903603,
+		"clippedPixels": 47610
+	},
+	"emission": [],
+	"files": [
+		{
+			"path": "settings.json",
+			"bytes": 2212,
+			"sha256": "079075b523f667cb6dbb5dd5ac567aaf19b28b85fe28608bcc529c5c8e129119"
+		},
+		{
+			"path": "raw-review.json",
+			"bytes": 554,
+			"sha256": "26d3526bf2ea767e10494f2054beabd16bcbd2d08253c91f97dea8ea484f6afb"
+		},
+		{
+			"path": "tool-snapshot.mjs",
+			"bytes": 29501,
+			"sha256": "3e68fac6f8c8f55721d15b50ca5b6eddb6ab1176f121ca341333699c7056ab88"
+		},
+		{
+			"path": "extracted-foreground.png",
+			"bytes": 3280639,
+			"sha256": "733e4631539cf522be930f1b7b81d52fafaadd974c66e41d39ac989e41c89bc3"
+		},
+		{
+			"path": "alpha-mask.png",
+			"bytes": 57066,
+			"sha256": "0ca6fd49beb74223611541f67ad2b33160341b76bdb8cb184b3b0080cee159e2"
+		},
+		{
+			"path": "background.svg",
+			"bytes": 863,
+			"sha256": "d1c5f7f3ed3b872fbe199798fc5a81f34a31abc5938baabeb19498bf8918212d"
+		},
+		{
+			"path": "background.png",
+			"bytes": 1552090,
+			"sha256": "7c2127c4447b0a2e8a081c65e2a5db57e84735663296b5c1c9b57812db942b1d"
+		},
+		{
+			"path": "shadow-1.png",
+			"bytes": 150613,
+			"sha256": "fa0a3cd0560969812aace8877f632e6a4784b464aecc261bf61c7640b5710af6"
+		},
+		{
+			"path": "shadow-2.png",
+			"bytes": 113418,
+			"sha256": "b8a79af3fe7b4fb14113b6d4d8f4e59c61796ced3d5c98c70b9903965f3877e3"
+		},
+		{
+			"path": "exports/kiwy-transparent-2048.png",
+			"bytes": 3280639,
+			"sha256": "733e4631539cf522be930f1b7b81d52fafaadd974c66e41d39ac989e41c89bc3"
+		},
+		{
+			"path": "exports/kiwy-icon-2048.png",
+			"bytes": 4439435,
+			"sha256": "c1898fa18bd0a3d71e45a680206a3451e2f15e8a7fe6d0e7d6fffe0ab9ebe224"
+		},
+		{
+			"path": "exports/kiwy-rounded-2048.png",
+			"bytes": 4330085,
+			"sha256": "b447e5084c4a7afd4710d8d124b5af30a92d7822c65ae4215529d355e9e14811"
+		},
+		{
+			"path": "exports/kiwy-transparent-1024.png",
+			"bytes": 1012590,
+			"sha256": "b96c26417779ab73ab2543eca79220b037446021efda85dcae94739a8bb2f7df"
+		},
+		{
+			"path": "exports/kiwy-icon-1024.png",
+			"bytes": 1210173,
+			"sha256": "0a52cf10625503d2435427fa1f7bba786e9aeffd64cd6e7af3848d3a66a14a20"
+		},
+		{
+			"path": "exports/kiwy-rounded-1024.png",
+			"bytes": 1199458,
+			"sha256": "291a8c8cc05197d61eaaecbf6136d930aaaeda0e5d966bac51e39e6ff7233a56"
+		},
+		{
+			"path": "exports/kiwy-transparent-512.png",
+			"bytes": 294953,
+			"sha256": "ab98f36f7b3961b083b17a90776a05a68ab7949cba76cfd0812567764ec4fc8b"
+		},
+		{
+			"path": "exports/kiwy-icon-512.png",
+			"bytes": 381467,
+			"sha256": "53994c4a4e14386c81a71397a6c35e88e07d80cac3c0e4e89f132021e011743c"
+		},
+		{
+			"path": "exports/kiwy-rounded-512.png",
+			"bytes": 379344,
+			"sha256": "2c8d2ccb7b44dafe5d6d2ebf5e93992f726163549b8ff9469ce120e53d20b8f6"
+		},
+		{
+			"path": "exports/kiwy-transparent-256.png",
+			"bytes": 82893,
+			"sha256": "fd6c6450a3ce25327c0047e231f2601cf6ca3db6eda895fd6570e8e9b38b875d"
+		},
+		{
+			"path": "exports/kiwy-icon-256.png",
+			"bytes": 95584,
+			"sha256": "ea03f5d449a899dcf6b42140b9d660abaf1098374b36ddbf9485e60a3fd78d10"
+		},
+		{
+			"path": "exports/kiwy-rounded-256.png",
+			"bytes": 97704,
+			"sha256": "bd3182fdd3c2830b2a5aaa3d226db503d0dc6adf437fc9e15bbe43441dc89bee"
+		},
+		{
+			"path": "exports/kiwy-transparent-128.png",
+			"bytes": 23081,
+			"sha256": "01448be169471ab1e50e3adfa1d6ff9c2d61171904ff702bd43f31a7cf5fd2ce"
+		},
+		{
+			"path": "exports/kiwy-icon-128.png",
+			"bytes": 27492,
+			"sha256": "4acd66e574885498026688decf682817a7c5113a37ae7abb7880f143b0da88d0"
+		},
+		{
+			"path": "exports/kiwy-rounded-128.png",
+			"bytes": 28785,
+			"sha256": "6c896fd4bb11b163a8cf027d06791baeddfa1b6ad5b7506d834baae95981ff9b"
+		},
+		{
+			"path": "exports/kiwy-transparent-64.png",
+			"bytes": 6640,
+			"sha256": "3863c574ce21aadea0a8b6f73cbebf7cfb0ca04eac38aa0a118ea479d126265a"
+		},
+		{
+			"path": "exports/kiwy-icon-64.png",
+			"bytes": 8545,
+			"sha256": "e6e44237a41a56ba3be41d5d286c617d11fdc0fabcc4177a443a884c3c07481e"
+		},
+		{
+			"path": "exports/kiwy-rounded-64.png",
+			"bytes": 9056,
+			"sha256": "8ff564f762c011e8d94a3525ca5e09cfb7a2807a0ce224be540eb914c1e74af2"
+		},
+		{
+			"path": "exports/kiwy-transparent-48.png",
+			"bytes": 4037,
+			"sha256": "036a3fdd1d4516a46e0539162169dc5a4f208a5c5d04264463d156ff3eacfab5"
+		},
+		{
+			"path": "exports/kiwy-icon-48.png",
+			"bytes": 5229,
+			"sha256": "cca7f71d15868a39dde9a51aeb989425e1586c9cf618f2755db2dc1ec3e8c830"
+		},
+		{
+			"path": "exports/kiwy-rounded-48.png",
+			"bytes": 5648,
+			"sha256": "d5c4c8533e7df36fdeacf6942765ede22243f26ef876a3322136b2609d11b4bf"
+		},
+		{
+			"path": "exports/kiwy-transparent-32.png",
+			"bytes": 2073,
+			"sha256": "9b1989b9aa4fd9e5bab4d879549808ed8461af05b315cfba1ae043b85bda50e1"
+		},
+		{
+			"path": "exports/kiwy-icon-32.png",
+			"bytes": 2770,
+			"sha256": "c167ea44f3d237c8d7e1f3b760a8b4564d35c9ffcba2f1dac12931e1b55ffb40"
+		},
+		{
+			"path": "exports/kiwy-rounded-32.png",
+			"bytes": 2934,
+			"sha256": "550b07d760758c6978be07f9b281332f00368fcf94522520120dc81cf650998b"
+		},
+		{
+			"path": "exports/kiwy-transparent-24.png",
+			"bytes": 1352,
+			"sha256": "2f348866a9f00741a99122451ccf5381f0be10675fb51d2a8a6b11b3bcce5177"
+		},
+		{
+			"path": "exports/kiwy-icon-24.png",
+			"bytes": 1766,
+			"sha256": "82df41796d8d237998d352c44480ee826e47e985e2544e3e8f1c0ae3f2ccbff5"
+		},
+		{
+			"path": "exports/kiwy-rounded-24.png",
+			"bytes": 1885,
+			"sha256": "995a96b13ef223ede591409d41139082407008809de0fe55fa365b84bac3c15d"
+		},
+		{
+			"path": "exports/kiwy-transparent-16.png",
+			"bytes": 768,
+			"sha256": "6a29ed97f0d68ef92dd7725e2aa5a96e931eaad97a8692a89fc94254ac285e2a"
+		},
+		{
+			"path": "exports/kiwy-icon-16.png",
+			"bytes": 934,
+			"sha256": "581dcdf543c211179a17d96873262b4981e038d91d1329c607b37c844e2ffbf5"
+		},
+		{
+			"path": "exports/kiwy-rounded-16.png",
+			"bytes": 988,
+			"sha256": "a9dc6fd310428926566aa0bc087be2a342933cd5b02acd5ab7c874e6aaeba8be"
+		},
+		{
+			"path": "exports/kiwy-white-2048.png",
+			"bytes": 3132042,
+			"sha256": "aa3b521fb8f014fa7f240e34413946dff732d287d891c86ef94562115d0c839b"
+		},
+		{
+			"path": "previews/on-light-1024.png",
+			"bytes": 978000,
+			"sha256": "1048d50b8806906eec50a2d195beacbbe650f78127fd0a766893a0eeb6ee5a62"
+		},
+		{
+			"path": "previews/on-dark-1024.png",
+			"bytes": 976605,
+			"sha256": "c5096cc6bcbf6b024db90e72fa71dbe8d0fef495458b401eeb922d40527a9010"
+		}
+	]
+}

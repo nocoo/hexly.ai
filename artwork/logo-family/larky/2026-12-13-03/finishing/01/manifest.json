@@ -1,0 +1,363 @@
+{
+	"createdAt": "2026-12-13T05:09:41.615Z",
+	"pass": "01",
+	"tool": "artwork/logo-family/tools/finish_study.mjs",
+	"toolSha256": "3e68fac6f8c8f55721d15b50ca5b6eddb6ab1176f121ca341333699c7056ab88",
+	"sharp": "0.35.6",
+	"input": {
+		"path": "../../raw/generated.png",
+		"sha256": "1a2b56f52ba6d958e7fd44cfc5bde216aca12076212665d3809df88b6995dc96",
+		"width": 2048,
+		"height": 2048
+	},
+	"method": "Border-connected near-white extraction with optional recorded interior background seeds and pale-anatomy protection; recipe-specific edge alpha matting and color decontamination. No global white deletion. Whole-group placement is recorded separately.",
+	"settings": {
+		"project": "larky",
+		"series": "character",
+		"sourceMode": "isolated-white",
+		"cornerRadius": 0.23,
+		"exportSizes": [
+			2048,
+			1024,
+			512,
+			256,
+			128,
+			64,
+			48,
+			32,
+			24,
+			16
+		],
+		"upscaledExportSizes": [],
+		"matte": {
+			"minimumChannel": 239,
+			"maximumChroma": 14,
+			"backgroundRgb": [
+				252,
+				252,
+				252
+			],
+			"edgeBand": 2,
+			"interiorDistance": 4,
+			"searchRadius": 7,
+			"minimumColorAlignment": 0.98,
+			"maximumMatteEnergy": 500,
+			"minimumComponentPixels": 0,
+			"backgroundSeedsAt2048": [],
+			"calibrationNote": "Border matte sampled from native 2048x2048 PNG, modal near-white (252,252,252), chroma <= 3. Exterior-connected flood fill at minimumChannel 239 / maximumChroma 14 protects cream throat/eyebrow facets and prismatic crest highlights cleanly."
+		},
+		"background": {
+			"base": "#e2ddd0",
+			"light": "#f3efe4",
+			"shade": "#c8c0ac",
+			"motif": "#8f856d",
+			"grainAmplitude": 0.65,
+			"grainSeed": 2026121303,
+			"motifOpacity": 0.16,
+			"highlightOpacity": 0.26,
+			"ribbonOpacity": 0.12,
+			"pattern": {
+				"name": "Meadow ryegrass and clover",
+				"description": "Airy meadow grass stems, wild clover leaves and slender seed plumes sweeping through the upper-right negative space, recalling the skylark grassland habitat.",
+				"layers": [
+					{
+						"d": "M752 88Q808 176 898 248Q958 296 1036 318 M848 198Q916 144 998 124 M794 446Q868 386 958 362",
+						"tone": "motif",
+						"strokeWidth": 1.8
+					},
+					{
+						"d": "M812 154Q802 122 826 112Q840 138 824 164Z M896 176Q922 142 948 152Q934 182 900 188Z M882 400Q910 364 938 374Q924 402 888 408Z",
+						"tone": "ribbon"
+					},
+					{
+						"d": "M866 238l18-16 m20 20l16-14 m-78 142l18-12",
+						"tone": "highlight",
+						"strokeWidth": 1.2
+					}
+				]
+			}
+		},
+		"framing": {
+			"scale": 1,
+			"offsetAt2048": [
+				0,
+				0
+			],
+			"intentionalEdges": [
+				"left",
+				"bottom"
+			],
+			"note": "Native 2048x2048 skylark portrait retained without scaling or recoloring; lower-left shoulder enters intentionally while rainbow crown crest, open singing beak and upper-right space stay open."
+		},
+		"shadows": [
+			{
+				"color": [
+					86,
+					66,
+					46
+				],
+				"opacity": 0.11,
+				"blurAt2048": 28,
+				"offsetAt2048": [
+					8,
+					18
+				]
+			},
+			{
+				"color": [
+					68,
+					50,
+					34
+				],
+				"opacity": 0.08,
+				"blurAt2048": 7,
+				"offsetAt2048": [
+					2,
+					6
+				]
+			}
+		]
+	},
+	"statistics": {
+		"backgroundPixels": 2645984,
+		"foregroundPixels": 1548320,
+		"softEdgePixels": 9402,
+		"removedComponents": 0,
+		"removedComponentPixels": 0,
+		"bounds": {
+			"left": 0,
+			"top": 139,
+			"right": 1390,
+			"bottom": 2047
+		}
+	},
+	"placement": {
+		"scale": 1,
+		"offsetAt2048": [
+			0,
+			0
+		],
+		"bounds": {
+			"left": 0,
+			"top": 139,
+			"right": 1390,
+			"bottom": 2047
+		},
+		"visibleAlphaThreshold": 16,
+		"minimumRoundedEdgeClearance": -194.40404963903603,
+		"clippedPixels": 47610
+	},
+	"emission": [],
+	"files": [
+		{
+			"path": "settings.json",
+			"bytes": 2226,
+			"sha256": "810d21f13e853c938b68e6424c56f7ef060676d0bb855013ffc5e9123847b2d6"
+		},
+		{
+			"path": "raw-review.json",
+			"bytes": 535,
+			"sha256": "6db37820207a929340fc00f83d299c3e671192e7917e922e54d2195e89f1a94f"
+		},
+		{
+			"path": "tool-snapshot.mjs",
+			"bytes": 29501,
+			"sha256": "3e68fac6f8c8f55721d15b50ca5b6eddb6ab1176f121ca341333699c7056ab88"
+		},
+		{
+			"path": "extracted-foreground.png",
+			"bytes": 3205468,
+			"sha256": "423fc1231027ed5307c61737cd02d8e294327342bd1dce2a6b3af55c2b936e68"
+		},
+		{
+			"path": "alpha-mask.png",
+			"bytes": 57448,
+			"sha256": "91c5f8767f488f4d6190040c5ebb2115833af23b86456c96278906870f3309ab"
+		},
+		{
+			"path": "background.svg",
+			"bytes": 863,
+			"sha256": "1ad06e6a57df5437207f3e6ebd46a70f6a5c424d7a40e8906e43cb6e6dea44fd"
+		},
+		{
+			"path": "background.png",
+			"bytes": 1554135,
+			"sha256": "f4236d06e59dadb9b5a7e77c8dd88876b5778d5d363e18465a00354fa24ec334"
+		},
+		{
+			"path": "shadow-1.png",
+			"bytes": 155582,
+			"sha256": "e43a1150b3234c88c729887090048ac56e1f0a26a60eb2c6b5f361cdbaf9acb3"
+		},
+		{
+			"path": "shadow-2.png",
+			"bytes": 113407,
+			"sha256": "426a7083d6f404c6e774bb8d84b40338ea75d7dd7057889e4b08e8275bcccaa2"
+		},
+		{
+			"path": "exports/larky-transparent-2048.png",
+			"bytes": 3205468,
+			"sha256": "423fc1231027ed5307c61737cd02d8e294327342bd1dce2a6b3af55c2b936e68"
+		},
+		{
+			"path": "exports/larky-icon-2048.png",
+			"bytes": 4548747,
+			"sha256": "80114e004aea88dd88ffe630a5c1050811afe1891e38eab14136b4fdbfc04a6b"
+		},
+		{
+			"path": "exports/larky-rounded-2048.png",
+			"bytes": 4410386,
+			"sha256": "6109c02f4942db805869649756595cf5060e27658e317d302b0acafe6d766fc6"
+		},
+		{
+			"path": "exports/larky-transparent-1024.png",
+			"bytes": 1004190,
+			"sha256": "5c51a1f015815ccb0ca328fc4577ce93da2462e8dc780836b824fcaec09fc3e4"
+		},
+		{
+			"path": "exports/larky-icon-1024.png",
+			"bytes": 1231226,
+			"sha256": "0298532f88baf98947a07a033e869c222ebc1b09c55c7323b1c7e25afc9f3c88"
+		},
+		{
+			"path": "exports/larky-rounded-1024.png",
+			"bytes": 1210757,
+			"sha256": "fdc46daec4ae26da636b5a6fd2ed9a7fe8358cd918cc5fa9611f9066f1680602"
+		},
+		{
+			"path": "exports/larky-transparent-512.png",
+			"bytes": 295427,
+			"sha256": "cdcfe386fa77d8b13f7b81218a647931695a0f58f84bfcc534666b529940db78"
+		},
+		{
+			"path": "exports/larky-icon-512.png",
+			"bytes": 395119,
+			"sha256": "5abf6aae50a6d2cec835b69f38932f55f801c04fc26e16bb293076e8df45affa"
+		},
+		{
+			"path": "exports/larky-rounded-512.png",
+			"bytes": 389654,
+			"sha256": "52107305b7de91e06e5e37c9f7f0f552478dddb0b136cfbda40930cbc33fce6b"
+		},
+		{
+			"path": "exports/larky-transparent-256.png",
+			"bytes": 83156,
+			"sha256": "23dc24da5743e86ecd840c2f05d03cc6e787157e2b2a937afa8f1bcfdb7b66b2"
+		},
+		{
+			"path": "exports/larky-icon-256.png",
+			"bytes": 95427,
+			"sha256": "24ab71d45e9154c70c502a54aa76d83ab87a185122e678dddb1f920c5854e674"
+		},
+		{
+			"path": "exports/larky-rounded-256.png",
+			"bytes": 96507,
+			"sha256": "13e1d9300b485ac43ca9a04cdc87c7f747fc72c296760af98dc0c89211489aba"
+		},
+		{
+			"path": "exports/larky-transparent-128.png",
+			"bytes": 22850,
+			"sha256": "1bfc50b4ce2b9fa0d050265d28bbc68ed57e7c9ce226fefb9db8bb25c8fd23e0"
+		},
+		{
+			"path": "exports/larky-icon-128.png",
+			"bytes": 26892,
+			"sha256": "3b7dfafe046fcf960036eaa5b14eb7e03b1e5d30bcf681073fa1ba687b5d7d28"
+		},
+		{
+			"path": "exports/larky-rounded-128.png",
+			"bytes": 28011,
+			"sha256": "98d212e796fe035a631f438637bfc0b0ccc6d1110960435a8df9429b206bbcac"
+		},
+		{
+			"path": "exports/larky-transparent-64.png",
+			"bytes": 6360,
+			"sha256": "f5deb270aa23ea9bb21629b2dc0236396b7e8ba3338145cba54f42fb16ec4833"
+		},
+		{
+			"path": "exports/larky-icon-64.png",
+			"bytes": 8501,
+			"sha256": "f657c3fcd259981ea7f5a2b554356d130a23c6cfd58925645d1996b5393bf949"
+		},
+		{
+			"path": "exports/larky-rounded-64.png",
+			"bytes": 8954,
+			"sha256": "f998ebd9c315dae1ff0639e56c7f97d3ff4bab565c4a985b5ddaedd1844686f5"
+		},
+		{
+			"path": "exports/larky-transparent-48.png",
+			"bytes": 3865,
+			"sha256": "3162202220cb15d5d8b8c862d942fe3512f0f29667012b54d4a43227ad956fac"
+		},
+		{
+			"path": "exports/larky-icon-48.png",
+			"bytes": 5057,
+			"sha256": "b9b797d06fd58ab056a8c7b8cccd8d1d0c0aa0f7dd4c0a8337fbc95bf95d9650"
+		},
+		{
+			"path": "exports/larky-rounded-48.png",
+			"bytes": 5431,
+			"sha256": "fdd7a0e7191d515a0c2597110cf78d7c060d0eb0414ab50d75a2554d6be4dd7d"
+		},
+		{
+			"path": "exports/larky-transparent-32.png",
+			"bytes": 1968,
+			"sha256": "15e0649f109e20a80b783126587f596171c731b156cccced6396ec5bf5af3426"
+		},
+		{
+			"path": "exports/larky-icon-32.png",
+			"bytes": 2709,
+			"sha256": "5a453d6c7dc333ecbfbc3413dbeab57e71a9be5ee0483cdfade945359a96e447"
+		},
+		{
+			"path": "exports/larky-rounded-32.png",
+			"bytes": 2867,
+			"sha256": "27805fe299de088acae6655969021dffa97ae72bb056263fea9d04586eb30d2d"
+		},
+		{
+			"path": "exports/larky-transparent-24.png",
+			"bytes": 1261,
+			"sha256": "0156e5cf63a923e86e56bb7e69ff23ba849a562bed21dc9b3a08682d952dfa71"
+		},
+		{
+			"path": "exports/larky-icon-24.png",
+			"bytes": 1666,
+			"sha256": "4d688deb0137ce3077752ece3294ef5707b7e2e38324dceb2623866ef487bad4"
+		},
+		{
+			"path": "exports/larky-rounded-24.png",
+			"bytes": 1800,
+			"sha256": "0b1fa7799da006c3abfb48d6025b33022d40b3313a83aae482bc2fafdaff63f8"
+		},
+		{
+			"path": "exports/larky-transparent-16.png",
+			"bytes": 706,
+			"sha256": "b9dd9c15115bff62b4b0bbf1a9f315cd783adefd4ec1cb45d56433d6913831b4"
+		},
+		{
+			"path": "exports/larky-icon-16.png",
+			"bytes": 902,
+			"sha256": "f7467e634a03ed3a8baeca6e6f0db26c4131efcb7c05193c303af2086fe98129"
+		},
+		{
+			"path": "exports/larky-rounded-16.png",
+			"bytes": 943,
+			"sha256": "13947c81950d9324a30d127c72890c0b7923dc6b25b29e6253fca57c3c7d5ca5"
+		},
+		{
+			"path": "exports/larky-white-2048.png",
+			"bytes": 3041672,
+			"sha256": "5ad2e8c2f2a387288ad1162ee04cb09e42298355b60512050020f4ccca9d93b0"
+		},
+		{
+			"path": "previews/on-light-1024.png",
+			"bytes": 956036,
+			"sha256": "24fc9dd45b53dedc407f0d2c239af78ad17b71d11e248e485ab9309446e3e0c5"
+		},
+		{
+			"path": "previews/on-dark-1024.png",
+			"bytes": 961272,
+			"sha256": "1ded13a1e2db5c2a6cd51c9a3e9bec144adc08e2cbedb8fbae7f3fe8c668f268"
+		}
+	]
+}

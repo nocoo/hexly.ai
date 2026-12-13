@@ -1,0 +1,114 @@
+{
+	"project": "kiwy",
+	"version": "1.0.0",
+	"scope": {
+		"id": "hexly-campaign",
+		"productUIChanged": false,
+		"officialIdentityChanged": false,
+		"officialIdentityRecolored": false,
+		"campaignReplacesOfficialIdentity": false
+	},
+	"design": {
+		"identityType": "bird",
+		"language": "Habitat foliage",
+		"name": {
+			"en": "Silver fern & koru understory",
+			"zh": "新西兰银蕨与卷芽林底"
+		},
+		"description": {
+			"en": "Graceful New Zealand silver fern fronds and coiled koru fiddleheads rest along the right margin of quiet matte mineral paper.",
+			"zh": "舒展的新西兰银蕨羽叶与温润卷曲的蕨类嫩芽（Koru）沿安静的矿物纸面右侧入画，与彩虹长喙几维鸟徽标的温带林底栖息地相呼应。"
+		},
+		"motif": "Asymmetric gray-sage silver fern fronds, toothed pinnae and coiled koru fiddleheads impressed along the right and lower-right margins.",
+		"rationale": "Matches Kiwy's New Zealand native forest floor brown-kiwi habitat with right-margin composition and quiet left 62% typography space, distinct from other bird foliage."
+	},
+	"productEvidence": {
+		"source": "src/data/projects/kiwy.json",
+		"purpose": {
+			"en": "Local-first self-hosted STT & TTS model management platform and OpenAI-compatible loopback gateway.",
+			"zh": "面向本机的自托管 STT / TTS 语音模型管理平台与统一 OpenAI 兼容回环网关。"
+		},
+		"inspectedRevision": "839553778c1a266f7fea00853e64356183d33c6f"
+	},
+	"officialProjectIdentity": {
+		"path": "/logos/originals/kiwy-family-2026-12-13-04-01.png",
+		"sha256": "b96c26417779ab73ab2543eca79220b037446021efda85dcae94739a8bb2f7df",
+		"rgbaSha256": "53ece38a24b9a420d7b8d5b81a02dbd9937cb7b9cc333853911c3296de65e464",
+		"source": "https://github.com/nocoo/kiwy/blob/839553778c1a266f7fea00853e64356183d33c6f/logo.png",
+		"bytes": 1012590,
+		"width": 1024,
+		"height": 1024,
+		"kind": "original"
+	},
+	"existingKit": null,
+	"sourceInventory": "docs/brand-textures/2026-12-13-larky-kiwy/inventory.json",
+	"sourceInventorySha256": "307b78f7d849023f8f0fe20ea63f8e9bf80a159d3d3f8c0e688bc877b41828c7",
+	"siteBaseline": null,
+	"tokenSource": "src/styles/base.css",
+	"generations": [
+		{
+			"theme": "light",
+			"model": "gpt-image-2.5-flare",
+			"provider": "Azure OpenAI",
+			"requestId": null,
+			"source": "artwork/brands/kiwy/texture-studies/2026-12-13-gpt-01/light",
+			"request": "/textures/kiwy/v1.0.0/source-light-request.json",
+			"response": "/textures/kiwy/v1.0.0/source-light-response.json",
+			"prompt": "/textures/kiwy/v1.0.0/texture-light-prompt.txt",
+			"approval": "/textures/kiwy/v1.0.0/source-light-raw-review.json",
+			"raw": {
+				"path": "/textures/kiwy/v1.0.0/texture-light.png",
+				"sha256": "3e11db885dc26911316fea24bbce039aad190095460a43602228c215a0962a6f",
+				"bytes": 1981368,
+				"width": 1024,
+				"height": 1024
+			},
+			"acceptance": "delegated-agent",
+			"ownerReviewedExactBytes": false,
+			"crop": false,
+			"recolor": false
+		},
+		{
+			"theme": "dark",
+			"model": "gpt-image-2.5-flare",
+			"provider": "Azure OpenAI",
+			"requestId": null,
+			"source": "artwork/brands/kiwy/texture-studies/2026-12-13-gpt-01/dark",
+			"request": "/textures/kiwy/v1.0.0/source-dark-request.json",
+			"response": "/textures/kiwy/v1.0.0/source-dark-response.json",
+			"prompt": "/textures/kiwy/v1.0.0/texture-dark-prompt.txt",
+			"approval": "/textures/kiwy/v1.0.0/source-dark-raw-review.json",
+			"raw": {
+				"path": "/textures/kiwy/v1.0.0/texture-dark.png",
+				"sha256": "cb1354ca7c2adcda31b17b4d9e6f81cd68a0e5a52ffef310e398b75ff93e0bdd",
+				"bytes": 1943305,
+				"width": 1024,
+				"height": 1024
+			},
+			"acceptance": "delegated-agent",
+			"ownerReviewedExactBytes": false,
+			"crop": false,
+			"recolor": false
+		}
+	],
+	"rights": "Owner-commissioned Azure OpenAI generated decoration under applicable provider terms. No third-party reference image or font was submitted. Existing Logo, font and product rights are unchanged. Do not describe raster output as handmade SVG or assert exclusive trademark rights.",
+	"delivery": {
+		"nativeSize": [1024, 1024],
+		"webpQuality": 90,
+		"cardSize": [320, 320],
+		"cardWebpQuality": 84,
+		"effort": 6,
+		"crop": false,
+		"recolor": false,
+		"repeat": false,
+		"surfaceOpacity": 0.3
+	},
+	"contrast": {
+		"method": "WCAG relative luminance on every native RGBA pixel composited over actual Hexly normal/hover surfaces, before the left-edge mask. Text remains fully opaque.",
+		"lightMinimum": 5.284765636765491,
+		"darkMinimum": 4.782450975085112,
+		"target": 4.7
+	},
+	"recordedAt": "2026-12-13T05:16:20.128Z",
+	"publication": "Export-time record. Upload receipts and the site release establish subsequent publication."
+}

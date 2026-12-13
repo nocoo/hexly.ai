@@ -1,0 +1,20 @@
+{
+	"startedAt": "2026-12-13T05:11:09.756256+00:00",
+	"provider": "Magpie (system0-image-generation-gpt)",
+	"endpointPath": "/v1/images/generations",
+	"method": "POST",
+	"parameters": {
+		"model": "gpt-image-2.5-flare",
+		"magpieRoute": "group/gpt-image",
+		"size": "1024x1024",
+		"quality": "high",
+		"background": "opaque",
+		"n": 1
+	},
+	"promptPath": "artwork/brands/kiwy/texture-studies/2026-12-13-gpt-01/light/prompt.txt",
+	"promptSha256": "ca6fb57504fd1550460452d430f4d1af09cdacb88891944dc3d1dedd29b50a54",
+	"referenceImages": [],
+	"attempt": 1,
+	"helper": "system0/skills/system0-image-generation-gpt/scripts/generate.py",
+	"recordedAt": "2026-12-13T05:11:09.756256+00:00"
+}
