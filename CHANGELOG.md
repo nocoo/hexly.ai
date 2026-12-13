@@ -1,5 +1,20 @@
 # Changelog
 
+## [1.15.0] - 2026-12-13
+
+### Maintenance
+
+- bump base-ci to v2026.26 ([f4b8781](https://github.com/nocoo/hexly.ai/commit/f4b87810697a2460c3f538f1f48174f3592bc195))
+- migrate from wrangler to cf cli 1.0 ([8b3120c](https://github.com/nocoo/hexly.ai/commit/8b3120c316e0a1dd80a091c4b70123184f9ecdca))
+
+### Features
+
+- onboard larky and kiwy with bird logos and textures ([c8fba95](https://github.com/nocoo/hexly.ai/commit/c8fba956d5fa5f77f288e040581052ad37e9543b))
+
+### Documentation
+
+- regenerate generated project profile docs ([b4e320b](https://github.com/nocoo/hexly.ai/commit/b4e320b42740132fbc449fe568cf038c300b1376))
+
 ## [1.14.3] - 2026-12-10
 
 ### Fixes
