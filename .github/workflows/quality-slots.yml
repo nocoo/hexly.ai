@@ -1,6 +1,6 @@
 # System0 quality slots, implemented natively for hexly.ai.
 # Canonical check names are `quality / <ID>: <Name>`; `Z1: Gate` is the only
-# required check. See docs/03-quality.md and nocoo/base-ci v2026.24.
+# required check. See docs/03-quality.md and nocoo/base-ci v2026.27.
 name: Quality Slots
 
 on:
@@ -26,11 +26,11 @@ jobs:
           persist-credentials: false
 
       - name: Setup JS and dependencies
-        uses: nocoo/base-ci/.github/actions/setup-js@88a1b548af2b2243e4e5a6b0e9f083868a2f746f # v2026.26
+        uses: nocoo/base-ci/.github/actions/setup-js@a8a318475855b73cf5bdb642ddacb6d5dad5670c # v2026.27
         with:
           package-manager: bun
           runtime-version: "1.4.4"
-          node-version: "26.12.1"
+          node-version: "26.15.1"
           install-policy: project
 
       - name: "S1: Types"
@@ -54,11 +54,11 @@ jobs:
           persist-credentials: false
 
       - name: Setup JS and dependencies
-        uses: nocoo/base-ci/.github/actions/setup-js@88a1b548af2b2243e4e5a6b0e9f083868a2f746f # v2026.26
+        uses: nocoo/base-ci/.github/actions/setup-js@a8a318475855b73cf5bdb642ddacb6d5dad5670c # v2026.27
         with:
           package-manager: bun
           runtime-version: "1.4.4"
-          node-version: "26.12.1"
+          node-version: "26.15.1"
           install-policy: project
 
       - name: "S2: Lint"
@@ -82,7 +82,7 @@ jobs:
           persist-credentials: false
 
       - name: Lint workflows
-        uses: nocoo/base-ci/.github/actions/lint-workflows@88a1b548af2b2243e4e5a6b0e9f083868a2f746f # v2026.26
+        uses: nocoo/base-ci/.github/actions/lint-workflows@a8a318475855b73cf5bdb642ddacb6d5dad5670c # v2026.27
 
       - name: Record SHA
         id: record-sha
@@ -103,7 +103,7 @@ jobs:
           fetch-depth: 1
 
       - name: Scan secrets
-        uses: nocoo/base-ci/.github/actions/scan-secrets@88a1b548af2b2243e4e5a6b0e9f083868a2f746f # v2026.26
+        uses: nocoo/base-ci/.github/actions/scan-secrets@a8a318475855b73cf5bdb642ddacb6d5dad5670c # v2026.27
 
       - name: Record SHA
         id: record-sha
@@ -123,7 +123,7 @@ jobs:
           persist-credentials: false
 
       - name: Scan dependencies
-        uses: nocoo/base-ci/.github/actions/scan-dependencies@88a1b548af2b2243e4e5a6b0e9f083868a2f746f # v2026.26
+        uses: nocoo/base-ci/.github/actions/scan-dependencies@a8a318475855b73cf5bdb642ddacb6d5dad5670c # v2026.27
         with:
           lockfiles: "bun.lock"
 
@@ -145,11 +145,11 @@ jobs:
           persist-credentials: false
 
       - name: Setup JS and dependencies
-        uses: nocoo/base-ci/.github/actions/setup-js@88a1b548af2b2243e4e5a6b0e9f083868a2f746f # v2026.26
+        uses: nocoo/base-ci/.github/actions/setup-js@a8a318475855b73cf5bdb642ddacb6d5dad5670c # v2026.27
         with:
           package-manager: bun
           runtime-version: "1.4.4"
-          node-version: "26.12.1"
+          node-version: "26.15.1"
           install-policy: project
 
       - name: "B1: Build"
@@ -180,11 +180,11 @@ jobs:
           persist-credentials: false
 
       - name: Setup JS and dependencies
-        uses: nocoo/base-ci/.github/actions/setup-js@88a1b548af2b2243e4e5a6b0e9f083868a2f746f # v2026.26
+        uses: nocoo/base-ci/.github/actions/setup-js@a8a318475855b73cf5bdb642ddacb6d5dad5670c # v2026.27
         with:
           package-manager: bun
           runtime-version: "1.4.4"
-          node-version: "26.12.1"
+          node-version: "26.15.1"
           install-policy: project
 
       - name: "L1: Unit"
@@ -218,11 +218,11 @@ jobs:
           fetch-depth: 0
 
       - name: Setup JS and dependencies
-        uses: nocoo/base-ci/.github/actions/setup-js@88a1b548af2b2243e4e5a6b0e9f083868a2f746f # v2026.26
+        uses: nocoo/base-ci/.github/actions/setup-js@a8a318475855b73cf5bdb642ddacb6d5dad5670c # v2026.27
         with:
           package-manager: bun
           runtime-version: "1.4.4"
-          node-version: "26.12.1"
+          node-version: "26.15.1"
           install-policy: project
 
       - name: Restore verified asset fixtures
@@ -288,11 +288,11 @@ jobs:
           persist-credentials: false
 
       - name: Setup JS and dependencies
-        uses: nocoo/base-ci/.github/actions/setup-js@88a1b548af2b2243e4e5a6b0e9f083868a2f746f # v2026.26
+        uses: nocoo/base-ci/.github/actions/setup-js@a8a318475855b73cf5bdb642ddacb6d5dad5670c # v2026.27
         with:
           package-manager: bun
           runtime-version: "1.4.4"
-          node-version: "26.12.1"
+          node-version: "26.15.1"
           install-policy: project
 
       - name: Download build artifact
@@ -345,11 +345,11 @@ jobs:
           persist-credentials: false
 
       - name: Setup JS and dependencies
-        uses: nocoo/base-ci/.github/actions/setup-js@88a1b548af2b2243e4e5a6b0e9f083868a2f746f # v2026.26
+        uses: nocoo/base-ci/.github/actions/setup-js@a8a318475855b73cf5bdb642ddacb6d5dad5670c # v2026.27
         with:
           package-manager: bun
           runtime-version: "1.4.4"
-          node-version: "26.12.1"
+          node-version: "26.15.1"
           install-policy: project
 
       - name: Download build artifact
@@ -359,7 +359,7 @@ jobs:
           path: .cloudflare/output
 
       - name: Setup Playwright
-        uses: nocoo/base-ci/.github/actions/setup-playwright@88a1b548af2b2243e4e5a6b0e9f083868a2f746f # v2026.26
+        uses: nocoo/base-ci/.github/actions/setup-playwright@a8a318475855b73cf5bdb642ddacb6d5dad5670c # v2026.27
         with:
           package-manager: bun
           browsers: chromium
@@ -408,11 +408,11 @@ jobs:
           persist-credentials: false
 
       - name: Setup JS and dependencies
-        uses: nocoo/base-ci/.github/actions/setup-js@88a1b548af2b2243e4e5a6b0e9f083868a2f746f # v2026.26
+        uses: nocoo/base-ci/.github/actions/setup-js@a8a318475855b73cf5bdb642ddacb6d5dad5670c # v2026.27
         with:
           package-manager: bun
           runtime-version: "1.4.4"
-          node-version: "26.12.1"
+          node-version: "26.15.1"
           install-policy: project
 
       - name: Download build artifact
@@ -452,7 +452,7 @@ jobs:
     steps:
       - name: Verify quality slots
         id: gate
-        uses: nocoo/base-ci/.github/actions/z1-gate@88a1b548af2b2243e4e5a6b0e9f083868a2f746f # v2026.26
+        uses: nocoo/base-ci/.github/actions/z1-gate@a8a318475855b73cf5bdb642ddacb6d5dad5670c # v2026.27
         with:
           needs-json: ${{ toJSON(needs) }}
           expected-sha: ${{ github.sha }}

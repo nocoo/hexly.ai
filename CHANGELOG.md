@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.15.1] - 2026-12-19
+
+### Security
+
+- bump base-ci to v2026.27 and Node.js to 26.15.1 (CVE-2026-143945)
+
 ## [1.15.0] - 2026-12-13
 
 ### Maintenance
