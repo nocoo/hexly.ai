@@ -1,6 +1,8 @@
+import { describe, expect, it } from "bun:test";
 import { readdirSync, readFileSync } from "node:fs";
-import { describe, expect, it, vi } from "vitest";
+
 import { assetKeyForPath, assetUrl } from "../../src/model/assets";
+import { stubEnv, unstubAllEnvs } from "../runtime-stubs";
 
 describe("R2 material delivery", () => {
 	it("maps versioned asset paths and rejects traversal or HTML/JS routes", () => {
@@ -71,20 +73,22 @@ describe("R2 material delivery", () => {
 			"/textures/frogie/v1.0.0/texture-light.webp",
 		] as const;
 		const urls = paths.map((p) => assetUrl(p));
+		const [firstUrl] = urls;
+		if (!firstUrl) throw new Error("Missing first asset URL.");
 		try {
-			vi.stubEnv("VITE_LOCAL_MATERIALS", "1");
-			expect(assetUrl(paths[0])).toBe(urls[0]);
-			vi.stubEnv("DEV", true);
-			vi.stubEnv("MODE", "development");
+			stubEnv("VITE_LOCAL_MATERIALS", "1");
+			expect(assetUrl(paths[0])).toBe(firstUrl);
+			stubEnv("DEV", true);
+			stubEnv("MODE", "development");
 			for (const [i, u] of urls.entries())
 				expect(assetUrl(`${u}?v=1#s`)).toBe(`${paths[i]}?v=1#s`);
 			expect(assetUrl("https://h.no.mt/unknown.png")).toBe(
 				"https://h.no.mt/unknown.png",
 			);
-			vi.stubEnv("MODE", "production");
+			stubEnv("MODE", "production");
 			for (const u of urls) expect(assetUrl(u)).toBe(u);
 		} finally {
-			vi.unstubAllEnvs();
+			unstubAllEnvs();
 		}
 	});
 

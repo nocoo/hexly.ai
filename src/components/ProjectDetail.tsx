@@ -1,4 +1,5 @@
 import { type RefObject, useEffect, useLayoutEffect, useRef } from "react";
+
 import { categoryLabels, copy } from "../data/copy";
 import { assetUrl, cdnImage } from "../model/assets";
 import { brandSourceLabel } from "../model/brand";

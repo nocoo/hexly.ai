@@ -1,31 +1,94 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
+	<head>
+		<meta charset="UTF-8" />
 		<style>
-			html { background: #f0f0e9; color: #30372e; color-scheme: light; }
-			html[data-theme="dark"] { background: #1e2824; color: #e6e9dc; color-scheme: dark; }
-			body { margin: 0; }
-			#root { visibility: hidden; }
-			#startup-error { display: none; max-width: 36rem; margin: 18vh auto; padding: 0 24px; font: 16px/1.6 system-ui, sans-serif; }
-			#startup-error button { color: inherit; font: inherit; background: none; border: 0; padding: 0; text-decoration: underline; text-underline-offset: 0.2em; cursor: pointer; }
-			html[data-startup-error] #root { display: none; }
-			html[data-startup-error] #startup-error { display: block; }
-			#startup-error [lang="zh-CN"], html[lang="zh-CN"] #startup-error [lang="en"] { display: none; }
-			html[lang="zh-CN"] #startup-error [lang="zh-CN"] { display: block; }
+			html {
+				background: #f0f0e9;
+				color: #30372e;
+				color-scheme: light;
+			}
+			html[data-theme="dark"] {
+				background: #1e2824;
+				color: #e6e9dc;
+				color-scheme: dark;
+			}
+			body {
+				margin: 0;
+			}
+			#root {
+				visibility: hidden;
+			}
+			#startup-error {
+				display: none;
+				max-width: 36rem;
+				margin: 18vh auto;
+				padding: 0 24px;
+				font:
+					16px/1.6 system-ui,
+					sans-serif;
+			}
+			#startup-error button {
+				color: inherit;
+				font: inherit;
+				background: none;
+				border: 0;
+				padding: 0;
+				text-decoration: underline;
+				text-underline-offset: 0.2em;
+				cursor: pointer;
+			}
+			html[data-startup-error] #root {
+				display: none;
+			}
+			html[data-startup-error] #startup-error {
+				display: block;
+			}
+			#startup-error [lang="zh-CN"],
+			html[lang="zh-CN"] #startup-error [lang="en"] {
+				display: none;
+			}
+			html[lang="zh-CN"] #startup-error [lang="zh-CN"] {
+				display: block;
+			}
 		</style>
-		<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+		<meta
+			name="viewport"
+			content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+		/>
 		<meta name="color-scheme" content="light dark" />
 		<meta name="text-scale" content="scale" />
 		<meta name="theme-color" content="#f0f0e9" />
-		<link rel="preload" href="/data/projects.json" as="fetch" crossorigin="anonymous" />
-		<link rel="icon" type="image/png" sizes="32x32" href="/logos/family/hexly-ai/2026-11-13-02/02/transparent-32.png" />
-		<link rel="apple-touch-icon" href="/icons/hexly-ai/v1.0.4/apple-touch-icon.png" />
+		<link
+			rel="preload"
+			href="/data/projects.json"
+			as="fetch"
+			crossorigin="anonymous"
+		/>
+		<link
+			rel="icon"
+			type="image/png"
+			sizes="32x32"
+			href="/logos/family/hexly-ai/2026-11-13-02/02/transparent-32.png"
+		/>
+		<link
+			rel="apple-touch-icon"
+			href="/icons/hexly-ai/v1.0.4/apple-touch-icon.png"
+		/>
 		<link rel="canonical" href="https://hexly.ai/" />
-		<meta name="description" content="A personal collection of useful tools, playful experiments, and colorful identities. Built by Zheng Li." />
+		<meta
+			name="description"
+			content="A personal collection of useful tools, playful experiments, and colorful identities. Built by Zheng Li."
+		/>
 		<meta property="og:site_name" content="hexly.ai" />
-		<meta property="og:title" content="hexly.ai — A little universe of projects" />
-		<meta property="og:description" content="A personal collection of useful tools, playful experiments, and colorful identities. Built by Zheng Li." />
+		<meta
+			property="og:title"
+			content="hexly.ai — A little universe of projects"
+		/>
+		<meta
+			property="og:description"
+			content="A personal collection of useful tools, playful experiments, and colorful identities. Built by Zheng Li."
+		/>
 		<meta property="og:type" content="website" />
 		<meta property="og:url" content="https://hexly.ai/" />
 		<meta property="og:image" content="" />
@@ -34,23 +97,52 @@
 		<meta property="og:image:height" content="630" />
 		<meta property="og:image:alt" content="hexly.ai mark on warm paper" />
 		<meta name="twitter:card" content="summary_large_image" />
-		<meta name="twitter:title" content="hexly.ai — A little universe of projects" />
-		<meta name="twitter:description" content="A personal collection of useful tools, playful experiments, and colorful identities. Built by Zheng Li." />
+		<meta
+			name="twitter:title"
+			content="hexly.ai — A little universe of projects"
+		/>
+		<meta
+			name="twitter:description"
+			content="A personal collection of useful tools, playful experiments, and colorful identities. Built by Zheng Li."
+		/>
 		<meta name="twitter:image" content="" />
 		<meta name="twitter:image:alt" content="hexly.ai mark on warm paper" />
-		<script type="application/ld+json">{}</script>
+		<script type="application/ld+json">
+			{}
+		</script>
 		<script src="/preferences.js"></script>
-		<script>window.traks=window.traks||function(){(window.traks.q=window.traks.q||[]).push(arguments)}</script>
-		<script defer data-site="pb_live_g5zvt34455o7pvhxjfbfetsj" src="https://track-collect.nocoo.cloud/t.js"></script>
-    <title>hexly.ai — A little universe of projects</title>
-  </head>
+		<script>
+			window.traks =
+				window.traks ||
+				function () {
+					(window.traks.q = window.traks.q || []).push(arguments);
+				};
+		</script>
+		<script
+			defer
+			data-site="pb_live_g5zvt34455o7pvhxjfbfetsj"
+			src="https://track-collect.nocoo.cloud/t.js"
+		></script>
+		<title>hexly.ai — A little universe of projects</title>
+	</head>
 	<body>
-		<noscript><style>#root{visibility:visible}</style></noscript>
-    <div id="root"></div>
+		<noscript
+			><style>
+				#root {
+					visibility: visible;
+				}
+			</style></noscript
+		>
+		<div id="root"></div>
 		<div id="startup-error" role="alert">
-			<p lang="en">This page could not be loaded. <button type="button">Reload the page</button> to try again.</p>
-			<p lang="zh-CN">页面暂时无法加载。请<button type="button">重新加载页面</button>后再试。</p>
+			<p lang="en">
+				This page could not be loaded.
+				<button type="button">Reload the page</button> to try again.
+			</p>
+			<p lang="zh-CN">
+				页面暂时无法加载。请<button type="button">重新加载页面</button>后再试。
+			</p>
 		</div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
+		<script type="module" src="/src/main.tsx"></script>
+	</body>
 </html>

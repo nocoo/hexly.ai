@@ -1,5 +1,6 @@
 import { lstatSync, readFileSync, realpathSync } from "node:fs";
 import { basename, dirname, join } from "node:path";
+
 import cloudflareConfig from "../cloudflare.config";
 
 export type LocalModeConfigs = Record<"dev" | "test", Record<string, unknown>>;
@@ -21,8 +22,7 @@ export function loadLocalConfigs(): LocalModeConfigs {
 export function assertLocalIsolation(configs: LocalModeConfigs): void {
 	for (const name of ["dev", "test"] as const) {
 		const entry = configs?.[name] as
-			| { worker?: Record<string, unknown> }
-			| undefined;
+			{ worker?: Record<string, unknown> } | undefined;
 		const worker = entry?.worker;
 		if (
 			/"(?:r2|d1|service|durableObject|remote)"/.test(
@@ -53,8 +53,7 @@ export function assertLocalIsolation(configs: LocalModeConfigs): void {
 				"Local environments must disable live probing and Cron triggers.",
 			);
 		const env = worker.env as
-			| Record<string, Record<string, unknown>>
-			| undefined;
+			Record<string, Record<string, unknown>> | undefined;
 		const statusMode = env?.STATUS_MODE;
 		if (
 			statusMode?.type !== "text" ||

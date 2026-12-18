@@ -1,7 +1,9 @@
+import { describe, expect, it } from "bun:test";
 import { createHash } from "node:crypto";
 import { readFile } from "node:fs/promises";
+
 import sharp from "sharp";
-import { describe, expect, it } from "vitest";
+
 import { readProjects } from "../../src/data/read-projects";
 import { agentGuide } from "../../src/model/agent-guide";
 import { assetUrl } from "../../src/model/assets";

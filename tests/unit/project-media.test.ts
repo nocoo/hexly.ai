@@ -1,4 +1,5 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it } from "bun:test";
+
 import { readProjects } from "../../src/data/read-projects";
 import { catalogueProblems, parseCatalogue } from "../../src/model/catalogue";
 import type { Project } from "../../src/model/project";
@@ -101,7 +102,8 @@ describe("optional project media", () => {
 		).toContain("Invalid project videos: pew");
 	});
 
-	it.each([
+	// Use a loop so bun:test does not unpack [] as 0 args and mistake (media) for a done callback.
+	for (const media of [
 		null,
 		[],
 		{ videos: {} },
@@ -126,9 +128,11 @@ describe("optional project media", () => {
 			{ width: 1.5 },
 			{ height: "540" },
 		].map((patch) => ({ screenshots: [{ ...screenshotFixture, ...patch }] })),
-	])("rejects malformed media: %j", (media) => {
-		expect(() => parseCatalogue([{ ...base, media }])).toThrow(
-			/Invalid project (media|videos|screenshots)/,
-		);
-	});
+	]) {
+		it(`rejects malformed media: ${JSON.stringify(media)}`, () => {
+			expect(() => parseCatalogue([{ ...base, media }])).toThrow(
+				/Invalid project (media|videos|screenshots)/,
+			);
+		});
+	}
 });

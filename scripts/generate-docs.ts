@@ -2,6 +2,7 @@ import { existsSync } from "node:fs";
 import { mkdir, readdir, readFile, writeFile } from "node:fs/promises";
 import { dirname, relative } from "node:path";
 import { parseArgs } from "node:util";
+
 import { readProjects } from "../src/data/read-projects";
 import { assetUrl, cdnImage } from "../src/model/assets";
 import {

@@ -8,6 +8,7 @@ import {
 	useRef,
 	useState,
 } from "react";
+
 import { statusCopy } from "../data/status-copy";
 import type { Locale, Project, Theme } from "../model/project";
 import {
@@ -18,11 +19,11 @@ import {
 	historySlots,
 	hourStatus,
 	parseStatusSnapshot,
+	sampleTotals,
 	type StatusService,
 	type StatusSite,
-	type StatusSnapshot,
-	sampleTotals,
 	statusSites,
+	type StatusSnapshot,
 } from "../model/status";
 import { Icon } from "./Icon";
 import { Logo } from "./Logo";

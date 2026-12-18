@@ -1,7 +1,6 @@
-import { describe, expect, it } from "vitest";
-import retiredSnail from "../../docs/sources/snail-retired-2026-09-13.json" with {
-	type: "json",
-};
+import { describe, expect, it } from "bun:test";
+
+import retiredSnail from "../../docs/sources/snail-retired-2026-09-13.json" with { type: "json" };
 import {
 	brandAsset,
 	brandSourceLabel,

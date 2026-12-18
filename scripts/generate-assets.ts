@@ -1,7 +1,9 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { basename, dirname, relative } from "node:path";
 import { parseArgs } from "node:util";
+
 import sharp from "sharp";
+
 import { projectsDirectory, readProjects } from "../src/data/read-projects";
 import { digest } from "./asset-storage";
 
@@ -11,7 +13,9 @@ async function writeImmutable(dest: string, data: Buffer) {
 	} catch (error) {
 		if ((error as NodeJS.ErrnoException).code !== "EEXIST") throw error;
 		if (!(await readFile(dest)).equals(data))
-			throw new Error(`Refusing to overwrite archived artwork: ${dest}`);
+			throw new Error(`Refusing to overwrite archived artwork: ${dest}`, {
+				cause: error,
+			});
 	}
 }
 
@@ -130,7 +134,9 @@ for (const p of selected) {
 					),
 				)
 			)
-				throw new Error(`Archived manifest disagrees with sources: ${root}`);
+				throw new Error(`Archived manifest disagrees with sources: ${root}`, {
+					cause: error,
+				});
 		}
 		for (const size of [32, 64, 160, 256, 512, 1024])
 			await sharp(`${root}/icon.png`)

@@ -1,8 +1,7 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it } from "bun:test";
+
 import { readProjects } from "../../src/data/read-projects";
-import socialCards from "../../src/data/social-cards.json" with {
-	type: "json",
-};
+import socialCards from "../../src/data/social-cards.json" with { type: "json" };
 import { assetUrl, cdnImage } from "../../src/model/assets";
 import { filterProjects } from "../../src/model/catalogue";
 import {

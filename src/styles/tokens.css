@@ -42,8 +42,7 @@
 	--site-gutter: var(--space-32);
 	--site-topbar-height: var(--space-80);
 	--site-topbar-offset: calc(
-		var(--site-topbar-height) +
-		env(safe-area-inset-top, 0px)
+		var(--site-topbar-height) + env(safe-area-inset-top, 0px)
 	);
 	--brand-gap: var(--space-4);
 	--grid-gap: var(--space-24);

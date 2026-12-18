@@ -1,6 +1,8 @@
 import { createReadStream, existsSync, readFileSync, statSync } from "node:fs";
 import { extname } from "node:path";
+
 import type { Plugin } from "vite";
+
 import storage from "../src/data/media-storage.json" with { type: "json" };
 import { assetKeyForPath, assetUrl } from "../src/model/assets";
 import { appFiles, binaryRe, filesIn, readInventory } from "./asset-storage";

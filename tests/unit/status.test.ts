@@ -1,4 +1,5 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it } from "bun:test";
+
 import { readProjects } from "../../src/data/read-projects";
 import { filterProjects } from "../../src/model/catalogue";
 import { navigationPath, parseNavigation } from "../../src/model/navigation";
@@ -6,16 +7,16 @@ import {
 	CHECK_INTERVAL,
 	type CheckResult,
 	currentStatus,
-	HOUR,
 	healthEndpoint,
 	historySlots,
+	HOUR,
 	hourStatus,
 	parseStatusSnapshot,
 	RETENTION,
-	type StatusHour,
-	type StatusSnapshot,
 	sampleTotals,
+	type StatusHour,
 	statusSites,
+	type StatusSnapshot,
 	statusTargets,
 } from "../../src/model/status";
 

@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+
 import { brandCopy, brandSizes } from "../data/brand-copy";
 import { agentGuide } from "../model/agent-guide";
 import type { Locale, Project, Theme } from "../model/project";

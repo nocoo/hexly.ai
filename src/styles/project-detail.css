@@ -179,8 +179,7 @@
 	border-block: 1px solid var(--line);
 	padding-block: var(--space-8);
 	background: var(--page);
-	font:
-		var(--control-font-weight) var(--control-font-size) /
+	font: var(--control-font-weight) var(--control-font-size) /
 		var(--control-line-height) var(--sans);
 	color: var(--control-ink);
 }
@@ -512,8 +511,7 @@
 	background: var(--identity-background);
 }
 [data-presentation="transparent"] .review-tile {
-	background:
-		var(--surface)
+	background: var(--surface)
 		repeating-conic-gradient(var(--line) 0% 25%, transparent 0% 50%) 0 0 / 18px
 		18px;
 	border-radius: 10px;

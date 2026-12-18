@@ -76,9 +76,8 @@ figure {
 html {
 	scroll-behavior: smooth;
 	scroll-padding-top: calc(
-		var(--site-topbar-offset) +
-		var(--project-carousel-height, 0px) +
-		var(--project-tabs-height, 0px)
+		var(--site-topbar-offset) + var(--project-carousel-height, 0px) +
+			var(--project-tabs-height, 0px)
 	);
 }
 html[data-app-ready="true"] #root {
@@ -586,13 +585,11 @@ select.control-select {
 	padding: 0 var(--space-40) 0 var(--space-12);
 	border: 0;
 	border-radius: var(--radius-control);
-	background:
-		var(--control-face) var(--control-select-arrow) no-repeat right
+	background: var(--control-face) var(--control-select-arrow) no-repeat right
 		var(--space-12) center / var(--control-icon) var(--control-icon);
 	box-shadow: var(--control-recess);
 	color: var(--control-ink);
-	font:
-		var(--control-font-weight) var(--control-font-size) /
+	font: var(--control-font-weight) var(--control-font-size) /
 		var(--control-line-height) var(--sans);
 	text-overflow: ellipsis;
 	white-space: nowrap;

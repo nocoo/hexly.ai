@@ -20,9 +20,9 @@ Docs: [README](README.md) · [Docs](docs/README.md) · [Identity](docs/02-identi
 
 ## Quality Exceptions
 
-Follows `system1-quality` ([quality-slots.yml](.github/workflows/quality-slots.yml); `quality / Z1: Gate` on `main`; `.husky/`).
+Follows `system1-quality` ([quality-slots.yml](.github/workflows/quality-slots.yml); `quality / Z1: Gate` on `main`; `.githooks/`).
 
-- `L1 Unit`: 2 jobs (`L1` >=90/85% asset-free + `Catalogue & Media`); `L2 Runtime`: `N/A` (KV via Miniflare in `L1`); `B1`: `.cloudflare/output`; `P1`: `deploy:check` (`cf deploy --prebuilt --dry-run`).
+- `L1 Unit`: 2 jobs (`L1` >=90/90% Bun LCOV lines/functions asset-free + `Catalogue & Media`); `L2 Runtime`: `N/A` (KV via Miniflare in `L1`); `B1`: `.cloudflare/output`; `P1`: `deploy:check` (`cf deploy --prebuilt --dry-run`).
 
 ## Skills
 

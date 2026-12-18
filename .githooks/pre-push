@@ -1,3 +1,4 @@
+#!/bin/sh
 # System0 pre-push: verifies every pushed commit through Git's stdin ref list.
 set -e
 command -v git >/dev/null 2>&1 || {

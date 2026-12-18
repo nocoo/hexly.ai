@@ -1,7 +1,8 @@
+import { describe, expect, it } from "bun:test";
 import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { describe, expect, it } from "vitest";
+
 import {
 	assertToolchain,
 	capture,
@@ -92,7 +93,7 @@ describe("local gates and test isolation", () => {
 				[{}, /packageManager/],
 				[{ packageManager: "bun@99.0.0", engines: { node: ">=20" } }, /Bun /],
 				[
-					{ packageManager: "bun@1.4.4", engines: { node: ">=999" } },
+					{ packageManager: "bun@1.5.0", engines: { node: ">=999" } },
 					/engines\.node/,
 				],
 			] as const) {

@@ -1,5 +1,6 @@
 import { execFileSync } from "node:child_process";
 import { setTimeout } from "node:timers/promises";
+
 import manifest from "../package.json";
 import identity from "../src/data/projects/hexly-ai.json";
 import { readProjects } from "../src/data/read-projects";

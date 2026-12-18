@@ -1,4 +1,5 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it } from "bun:test";
+
 import { readProjects } from "../../src/data/read-projects";
 import { agentGuide, agentGuidePath } from "../../src/model/agent-guide";
 import { assetUrl, cdnImage } from "../../src/model/assets";

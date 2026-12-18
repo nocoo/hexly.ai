@@ -1,5 +1,6 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
+
 import type { Project } from "../model/project";
 
 export const projectsDirectory = "src/data/projects";

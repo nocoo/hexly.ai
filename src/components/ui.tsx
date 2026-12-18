@@ -1,4 +1,5 @@
 import type { CSSProperties, MouseEvent } from "react";
+
 import { assetUrl } from "../model/assets";
 import { brandTexture } from "../model/brand";
 import type { Locale, Project } from "../model/project";

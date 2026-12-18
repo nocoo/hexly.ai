@@ -1,4 +1,5 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it } from "bun:test";
+
 import { readProjects } from "../../src/data/read-projects";
 import {
 	navigationPath,
@@ -20,7 +21,7 @@ describe("shareable directory navigation", () => {
 			query: "",
 			sort: "curated",
 			project: "frogie",
-		};
+		} as const;
 		expect(parse("/")).toEqual(home);
 		expect(
 			parse(

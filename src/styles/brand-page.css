@@ -121,8 +121,7 @@
 	background: #1e2824;
 }
 .brand-app-icon[data-shape="rounded"] {
-	mask:
-		url("../../artwork/icon-texture-review/2026-09-27/ios-style-mask.svg?inline")
+	mask: url("../../artwork/icon-texture-review/2026-09-27/ios-style-mask.svg?inline")
 		center / 100% 100% no-repeat;
 }
 .brand-app-icon .brand-mark {
@@ -148,8 +147,7 @@
 	color: #e6e9dc;
 }
 .brand-surface-transparent {
-	background:
-		var(--page)
+	background: var(--page)
 		conic-gradient(
 			#b7bdae38 25%,
 			transparent 0 50%,

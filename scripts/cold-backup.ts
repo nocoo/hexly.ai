@@ -9,6 +9,7 @@ import {
 } from "node:fs";
 import { basename, join, relative, resolve } from "node:path";
 import { parseArgs } from "node:util";
+
 import coldStorage from "../src/data/cold-storage.json" with { type: "json" };
 import { digest, filesIn } from "./asset-storage";
 

@@ -1,4 +1,5 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it } from "bun:test";
+
 import { readProjects } from "../../src/data/read-projects";
 import {
 	catalogueProblems,
@@ -120,7 +121,7 @@ describe("project catalogue", () => {
 			),
 		);
 		expect(selectedProject(projects, "pew")?.title).toBe("Pew");
-		expect(selectedProject(projects, "missing")).toBe(projects[0]);
+		expect(selectedProject(projects, "missing")).toBe(projects[0] ?? null);
 		expect(selectedProject([], "missing")).toBeNull();
 	});
 
