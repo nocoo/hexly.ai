@@ -1,10 +1,10 @@
 import { existsSync } from "node:fs";
 import { readFile } from "node:fs/promises";
+
 import sharp from "sharp";
+
 import { readProjects } from "../src/data/read-projects";
-import socialCardsJson from "../src/data/social-cards.json" with {
-	type: "json",
-};
+import socialCardsJson from "../src/data/social-cards.json" with { type: "json" };
 import { brandAsset, brandTextureAsset, rasterBrand } from "../src/model/brand";
 import {
 	brandManifestProblems,

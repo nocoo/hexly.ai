@@ -11,7 +11,9 @@ import {
 import { copyFile, link, mkdir, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
+
 import { Miniflare } from "miniflare";
+
 import { readProjects } from "../src/data/read-projects";
 import {
 	CHECK_INTERVAL,

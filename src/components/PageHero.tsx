@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+
 import { assetUrl } from "../model/assets";
 import type { Locale, Theme } from "../model/project";
 import "../styles/hero.css";

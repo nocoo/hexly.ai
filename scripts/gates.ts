@@ -12,6 +12,7 @@ import {
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import process from "node:process";
+
 import { stopProcessGroup } from "./isolation";
 
 export interface Phase {
@@ -181,7 +182,7 @@ async function prepareDeps(repo: string, snapshot: string) {
 			join(repo, "node_modules/.bin"),
 			join(snapshot, "node_modules/.bin"),
 		);
-		for (const dir of [".cache", "node_modules/.vite", "node_modules/.vitest"])
+		for (const dir of [".cache", "node_modules/.vite"])
 			mkdirSync(join(snapshot, dir), { recursive: true });
 		return;
 	}
@@ -323,6 +324,11 @@ async function runGate(group: string) {
 						label: "types (S1)",
 						command: ["bun", "run", "typecheck"],
 						timeout: 120,
+					},
+					{
+						label: "format (S2)",
+						command: ["bun", "fmt", "--check", "--no-script"],
+						timeout: 60,
 					},
 					{ label: "lint (S2)", command: ["bun", "run", "lint"], timeout: 60 },
 					{

@@ -3,7 +3,9 @@ import { existsSync } from "node:fs";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { basename, join } from "node:path";
 import { parseArgs } from "node:util";
+
 import sharp from "sharp";
+
 import type { Project } from "../src/model/project";
 import { digest } from "./asset-storage";
 

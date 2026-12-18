@@ -1,4 +1,5 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+
 import { BrandPage } from "./components/BrandPage";
 import { Directory } from "./components/Directory";
 import { Footer } from "./components/Footer";
@@ -75,7 +76,10 @@ export function App() {
 	const searchRef = useRef<HTMLInputElement>(null);
 	const { locale, theme, timeZone } = preferences;
 	const t = copy[locale];
-	const projects = catalogue.status === "ready" ? catalogue.projects : [];
+	const projects = useMemo(
+		() => (catalogue.status === "ready" ? catalogue.projects : []),
+		[catalogue],
+	);
 	const visible = useMemo(
 		() => filterProjects(projects, state.query, state.category, state.sort),
 		[projects, state.query, state.category, state.sort],

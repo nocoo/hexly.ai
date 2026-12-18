@@ -6,6 +6,7 @@ import { tmpdir } from "node:os";
 import { basename, extname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
+
 import storage from "../src/data/media-storage.json" with { type: "json" };
 
 const root = fileURLToPath(new URL("../", import.meta.url));

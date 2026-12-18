@@ -1,6 +1,8 @@
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it, vi } from "bun:test";
+
 import { assetUrl } from "../../src/model/assets";
 import worker from "../../worker/gateway";
+import { stubGlobal, unstubAllGlobals } from "../runtime-stubs";
 
 const assets = {
 	fetch: async () => new Response("asset", { status: 200 }),
@@ -18,7 +20,7 @@ const env: Env = {
 const makeEnv = (patch: Partial<Env>): Env =>
 	Object.assign(Object.create(env), patch);
 
-afterEach(() => vi.unstubAllGlobals());
+afterEach(() => unstubAllGlobals());
 
 describe("single-project API gateway", () => {
 	it("caches GET bodies for HEAD reuse without forwarding client headers", async () => {
@@ -27,7 +29,7 @@ describe("single-project API gateway", () => {
 		const put = vi.fn(async (key: Request, value: Response) => {
 			stored.set(key.url, value);
 		});
-		vi.stubGlobal("caches", { default: { match, put } });
+		stubGlobal("caches", { default: { match, put } });
 		const fetchAsset = vi.fn(async (_request: Request) =>
 			Response.json({ repo: "life.ai" }),
 		);

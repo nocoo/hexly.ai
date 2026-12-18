@@ -1,4 +1,5 @@
 import type { RefObject } from "react";
+
 import { categoryLabels, copy } from "../data/copy";
 import {
 	categories,

@@ -1,8 +1,10 @@
-import { afterAll, beforeAll, vi } from "vitest";
+import { afterAll, beforeAll } from "bun:test";
+
+import { stubGlobal, unstubAllGlobals } from "../runtime-stubs";
 
 beforeAll(() => {
 	const realFetch = globalThis.fetch.bind(globalThis);
-	vi.stubGlobal("fetch", (input: RequestInfo | URL, init?: RequestInit) => {
+	stubGlobal("fetch", (input: RequestInfo | URL, init?: RequestInit) => {
 		const url = String(
 			typeof input === "string"
 				? input
@@ -20,5 +22,5 @@ beforeAll(() => {
 });
 
 afterAll(() => {
-	vi.unstubAllGlobals();
+	unstubAllGlobals();
 });

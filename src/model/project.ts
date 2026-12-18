@@ -3,13 +3,7 @@ export type Theme = "light" | "dark";
 export type View = "directory" | "logos" | "project" | "brand" | "status";
 /** Stored product category. Archive state lives on the separate `archived` flag. */
 export type ProjectCategory =
-	| "ai"
-	| "tools"
-	| "libs"
-	| "everyday"
-	| "design"
-	| "games"
-	| "extensions";
+	"ai" | "tools" | "libs" | "everyday" | "design" | "games" | "extensions";
 /** Directory filter state; `archive` is a view over the `archived` flag. */
 export type Category = "all" | ProjectCategory | "archive";
 
@@ -17,9 +11,7 @@ type Text = Record<Locale, string>;
 type Size = { width: number; height: number };
 type FileHash = { path: string; sha256: string };
 type TextureModel =
-	| "gpt-image-2.5-flare"
-	| "gpt-image-2.5-sunburst"
-	| "gemini-nano-banana-2.1";
+	"gpt-image-2.5-flare" | "gpt-image-2.5-sunburst" | "gemini-nano-banana-2.1";
 
 export interface ProjectOverview {
 	goal: Text;
@@ -89,8 +81,7 @@ export interface LogoFamily {
 		sha256: string;
 	};
 	previous:
-		| (Size & { original: string; sourceUrl: string; sha256: string })
-		| null;
+		(Size & { original: string; sourceUrl: string; sha256: string }) | null;
 	direction: {
 		aspect: "composition" | "drawing" | "presentation";
 		title: Text;

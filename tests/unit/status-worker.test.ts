@@ -1,4 +1,3 @@
-import { Miniflare } from "miniflare";
 import {
 	afterAll,
 	afterEach,
@@ -8,7 +7,10 @@ import {
 	expect,
 	it,
 	vi,
-} from "vitest";
+} from "bun:test";
+
+import { Miniflare } from "miniflare";
+
 import {
 	CHECK_INTERVAL,
 	type CheckResult,
@@ -21,10 +23,11 @@ import {
 	readStatus,
 	runStatusChecks,
 	STATUS_STATE_KEY,
-	type StatusStore,
 	statusResponse,
+	type StatusStore,
 	storeChecks,
 } from "../../worker/status";
+import { stubGlobal, unstubAllGlobals } from "../runtime-stubs";
 
 const target = {
 	id: "test-service",
@@ -35,7 +38,7 @@ const healthy = () =>
 
 afterEach(() => {
 	vi.restoreAllMocks();
-	vi.unstubAllGlobals();
+	unstubAllGlobals();
 });
 
 describe("public endpoint probes", () => {
@@ -54,9 +57,15 @@ describe("public endpoint probes", () => {
 			expect.objectContaining({
 				redirect: "manual",
 				cache: "no-store",
-				signal: expect.any(AbortSignal),
 			}),
 		);
+		expect((fetcher.mock.calls[0] as unknown[] | undefined)?.[1]).toMatchObject(
+			{ signal: expect.any(Object) },
+		);
+		expect(
+			((fetcher.mock.calls[0] as unknown[] | undefined)?.[1] as RequestInit)
+				.signal,
+		).toBeInstanceOf(AbortSignal);
 		expect(
 			(
 				await checkEndpoint(target, 0, async () =>
@@ -353,22 +362,22 @@ describe("Cloudflare KV retention and scheduled writes", () => {
 		const fetcher = vi.fn(async () => {
 			throw new Error("Unexpected public fetch");
 		});
-		vi.stubGlobal("fetch", fetcher);
+		stubGlobal("fetch", fetcher);
 		await seed();
 		await runStatusChecks(env, time);
 		expect(await storedSamples()).toBe(0);
 		expect(env.ASSETS.fetch).not.toHaveBeenCalled();
 		await seed();
 		env.STATUS_MODE = "live";
-		vi.mocked(env.ASSETS.fetch).mockResolvedValueOnce(
-			new Response(null, { status: 503 }),
-		);
+		(
+			env.ASSETS.fetch as ReturnType<typeof vi.fn<typeof env.ASSETS.fetch>>
+		).mockResolvedValueOnce(new Response(null, { status: 503 }));
 		await expect(runStatusChecks(env, time)).rejects.toThrow(
 			"manifest unavailable",
 		);
 		expect(await storedSamples()).toBe(0);
 		expect(fetcher).not.toHaveBeenCalled();
-		vi.stubGlobal(
+		stubGlobal(
 			"fetch",
 			vi.fn(async () => healthy()),
 		);
@@ -390,9 +399,9 @@ describe("Cloudflare KV retention and scheduled writes", () => {
 			"no-store",
 		);
 		vi.spyOn(console, "error").mockImplementation(() => {});
-		vi.mocked(env.ASSETS.fetch).mockRejectedValue(
-			new Error("Asset read failure"),
-		);
+		(
+			env.ASSETS.fetch as ReturnType<typeof vi.fn<typeof env.ASSETS.fetch>>
+		).mockRejectedValue(new Error("Asset read failure"));
 		const failed = await statusResponse(env);
 		expect(failed.status).toBe(503);
 		expect(await failed.text()).not.toContain("Asset read failure");

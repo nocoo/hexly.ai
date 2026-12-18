@@ -5,10 +5,10 @@ import {
 	RETENTION,
 	STATUS_STATE_KEY,
 	type StatusHour,
+	statusServiceKey,
 	type StatusSnapshot,
 	type StatusStore,
 	type StatusTarget,
-	statusServiceKey,
 } from "../src/model/status";
 
 type ProbeFetch = (input: string, init: RequestInit) => Promise<Response>;

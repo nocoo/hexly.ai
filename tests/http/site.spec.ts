@@ -1,10 +1,10 @@
 import { readFile } from "node:fs/promises";
+
 import { expect, test } from "@playwright/test";
+
 import manifest from "../../package.json" with { type: "json" };
 import { readProjects } from "../../src/data/read-projects";
-import socialCards from "../../src/data/social-cards.json" with {
-	type: "json",
-};
+import socialCards from "../../src/data/social-cards.json" with { type: "json" };
 import { assetUrl } from "../../src/model/assets";
 
 const projects = readProjects();

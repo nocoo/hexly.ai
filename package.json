@@ -4,10 +4,10 @@
 	"private": true,
 	"type": "module",
 	"license": "MIT",
-	"packageManager": "bun@1.4.4",
+	"packageManager": "bun@1.5.0",
 	"engines": {
 		"node": ">=24",
-		"bun": ">=1.4.0"
+		"bun": ">=1.5.0"
 	},
 	"scripts": {
 		"dev": "bun scripts/local-status.ts dev",
@@ -25,13 +25,13 @@
 		"assets:hydrate": "bun scripts/asset-storage.ts hydrate --scope public",
 		"cf:typegen": "cf workers types",
 		"types": "cf workers types",
-		"typecheck": "bun run types && tsc --noEmit && tsc --noEmit -p tsconfig.worker.json",
-		"lint": "biome check --error-on-warnings .",
+		"typecheck": "bun run types && bun check --no-script && bun check --no-script -p tsconfig.worker.json && bun check --no-script -p tsconfig.worker-tests.json",
+		"lint": "bun lint --no-script --max-warnings=0",
 		"check:purity": "bun scripts/check-purity.ts",
-		"format": "biome check --write .",
-		"test": "vitest run",
-		"test:coverage": "vitest run --coverage",
-		"test:assets": "vitest run --config vitest.config.assets.ts",
+		"format": "bun fmt --no-script",
+		"test": "bun test tests/unit",
+		"test:coverage": "bun test --coverage --coverage-reporter=text --coverage-reporter=lcov --coverage-dir=coverage tests/unit",
+		"test:assets": "bun test tests/assets",
 		"test:http": "bun run check:isolation && bun run build && playwright test --config playwright.http.config.ts",
 		"test:browser": "bun run check:isolation && bun run build && playwright test",
 		"assets:build": "bun scripts/generate-assets.ts && bun run social:build",
@@ -41,11 +41,10 @@
 		"assets:check": "bun run assets:check-tracked && bun run assets:hydrate && bun scripts/verify-assets.ts",
 		"docs:profiles": "bun scripts/generate-docs.ts all",
 		"check:isolation": "bun scripts/isolation.ts",
-		"check:static": "bun run typecheck && bun run lint && bun run check:isolation",
+		"check:static": "bun run typecheck && bun fmt --check --no-script && bun run lint && bun run check:isolation",
 		"check:security": "osv-scanner scan source --lockfile bun.lock && gitleaks git . --no-banner --redact --config .gitleaks.toml",
 		"gate:commit": "bun scripts/gates.ts commit",
 		"gate:push": "bun scripts/gates.ts push",
-		"prepare": "husky",
 		"assets:prepare-test": "bun scripts/prepare-test-assets.ts",
 		"verify": "bun run assets:check-tracked && bun run assets:prepare-test && bun scripts/verify-assets.ts && bun run check:static && bun run check:security && bun run test:coverage && bun run test:assets && bun run build && bun run deploy:check && bun run test:http && bun run test:browser",
 		"docs:textures": "bun scripts/generate-docs.ts textures"
@@ -57,21 +56,16 @@
 		"react-dom": "19.3.1"
 	},
 	"devDependencies": {
-		"@biomejs/biome": "2.6.10",
 		"@cloudflare/vite-plugin": "2.0.0",
 		"@playwright/test": "1.65.2",
 		"@types/bun": "1.4.5",
 		"@types/react": "19.3.3",
 		"@types/react-dom": "19.3.0",
 		"@vitejs/plugin-react": "6.3.1",
-		"@vitest/coverage-v8": "5.1.2",
 		"axe-core": "4.14.1",
 		"cf": "1.0.0",
-		"husky": "9.1.7",
 		"sharp": "0.35.6",
-		"typescript": "7.0.2",
-		"vite": "8.4.1",
-		"vitest": "5.1.2"
+		"vite": "8.4.1"
 	},
 	"overrides": {
 		"fast-uri": "3.1.9",

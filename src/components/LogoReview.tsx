@@ -1,4 +1,5 @@
 import { type CSSProperties, useState } from "react";
+
 import { categoryLabels, copy } from "../data/copy";
 import { assetUrl, cdnImage } from "../model/assets";
 import { destination } from "../model/catalogue";

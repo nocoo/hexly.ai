@@ -1,4 +1,5 @@
-import { test as base, devices, expect } from "@playwright/test";
+import { devices, expect, test as base } from "@playwright/test";
+
 import { readInventory } from "../../scripts/asset-storage";
 import storage from "../../src/data/media-storage.json" with { type: "json" };
 import { readProjects } from "../../src/data/read-projects";

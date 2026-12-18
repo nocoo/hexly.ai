@@ -1,13 +1,12 @@
+import { describe, expect, it } from "bun:test";
 import { createHash } from "node:crypto";
 import { readFile } from "node:fs/promises";
-import { describe, expect, it } from "vitest";
+
 import { readInventory } from "../../scripts/asset-storage";
 import { copy } from "../../src/data/copy";
 import identity from "../../src/data/projects/hexly-ai.json";
 import { readProjects } from "../../src/data/read-projects";
-import socialCards from "../../src/data/social-cards.json" with {
-	type: "json",
-};
+import socialCards from "../../src/data/social-cards.json" with { type: "json" };
 import { projectShareCard, siteShareCard } from "../../src/model/discovery";
 import type { Project } from "../../src/model/project";
 import {

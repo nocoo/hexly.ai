@@ -1,4 +1,5 @@
 import type { CSSProperties } from "react";
+
 import { assetUrl } from "../model/assets";
 import type { Project } from "../model/project";
 

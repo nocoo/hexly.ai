@@ -1,4 +1,5 @@
 import { type CSSProperties, useEffect, useRef, useState } from "react";
+
 import { copy } from "../data/copy";
 import { assetUrl } from "../model/assets";
 import type {

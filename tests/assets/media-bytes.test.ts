@@ -1,7 +1,9 @@
+import { describe, expect, it } from "bun:test";
 import { readFileSync } from "node:fs";
 import { readFile } from "node:fs/promises";
+
 import sharp from "sharp";
-import { describe, expect, it } from "vitest";
+
 import { digest, publicUrl, readInventory } from "../../scripts/asset-storage";
 import { readProjects } from "../../src/data/read-projects";
 import { assetKeyForPath, assetUrl, cdnImage } from "../../src/model/assets";
@@ -18,11 +20,12 @@ describe("hydrated public CDN material bytes", () => {
 			const delivery = cdnImage(p.logo.original, p.logo.display);
 			const entry = inv.files.find((f) => f.path === delivery);
 			expect(entry, p.id).toBeDefined();
+			if (!entry) throw new Error(p.id);
 			expect(digest(readFileSync(`public${delivery}`)), p.id).toBe(
-				entry?.sha256,
+				entry.sha256,
 			);
 			if (delivery.endsWith(".svg"))
-				expect(entry?.sha256, p.id).toBe(p.logo.sha256);
+				expect(entry.sha256, p.id).toBe(p.logo.sha256);
 		}
 		for (const f of inv.files.filter(
 			(f) => f.path && !/\.(html|css|js)$/.test(f.path),
@@ -33,12 +36,13 @@ describe("hydrated public CDN material bytes", () => {
 		const badge = inv.files.find(
 			(f) => f.path === "/badges/chrome-web-store/v1.0.0/chrome-web-store.png",
 		);
-		expect(badge?.role).toBe("third-party-badge");
-		expect(badge?.sha256).toBe(
+		if (!badge) throw new Error("Missing Chrome Web Store badge.");
+		expect(badge.role).toBe("third-party-badge");
+		expect(badge.sha256).toBe(
 			"fbf289fca885e58a1507cc8c69a9df68f35e83e683825b3ad6cd617b0a17d79c",
 		);
-		expect(digest(readFileSync(badge?.source ?? ""))).toBe(badge?.sha256);
-		const receipt = JSON.parse(readFileSync(badge?.provenance ?? "", "utf8"));
+		expect(digest(readFileSync(badge.source))).toBe(badge.sha256);
+		const receipt = JSON.parse(readFileSync(badge.provenance ?? "", "utf8"));
 		expect(receipt.source).toMatchObject({
 			rightsHolder: "Google LLC",
 			guidance: "https://developer.chrome.com/docs/webstore/branding",
@@ -104,7 +108,7 @@ describe("hydrated public CDN material bytes", () => {
 					if (!file) throw new Error(`Missing screenshot: ${path}`);
 					expect([file.role, file.provenance, assetUrl(path ?? "")]).toEqual([
 						"project-media",
-						shot.source,
+						shot.source ?? "",
 						publicUrl(file),
 					]);
 					const bytes = readFileSync(file.source);

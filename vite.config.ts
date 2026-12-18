@@ -2,9 +2,11 @@ import { execFileSync } from "node:child_process";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import type { ServerResponse } from "node:http";
 import { dirname, resolve } from "node:path";
+
 import { cloudflare } from "@cloudflare/vite-plugin";
 import react from "@vitejs/plugin-react";
 import { defineConfig, type Plugin } from "vite";
+
 import manifest from "./package.json" with { type: "json" };
 import { readInventory } from "./scripts/asset-storage";
 import { siteAssets } from "./scripts/site-assets";

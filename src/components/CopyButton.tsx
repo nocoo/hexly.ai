@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+
 import { copy } from "../data/copy";
 import type { Locale } from "../model/project";
 import { Icon } from "./Icon";

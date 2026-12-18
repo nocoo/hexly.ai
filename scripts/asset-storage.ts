@@ -13,12 +13,11 @@ import {
 import { basename, dirname, extname } from "node:path";
 import { setTimeout } from "node:timers/promises";
 import { parseArgs } from "node:util";
+
 import storage from "../src/data/media-storage.json" with { type: "json" };
 import identity from "../src/data/projects/hexly-ai.json" with { type: "json" };
 import { readProjects } from "../src/data/read-projects";
-import socialCardsJson from "../src/data/social-cards.json" with {
-	type: "json",
-};
+import socialCardsJson from "../src/data/social-cards.json" with { type: "json" };
 import { defaultAssetKey } from "../src/model/assets";
 import { cacheControl, mediaTypes } from "./media-r2";
 

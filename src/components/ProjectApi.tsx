@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+
 import { assetUrl } from "../model/assets";
 import type { Locale, Project } from "../model/project";
 import {

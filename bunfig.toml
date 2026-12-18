@@ -1,0 +1,36 @@
+[fmt]
+useTabs = true
+sortImports = true
+ignorePatterns = [
+	"**/*.md",
+	"**/*.toml",
+	"**/*.yml",
+	"**/*.yaml",
+	"public/logos/**",
+	"public/icons/**",
+	"public/brands/**",
+	"public/textures/**",
+	"artwork/**",
+	"docs/**",
+	"bun.lock",
+	".github/workflows/**",
+	"scripts/create-social.ts",
+	"scripts/social.css",
+	"src/model/social-card.ts",
+]
+
+[lint.rules]
+"bun:test/no-focused-tests" = "error"
+"bun:test/no-disabled-tests" = "error"
+
+[test]
+preload = ["./tests/unit/guard-no-assets.ts"]
+coveragePathIgnorePatterns = [
+	"cloudflare.config.ts",
+	"scripts/**",
+	"src/data/**",
+	"src/model/project.ts",
+	"src/model/brand-manifest.ts",
+	"src/model/social-card.ts",
+	"tests/**",
+]

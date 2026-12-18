@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+
 import { readProjects } from "../../src/data/read-projects";
 import { parseStatusSnapshot, statusTargets } from "../../src/model/status";
 

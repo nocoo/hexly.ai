@@ -1,0 +1,10 @@
+{
+	"extends": "./tsconfig.worker.json",
+	"compilerOptions": { "types": ["bun"] },
+	"include": [
+		".cloudflare/types/index.d.ts",
+		"tests/unit/gateway.test.ts",
+		"tests/unit/status-worker.test.ts"
+	],
+	"exclude": []
+}

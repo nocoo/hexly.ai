@@ -1,10 +1,12 @@
+import { afterEach, describe, expect, it, vi } from "bun:test";
 import { readFileSync } from "node:fs";
-import { afterEach, describe, expect, it, vi } from "vitest";
+
 import manifest from "../../package.json";
 import { verifyDeployment } from "../../scripts/verify-deployment";
 import identity from "../../src/data/projects/hexly-ai.json";
 import { readProjects } from "../../src/data/read-projects";
 import { statusTargets } from "../../src/model/status";
+import { stubGlobal, unstubAllGlobals } from "../runtime-stubs";
 
 const origin = new URL("https://deployment.example.test");
 const rev = "a".repeat(40);
@@ -29,7 +31,7 @@ function serve(
 ) {
 	const requests: string[] = [];
 	vi.spyOn(console, "info").mockImplementation(() => {});
-	vi.stubGlobal(
+	stubGlobal(
 		"fetch",
 		vi.fn(async (input: URL) => {
 			const p = input.pathname;
@@ -72,7 +74,7 @@ function serve(
 
 afterEach(() => {
 	vi.restoreAllMocks();
-	vi.unstubAllGlobals();
+	unstubAllGlobals();
 });
 
 describe("production deployment verification", () => {
