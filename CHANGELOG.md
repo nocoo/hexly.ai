@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.15.2] - 2026-12-19
+
+### Maintenance
+
+- migrate tooling to Bun 1.5.0 native check, fmt, lint, and test ([701ed30](https://github.com/nocoo/hexly.ai/commit/701ed30418247338ef0fa518ab30b2f34acdd6c2))
+- replace Husky with `.githooks/` and drop `@biomejs/biome`, `typescript`, `vitest`, `@vitest/coverage-v8`, and `husky`
+- bump `nocoo/base-ci` to `v2026.28` and switch `S1`/`S2`/`L1` to `bun-check`, `bun-lint-fmt`, and `bun-test`
+
 ## [1.15.1] - 2026-12-19
 
 ### Security

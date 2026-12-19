@@ -1,6 +1,6 @@
 # System0 quality slots, implemented natively for hexly.ai.
 # Canonical check names are `quality / <ID>: <Name>`; `Z1: Gate` is the only
-# required check. See docs/03-quality.md and nocoo/base-ci v2026.27.
+# required check. See docs/03-quality.md and nocoo/base-ci v2026.28.
 name: Quality Slots
 
 on:
@@ -13,7 +13,6 @@ env:
   CI: "true"
 
 jobs:
-  # Switch S1/S2/L1 to nocoo/base-ci bun-check/bun-lint-fmt/bun-test once v2026.28 is tagged.
   s1-types:
     name: "S1: Types"
     runs-on: ubuntu-latest
@@ -26,18 +25,15 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: Setup Bun
-        uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6  # v2.2.0
+      - name: "S1: Types"
+        uses: nocoo/base-ci/.github/actions/bun-check@75d55d94f2e58d570dac29bcda444b4ffa7b6efd # v2026.28
         with:
           bun-version: "1.5.0"
+          install-policy: project
+          pre-command: "bun run cf:typegen"
 
-      - name: Install dependencies
-        run: bun install --frozen-lockfile
-
-      - name: "S1: Types"
+      - name: "S1: Worker & worker-test types"
         run: |
-          bun run cf:typegen
-          bun check --no-script
           bun check --no-script -p tsconfig.worker.json
           bun check --no-script -p tsconfig.worker-tests.json
 
@@ -58,13 +54,12 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: Setup Bun
-        uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6  # v2.2.0
+      - name: "S2: Lint"
+        uses: nocoo/base-ci/.github/actions/bun-lint-fmt@75d55d94f2e58d570dac29bcda444b4ffa7b6efd # v2026.28
         with:
           bun-version: "1.5.0"
-
-      - name: "S2: Lint"
-        run: bun fmt --check --no-script && bun lint --no-script --max-warnings=0
+          install-deps: "false"
+          max-warnings: "0"
 
       - name: Record SHA
         id: record-sha
@@ -84,7 +79,7 @@ jobs:
           persist-credentials: false
 
       - name: Lint workflows
-        uses: nocoo/base-ci/.github/actions/lint-workflows@a8a318475855b73cf5bdb642ddacb6d5dad5670c # v2026.27
+        uses: nocoo/base-ci/.github/actions/lint-workflows@75d55d94f2e58d570dac29bcda444b4ffa7b6efd # v2026.28
 
       - name: Record SHA
         id: record-sha
@@ -105,7 +100,7 @@ jobs:
           fetch-depth: 1
 
       - name: Scan secrets
-        uses: nocoo/base-ci/.github/actions/scan-secrets@a8a318475855b73cf5bdb642ddacb6d5dad5670c # v2026.27
+        uses: nocoo/base-ci/.github/actions/scan-secrets@75d55d94f2e58d570dac29bcda444b4ffa7b6efd # v2026.28
 
       - name: Record SHA
         id: record-sha
@@ -125,7 +120,7 @@ jobs:
           persist-credentials: false
 
       - name: Scan dependencies
-        uses: nocoo/base-ci/.github/actions/scan-dependencies@a8a318475855b73cf5bdb642ddacb6d5dad5670c # v2026.27
+        uses: nocoo/base-ci/.github/actions/scan-dependencies@75d55d94f2e58d570dac29bcda444b4ffa7b6efd # v2026.28
         with:
           lockfiles: "bun.lock"
 
@@ -147,7 +142,7 @@ jobs:
           persist-credentials: false
 
       - name: Setup JS and dependencies
-        uses: nocoo/base-ci/.github/actions/setup-js@a8a318475855b73cf5bdb642ddacb6d5dad5670c # v2026.27
+        uses: nocoo/base-ci/.github/actions/setup-js@75d55d94f2e58d570dac29bcda444b4ffa7b6efd # v2026.28
         with:
           package-manager: bun
           runtime-version: "1.5.0"
@@ -181,45 +176,17 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: Setup Bun
-        uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6  # v2.2.0
+      - name: "L1: Unit"
+        uses: nocoo/base-ci/.github/actions/bun-test@75d55d94f2e58d570dac29bcda444b4ffa7b6efd # v2026.28
         with:
           bun-version: "1.5.0"
-
-      - name: Install dependencies
-        run: bun install --frozen-lockfile
-
-      - name: "L1: Unit"
-        run: |
-          bun test --coverage --coverage-reporter=text --coverage-reporter=lcov --coverage-dir=coverage tests/unit
-          bun -e '
-            const text = await Bun.file("coverage/lcov.info").text();
-            const covered = new Set();
-            let lf = 0, lh = 0, fnf = 0, fnh = 0;
-            for (const raw of text.split(/\r?\n/)) {
-              const line = raw.trim();
-              if (line.startsWith("SF:")) covered.add(line.slice(3).replaceAll("\\", "/").replace(/^\.\//, ""));
-              else if (line.startsWith("LF:")) lf += Number(line.slice(3)) || 0;
-              else if (line.startsWith("LH:")) lh += Number(line.slice(3)) || 0;
-              else if (line.startsWith("FNF:")) fnf += Number(line.slice(4)) || 0;
-              else if (line.startsWith("FNH:")) fnh += Number(line.slice(4)) || 0;
-            }
-            const exclude = new Set(["src/model/project.ts", "src/model/brand-manifest.ts", "src/model/social-card.ts"]);
-            const missing = [];
-            for (const pattern of ["src/model/**/*.ts", "worker/**/*.ts"]) {
-              for (const file of new Bun.Glob(pattern).scanSync({ onlyFiles: true })) {
-                const norm = file.replaceAll("\\", "/");
-                if (!exclude.has(norm) && !covered.has(norm)) missing.push(norm);
-              }
-            }
-            const linesPct = lf ? (lh / lf) * 100 : 0;
-            const funcsPct = fnf ? (fnh / fnf) * 100 : 0;
-            console.log(`LCOV aggregate: lines ${linesPct.toFixed(2)}% (${lh}/${lf}), functions ${funcsPct.toFixed(2)}% (${fnh}/${fnf}), missing ${missing.length}`);
-            if (linesPct < 90 || funcsPct < 90 || missing.length) {
-              console.error({ linesPct, funcsPct, missing });
-              process.exit(1);
-            }
-          '
+          install-policy: project
+          command: "bun test --coverage --coverage-reporter=text --coverage-reporter=lcov --coverage-dir=coverage tests/unit"
+          coverage-dir: "coverage"
+          min-lines: "90"
+          min-functions: "90"
+          source-globs: "src/model/**/*.ts,worker/**/*.ts"
+          exclude-globs: "src/model/project.ts,src/model/brand-manifest.ts,src/model/social-card.ts"
 
       - name: Upload coverage
         if: always()
@@ -249,7 +216,7 @@ jobs:
           fetch-depth: 0
 
       - name: Setup JS and dependencies
-        uses: nocoo/base-ci/.github/actions/setup-js@a8a318475855b73cf5bdb642ddacb6d5dad5670c # v2026.27
+        uses: nocoo/base-ci/.github/actions/setup-js@75d55d94f2e58d570dac29bcda444b4ffa7b6efd # v2026.28
         with:
           package-manager: bun
           runtime-version: "1.5.0"
@@ -319,7 +286,7 @@ jobs:
           persist-credentials: false
 
       - name: Setup JS and dependencies
-        uses: nocoo/base-ci/.github/actions/setup-js@a8a318475855b73cf5bdb642ddacb6d5dad5670c # v2026.27
+        uses: nocoo/base-ci/.github/actions/setup-js@75d55d94f2e58d570dac29bcda444b4ffa7b6efd # v2026.28
         with:
           package-manager: bun
           runtime-version: "1.5.0"
@@ -376,7 +343,7 @@ jobs:
           persist-credentials: false
 
       - name: Setup JS and dependencies
-        uses: nocoo/base-ci/.github/actions/setup-js@a8a318475855b73cf5bdb642ddacb6d5dad5670c # v2026.27
+        uses: nocoo/base-ci/.github/actions/setup-js@75d55d94f2e58d570dac29bcda444b4ffa7b6efd # v2026.28
         with:
           package-manager: bun
           runtime-version: "1.5.0"
@@ -390,7 +357,7 @@ jobs:
           path: .cloudflare/output
 
       - name: Setup Playwright
-        uses: nocoo/base-ci/.github/actions/setup-playwright@a8a318475855b73cf5bdb642ddacb6d5dad5670c # v2026.27
+        uses: nocoo/base-ci/.github/actions/setup-playwright@75d55d94f2e58d570dac29bcda444b4ffa7b6efd # v2026.28
         with:
           package-manager: bun
           browsers: chromium
@@ -439,7 +406,7 @@ jobs:
           persist-credentials: false
 
       - name: Setup JS and dependencies
-        uses: nocoo/base-ci/.github/actions/setup-js@a8a318475855b73cf5bdb642ddacb6d5dad5670c # v2026.27
+        uses: nocoo/base-ci/.github/actions/setup-js@75d55d94f2e58d570dac29bcda444b4ffa7b6efd # v2026.28
         with:
           package-manager: bun
           runtime-version: "1.5.0"
@@ -483,7 +450,7 @@ jobs:
     steps:
       - name: Verify quality slots
         id: gate
-        uses: nocoo/base-ci/.github/actions/z1-gate@a8a318475855b73cf5bdb642ddacb6d5dad5670c # v2026.27
+        uses: nocoo/base-ci/.github/actions/z1-gate@75d55d94f2e58d570dac29bcda444b4ffa7b6efd # v2026.28
         with:
           needs-json: ${{ toJSON(needs) }}
           expected-sha: ${{ github.sha }}
