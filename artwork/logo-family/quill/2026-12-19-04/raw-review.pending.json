@@ -1,0 +1,21 @@
+{
+  "status": "pending",
+  "imageSha256": "a9e5f2a0a790d720ab97a7f4325e8b7e7e99a55360cf38ca6d0702c748350c13",
+  "width": 2048,
+  "height": 2048,
+  "format": "JPEG",
+  "imagePath": "raw/generated.jpg",
+  "absoluteImagePath": "/Users/nocoo/workspace/personal/hexly.ai/artwork/logo-family/quill/2026-12-19-04/raw/generated.jpg",
+  "recordedAt": "2026-12-19T07:47:09.143735+00:00",
+  "agentInspection": {
+    "method": "Opened the untouched original in macOS Preview and visually inspected its native image; sampled canvas corners without modification.",
+    "findings": [
+      "The native 2048x2048 response is JPEG, not PNG; exact response bytes are preserved without conversion or enlargement. The open matte is visually white; sampled top corners are (254,254,254), and sampled upper/left/right open-edge points are (255,255,255), consistent with JPEG variation; the lower-right corner is occupied by the bird.",
+      "The short-round-bill correction is still not met: the visible upper bill projects well forward and curves downward to a sharp-looking dark hook; a dark gape is visible beneath it. The pale cere is present but the overall bill remains raptor-like, not a closed short blunt pigeon bill.",
+      "The nape is much less fragmented than in the rejected 03: a single attached, connected patch is mostly built from wider green-teal, blue and violet planes, with a few smaller tapered facets. The head base stays slate/charcoal and the iris orange-red; no props or feather in the bill are present.",
+      "The head enters from the bottom-right and leaves a large uninterrupted upper-left negative space. The forehead is rounded, but the remaining bill is the decisive unresolved species cue. No extraction or other derivative work was performed."
+    ],
+    "processingPerformed": false
+  },
+  "nextStep": "Show this untouched image to the owner in macOS Preview; await exact-byte confirmation before extraction, compositing, exports or catalogue integration."
+}

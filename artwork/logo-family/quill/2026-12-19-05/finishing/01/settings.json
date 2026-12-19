@@ -1,0 +1,44 @@
+{
+  "project": "quill",
+  "series": "character",
+  "sourceMode": "isolated-white",
+  "cornerRadius": 0.23,
+  "exportSizes": [2048, 1024, 512, 256, 128, 64, 48, 32, 24, 16],
+  "upscaledExportSizes": [],
+  "matte": {
+    "minimumChannel": 245,
+    "maximumChroma": 8,
+    "backgroundRgb": [255, 255, 255],
+    "edgeBand": 2,
+    "interiorDistance": 4,
+    "searchRadius": 7,
+    "minimumColorAlignment": 0.98,
+    "maximumMatteEnergy": 500,
+    "minimumComponentPixels": 0,
+    "backgroundSeedsAt2048": [],
+    "calibrationNote": "Native 2048x2048 JPEG. Sampled open matte is 255,255,255; threshold 245/chroma 8 only removes exterior-connected white, preserving enclosed eye highlight and pale bill. No foreground recoloring, source resampling or texture."
+  },
+  "background": {
+    "base": "#101820",
+    "light": "#101820",
+    "shade": "#101820",
+    "motif": "#101820",
+    "grainAmplitude": 0,
+    "grainSeed": 2026121905,
+    "motifOpacity": 0,
+    "highlightOpacity": 0,
+    "ribbonOpacity": 0,
+    "pattern": {
+      "name": "Neutral solid platform field (no texture)",
+      "description": "A neutral dark field is required to render source platform presentations. This is not a brand texture: a single hidden 1px path satisfies the canonical finisher schema, all motif/lighting opacities and grain are zero. The separately authorized Hexly texture gate remains pending.",
+      "layers": [{ "d": "M0 0h1v1H0z", "tone": "motif" }]
+    }
+  },
+  "framing": {
+    "scale": 1,
+    "offsetAt2048": [0, 0],
+    "intentionalEdges": ["right", "bottom"],
+    "note": "Exact approved native 2048x2048 foreground retained without placement, recoloring or reframing. The neck intentionally enters from bottom-right; the rounded presentation is a separate platform role."
+  },
+  "shadows": []
+}

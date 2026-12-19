@@ -1,0 +1,316 @@
+{
+	"createdAt": "2026-12-19T09:20:34.887Z",
+	"pass": "01",
+	"tool": "artwork/logo-family/tools/finish_study.mjs",
+	"toolSha256": "3e68fac6f8c8f55721d15b50ca5b6eddb6ab1176f121ca341333699c7056ab88",
+	"sharp": "0.35.6",
+	"input": {
+		"path": "../../raw/generated.jpg",
+		"sha256": "09adac7d27abb106184e566a65faa8fa2918b6b6718c7981228497a52511b1bf",
+		"width": 2048,
+		"height": 2048
+	},
+	"method": "Border-connected near-white extraction with optional recorded interior background seeds and pale-anatomy protection; recipe-specific edge alpha matting and color decontamination. No global white deletion. Whole-group placement is recorded separately.",
+	"settings": {
+		"project": "quill",
+		"series": "character",
+		"sourceMode": "isolated-white",
+		"cornerRadius": 0.23,
+		"exportSizes": [
+			2048,
+			1024,
+			512,
+			256,
+			128,
+			64,
+			48,
+			32,
+			24,
+			16
+		],
+		"upscaledExportSizes": [],
+		"matte": {
+			"minimumChannel": 245,
+			"maximumChroma": 8,
+			"backgroundRgb": [
+				255,
+				255,
+				255
+			],
+			"edgeBand": 2,
+			"interiorDistance": 4,
+			"searchRadius": 7,
+			"minimumColorAlignment": 0.98,
+			"maximumMatteEnergy": 500,
+			"minimumComponentPixels": 0,
+			"backgroundSeedsAt2048": [],
+			"calibrationNote": "Native 2048x2048 JPEG. Sampled open matte is 255,255,255; threshold 245/chroma 8 only removes exterior-connected white, preserving enclosed eye highlight and pale bill. No foreground recoloring, source resampling or texture."
+		},
+		"background": {
+			"base": "#101820",
+			"light": "#101820",
+			"shade": "#101820",
+			"motif": "#101820",
+			"grainAmplitude": 0,
+			"grainSeed": 2026121905,
+			"motifOpacity": 0,
+			"highlightOpacity": 0,
+			"ribbonOpacity": 0,
+			"pattern": {
+				"name": "Neutral solid platform field (no texture)",
+				"description": "A neutral dark field is required to render source platform presentations. This is not a brand texture: a single hidden 1px path satisfies the canonical finisher schema, all motif/lighting opacities and grain are zero. The separately authorized Hexly texture gate remains pending.",
+				"layers": [
+					{
+						"d": "M0 0h1v1H0z",
+						"tone": "motif"
+					}
+				]
+			}
+		},
+		"framing": {
+			"scale": 1,
+			"offsetAt2048": [
+				0,
+				0
+			],
+			"intentionalEdges": [
+				"right",
+				"bottom"
+			],
+			"note": "Exact approved native 2048x2048 foreground retained without placement, recoloring or reframing. The neck intentionally enters from bottom-right; the rounded presentation is a separate platform role."
+		},
+		"shadows": []
+	},
+	"statistics": {
+		"backgroundPixels": 3028463,
+		"foregroundPixels": 1165841,
+		"softEdgePixels": 10578,
+		"removedComponents": 0,
+		"removedComponentPixels": 0,
+		"bounds": {
+			"left": 624,
+			"top": 509,
+			"right": 2047,
+			"bottom": 2047
+		}
+	},
+	"placement": {
+		"scale": 1,
+		"offsetAt2048": [
+			0,
+			0
+		],
+		"bounds": {
+			"left": 624,
+			"top": 510,
+			"right": 2047,
+			"bottom": 2047
+		},
+		"visibleAlphaThreshold": 16,
+		"minimumRoundedEdgeClearance": -194.40404963903603,
+		"clippedPixels": 47610
+	},
+	"emission": [],
+	"files": [
+		{
+			"path": "settings.json",
+			"bytes": 1790,
+			"sha256": "74561a12b6a1027b7274f87f39dda2b03b533ecf13027fc42bfee3a26251fcd7"
+		},
+		{
+			"path": "raw-review.json",
+			"bytes": 2284,
+			"sha256": "46f06a67a5dc4c8b2d2355eaadeb13b066417e035a1bd27d767f3d678e4e0fe4"
+		},
+		{
+			"path": "tool-snapshot.mjs",
+			"bytes": 29501,
+			"sha256": "3e68fac6f8c8f55721d15b50ca5b6eddb6ab1176f121ca341333699c7056ab88"
+		},
+		{
+			"path": "extracted-foreground.png",
+			"bytes": 2020436,
+			"sha256": "6ff48d8e636b8c6883ac4732f864e7e0a26729d9b305ca57c364af4b0fd64d1a"
+		},
+		{
+			"path": "alpha-mask.png",
+			"bytes": 62914,
+			"sha256": "ac1350eb9094ffee1e4e25596694429cfa02c2050842dc0588b1c35d419b047f"
+		},
+		{
+			"path": "background.svg",
+			"bytes": 477,
+			"sha256": "22febd0318cb1f60474b3ceefbfbe86fc55198d19216b87cfea939a75ae935c2"
+		},
+		{
+			"path": "background.png",
+			"bytes": 60442,
+			"sha256": "6481b605bf31694a1ec5893f780c261d2dac43260ff1fcebce9da34064898b4e"
+		},
+		{
+			"path": "exports/quill-transparent-2048.png",
+			"bytes": 2020436,
+			"sha256": "6ff48d8e636b8c6883ac4732f864e7e0a26729d9b305ca57c364af4b0fd64d1a"
+		},
+		{
+			"path": "exports/quill-icon-2048.png",
+			"bytes": 2060742,
+			"sha256": "a164d014b894bc3c8ef1b35f4acf95d8d7164cce5620710eb4972e02ad9f047c"
+		},
+		{
+			"path": "exports/quill-rounded-2048.png",
+			"bytes": 2019558,
+			"sha256": "21329e9c9f07056ab9f4e0d0a876c339584e766a483d4424f40de995648505d0"
+		},
+		{
+			"path": "exports/quill-transparent-1024.png",
+			"bytes": 661128,
+			"sha256": "8db7160982c6b0482587397f3bc20c3794d551b4e40311e4b5be9ee11f115598"
+		},
+		{
+			"path": "exports/quill-icon-1024.png",
+			"bytes": 667514,
+			"sha256": "32cafe4f6dc96e29b1e36be0160c3f13edd0933321c3fad49c6446060dea52b3"
+		},
+		{
+			"path": "exports/quill-rounded-1024.png",
+			"bytes": 662768,
+			"sha256": "59850d04b63208edf9b9cde66c415ddd40fbb731874f63163728529a13085f93"
+		},
+		{
+			"path": "exports/quill-transparent-512.png",
+			"bytes": 196994,
+			"sha256": "1c1955d5e6f922c9c6d57462589ca8d3307f1635f069a4212911614acd6e4730"
+		},
+		{
+			"path": "exports/quill-icon-512.png",
+			"bytes": 196449,
+			"sha256": "e0760e8c18bd4d5a5906d0840f6b2550957c3b35b9a155a0aba07ab7350f5a48"
+		},
+		{
+			"path": "exports/quill-rounded-512.png",
+			"bytes": 197387,
+			"sha256": "c34cc8c4c8dd49fa94ab76289760a7a038a1236eba9e48b3dd27cf7ed3ad29e4"
+		},
+		{
+			"path": "exports/quill-transparent-256.png",
+			"bytes": 58129,
+			"sha256": "bcd6273ad8820723c392452f8a9a30fea292f895db248f9aa683d9c03f055ea6"
+		},
+		{
+			"path": "exports/quill-icon-256.png",
+			"bytes": 57132,
+			"sha256": "3704383bd3b794af70d78bc086a238d963306d0e77c4c895b3e956d861014058"
+		},
+		{
+			"path": "exports/quill-rounded-256.png",
+			"bytes": 58580,
+			"sha256": "d2eb76cde73cc03580bdc1734391bbd36969a79bb1ee58923de03e86ad56e20e"
+		},
+		{
+			"path": "exports/quill-transparent-128.png",
+			"bytes": 16923,
+			"sha256": "a78e799cde2e88d640369f09cf186bd444168cf6c315890d95d55a63e6d5b7a4"
+		},
+		{
+			"path": "exports/quill-icon-128.png",
+			"bytes": 16361,
+			"sha256": "71a163d1caf6ce16e193577e1ce763fb33000185a6b1886c7f3dbe4bce3b3761"
+		},
+		{
+			"path": "exports/quill-rounded-128.png",
+			"bytes": 17281,
+			"sha256": "3fe75d99055596da7fa973735320c912c25327c11386f6ccfb7d313b82e6a09c"
+		},
+		{
+			"path": "exports/quill-transparent-64.png",
+			"bytes": 4961,
+			"sha256": "f54c5a37c67fdfed739fe8b7c17f83221f8c51e49647e1af7c7f0d1ece599f40"
+		},
+		{
+			"path": "exports/quill-icon-64.png",
+			"bytes": 4749,
+			"sha256": "de9bd2a816f1f7508eaa57442cd8e98e7f85f62a00321ee696d0c079ff68d08a"
+		},
+		{
+			"path": "exports/quill-rounded-64.png",
+			"bytes": 5125,
+			"sha256": "4efe44d826ea4664c1c89b5de1d5004b3361a4d635d917b29d47fa21e13adb7b"
+		},
+		{
+			"path": "exports/quill-transparent-48.png",
+			"bytes": 3029,
+			"sha256": "5aedd1b0deb4563bd929dc2d9a55defb3bad024ab44c1182ba03f290f0da50aa"
+		},
+		{
+			"path": "exports/quill-icon-48.png",
+			"bytes": 2858,
+			"sha256": "ce61e87993df58a31ccf4abe3d844782080800bb9335b8a3da21e03bac43d6c8"
+		},
+		{
+			"path": "exports/quill-rounded-48.png",
+			"bytes": 3258,
+			"sha256": "dcebd2a774f3dc6cee6df9c93b5a1874be9bf17d4707766c3efd3318c11241d2"
+		},
+		{
+			"path": "exports/quill-transparent-32.png",
+			"bytes": 1595,
+			"sha256": "e2d5ee5c17f90c4a549e0b0e8b89276ab96a276c8dedbd89080eb959978714cb"
+		},
+		{
+			"path": "exports/quill-icon-32.png",
+			"bytes": 1500,
+			"sha256": "d48ce2895722bce21ba7689246df66e28b3157f532877c036da924d4fe0de36b"
+		},
+		{
+			"path": "exports/quill-rounded-32.png",
+			"bytes": 1707,
+			"sha256": "6a01c65bbdf2a1fbda6a4f49056ea08b546fe1d83351a9afb22d80f8f5e4dbd0"
+		},
+		{
+			"path": "exports/quill-transparent-24.png",
+			"bytes": 1015,
+			"sha256": "cffe6bea65cf4e4297d9199764bcc3bd3d44294b9aadea6614de17e23bdf9c1b"
+		},
+		{
+			"path": "exports/quill-icon-24.png",
+			"bytes": 969,
+			"sha256": "1ea01897bfed4698623e9f80dfe72fa143345454d9e22b7938929dc269c7ed74"
+		},
+		{
+			"path": "exports/quill-rounded-24.png",
+			"bytes": 1174,
+			"sha256": "3a24a223c3dc95d2ad128720428d01c94a0f6741e549bc24d8e57323902039ba"
+		},
+		{
+			"path": "exports/quill-transparent-16.png",
+			"bytes": 582,
+			"sha256": "57ff724e643a73435fdce0dfdd4d7eda566052bdfd6d1d562feaf5cfedde73f9"
+		},
+		{
+			"path": "exports/quill-icon-16.png",
+			"bytes": 553,
+			"sha256": "bfd8a83db8abbb1f710e7259b39696ebfc2595750a65cb430ad128e526c728e5"
+		},
+		{
+			"path": "exports/quill-rounded-16.png",
+			"bytes": 638,
+			"sha256": "176f9d942a9188d564c1a8668221c0d0e9695f5a639ad982d1dec02ff3f013f6"
+		},
+		{
+			"path": "exports/quill-white-2048.png",
+			"bytes": 1930426,
+			"sha256": "d8adc7a308895d0fa4997949082aac0cdade62103e771fa47ea964e8b41fd43e"
+		},
+		{
+			"path": "previews/on-light-1024.png",
+			"bytes": 628833,
+			"sha256": "604a80257238bc904573d1531bc0bf1c6ae06f8cfcacf756d79b7d81ea2f29c9"
+		},
+		{
+			"path": "previews/on-dark-1024.png",
+			"bytes": 619423,
+			"sha256": "a1dc8bc98a5288213fc68f189221b18d37a7cdfbca28b4c73c9612df16634ac4"
+		}
+	]
+}

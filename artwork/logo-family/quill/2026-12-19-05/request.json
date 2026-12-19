@@ -1,0 +1,60 @@
+{
+  "startedAt": "2026-12-19T09:09:58.773070+00:00",
+  "provider": "local Magpie through system0-image-generation-nano-banana",
+  "endpoint": "http://127.0.0.1:3425/v1/images/edits",
+  "method": "POST",
+  "contentType": "multipart/form-data",
+  "parameters": {
+    "model": "group/gemini-image",
+    "size": "2048x2048",
+    "aspect": "1:1",
+    "n": 1
+  },
+  "promptFile": "prompt.txt",
+  "promptSha256": "13e026bf096227ae02a813cb43fe8eb8bc752ff0f131c4d3e7e35b251a40b47e",
+  "references": [
+    {
+      "index": 1,
+      "path": "/Users/nocoo/workspace/personal/hexly.ai/artwork/logo-family/references/ref01.jpeg",
+      "sha256": "b6ffbf6a769a73aacca94b0fcbd4d8c8ffa59ce9f18b48775e3dcd57897044ff",
+      "bytes": 370854,
+      "role": "asymmetric composition and breathing room only; not 3D material, species or palette"
+    },
+    {
+      "index": 2,
+      "path": "/Users/nocoo/workspace/personal/hexly.ai/artwork/logo-family/references/ref02.jpeg",
+      "sha256": "f96dbc39658543ca168f16ea4b30ef550258d03a768684d902694e5dd245f018",
+      "bytes": 196683,
+      "role": "asymmetric composition and breathing room only; not 3D material, species or palette"
+    },
+    {
+      "index": 3,
+      "path": "/Users/nocoo/workspace/personal/hexly.ai/artwork/logo-family/frogie/2026-09-06-01/finishing/03/exports/frogie-white-2048.png",
+      "sha256": "be335d2c2470b3001f588f2e94475b0d0ece30224aa7bd7f28ed468444859b3e",
+      "bytes": 3387872,
+      "role": "connected broad flat-facet scale only; never frog anatomy, green palette, open mouth, musical notes or other accessories"
+    },
+    {
+      "index": 4,
+      "path": "/Users/nocoo/workspace/personal/hexly.ai/artwork/logo-family/pew/2026-09-06-01/finishing/04/exports/pew-white-2048.png",
+      "sha256": "5d489e823c135d7e3725292d35a5bfa0d53b4eb3e8b0852d4f1a552d54e58f83",
+      "bytes": 2854245,
+      "role": "balance only: natural animal base plus one rich localized anatomical focal accent; do not copy zebra, tongue, palette or accessories"
+    },
+    {
+      "index": 5,
+      "path": "/Users/nocoo/workspace/personal/hexly.ai/artwork/logo-family/quill/2026-12-19-05/references/monal-wikimedia.jpg",
+      "sha256": "04344b90adecdff32a339cc1b4c4010a29d45ddf0dff3c458776a5777dbd602a",
+      "bytes": 267143,
+      "role": "morphology only: compact head, short closed pale-gray bill, dark eye and natural backward-swept crest; never full-body pose, scenery, photographic surface or whole-bird palette"
+    }
+  ],
+  "helper": "/Users/nocoo/workspace/personal/system/system0/skills/system0-image-generation-nano-banana/scripts/generate.py",
+  "helperSha256": "f4ac29d4766ba7c78a5adfc6ff73ebfa7ab8172245c241fb0a44be9336f9ec36",
+  "authorization": "Owner explicitly selected Nano Banana; no fallback, configuration edits or retries.",
+  "preflight": {
+    "modelDetailGet": "HTTP 404: unknown model group/gemini-image; generation endpoint is separate and this is the single authorized POST",
+    "automaticRetries": 0,
+    "requestNumberInStudy": 1
+  }
+}

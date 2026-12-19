@@ -1,0 +1,26 @@
+{
+  "status": "rejected",
+  "imageSha256": "0704bd7b113769c1200bc5bd900f1d10a53f257d98024d327c8607d6994f5f0f",
+  "width": 2048,
+  "height": 2048,
+  "format": "JPEG",
+  "imagePath": "raw/generated.jpg",
+  "absoluteImagePath": "/Users/nocoo/workspace/personal/hexly.ai/artwork/logo-family/quill/2026-12-19-03/raw/generated.jpg",
+  "recordedAt": "2026-12-19T05:41:01.696254+00:00",
+  "agentInspection": {
+    "method": "Opened the untouched original in macOS Preview and visually inspected its native image; sampled canvas corners without modification.",
+    "findings": [
+      "The native 2048x2048 response is JPEG, not PNG; exact response bytes are preserved without conversion or enlargement. The open field and three sampled corners are pure white (255,255,255); the lower-right corner is occupied by the bird.",
+      "The bill is visibly long, hooked and pointed, with a falcon/hawk-like profile; the rock-pigeon identity is not carried by the required short blunt dark-tipped bill and pale cere.",
+      "The nape is a vivid attached iridescent region, but it is densely fragmented with narrow feather-like shards and a large spread through the lower neck; it departs from the single broad connected patch requested. The orange-red eye and slate/charcoal base are present.",
+      "The head enters from the bottom-right and leaves a large uninterrupted upper-left negative region; no separate props or feather in the beak are visible. No extraction or other derivative work was performed."
+    ],
+    "processingPerformed": false
+  },
+  "decisionSource": "owner",
+  "decisionEvent": "e713",
+  "decisionRecordedAt": "2026-12-19T07:44:56Z",
+  "ownerFeedback": "重画：保留虹彩颈羽，改短圆喙、减少碎切面",
+  "history": "The preceding pending state is preserved in raw-review.pending.json; the raw JPEG bytes and original hash are unchanged.",
+  "nextStep": "Preserved rejected study; continue only in fresh study 2026-12-19-04."
+}
