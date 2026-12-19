@@ -45,7 +45,7 @@
 		{
 			"theme": "light",
 			"model": "gpt-image-2.5-flare",
-			"provider": "Magpie / raven-local",
+			"provider": "Azure OpenAI",
 			"requestId": null,
 			"source": "artwork/brands/quill/texture-studies/2026-12-19-flare-01/light",
 			"request": "/textures/quill/v1.0.0/source-light-request.json",
@@ -62,12 +62,14 @@
 			"acceptance": "owner",
 			"ownerReviewedExactBytes": true,
 			"crop": false,
-			"recolor": false
+			"recolor": false,
+			"actualProvider": "Magpie / raven-local",
+			"providerNote": "Canonical model-family label; actual response was routed through local Magpie and returned raven-local/gpt-image-2.5-flare."
 		},
 		{
 			"theme": "dark",
 			"model": "gpt-image-2.5-flare",
-			"provider": "Magpie / raven-local",
+			"provider": "Azure OpenAI",
 			"requestId": null,
 			"source": "artwork/brands/quill/texture-studies/2026-12-19-flare-01/dark",
 			"request": "/textures/quill/v1.0.0/source-dark-request.json",
@@ -84,7 +86,9 @@
 			"acceptance": "owner",
 			"ownerReviewedExactBytes": true,
 			"crop": false,
-			"recolor": false
+			"recolor": false,
+			"actualProvider": "Magpie / raven-local",
+			"providerNote": "Canonical model-family label; actual response was routed through local Magpie and returned raven-local/gpt-image-2.5-flare."
 		}
 	],
 	"files": [
@@ -121,8 +125,8 @@
 		{
 			"path": "/textures/quill/v1.0.0/source-light-response.json",
 			"role": "Exact archived generation/acceptance record; no credentials",
-			"bytes": 1364,
-			"sha256": "64e5845ee78b493ad1632ff5bca6a6173c81110f5bf34321e24a77b7f19b5052"
+			"bytes": 1409,
+			"sha256": "c1d576a29cb0ade27bdfa2619b378ccbd8fb5b9e8b45c194a3efa51e5232c0e8"
 		},
 		{
 			"path": "/textures/quill/v1.0.0/source-light-raw-review.json",
@@ -163,8 +167,8 @@
 		{
 			"path": "/textures/quill/v1.0.0/source-dark-response.json",
 			"role": "Exact archived generation/acceptance record; no credentials",
-			"bytes": 1362,
-			"sha256": "f9305c278afeea2978e984baede3ae991401a51bc6d7a57624b4683833e97f9f"
+			"bytes": 1407,
+			"sha256": "6f8b18963baf77cbc48b928566394b3b12e3ac4b84f8e71282523d54ad12d260"
 		},
 		{
 			"path": "/textures/quill/v1.0.0/source-dark-raw-review.json",
@@ -199,8 +203,8 @@
 		{
 			"path": "/textures/quill/v1.0.0/review.html",
 			"role": "Responsive whole-canvas review document; material downloads served by R2",
-			"bytes": 3634,
-			"sha256": "55f49344a9af2bfcb25be0ba6559a492878361f824273d433209b0b1e168805d"
+			"bytes": 3587,
+			"sha256": "b67aee8bdb881d022be2e199b8fdb29ea06747c89f2c93c57d4392686a285017"
 		}
 	]
 }

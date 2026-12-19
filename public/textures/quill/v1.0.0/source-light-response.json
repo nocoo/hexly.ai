@@ -28,15 +28,17 @@
       }
     ]
   },
-  "outputs": [{
-    "path": "raw.png",
-    "width": 1024,
-    "height": 1024,
-    "format": "PNG",
-    "mode": "RGB",
-    "bytes": 1987370,
-    "sha256": "713a63ac3b8ede6bdd1d34396d865e20d2d4150bbea07ec4d17f4a6d3536655d"
-  }],
+  "outputs": [
+    {
+      "path": "raw.png",
+      "width": 1024,
+      "height": 1024,
+      "format": "PNG",
+      "mode": "RGB",
+      "bytes": 1987370,
+      "sha256": "713a63ac3b8ede6bdd1d34396d865e20d2d4150bbea07ec4d17f4a6d3536655d"
+    }
+  ],
   "output": {
     "path": "raw.png",
     "absolutePath": "/Users/nocoo/workspace/personal/hexly.ai/artwork/brands/quill/texture-studies/2026-12-19-flare-01/light/raw.png",
@@ -49,5 +51,6 @@
     "nativeSizeMatchesRequest": true,
     "rawResponseBytesPreserved": true,
     "conversionPerformed": false
-  }
+  },
+  "httpStatus": 200
 }
