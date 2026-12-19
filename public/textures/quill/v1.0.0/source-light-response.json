@@ -1,0 +1,53 @@
+{
+  "status": "succeeded",
+  "finishedAt": "2026-12-19T09:30:04.808430+00:00",
+  "elapsedSeconds": 24.85,
+  "requestedModel": "gpt-image-2.5-flare",
+  "model": "raven-local/gpt-image-2.5-flare",
+  "requestId": null,
+  "theme": "light",
+  "attempt": 1,
+  "response": {
+    "httpStatus": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body": {
+      "created": 1797672580,
+      "model": "raven-local/gpt-image-2.5-flare",
+      "usage": {
+        "input_tokens": 386,
+        "output_tokens": 1756,
+        "total_tokens": 2142
+      },
+      "dataCount": 1
+    },
+    "data": [
+      {
+        "mime_type": "image/png"
+      }
+    ]
+  },
+  "outputs": [{
+    "path": "raw.png",
+    "width": 1024,
+    "height": 1024,
+    "format": "PNG",
+    "mode": "RGB",
+    "bytes": 1987370,
+    "sha256": "713a63ac3b8ede6bdd1d34396d865e20d2d4150bbea07ec4d17f4a6d3536655d"
+  }],
+  "output": {
+    "path": "raw.png",
+    "absolutePath": "/Users/nocoo/workspace/personal/hexly.ai/artwork/brands/quill/texture-studies/2026-12-19-flare-01/light/raw.png",
+    "width": 1024,
+    "height": 1024,
+    "format": "PNG",
+    "mode": "RGB",
+    "bytes": 1987370,
+    "sha256": "713a63ac3b8ede6bdd1d34396d865e20d2d4150bbea07ec4d17f4a6d3536655d",
+    "nativeSizeMatchesRequest": true,
+    "rawResponseBytesPreserved": true,
+    "conversionPerformed": false
+  }
+}

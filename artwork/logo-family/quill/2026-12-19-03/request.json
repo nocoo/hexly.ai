@@ -1,0 +1,53 @@
+{
+  "startedAt": "2026-12-19T05:40:31.568801+00:00",
+  "provider": "local Magpie through system0-image-generation-nano-banana",
+  "endpoint": "http://127.0.0.1:3425/v1/images/edits",
+  "method": "POST",
+  "contentType": "multipart/form-data",
+  "parameters": {
+    "model": "group/gemini-image",
+    "size": "2048x2048",
+    "aspect": "1:1",
+    "n": 1
+  },
+  "promptFile": "prompt.txt",
+  "promptSha256": "4f28a2ad5a5c913eda2f3e8cf2adf0313cc35c851ecedba221c0462aa39b5138",
+  "references": [
+    {
+      "index": 1,
+      "path": "/Users/nocoo/workspace/personal/hexly.ai/artwork/logo-family/references/ref01.jpeg",
+      "sha256": "b6ffbf6a769a73aacca94b0fcbd4d8c8ffa59ce9f18b48775e3dcd57897044ff",
+      "bytes": 370854,
+      "role": "asymmetric composition and breathing room only; not 3D material, species or palette"
+    },
+    {
+      "index": 2,
+      "path": "/Users/nocoo/workspace/personal/hexly.ai/artwork/logo-family/references/ref02.jpeg",
+      "sha256": "f96dbc39658543ca168f16ea4b30ef550258d03a768684d902694e5dd245f018",
+      "bytes": 196683,
+      "role": "asymmetric composition and breathing room only; not 3D material, species or palette"
+    },
+    {
+      "index": 3,
+      "path": "/Users/nocoo/workspace/personal/hexly.ai/artwork/logo-family/falcon/2026-09-25-03/finishing/02/exports/falcon-white-2048.png",
+      "sha256": "eeeb36482abf7a5eef0083e0cf3b67eae8900a30ecc0ac2107acfc0bdab5661a",
+      "bytes": 2072475,
+      "role": "connected flat bird-facet scale only; never species, palette or accessories"
+    },
+    {
+      "index": 4,
+      "path": "/Users/nocoo/workspace/personal/hexly.ai/artwork/logo-family/pew/2026-09-06-01/finishing/04/exports/pew-white-2048.png",
+      "sha256": "5d489e823c135d7e3725292d35a5bfa0d53b4eb3e8b0852d4f1a552d54e58f83",
+      "bytes": 2854245,
+      "role": "balance only: natural animal base plus one rich localized anatomical focal accent; do not copy zebra, tongue, palette or accessories"
+    }
+  ],
+  "helper": "/Users/nocoo/workspace/personal/system/system0/skills/system0-image-generation-nano-banana/scripts/generate.py",
+  "helperSha256": "f4ac29d4766ba7c78a5adfc6ff73ebfa7ab8172245c241fb0a44be9336f9ec36",
+  "authorization": "Owner explicitly selected Nano Banana; no fallback, configuration edits or retries.",
+  "preflight": {
+    "modelDetailGet": "HTTP 404: unknown model group/gemini-image; generation endpoint is separate and this is the single authorized POST",
+    "automaticRetries": 0,
+    "requestNumberInStudy": 1
+  }
+}

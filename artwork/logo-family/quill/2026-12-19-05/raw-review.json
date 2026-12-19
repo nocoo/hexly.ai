@@ -1,0 +1,28 @@
+{
+  "status": "approved",
+  "imageSha256": "09adac7d27abb106184e566a65faa8fa2918b6b6718c7981228497a52511b1bf",
+  "width": 2048,
+  "height": 2048,
+  "format": "JPEG",
+  "imagePath": "raw/generated.jpg",
+  "absoluteImagePath": "/Users/nocoo/workspace/personal/hexly.ai/artwork/logo-family/quill/2026-12-19-05/raw/generated.jpg",
+  "recordedAt": "2026-12-19T09:10:13.555292+00:00",
+  "agentInspection": {
+    "method": "Opened the untouched original in macOS Preview and visually compared its head and bill to the real monal photo used as reference 5; sampled canvas corners without modification.",
+    "findings": [
+      "The native 2048x2048 response is JPEG, not PNG; exact response bytes are preserved without conversion or enlargement. The open matte and sampled top/left corners are pure white (255,255,255); the lower-right corner is occupied by the bird.",
+      "The head and neck use a natural dark blue-green base, and the single attached rear-nape patch has copper-gold, purple-red and violet broad planes. No held object or separate floating prop is visible; the focal colors are not spread across the whole head.",
+      "The crest is visibly too large for the requested small rear-swept crest; it has several long, sharply separated feather-like blades, rather than a compact natural tuft. The bill is longer and more downward-hooked-looking than the short, closed pale bill in the real monal photo; this is a remaining species cue deviation.",
+      "The head enters from the bottom-right and leaves large uninterrupted upper-left negative space. No extraction or other derivative work was performed."
+    ],
+    "processingPerformed": false
+  },
+  "decisionSource": "owner",
+  "decisionEvent": "e722",
+  "decisionItem": 77,
+  "ownerReviewedExactBytes": true,
+  "ownerFeedback": "这个好，就它，先提交push quill仓库，再按流程上线hexly",
+  "decisionRecordedAt": "2026-12-19T09:17:27Z",
+  "history": "The preceding pending state and inspection are preserved in raw-review.pending.json. The owner explicitly accepted this exact raw JPEG; earlier pigeon decisions remain separately archived.",
+  "nextStep": "Adopt and push the Quill source repository first; only then enter the authorized Hexly stage. The raw JPEG is immutable and is not regenerated."
+}

@@ -1,0 +1,206 @@
+{
+	"$schema": "https://hexly.ai/textures/schema-v1.json",
+	"schemaVersion": 1,
+	"kind": "hexly-project-texture",
+	"project": "quill",
+	"version": "1.0.0",
+	"root": "/textures/quill/v1.0.0",
+	"canonical": "https://hexly.ai/projects/quill#texture",
+	"scope": {
+		"id": "hexly-campaign",
+		"productUIChanged": false,
+		"officialIdentityChanged": false,
+		"officialIdentityRecolored": false,
+		"campaignReplacesOfficialIdentity": false
+	},
+	"catalogue": {
+		"root": "/textures/quill/v1.0.0",
+		"version": "1.0.0",
+		"scope": "hexly-campaign",
+		"name": {
+			"en": "Himalayan oak & fir",
+			"zh": "喜马拉雅栎叶与冷杉"
+		},
+		"description": {
+			"en": "Quiet oak leaves and short fir sprays from the Himalayan monal's temperate oak-conifer habitat, pressed along the right and lower margins of matte paper.",
+			"zh": "喜马拉雅棕尾虹雉栖息的温带栎林与针叶林：舒展栎叶与短冷杉枝沿纸面右侧、下缘入画，留出安静文字区。"
+		},
+		"format": "webp",
+		"display": "single",
+		"model": "gpt-image-2.5-flare",
+		"surfaceOpacity": 0.33
+	},
+	"officialProjectIdentity": {
+		"path": "/logos/originals/quill-family-2026-12-19-05-01.png",
+		"sha256": "6ff48d8e636b8c6883ac4732f864e7e0a26729d9b305ca57c364af4b0fd64d1a",
+		"rgbaSha256": "1b7f8a73c570f59b05d153a732ef7139486a13938a4aa2f3594fac11da8b0e58",
+		"source": "https://github.com/nocoo/quill/blob/6ba471b16cec82ded401be3cd701300a500e5f0b/logo.png",
+		"bytes": 2020436,
+		"width": 2048,
+		"height": 2048,
+		"kind": "original"
+	},
+	"existingKit": null,
+	"generations": [
+		{
+			"theme": "light",
+			"model": "gpt-image-2.5-flare",
+			"provider": "Magpie / raven-local",
+			"requestId": null,
+			"source": "artwork/brands/quill/texture-studies/2026-12-19-flare-01/light",
+			"request": "/textures/quill/v1.0.0/source-light-request.json",
+			"response": "/textures/quill/v1.0.0/source-light-response.json",
+			"prompt": "/textures/quill/v1.0.0/texture-light-prompt.txt",
+			"approval": "/textures/quill/v1.0.0/source-light-raw-review.json",
+			"raw": {
+				"path": "/textures/quill/v1.0.0/texture-light.png",
+				"sha256": "713a63ac3b8ede6bdd1d34396d865e20d2d4150bbea07ec4d17f4a6d3536655d",
+				"bytes": 1987370,
+				"width": 1024,
+				"height": 1024
+			},
+			"acceptance": "owner",
+			"ownerReviewedExactBytes": true,
+			"crop": false,
+			"recolor": false
+		},
+		{
+			"theme": "dark",
+			"model": "gpt-image-2.5-flare",
+			"provider": "Magpie / raven-local",
+			"requestId": null,
+			"source": "artwork/brands/quill/texture-studies/2026-12-19-flare-01/dark",
+			"request": "/textures/quill/v1.0.0/source-dark-request.json",
+			"response": "/textures/quill/v1.0.0/source-dark-response.json",
+			"prompt": "/textures/quill/v1.0.0/texture-dark-prompt.txt",
+			"approval": "/textures/quill/v1.0.0/source-dark-raw-review.json",
+			"raw": {
+				"path": "/textures/quill/v1.0.0/texture-dark.png",
+				"sha256": "bf3743c4241c55fb28a01a6a6f27c036733b23f5c66480241c0b2953da0ae535",
+				"bytes": 1763969,
+				"width": 1024,
+				"height": 1024
+			},
+			"acceptance": "owner",
+			"ownerReviewedExactBytes": true,
+			"crop": false,
+			"recolor": false
+		}
+	],
+	"files": [
+		{
+			"path": "/textures/quill/v1.0.0/texture-light.png",
+			"role": "Untouched native GPT Image Flare PNG; full canvas and metadata preserved",
+			"bytes": 1987370,
+			"sha256": "713a63ac3b8ede6bdd1d34396d865e20d2d4150bbea07ec4d17f4a6d3536655d"
+		},
+		{
+			"path": "/textures/quill/v1.0.0/texture-light.webp",
+			"role": "Full-size 1024-square WebP; complete canvas, no crop or recolor",
+			"bytes": 284050,
+			"sha256": "e48ca12685eadcf8b891749812019736221f48da2528648bfd7af4a05f82120e"
+		},
+		{
+			"path": "/textures/quill/v1.0.0/texture-light-320.webp",
+			"role": "320-square lightweight card derivative; complete canvas, no crop or recolor",
+			"bytes": 11994,
+			"sha256": "9655ad6c7c834ab95fcb3bc0cc3dcf4267597412ce33ee51cfcdc855e76d13c4"
+		},
+		{
+			"path": "/textures/quill/v1.0.0/texture-light-prompt.txt",
+			"role": "Exact archived generation/acceptance record; no credentials",
+			"bytes": 1768,
+			"sha256": "5b6deee14f26d84f2cdddb67b73ed63682ea12c17e4c3ed3274bd45ed1030b16"
+		},
+		{
+			"path": "/textures/quill/v1.0.0/source-light-request.json",
+			"role": "Exact archived generation/acceptance record; no credentials",
+			"bytes": 1359,
+			"sha256": "1e1c89b04649dab4cb04a897d0e03e92e4e89bb202b6628264e08b08042fae61"
+		},
+		{
+			"path": "/textures/quill/v1.0.0/source-light-response.json",
+			"role": "Exact archived generation/acceptance record; no credentials",
+			"bytes": 1364,
+			"sha256": "64e5845ee78b493ad1632ff5bca6a6173c81110f5bf34321e24a77b7f19b5052"
+		},
+		{
+			"path": "/textures/quill/v1.0.0/source-light-raw-review.json",
+			"role": "Exact archived generation/acceptance record; no credentials",
+			"bytes": 1828,
+			"sha256": "74ecf7841cccdae8ff1a2831f93de229c649ee998b39ff3ab316734b2d000e2e"
+		},
+		{
+			"path": "/textures/quill/v1.0.0/texture-dark.png",
+			"role": "Untouched native GPT Image Flare PNG; full canvas and metadata preserved",
+			"bytes": 1763969,
+			"sha256": "bf3743c4241c55fb28a01a6a6f27c036733b23f5c66480241c0b2953da0ae535"
+		},
+		{
+			"path": "/textures/quill/v1.0.0/texture-dark.webp",
+			"role": "Full-size 1024-square WebP; complete canvas, no crop or recolor",
+			"bytes": 201416,
+			"sha256": "d9c639f24d549886e9964dea53e0fcc926aebf3a7759740932b9ebdd462cec6e"
+		},
+		{
+			"path": "/textures/quill/v1.0.0/texture-dark-320.webp",
+			"role": "320-square lightweight card derivative; complete canvas, no crop or recolor",
+			"bytes": 7342,
+			"sha256": "b172c9f8cf81a2f5d0fd062ab9db4c496dc2bd26f397251e217af63c73f93bba"
+		},
+		{
+			"path": "/textures/quill/v1.0.0/texture-dark-prompt.txt",
+			"role": "Exact archived generation/acceptance record; no credentials",
+			"bytes": 1765,
+			"sha256": "ecdf5c51dbb69335ac5b5f3fc70450721a6158f5ecfa11c35ca93f5593fff078"
+		},
+		{
+			"path": "/textures/quill/v1.0.0/source-dark-request.json",
+			"role": "Exact archived generation/acceptance record; no credentials",
+			"bytes": 1358,
+			"sha256": "f51198d8cbf6ef8cc0df4baeb1df91dc49ba1a63eb395f71045101429df8674e"
+		},
+		{
+			"path": "/textures/quill/v1.0.0/source-dark-response.json",
+			"role": "Exact archived generation/acceptance record; no credentials",
+			"bytes": 1362,
+			"sha256": "f9305c278afeea2978e984baede3ae991401a51bc6d7a57624b4683833e97f9f"
+		},
+		{
+			"path": "/textures/quill/v1.0.0/source-dark-raw-review.json",
+			"role": "Exact archived generation/acceptance record; no credentials",
+			"bytes": 1778,
+			"sha256": "3c7ca4016b64ad30dbaed4d9dc9fc59f69015e73415116bf237cf8e8c19da8bf"
+		},
+		{
+			"path": "/textures/quill/v1.0.0/provenance.json",
+			"role": "Design evidence, provider provenance, unchanged identity hashes, derivative and contrast recipe",
+			"bytes": 4770,
+			"sha256": "09fc0c4864747e3349002a165bed5e471a4e2c17fc8cf0f0ff564b2616503a91"
+		},
+		{
+			"path": "/textures/quill/v1.0.0/brief.md",
+			"role": "Original product-specific design brief",
+			"bytes": 2895,
+			"sha256": "4101c573091b31060636d053f4052f452121d22414af039e55a89de265c198ad"
+		},
+		{
+			"path": "/textures/quill/v1.0.0/license.txt",
+			"role": "Generated-output terms, MIT authored material, separate original identity and font rights",
+			"bytes": 1769,
+			"sha256": "66f6ece54fcaccdcf40346adf67a6314335be6d48421974066e80e3e542dda9a"
+		},
+		{
+			"path": "/textures/quill/v1.0.0/guide.md",
+			"role": "Reusable surface and theme guidance, exact generation discovery, independent version maintenance",
+			"bytes": 2677,
+			"sha256": "6f0cba7f8431fbcf8cf8093fbc693b7fc39625d754a1c23498df8323d2073105"
+		},
+		{
+			"path": "/textures/quill/v1.0.0/review.html",
+			"role": "Responsive whole-canvas review document; material downloads served by R2",
+			"bytes": 3634,
+			"sha256": "55f49344a9af2bfcb25be0ba6559a492878361f824273d433209b0b1e168805d"
+		}
+	]
+}

@@ -1,0 +1,98 @@
+{
+  "referenceOrder": [
+    {
+      "index": 1,
+      "path": "/Users/nocoo/workspace/personal/hexly.ai/artwork/logo-family/references/ref01.jpeg",
+      "sha256": "b6ffbf6a769a73aacca94b0fcbd4d8c8ffa59ce9f18b48775e3dcd57897044ff",
+      "bytes": 370854,
+      "role": "asymmetric composition and breathing room only; not 3D material, species or palette",
+      "providedBy": "project owner",
+      "provenance": "artwork/logo-family/references/provenance.json at c99c75ad28db763e7d67693302d8663d64304b93",
+      "sourceRevision": null,
+      "sourceRevisionReason": "binary ignored by Git; exact hash agrees with tracked provenance"
+    },
+    {
+      "index": 2,
+      "path": "/Users/nocoo/workspace/personal/hexly.ai/artwork/logo-family/references/ref02.jpeg",
+      "sha256": "f96dbc39658543ca168f16ea4b30ef550258d03a768684d902694e5dd245f018",
+      "bytes": 196683,
+      "role": "asymmetric composition and breathing room only; not 3D material, species or palette",
+      "providedBy": "project owner",
+      "provenance": "artwork/logo-family/references/provenance.json at c99c75ad28db763e7d67693302d8663d64304b93",
+      "sourceRevision": null,
+      "sourceRevisionReason": "binary ignored by Git; exact hash agrees with tracked provenance"
+    },
+    {
+      "index": 3,
+      "path": "/Users/nocoo/workspace/personal/hexly.ai/artwork/logo-family/frogie/2026-09-06-01/finishing/03/exports/frogie-white-2048.png",
+      "sha256": "be335d2c2470b3001f588f2e94475b0d0ece30224aa7bd7f28ed468444859b3e",
+      "bytes": 3387872,
+      "role": "connected broad flat-facet scale only; never frog anatomy, green palette, open mouth, musical notes or other accessories",
+      "sourceRevision": "c4b2bb2c84fe70a50e0c40abb0ce495bdf1624b0",
+      "sourceRevisionEvidence": "finishing/03/manifest.json; binary itself ignored by Git",
+      "approvalEvidence": "frogie/2026-09-06-01/raw-review.json at fa7a2c8883a2b521777652d0ed8d54febdf4efd5: approved, owner-selected; source adopted; canonical hexly-animal skill names this finishing pass as family drawing reference"
+    },
+    {
+      "index": 4,
+      "path": "/Users/nocoo/workspace/personal/hexly.ai/artwork/logo-family/pew/2026-09-06-01/finishing/04/exports/pew-white-2048.png",
+      "sha256": "5d489e823c135d7e3725292d35a5bfa0d53b4eb3e8b0852d4f1a552d54e58f83",
+      "bytes": 2854245,
+      "role": "balance only: natural animal base plus one rich localized anatomical focal accent; do not copy zebra, tongue, palette or accessories",
+      "sourceRevision": "fa7a2c8883a2b521777652d0ed8d54febdf4efd5",
+      "sourceRevisionEvidence": "finishing/04/manifest.json and raw-review.json; binary itself ignored by Git",
+      "approvalEvidence": "pew/2026-09-06-01/raw-review.json: approved retained foreground; the owner requested a different Pew background while retaining the existing zebra drawing"
+    },
+    {
+      "index": 5,
+      "path": "/Users/nocoo/workspace/personal/hexly.ai/artwork/logo-family/quill/2026-12-19-05/references/monal-wikimedia.jpg",
+      "sha256": "04344b90adecdff32a339cc1b4c4010a29d45ddf0dff3c458776a5777dbd602a",
+      "bytes": 267143,
+      "width": 960,
+      "height": 960,
+      "format": "JPEG",
+      "role": "morphology only: compact head, short closed pale-gray bill, dark eye and natural backward-swept crest; never full-body pose, scenery, photographic surface or whole-bird palette",
+      "providedBy": "Pratap Gurung",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Himalayan_Monal_at_Sagarmatha_National_Park,_Nepal.jpg",
+      "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/Himalayan_Monal_at_Sagarmatha_National_Park%2C_Nepal.jpg/960px-Himalayan_Monal_at_Sagarmatha_National_Park%2C_Nepal.jpg",
+      "sourceRevision": "2025-11-25T04:24:40Z",
+      "originalDimensions": [3916, 3916],
+      "originalSha1": "299bf51b9256714926587c4b8557a81d0c5a92c7",
+      "sourceRevisionEvidence": "Wikimedia image metadata saved as references/monal-wikimedia.json; thumbnail is an unmodified provider response and has its own SHA-256 above."
+    }
+  ],
+  "removedReference": {
+    "indexInPreviousStudy": 3,
+    "path": "/Users/nocoo/workspace/personal/hexly.ai/artwork/logo-family/falcon/2026-09-25-03/finishing/02/exports/falcon-white-2048.png",
+    "sha256": "eeeb36482abf7a5eef0083e0cf3b67eae8900a30ecc0ac2107acfc0bdab5661a",
+    "sourceRevision": "b4bbc2e1ea11bd064b3c3d85a1e6f2646ca133fc",
+    "reason": "Removed completely, not submitted in study 04: its hooked raptor bill appeared to influence the rejected Quill 03 despite a species restriction; Frogie supplies the same family facet language without any bird beak."
+  },
+  "speciesEvidence": {
+    "url": "https://en.wikipedia.org/w/api.php?action=query&prop=extracts&explaintext=1&titles=Himalayan_monal&format=json",
+    "page": "https://en.wikipedia.org/wiki/Himalayan_monal",
+    "file": "references/monal-species.json",
+    "sha256": "5a34de50a8b4e0e9395192cb63b5cf57188b62e356ce80570dc005cd12f51eab",
+    "observed": "Wikipedia identifies Lophophorus impejanus and describes adult male metallic green crest and coppery back/neck feathers. The Wikimedia photo independently verifies compact head, short pale-gray bill and a natural backward-swept crest."
+  },
+  "excludedMorphologySources": [
+    "All prior Quill rock-pigeon generations (not submitted)",
+    "Falcon (not submitted)",
+    "Larky (not submitted; its rainbow crest is explicitly not to be copied)"
+  ],
+  "checkoutRevision": "688298feee7f6812356c286cf11bedb1b54fc523",
+  "helper": {
+    "path": "/Users/nocoo/workspace/personal/system/system0/skills/system0-image-generation-nano-banana/scripts/generate.py",
+    "sha256": "f4ac29d4766ba7c78a5adfc6ff73ebfa7ab8172245c241fb0a44be9336f9ec36",
+    "endpoint": "http://127.0.0.1:3425/v1/images/edits",
+    "model": "group/gemini-image",
+    "skillRevision": "f64b1437426dcc1f373ad72d702eee639174c4bf",
+    "skill": "/Users/nocoo/workspace/personal/system/system0/skills/system0-image-generation-nano-banana/SKILL.md"
+  },
+  "canonicalHelper": {
+    "path": "/Users/nocoo/workspace/personal/hexly.ai/artwork/logo-family/tools/generate_azure.py",
+    "sha256": "1f33c226fbeea2084112ef1f83a8af81db919d820cab63e316cef4b402ecba09",
+    "notUsedReason": "explicit owner selection of Nano Banana; canonical Azure helper is the Sunburst flow, not the selected Nano Banana local route"
+  }
+}
