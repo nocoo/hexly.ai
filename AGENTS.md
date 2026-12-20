@@ -7,6 +7,7 @@ Docs: [README](README.md) · [Docs](docs/README.md) · [Identity](docs/02-identi
 
 - Dev: `bun run dev` (`https://index.dev.hexly.ai`, `7048` + local Miniflare Worker `37048`, demo KV); restart after catalogue edits.
 - Cloudflare CLI (`cf@1.0.0`, `cloudflare.config.ts`): `bun run types` (`cf workers types` → `.cloudflare/types/index.d.ts`), `bun run build` (`cf build` → `.cloudflare/output/v1/workers/default/`), `bun run deploy:check` (`cf deploy --prebuilt --dry-run`), `bun run deploy:worker` (`cf deploy --prebuilt`).
+- Static checks: `bun run check` (`bun fmt --check --no-script && bun lint --no-script --max-warnings=0 && bun run typecheck`), `bun run format` (read-only), `bun run format:write` (`bun fmt --no-script`).
 - Tests: run `bun run assets:prepare-test` before `test:assets`; `test:browser` needs full Chromium (not `--only-shell`).
 - Temp-repo tests must strip `git rev-parse --local-env-vars`; single cards need `social:build -- --project <id>`.
 
