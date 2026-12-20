@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.16.1] - 2026-12-20
+
+### Maintenance
+
+- align check script with static gate ([034782f](https://github.com/nocoo/hexly.ai/commit/034782f3e12bb74c1a156386333633e286f25291))
+
 ## [1.16.0] - 2026-12-20
 
 ### Features
