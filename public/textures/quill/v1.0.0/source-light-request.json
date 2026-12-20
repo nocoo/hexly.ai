@@ -1,0 +1,28 @@
+{
+  "startedAt": "2026-12-19T09:29:39.946390+00:00",
+  "provider": "local Magpie through system0-image-generation-gpt",
+  "endpoint": "http://127.0.0.1:3425/v1/images/generations",
+  "method": "POST",
+  "contentType": "application/json",
+  "parameters": {
+    "model": "gpt-image-2.5-flare",
+    "size": "1024x1024",
+    "quality": "high",
+    "n": 1
+  },
+  "promptFile": "prompt.txt",
+  "promptSha256": "5b6deee14f26d84f2cdddb67b73ed63682ea12c17e4c3ed3274bd45ed1030b16",
+  "referenceImages": [],
+  "theme": "light",
+  "attempt": 1,
+  "helper": "/Users/nocoo/workspace/personal/system/system0/skills/system0-image-generation-gpt/scripts/generate.py",
+  "helperSha256": "66081cc8c49460a31eedd98a2dbfbd07b673a8c27f447c2bd0d2ef6988e80122",
+  "helperRevision": "a218a4aadd39e5a846f953890d6be145e0f138e7",
+  "authorization": "Owner explicitly authorized Flare for new Quill light/dark textures; exact-byte owner review remains required; no fallback, configuration edits or retries.",
+  "preflight": {
+    "batchWrapperUsed": false,
+    "batchWrapperReason": "requires src/data/projects/quill.json and configured gpt.endpoint/gpt.apiKey; catalogue is intentionally absent at this gate and credentials are unchanged/absent; generic installed helper is documented as requiring no separate credentials",
+    "automaticRetries": 0,
+    "requestNumberForTheme": 1
+  }
+}

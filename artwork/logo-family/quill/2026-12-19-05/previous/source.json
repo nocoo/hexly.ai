@@ -1,0 +1,17 @@
+{
+  "repository": "nocoo/quill",
+  "baselineRevision": "027e42eaa5bff90152914a92b655e285352d3578",
+  "branch": "main",
+  "previousRootLogo": null,
+  "previousReadmeLogo": null,
+  "previousNativeIcon": {
+    "generator": "scripts/make-icon.swift",
+    "generatorSha256": "ea61ccc1118255077a17fdb49ca1077da7cb80d191705a5da4434a8d1276b91d",
+    "consumer": "scripts/build.sh -> iconutil -> Contents/Resources/AppIcon.icns; Sources/QuillApp/Resources/Info.plist CFBundleIconFile=AppIcon",
+    "renderCommand": "swift /Users/nocoo/workspace/personal/quill/scripts/make-icon.swift /tmp/quill-previous-iconset",
+    "archivedSample": "previous/icon-1024.png",
+    "archivedSampleSha256": "9c8242fc48a8ab1a5e8e06aa5935c18e0af7b3b61068f9db2f24081e715bcc14",
+    "archivedSampleDimensions": [1024, 1024],
+    "description": "Procedural dark rounded waveform icon, not a tracked binary or an independent logo; preserved output only, no source code copied."
+  }
+}
