@@ -1,5 +1,23 @@
 # Changelog
 
+## [1.16.0] - 2026-12-20
+
+### Features
+
+- onboard quill brand and textures ([9a7ffe7](https://github.com/nocoo/hexly.ai/commit/9a7ffe72bda0eb808a11071218a99ca6f6071642))
+
+### Documentation
+
+- record quill backup and cdn ([a3e6ba5](https://github.com/nocoo/hexly.ai/commit/a3e6ba5f7ee3749fcd827dd77fbb4cd16f977038))
+
+### Fixes
+
+- align quill status evidence schema ([6f1c886](https://github.com/nocoo/hexly.ai/commit/6f1c886ca456b20290b62cbed9aa063453c9a692))
+
+### Maintenance
+
+- Merge pull request #178 from nocoo/nocoo/quill-onboarding ([8243aa4](https://github.com/nocoo/hexly.ai/commit/8243aa48c18b4241e0f742fd002231d103eb21ce))
+
 ## [1.15.2] - 2026-12-19
 
 ### Maintenance
