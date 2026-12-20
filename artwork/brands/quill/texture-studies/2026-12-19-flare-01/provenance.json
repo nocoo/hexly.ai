@@ -1,0 +1,36 @@
+{
+  "project": "quill",
+  "study": "2026-12-19-flare-01",
+  "scope": "Raw texture checkpoint only; no Profile/Hexly push, R2/Drive upload, production derivative or release",
+  "sourceAdoption": {
+    "commit": "6ba471b16cec82ded401be3cd701300a500e5f0b",
+    "ci": "https://github.com/nocoo/quill/actions/runs/50470544704",
+    "status": "success"
+  },
+  "model": "gpt-image-2.5-flare",
+  "provider": "local Magpie / system0-image-generation-gpt",
+  "responseModel": "raven-local/gpt-image-2.5-flare",
+  "nativeSize": [1024, 1024],
+  "themes": {
+    "light": {
+      "path": "light/raw.png",
+      "sha256": "713a63ac3b8ede6bdd1d34396d865e20d2d4150bbea07ec4d17f4a6d3536655d",
+      "status": "pending"
+    },
+    "dark": {
+      "path": "dark/raw.png",
+      "sha256": "bf3743c4241c55fb28a01a6a6f27c036733b23f5c66480241c0b2953da0ae535",
+      "status": "pending"
+    }
+  },
+  "habitatEvidence": {
+    "source": "https://en.wikipedia.org/wiki/Himalayan_monal",
+    "receipt": "artwork/logo-family/quill/2026-12-19-05/references/monal-species.json",
+    "sha256": "5a34de50a8b4e0e9395192cb63b5cf57188b62e356ce80570dc005cd12f51eab",
+    "motif": "Himalayan upper-temperate oak-conifer forest, oak leaves and fir/conifer sprays"
+  },
+  "constructionReferences": [
+    "artwork/brands/kiwy/texture-studies/2026-12-13-gpt-01 (accepted light/dark bird construction)",
+    "artwork/brands/larky/texture-studies/2026-12-13-gpt-01 (accepted light/dark bird construction)"
+  ]
+}

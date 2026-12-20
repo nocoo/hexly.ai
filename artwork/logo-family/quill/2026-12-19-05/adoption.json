@@ -1,0 +1,52 @@
+{
+  "project": "quill",
+  "study": "2026-12-19-05",
+  "pass": "01",
+  "raw": {
+    "format": "JPEG",
+    "width": 2048,
+    "height": 2048,
+    "sha256": "09adac7d27abb106184e566a65faa8fa2918b6b6718c7981228497a52511b1bf",
+    "ownerEvent": "e722",
+    "item": 77,
+    "ownerReviewedExactBytes": true
+  },
+  "finishing": {
+    "tool": "artwork/logo-family/tools/finish_study.mjs",
+    "toolSha256": "3e68fac6f8c8f55721d15b50ca5b6eddb6ab1176f121ca341333699c7056ab88",
+    "foregroundPixels": 1165841,
+    "softEdgePixels": 10578,
+    "removedComponents": 0,
+    "intentionalEdges": ["right", "bottom"],
+    "minimumRoundedEdgeClearance": -194.40404963903603,
+    "clippedPixelsAtRoundedBoundary": 47610,
+    "neutralPlatformField": "#101820 solid; grain, motif and shadows all zero; no unapproved texture"
+  },
+  "source": {
+    "repository": "nocoo/quill",
+    "branch": "main",
+    "baseline": "027e42eaa5bff90152914a92b655e285352d3578",
+    "commit": "6ba471b16cec82ded401be3cd701300a500e5f0b",
+    "commitUrl": "https://github.com/nocoo/quill/commit/6ba471b16cec82ded401be3cd701300a500e5f0b",
+    "push": "origin main; normal hooks; no force",
+    "ci": "https://github.com/nocoo/quill/actions/runs/50470544704",
+    "ciStatus": "success",
+    "remoteLogoSha256": "6ff48d8e636b8c6883ac4732f864e7e0a26729d9b305ca57c364af4b0fd64d1a",
+    "description": "Native macOS menu-bar cloud dictation app with Dynamic Island and a diagnostic CLI.",
+    "homepage": null,
+    "consumers": ["logo.png", "assets/brand/icon.png", "assets/brand/icon-rounded.png", "README.md", "docs/README.en.md", "scripts/make-icon.swift -> Contents/Resources/AppIcon.icns"],
+    "menuBar": "Existing template waveform remains a semantic status mark; it is not an independent brand logo."
+  },
+  "checks": {
+    "readmeAudit": "PASS zh=141L en=141L; strict",
+    "nativeIcon": "All 10 PNG iconset entries decoded 16/32/64/128/256/512/1024 px and transparent outer corners; iconutil produced 772837-byte ICNS, 1024x1024 RGBA with 10 decoded entries.",
+    "precommit": "S1/S2/S3/G1/L1 passed; 79 tests, 93.54% line, 90.39% function, 85.97% region coverage",
+    "prepush": "B1/L3/L4/P1/G1 passed; 4 integration tests, black-box E2E and Quill.app packaging"
+  },
+  "photoReference": {
+    "credit": "Pratap Gurung",
+    "license": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Himalayan_Monal_at_Sagarmatha_National_Park,_Nepal.jpg",
+    "use": "Morphology only; not shipped as a source asset. Attribution retained in source assets/brand/README.md and local study provenance."
+  }
+}

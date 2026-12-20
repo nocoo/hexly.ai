@@ -1,0 +1,30 @@
+{
+  "status": "approved",
+  "acceptance": "owner",
+  "decisionSource": "owner",
+  "decisionItem": 77,
+  "decisionEvent": "e730",
+  "attachmentEvent": "e727",
+  "ownerFeedback": "两张都通过，继续上线 Hexly",
+  "decisionRecordedAt": "2026-12-19T09:42:10Z",
+  "inspection": {"fullCanvas": true, "productionCrop": false, "repeat": false},
+  "imageSha256": "bf3743c4241c55fb28a01a6a6f27c036733b23f5c66480241c0b2953da0ae535",
+  "width": 1024,
+  "height": 1024,
+  "format": "PNG",
+  "imagePath": "raw.png",
+  "absoluteImagePath": "/Users/nocoo/workspace/personal/hexly.ai/artwork/brands/quill/texture-studies/2026-12-19-flare-01/dark/raw.png",
+  "recordedAt": "2026-12-19T09:30:40.363919+00:00",
+  "ownerReviewedExactBytes": true,
+  "scope": "Quill decorative texture only; exact owner approval is required before any production derivatives or integration.",
+  "agentInspection": {
+    "method": "Opened the untouched native PNG in Preview; sampled raw left-region pixels without making any derivative.",
+    "findings": [
+      "Native 1024x1024 RGB PNG, exact provider bytes preserved; no production derivative or integration was made.",
+      "The oak/fir arrangement matches the light canvas, with the right/lower edges continuing naturally and a spacious left field; no bird, text or technical motif is present.",
+      "The raw dark base is close to Hexly page token #1e2824: left-62% median is approximately #222923 (34,41,35); corner is #313931 (49,57,49) due the edge relief. The dark leaf details remain discernible but subdued."
+    ]
+  },
+  "history": "The preceding pending state and inspection are preserved in raw-review.pending.json.",
+  "nextStep": "Approved exact raw bytes; proceed with Quill-only production and publication within owner authorization."
+}

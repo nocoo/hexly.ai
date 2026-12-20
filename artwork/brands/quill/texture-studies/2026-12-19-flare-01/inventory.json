@@ -1,0 +1,41 @@
+{
+  "model": "gpt-image-2.5-flare",
+  "siteBaseline": {"light": "#f0f0e9", "lightSurface": "#f8f8f2", "dark": "#1e2824", "darkSurface": "#27332c"},
+  "tokenSource": "src/styles/base.css",
+  "authorization": {"item": 77, "decision": "e730", "attachments": "e727", "scope": "Quill exact raw texture approval and Hexly publication"},
+  "projects": [
+    {
+      "id": "quill",
+      "title": "Quill",
+      "archived": false,
+      "action": "generate",
+      "root": "/textures/quill/v1.0.0",
+      "version": "1.0.0",
+      "study": "artwork/brands/quill/texture-studies/2026-12-19-flare-01",
+      "officialProjectIdentity": {
+        "path": "/logos/originals/quill-family-2026-12-19-05-01.png",
+        "sha256": "6ff48d8e636b8c6883ac4732f864e7e0a26729d9b305ca57c364af4b0fd64d1a",
+        "rgbaSha256": "1b7f8a73c570f59b05d153a732ef7139486a13938a4aa2f3594fac11da8b0e58",
+        "source": "https://github.com/nocoo/quill/blob/6ba471b16cec82ded401be3cd701300a500e5f0b/logo.png",
+        "bytes": 2020436,
+        "width": 2048,
+        "height": 2048,
+        "kind": "original"
+      },
+      "existingKit": null,
+      "design": {
+        "identityType": "bird",
+        "language": "habitat-botanical",
+        "name": {"en": "Himalayan oak & fir", "zh": "喜马拉雅栎叶与冷杉"},
+        "description": {"en": "Quiet oak leaves and short fir sprays from the Himalayan monal's temperate oak-conifer habitat, pressed along the right and lower margins of matte paper.", "zh": "喜马拉雅棕尾虹雉栖息的温带栎林与针叶林：舒展栎叶与短冷杉枝沿纸面右侧、下缘入画，留出安静文字区。"},
+        "motif": "Oak leaves and fir sprays",
+        "rationale": "The male Himalayan monal lives in upper temperate oak-conifer forests; this habitat foliage is a quiet analogy, not a Quill product feature. The approved logo and source UI remain unchanged."
+      },
+      "productEvidence": {
+        "source": "https://github.com/nocoo/quill/blob/6ba471b16cec82ded401be3cd701300a500e5f0b/README.md",
+        "purpose": {"en": "Native macOS menu-bar cloud dictation app with Dynamic Island and a diagnostic CLI", "zh": "面向 macOS 的原生菜单栏云端语音听写应用，含灵动岛与诊断 CLI"},
+        "inspectedRevision": "6ba471b16cec82ded401be3cd701300a500e5f0b"
+      }
+    }
+  ]
+}

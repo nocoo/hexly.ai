@@ -1,0 +1,41 @@
+{
+  "status": "succeeded",
+  "finishedAt": "2026-12-19T09:10:13.554551+00:00",
+  "elapsedSeconds": 14.77,
+  "requestedModel": "group/gemini-image",
+  "attempt": 1,
+  "response": {
+    "httpStatus": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body": {
+      "created": 1797671398,
+      "model": "google/models/gemini-nano-banana-3",
+      "usage": {
+        "input_tokens": 6309,
+        "output_tokens": 1680,
+        "total_tokens": 7989
+      },
+      "dataCount": 1
+    },
+    "data": [
+      {
+        "mime_type": "image/jpeg"
+      }
+    ]
+  },
+  "output": {
+    "path": "raw/generated.jpg",
+    "absolutePath": "/Users/nocoo/workspace/personal/hexly.ai/artwork/logo-family/quill/2026-12-19-05/raw/generated.jpg",
+    "width": 2048,
+    "height": 2048,
+    "format": "JPEG",
+    "mode": "RGB",
+    "bytes": 1078805,
+    "sha256": "09adac7d27abb106184e566a65faa8fa2918b6b6718c7981228497a52511b1bf",
+    "nativeSizeMatchesRequest": true,
+    "rawResponseBytesPreserved": true,
+    "conversionPerformed": false
+  }
+}
