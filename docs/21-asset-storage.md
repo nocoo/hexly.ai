@@ -3,7 +3,7 @@
 `hexly.ai` separates **hot Web CDN delivery** from **cold master/source archiving**:
 
 - **Hot Web CDN (Cloudflare R2 `hexlyai` → `https://h.no.mt`)**: Configured in `src/data/media-storage.json`. Serves ONLY lean web-delivery assets required by browsers and `/api/projects/<owner>/<repo>`: WebP (display logos, q90 presentation icons, full/320px textures, heroes, brand lockups/marks), SVG, ICO, WOFF2, OG JPEG, MP4/VTT, screenshots, metadata JSON/TXT/MD, and small platform PNGs (`apple-touch-icon.png` 180px, `chrome-web-store.png`, and `hexly-ai` `transparent-{32,64,128,512}.png`).
-- **Cold Archive (Google Drive `[REDACTED_EMAIL]` → `My Drive/hexly.ai/`)**: Configured in `src/data/cold-storage.json`. Holds all 2048×2048 original/master PNGs, `artwork/` working studies/intermediates, historical review artwork, lossless WebP backups, and retired/superseded R2 versions as checksummed `.tar.zst` bundles.
+- **Cold Archive (Google Drive `My Drive/hexly.ai/`)**: Policy configured in `src/data/cold-storage.json`; account and folder IDs live in `~/.config/hexly/cold-storage.env` (or `HEXLY_COLD_STORAGE_*` env vars). Holds all 2048×2048 original/master PNGs, `artwork/` working studies/intermediates, historical review artwork, lossless WebP backups, and retired/superseded R2 versions as checksummed `.tar.zst` bundles.
 
 Read [the R2 & cold-backup skill](../.agents/skills/hexly-r2-media/SKILL.md) before publishing, retiring, or backing up materials.
 
@@ -12,23 +12,23 @@ Read [the R2 & cold-backup skill](../.agents/skills/hexly-r2-media/SKILL.md) bef
 | Layer | Service & Account | Destination / Root | Contract File |
 | --- | --- | --- | --- |
 | **Hot CDN** | Cloudflare R2 (`hexlyai`, APAC Standard) | `https://h.no.mt` | `src/data/media-storage.json` |
-| **Cold Archive** | Google Drive (`[REDACTED_EMAIL]`) | `My Drive/hexly.ai/` (`[REDACTED_DRIVE_ID]`) | `src/data/cold-storage.json` |
+| **Cold Archive** | Google Drive (via `~/.config/hexly/cold-storage.env`) | `My Drive/hexly.ai/` | `src/data/cold-storage.json` + `~/.config/hexly/cold-storage.env` |
 | **External R2 Consumers** | Cloudflare R2 (`hexlyai`) | `projects/hexly-ai/{documents,screenshots,textures,fonts}/zep*` (`nocoo/zeppelin`, 43 objects) | `docs/assets/external-consumers.json` |
 
 ### Google Drive Cold Archive Layout
 
-URL: `https://drive.google.com/drive/folders/[REDACTED_DRIVE_ID]`
+Folder IDs are stored outside Git in `~/.config/hexly/cold-storage.env` (`HEXLY_COLD_STORAGE_ROOT_FOLDER_ID` and `HEXLY_COLD_STORAGE_FOLDERS_JSON`).
 
-| Folder | Folder ID | Contents |
+| Folder | Config Key | Contents |
 | --- | --- | --- |
-| `hexly.ai/` | `[REDACTED_DRIVE_ID]` | Root directory + `README.md` |
-| `hexly.ai/manifests/` | `[REDACTED_DRIVE_ID]` | Pre-migration R2 snapshot, full `cold-archive-manifest-*.json` (key/path → bundle + SHA-256), `sha256sums-*.txt`, upload receipts |
-| `hexly.ai/01-archives-sources/` | `[REDACTED_DRIVE_ID]` | Migrated `archives/sources/*` (`artwork/` raw candidates, finishing intermediates, texture attempts) |
-| `hexly.ai/02-superseded-and-retired/` | `[REDACTED_DRIVE_ID]` | Superseded `brands/`, `icons/`, `textures/`, `logos/family/`, stale `/og/*`, retired `snail`, orphan objects |
-| `hexly.ai/03-review-artwork/` | `[REDACTED_DRIVE_ID]` | Closed historical static review-page `/artwork/*` PNGs |
-| `hexly.ai/04-masters-png/` | `[REDACTED_DRIVE_ID]` | Deduplicated 2048px original/master PNGs (`brands/`, `logos/family/`, `icons/`, `textures/`, `/logos/originals/`) |
-| `hexly.ai/05-lossless-webp-icons/` | `[REDACTED_DRIVE_ID]` | Pre-optimization lossless `presentationIcon` WebP backups |
-| `hexly.ai/06-future-cold-backups/` | `[REDACTED_DRIVE_ID]` | **Default target** for all new project raw 2048px PNGs, `artwork/` working trees, and future retirements |
+| `hexly.ai/` | `HEXLY_COLD_STORAGE_ROOT_FOLDER_ID` | Root directory + `README.md` |
+| `hexly.ai/manifests/` | `manifests` | Pre-migration R2 snapshot, full `cold-archive-manifest-*.json` (key/path → bundle + SHA-256), `sha256sums-*.txt`, upload receipts |
+| `hexly.ai/01-archives-sources/` | `archivesSources` | Migrated `archives/sources/*` (`artwork/` raw candidates, finishing intermediates, texture attempts) |
+| `hexly.ai/02-superseded-and-retired/` | `supersededAndRetired` | Superseded `brands/`, `icons/`, `textures/`, `logos/family/`, stale `/og/*`, retired `snail`, orphan objects |
+| `hexly.ai/03-review-artwork/` | `reviewArtwork` | Closed historical static review-page `/artwork/*` PNGs |
+| `hexly.ai/04-masters-png/` | `mastersPng` | Deduplicated 2048px original/master PNGs (`brands/`, `logos/family/`, `icons/`, `textures/`, `/logos/originals/`) |
+| `hexly.ai/05-lossless-webp-icons/` | `losslessWebpIcons` | Pre-optimization lossless `presentationIcon` WebP backups |
+| `hexly.ai/06-future-cold-backups/` | `futureColdBackups` | **Default target** for all new project raw 2048px PNGs, `artwork/` working trees, and future retirements |
 
 ## The Worker / R2 / Git Boundary
 

@@ -1,9 +1,7 @@
 {
   "project": "quill",
   "method": "MBPWork Google Drive desktop synchronization; read-only DriveFS client metadata and xattrs, no gdrive CLI or Orca connector",
-  "account": "[REDACTED_EMAIL]",
   "folder": "My Drive/hexly.ai/06-future-cold-backups/",
-  "folderId": "[REDACTED_DRIVE_ID]",
   "observedAt": "2026-12-19T23:33:41Z",
   "clientEvidence": {
     "fileIds": "com.google.drivefs.item-id xattrs on both files",
@@ -14,16 +12,12 @@
   },
   "bundle": {
     "name": "quill-2026-12-19.tar.zst",
-    "id": "[REDACTED_DRIVE_ID]",
-    "url": "https://drive.google.com/file/d/[REDACTED_DRIVE_ID]/view",
     "bytes": 34997998,
     "sha256": "84457f8cd148a25b1168a7f239fa1ac4497bdb79f6e487759a18e113fec6db4f",
     "fileCount": 103
   },
   "manifest": {
     "name": "quill-2026-12-19.manifest.json",
-    "id": "[REDACTED_DRIVE_ID]",
-    "url": "https://drive.google.com/file/d/[REDACTED_DRIVE_ID]/view",
     "bytes": 20295,
     "sha256": "e9bb38ebfbd1014bf4ef442736cf9e5387300564f3cf58bf7423020ff03a174d"
   }

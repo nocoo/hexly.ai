@@ -1,19 +1,7 @@
 {
 	"schemaVersion": 1,
 	"provider": "google-drive",
-	"account": "[REDACTED_EMAIL]",
 	"rootFolderName": "hexly.ai",
-	"rootFolderId": "[REDACTED_DRIVE_ID]",
-	"rootFolderUrl": "https://drive.google.com/drive/folders/[REDACTED_DRIVE_ID]",
-	"folders": {
-		"manifests": "[REDACTED_DRIVE_ID]",
-		"archivesSources": "[REDACTED_DRIVE_ID]",
-		"supersededAndRetired": "[REDACTED_DRIVE_ID]",
-		"reviewArtwork": "[REDACTED_DRIVE_ID]",
-		"mastersPng": "[REDACTED_DRIVE_ID]",
-		"losslessWebpIcons": "[REDACTED_DRIVE_ID]",
-		"futureColdBackups": "[REDACTED_DRIVE_ID]"
-	},
 	"policy": {
 		"r2Role": "cdn-delivery-only",
 		"coldArchiveRole": "masters-sources-history-backup",

@@ -7,11 +7,52 @@ import {
 	statSync,
 	writeFileSync,
 } from "node:fs";
+import { homedir } from "node:os";
 import { basename, join, relative, resolve } from "node:path";
 import { parseArgs } from "node:util";
 
 import coldStorage from "../src/data/cold-storage.json" with { type: "json" };
 import { digest, filesIn } from "./asset-storage";
+
+const loadColdStorageEnv = (): {
+	account: string;
+	rootFolderId: string;
+	foldersRaw: string;
+} => {
+	const xdgConfigHome =
+		process.env.XDG_CONFIG_HOME || join(homedir(), ".config");
+	const envFile =
+		process.env.HEXLY_COLD_STORAGE_ENV_FILE ||
+		join(xdgConfigHome, "hexly", "cold-storage.env");
+	const fileVars: Record<string, string> = {};
+	if (existsSync(envFile)) {
+		for (const rawLine of readFileSync(envFile, "utf8").split(/\r?\n/)) {
+			const line = rawLine.trim();
+			if (!line || line.startsWith("#")) continue;
+			const eq = line.indexOf("=");
+			if (eq <= 0) continue;
+			const key = line.slice(0, eq).trim();
+			let val = line.slice(eq + 1).trim();
+			if (
+				(val.startsWith('"') && val.endsWith('"')) ||
+				(val.startsWith("'") && val.endsWith("'"))
+			) {
+				val = val.slice(1, -1);
+			}
+			fileVars[key] = val;
+		}
+	}
+	const pick = (key: string) => process.env[key] ?? fileVars[key];
+	const account = pick("HEXLY_COLD_STORAGE_ACCOUNT");
+	const rootFolderId = pick("HEXLY_COLD_STORAGE_ROOT_FOLDER_ID");
+	const foldersRaw = pick("HEXLY_COLD_STORAGE_FOLDERS_JSON");
+	if (!account || !rootFolderId || !foldersRaw) {
+		throw new Error(
+			`Missing cold-storage env vars (HEXLY_COLD_STORAGE_ACCOUNT, HEXLY_COLD_STORAGE_ROOT_FOLDER_ID, HEXLY_COLD_STORAGE_FOLDERS_JSON). Set them in environment or ${envFile}.`,
+		);
+	}
+	return { account, rootFolderId, foldersRaw };
+};
 
 const expand = (target: string): string[] => {
 	if (!existsSync(target)) throw new Error(`Missing backup path: ${target}`);
@@ -34,7 +75,8 @@ if (import.meta.main) {
 		throw new Error(
 			"Required: --project <slug> <path1> [path2 ...] [--folder futureColdBackups] [--upload]",
 		);
-	const folderMap = coldStorage.folders as Record<string, string>;
+	const envCfg = loadColdStorageEnv();
+	const folderMap = JSON.parse(envCfg.foldersRaw) as Record<string, string>;
 	const folderId = folderMap[values.folder];
 	if (!folderId)
 		throw new Error(
@@ -85,10 +127,10 @@ if (import.meta.main) {
 		project,
 		destination: {
 			provider: coldStorage.provider,
-			account: coldStorage.account,
+			account: envCfg.account,
 			rootFolderName: coldStorage.rootFolderName,
-			rootFolderId: coldStorage.rootFolderId,
-			rootFolderUrl: coldStorage.rootFolderUrl,
+			rootFolderId: envCfg.rootFolderId,
+			rootFolderUrl: `https://drive.google.com/drive/folders/${envCfg.rootFolderId}`,
 			folderKey: values.folder,
 			folderId,
 		},

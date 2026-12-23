@@ -45,7 +45,7 @@ WebP icons, and packaged presentations provide `32/64/160/512/1024px` WebP
 square/rounded tiles plus `180px` opaque `apple-touch-icon.png` and `favicon.ico`.
 Projects without these archives return their existing original (SVG) or WebP
 display assets. Raw 2048px PNG masters are cold-archived in Google Drive
-(`[REDACTED_EMAIL]` → `My Drive/hexly.ai/04-masters-png/`).
+(`My Drive/hexly.ai/04-masters-png/`).
 Missing variants must not be inferred or fabricated.
 
 Small/large defaults never silently adopt a different family drawing. A foreground

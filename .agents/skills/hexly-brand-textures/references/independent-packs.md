@@ -108,7 +108,7 @@ with streamed download enhancement.
 **Lean CDN / Cold-Backup split**:
 
 - **R2 (`hexlyai` / `h.no.mt`)**: Publish ONLY `texture-light.webp`, `texture-dark.webp`, `texture-light-320.webp`, `texture-dark-320.webp`, exact theme prompts, sanitized request/response/review JSONs, `brief.md`, `guide.md`, `license.txt`, `provenance.json`, and `manifest.json`. Do NOT publish `texture-{light,dark}.png` or `artwork/brands/<id>/texture-studies/` to R2.
-- **Google Drive Cold Archive (`[REDACTED_EMAIL]` → `My Drive/hexly.ai/06-future-cold-backups/`, Folder ID `[REDACTED_DRIVE_ID]`, see `src/data/cold-storage.json`)**: Archive raw 1024px `texture-{light,dark}.png` masters and all `artwork/brands/<id>/texture-studies/<batch>/` working attempts via `bun run assets:cold-backup -- --project <id> artwork/brands/<id>/texture-studies/<batch> --upload`.
+- **Google Drive Cold Archive (`My Drive/hexly.ai/06-future-cold-backups/`, configured in `~/.config/hexly/cold-storage.env`)**: Archive raw 1024px `texture-{light,dark}.png` masters and all `artwork/brands/<id>/texture-studies/<batch>/` working attempts via `bun run assets:cold-backup -- --project <id> artwork/brands/<id>/texture-studies/<batch> --upload`.
 
 After all file writers finish, follow the [R2 & cold-backup skill](../../hexly-r2-media/SKILL.md):
 `assets:cold-backup --upload` → `inventory` → scoped `plan` → `publish --upload` → full-byte/MIME verification.

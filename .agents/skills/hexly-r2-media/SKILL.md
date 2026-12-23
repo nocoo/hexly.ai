@@ -19,19 +19,17 @@ As of **2026-11-24**, `hexlyai` R2 is strictly a **lean Web-First CDN delivery s
   - **Protected external consumers**: [`docs/assets/external-consumers.json`](../../../docs/assets/external-consumers.json) registers 43 live R2 objects served for `nocoo/zeppelin` under `projects/hexly-ai/{documents,screenshots,textures,fonts}/zep*`. Never retire or overwrite them from `hexly.ai`.
 
 - **Cold Archive (Google Drive)**:
-  - Source of truth: [`src/data/cold-storage.json`](../../../src/data/cold-storage.json)
-  - Account: **`[REDACTED_EMAIL]`**
+  - Policy: [`src/data/cold-storage.json`](../../../src/data/cold-storage.json)
+  - Credentials / Folder IDs: `~/.config/hexly/cold-storage.env` (or `HEXLY_COLD_STORAGE_*` env vars)
   - Root path: **`My Drive/hexly.ai/`**
-  - Root Folder ID: **`[REDACTED_DRIVE_ID]`**
-  - URL: `https://drive.google.com/drive/folders/[REDACTED_DRIVE_ID]`
-  - Subfolder map:
-    - `manifests/` (`[REDACTED_DRIVE_ID]`): Pre-migration R2 snapshot, `cold-archive-manifest-*.json`, `sha256sums-*.txt`, upload receipts
-    - `01-archives-sources/` (`[REDACTED_DRIVE_ID]`): Historical `archives/sources/*` (`artwork/` raw/intermediate/attempts)
-    - `02-superseded-and-retired/` (`[REDACTED_DRIVE_ID]`): Superseded versions, stale OG cards, retired `snail`, orphan objects
-    - `03-review-artwork/` (`[REDACTED_DRIVE_ID]`): Closed historical review-page `/artwork/*` PNGs
-    - `04-masters-png/` (`[REDACTED_DRIVE_ID]`): Deduplicated active 2048px original/master PNGs
-    - `05-lossless-webp-icons/` (`[REDACTED_DRIVE_ID]`): Pre-optimization lossless `presentationIcon` WebPs
-    - `06-future-cold-backups/` (`[REDACTED_DRIVE_ID]`): **Destination for all future project raw masters, `artwork/` working trees, and retired versions**
+  - Subfolder keys (`HEXLY_COLD_STORAGE_FOLDERS_JSON`):
+    - `manifests` (`manifests/`): Pre-migration R2 snapshot, `cold-archive-manifest-*.json`, `sha256sums-*.txt`, upload receipts
+    - `archivesSources` (`01-archives-sources/`): Historical `archives/sources/*` (`artwork/` raw/intermediate/attempts)
+    - `supersededAndRetired` (`02-superseded-and-retired/`): Superseded versions, stale OG cards, retired `snail`, orphan objects
+    - `reviewArtwork` (`03-review-artwork/`): Closed historical review-page `/artwork/*` PNGs
+    - `mastersPng` (`04-masters-png/`): Deduplicated active 2048px original/master PNGs
+    - `losslessWebpIcons` (`05-lossless-webp-icons/`): Pre-optimization lossless `presentationIcon` WebPs
+    - `futureColdBackups` (`06-future-cold-backups/`): **Destination for all future project raw masters, `artwork/` working trees, and retired versions**
 
 ## 2. Paths, Deduplication, and Immutability
 
@@ -68,13 +66,13 @@ bun run media:r2 -- --project <id> --video <film-id> --version 1.0.0 --file /abs
 
 ### Cold-Backup Masters & Working Sources to Google Drive
 
-Always archive 2048px raw PNGs, AI generation attempts (`artwork/`), and any superseded assets to **`My Drive/hexly.ai/06-future-cold-backups/`** (`[REDACTED_DRIVE_ID]`) before pruning local files or retiring old R2 objects:
+Always archive 2048px raw PNGs, AI generation attempts (`artwork/`), and any superseded assets to **`My Drive/hexly.ai/06-future-cold-backups/`** before pruning local files or retiring old R2 objects:
 
 ```sh
-# Dry-run: packs deduplicated .tar.zst + SHA-256 manifest into .wrangler/cold-backup/
+# Dry-run: packs deduplicated .tar.zst + SHA-256 manifest into .cloudflare/cold-backup/
 bun run assets:cold-backup -- --project <id> artwork/logo-family/<id>/<run>
 
-# Upload to Google Drive ([REDACTED_EMAIL] -> My Drive/hexly.ai/06-future-cold-backups/) and verify remote byte size:
+# Upload to Google Drive (using ~/.config/hexly/cold-storage.env) and verify remote byte size:
 bun run assets:cold-backup -- --project <id> artwork/logo-family/<id>/<run> --upload
 ```
 

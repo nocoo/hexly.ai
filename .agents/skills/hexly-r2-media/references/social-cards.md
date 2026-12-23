@@ -64,8 +64,7 @@ bun run assets:r2 publish --project <id> --upload
 Delete the JPEG from `public/og/`, drop its row from `src/data/social-cards.json`
 (the generator rewrites the registry from what it rendered), and rerun
 `bun run assets:r2 -- inventory --prune`. Archive if needed to Google Drive
-(`[REDACTED_EMAIL]` → `My Drive/hexly.ai/06-future-cold-backups/`, Folder ID
-`[REDACTED_DRIVE_ID]`, configured in `src/data/cold-storage.json`),
+(`My Drive/hexly.ai/06-future-cold-backups/`, configured in `~/.config/hexly/cold-storage.env`),
 then retire the replaced R2 key after production release via
 `bun run assets:r2 -- retire --plan <plan.json> --execute` so stale OG cards do
 not accumulate in `hexlyai`. Removing a project from the catalogue means removing
