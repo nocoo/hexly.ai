@@ -5,6 +5,47 @@ const catalogue = readProjects();
 const active = catalogue.filter((p) => !p.archived);
 const archived = catalogue.filter((p) => p.archived);
 
+test("keeps recent Profile order in directory and logo wall", async ({
+	page,
+}) => {
+	const recent = ["quill", "kiwy", "larky", "speedo", "roso"];
+	for (const [path, grid] of [
+		["/", ".project-grid"],
+		["/logos", ".logo-wall"],
+	] as const) {
+		await page.goto(path);
+		const cards = page.locator(`${grid} .project-card`);
+		await expect(cards).toHaveCount(active.length);
+		const ids = () =>
+			cards.evaluateAll((items) =>
+				items.map((item) => item.getAttribute("data-project")),
+			);
+		const initial = await ids();
+		expect(initial.slice(25, 31)).toEqual(["giraffe", ...recent]);
+		expect(initial.filter((id) => id === "quill")).toHaveLength(1);
+		await page.getByRole("button", { name: /^AI & agents/ }).click();
+		await expect(cards).toHaveCount(
+			catalogue.filter((p) => p.category === "ai").length,
+		);
+		expect((await ids()).filter((id) => recent.includes(id ?? ""))).toEqual(
+			recent,
+		);
+		await page.getByRole("button", { name: /^Developer tools/ }).click();
+		await expect(cards.first()).toHaveAttribute("data-project", "showtime");
+		await page.getByRole("button", { name: /^All projects/ }).click();
+		await page
+			.getByRole("button", { name: "Sort projects: Name, A–Z" })
+			.click();
+		await expect(cards).toHaveCount(active.length);
+		const alphabetical = await ids();
+		expect(alphabetical).toEqual(
+			active
+				.toSorted((a, b) => a.title.localeCompare(b.title, "en"))
+				.map((p) => p.id),
+		);
+	}
+});
+
 test("renders directory, surfaces, search, categories, sort, and archive picker", async ({
 	page,
 }) => {

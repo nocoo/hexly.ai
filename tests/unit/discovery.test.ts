@@ -143,6 +143,14 @@ describe("crawler discovery documents", () => {
 			],
 		});
 		expect(gallery.canonical).toBe("https://hexly.ai/logos");
+		for (const snapshot of [home, gallery]) {
+			const recent = ["quill", "kiwy", "larky", "speedo", "roso"];
+			const anchors = [
+				...snapshot.bodyHtml.matchAll(/href="\/projects\/([^"]+)"/g),
+			].map((match) => match[1]);
+			expect(anchors.slice(25, 31)).toEqual(["giraffe", ...recent]);
+			expect(anchors.filter((id) => id === "quill")).toHaveLength(1);
+		}
 		expect(page).toMatchObject({
 			canonical: "https://hexly.ai/projects/frogie",
 			title: "Frogie — hexly.ai",
