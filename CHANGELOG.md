@@ -2,14 +2,31 @@
 
 ## [1.17.0] - 2026-12-24
 
-### Features
+### Maintenance
 
-- Onboard Veil, Loft and Myna with approved logos, independent light/dark textures and textured presentation icons.
-- Align the recent catalogue and Profile order with the existing curated prefix and preserve the Snail redirect.
+- bump @fontsource-variable/geist-mono from 5.3.0 to 5.3.1 (#166) ([0c709ac](https://github.com/nocoo/hexly.ai/commit/0c709ac8fa010de45867cfe5abcbad61656d82c0))
+- bump @fontsource-variable/space-grotesk from 5.3.0 to 5.3.1 (#167) ([472a0c4](https://github.com/nocoo/hexly.ai/commit/472a0c40eaa360e79130169bb868509e2d55eda4))
+- bump @playwright/test from 1.65.2 to 1.66.1 (#173) ([8a1ba61](https://github.com/nocoo/hexly.ai/commit/8a1ba6140370e2db870b0694328afaa3652edd7d))
+- bump @types/react from 19.3.3 to 19.3.4 (#175) ([1898c0c](https://github.com/nocoo/hexly.ai/commit/1898c0c4e33b3bacf1e360ba2183adbb7e34f0e4))
+- bump @types/bun from 1.4.5 to 1.5.0 (#177) ([42bf19d](https://github.com/nocoo/hexly.ai/commit/42bf19d395b2375134e8c7fca78b507f33e5ac45))
+- Merge pull request #180 from nocoo/chore/deps-20261223 ([c4a7c2c](https://github.com/nocoo/hexly.ai/commit/c4a7c2c6a274c841336d14e9ac76989edc056c4d))
+- bump base-ci to v2026.29 ([5c640e8](https://github.com/nocoo/hexly.ai/commit/5c640e899de1974468a23262852664c6f902ba3c))
+- Merge pull request #181 from nocoo/chore/base-ci-v2026-29 ([1de8f49](https://github.com/nocoo/hexly.ai/commit/1de8f4956452c9683dc26be0d7e2c459873bd134))
+- externalize and sanitize cold-storage config ([ffe339d](https://github.com/nocoo/hexly.ai/commit/ffe339dc8be2d2b8c4898500bd613b8198ee0e2d))
+- bump vite from 8.4.1 to 8.4.5 ([1581e63](https://github.com/nocoo/hexly.ai/commit/1581e63698f861752dacfbe3473a3d9dbcd866ee))
+- bump @cloudflare/vite-plugin from 2.0.0 to 2.2.3 ([10d258d](https://github.com/nocoo/hexly.ai/commit/10d258d71bee5860de801af556b67a3e39ed0749))
+- bump cf from 1.0.0 to 1.4.0 ([159d9d1](https://github.com/nocoo/hexly.ai/commit/159d9d15cd42573ea0dbd6541d706615793bd493))
+- Merge pull request #182 from nocoo/chore/deps-20261224 ([606f571](https://github.com/nocoo/hexly.ai/commit/606f57106a18fd828e4f61675a7f72fc53a8b8c9))
+- Merge commit '9e9b5d25753725bdbdb4d447853a7358d127be38' into user/nocoli/hexly-brand-onboarding ([80fadf3](https://github.com/nocoo/hexly.ai/commit/80fadf35d2652c1e2c93c33d1e25c030077a5711))
+- Merge pull request #183 from nocoo/user/nocoli/hexly-brand-onboarding ([80d2245](https://github.com/nocoo/hexly.ai/commit/80d2245a43c84398a32e3b6242ba70ce739d3ba5))
 
 ### Fixes
 
-- Integrate the catalogue/profile source-order repair and verify the eight-project relative sequence.
+- align catalogue order and profile sources ([9e9b5d2](https://github.com/nocoo/hexly.ai/commit/9e9b5d25753725bdbdb4d447853a7358d127be38))
+
+### Features
+
+- onboard veil loft and myna ([5120e53](https://github.com/nocoo/hexly.ai/commit/5120e53a9c126877d233d9f552a27aa33ffdc090))
 
 ## [1.16.1] - 2026-12-20
 
