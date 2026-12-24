@@ -1,0 +1,30 @@
+{
+  "project": "myna",
+  "series": "character",
+  "sourceMode": "isolated-white",
+  "cornerRadius": 0.23,
+  "exportSizes": [2048, 1024, 512, 256, 128, 64, 48, 32, 24, 16],
+  "matte": {
+    "minimumChannel": 242,
+    "maximumChroma": 12,
+    "backgroundRgb": [255, 255, 255],
+    "edgeBand": 2,
+    "interiorDistance": 4,
+    "searchRadius": 7,
+    "minimumColorAlignment": 0.98,
+    "maximumMatteEnergy": 500,
+    "minimumComponentPixels": 0,
+    "backgroundSeedsAt2048": [],
+    "calibrationNote": "Native JPEG sampled: top modal RGB 255,255,255; corners and exterior are mostly 253–255. Threshold 242/chroma 12 removes JPEG matte noise without deleting enclosed eye highlights or foreground components. No component deletion or global white removal."
+  },
+  "background": {
+    "base": "#dce4d7", "light": "#f0f0e9", "shade": "#bdcbbb", "motif": "#71856d",
+    "grainAmplitude": 0.45, "grainSeed": 61223021, "motifOpacity": 0.13, "highlightOpacity": 0.25, "ribbonOpacity": 0.08,
+    "pattern": {"name": "Myna — quiet banyan leaf relief for local study preview", "layers": [
+      {"d": "M1030 865Q934 803 889 697M1030 762Q938 737 906 671M951 825Q908 792 878 745M1028 930Q972 900 924 854", "tone": "motif", "strokeWidth": 2},
+      {"d": "M1031 872Q950 820 901 723M964 834Q929 800 901 760", "tone": "highlight", "strokeWidth": 1.2}
+    ]}
+  },
+  "framing": {"scale": 1, "offsetAt2048": [0, 0], "intentionalEdges": ["left", "bottom"], "note": "Preserve exact approved native crop and all opaque subject RGB; left and lower continuation are intentional."},
+  "shadows": [{"color": [38, 62, 46], "opacity": 0.09, "blurAt2048": 25, "offsetAt2048": [8, 18]}]
+}

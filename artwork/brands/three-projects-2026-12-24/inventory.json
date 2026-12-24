@@ -1,0 +1,143 @@
+{
+  "model": "gpt-image-2.5-flare",
+  "siteBaseline": {
+    "light": "#f0f0e9",
+    "lightSurface": "#f8f8f2",
+    "dark": "#1e2824",
+    "darkSurface": "#27332c"
+  },
+  "tokenSource": "src/styles/base.css",
+  "authorization": {
+    "item": 101,
+    "decision": "e1236",
+    "scope": "Six exact raw textures approved; source and Hexly publication authorized"
+  },
+  "projects": [
+    {
+      "id": "veil",
+      "title": "Veil",
+      "archived": false,
+      "action": "generate",
+      "root": "/textures/veil/v1.0.0",
+      "version": "1.0.0",
+      "study": "artwork/brands/veil/texture-studies/2026-12-24-flare-01",
+      "officialProjectIdentity": {
+        "path": "/logos/originals/veil-family-2026-12-23-02-01.png",
+        "sha256": "a3fadb712c712171262208f26094df85f40711f6c2dcefab2c245eae0507ea14",
+        "rgbaSha256": "809e6c9fbd669369d40c5b7e6dfc2919b1732f2bb571ba8ca93620e567a1fadb",
+        "source": "https://github.com/nocoo/veil/blob/61a19df68f60e46be6b0ceaa343c57d52854ab03/logo.png",
+        "bytes": 2810215,
+        "width": 2048,
+        "height": 2048,
+        "kind": "original"
+      },
+      "existingKit": null,
+      "design": {
+        "identityType": "bird",
+        "language": "habitat-botanical",
+        "name": {
+          "en": "African savanna leaf relief",
+          "zh": "非洲稀树草原枝叶"
+        },
+        "description": {
+          "en": "Sparse acacia compound leaflets and angled branches from the lilac-breasted roller’s open African habitat.",
+          "zh": "紫胸佛法僧栖息的非洲开阔草原：疏朗金合欢复叶与细枝沿右下缘入画。"
+        },
+        "motif": "Acacia compound leaves and sparse branches",
+        "rationale": "The lilac-breasted roller uses open African woodland and savanna; this is habitat analogy, not a Veil feature."
+      },
+      "productEvidence": {
+        "source": "https://github.com/nocoo/veil/blob/61a19df68f60e46be6b0ceaa343c57d52854ab03/README.md",
+        "purpose": {
+          "en": "Native macOS menu-bar real-time subtitle translation overlay",
+          "zh": "macOS 菜单栏全局实时翻译字幕浮窗"
+        },
+        "inspectedRevision": "61a19df68f60e46be6b0ceaa343c57d52854ab03"
+      }
+    },
+    {
+      "id": "loft",
+      "title": "Loft",
+      "archived": false,
+      "action": "generate",
+      "root": "/textures/loft/v1.0.0",
+      "version": "1.0.0",
+      "study": "artwork/brands/loft/texture-studies/2026-12-24-flare-01",
+      "officialProjectIdentity": {
+        "path": "/logos/originals/loft-family-2026-12-24-02-01.png",
+        "sha256": "8acb50896b167e22bcdd1b641ef2824ad915e9277135718ea28998c0b50ca9ad",
+        "rgbaSha256": "36b2ad0d0b8496012fcd36514c89d64545baa05662ca489af859a3afbd948227",
+        "source": "https://github.com/nocoo/loft/blob/9b8dae8a4d5ef271ba64b2fd78684910a3e869dc/logo.png",
+        "bytes": 1390494,
+        "width": 2048,
+        "height": 2048,
+        "kind": "original"
+      },
+      "existingKit": null,
+      "design": {
+        "identityType": "material",
+        "language": "working-surface",
+        "name": {
+          "en": "Tier assembly bench",
+          "zh": "层板装配台"
+        },
+        "description": {
+          "en": "Shallow coaxial locating marks and datum lines pressed into a continuous matte assembly bench.",
+          "zh": "连续哑光装配台上的浅压同轴定位纹与基准线，表达层次而不画第二个图标。"
+        },
+        "motif": "Coaxial locating marks and shallow datum lines",
+        "rationale": "The tiered physical identity maps to a precision assembly bench; no second icon or literal console."
+      },
+      "productEvidence": {
+        "source": "https://github.com/nocoo/loft/blob/9b8dae8a4d5ef271ba64b2fd78684910a3e869dc/README.md",
+        "purpose": {
+          "en": "Native macOS port, process-tree and dual-mode service manager",
+          "zh": "macOS 原生端口、异构进程树与双模式服务管理器"
+        },
+        "inspectedRevision": "9b8dae8a4d5ef271ba64b2fd78684910a3e869dc"
+      }
+    },
+    {
+      "id": "myna",
+      "title": "Myna",
+      "archived": false,
+      "action": "generate",
+      "root": "/textures/myna/v1.0.0",
+      "version": "1.0.0",
+      "study": "artwork/brands/myna/texture-studies/2026-12-24-flare-01",
+      "officialProjectIdentity": {
+        "path": "/logos/originals/myna-family-2026-12-23-02-01.png",
+        "sha256": "b6e9a0db11dc871a85fc6d4e24f45ed359fd04bbeb77cae5a7eecee870f21435",
+        "rgbaSha256": "664b2a37a02e3affe41ba095bd5ee0da9e121eb4c99e1ed6128e04599d9bcd95",
+        "source": "https://github.com/nocoo/myna/blob/b39f810e73ea91146041d1b1bfef2450587cdb57/logo.png",
+        "bytes": 1856311,
+        "width": 2048,
+        "height": 2048,
+        "kind": "original"
+      },
+      "existingKit": null,
+      "design": {
+        "identityType": "bird",
+        "language": "habitat-botanical",
+        "name": {
+          "en": "South Asian canopy leaves",
+          "zh": "南亚湿润林冠"
+        },
+        "description": {
+          "en": "Broad Ficus/banyan leaves and sparse fig-tree twigs from the common hill myna’s humid forest habitat.",
+          "zh": "鹩哥栖息的南亚湿润林冠：宽阔榕叶与稀疏榕枝沿右下缘入画。"
+        },
+        "motif": "Ficus/banyan broad leaves and sparse fig twigs",
+        "rationale": "Common hill mynas use humid South Asian wooded canopy; distinct from Veil’s sparse African savanna."
+      },
+      "productEvidence": {
+        "source": "https://github.com/nocoo/myna/blob/b39f810e73ea91146041d1b1bfef2450587cdb57/README.md",
+        "purpose": {
+          "en": "Real-time simultaneous speech translation workbench for YouTube videos powered by Gemini 4 Live",
+          "zh": "基于 Gemini 4 Live 的 YouTube 视频实时语音同传工作台"
+        },
+        "inspectedRevision": "b39f810e73ea91146041d1b1bfef2450587cdb57"
+      }
+    }
+  ]
+}

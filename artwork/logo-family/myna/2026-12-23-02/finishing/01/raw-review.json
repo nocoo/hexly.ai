@@ -1,0 +1,54 @@
+{
+  "status": "approved",
+  "imageSha256": "aaf6b8f232c2dca3aae3d8b4349e79f87119ff4f1a39a9ae5cef488ff021acc1",
+  "recordedAt": "2026-12-23T12:48:57.769637+00:00",
+  "nextStep": "Retain these exact bytes; no redraw. Any downstream processing remains separate.",
+  "dimensions": [
+    2048,
+    2048
+  ],
+  "bytes": 1002338,
+  "inspection": {
+    "format": "JPEG",
+    "mode": "RGB",
+    "alphaExtrema": null,
+    "corners": [
+      [
+        255,
+        255,
+        255
+      ],
+      [
+        255,
+        255,
+        255
+      ],
+      [
+        54,
+        68,
+        79
+      ],
+      [
+        251,
+        251,
+        251
+      ]
+    ],
+    "nativeSizeMatchesRequest": true,
+    "preview": "macOS Preview opened successfully; original visually inspected",
+    "visualFindings": [
+      "Recognizable common hill myna: dark head with blue-violet facets, yellow-orange bare wattle behind the eye, and a natural blunt yellow-orange bill.",
+      "The wattle is a strong orange/yellow focal group; the adjoining iridescence is rendered mostly as one cyan/teal plane, not a multicolor rainbow.",
+      "Broad connected flat facets and expressive dark eye with a compact catchlight; no prop or floating symbol.",
+      "Head enters from the left but the substantial neck/body continuation also touches the bottom; the upper-right field remains uninterrupted and pure white.",
+      "The model chose a larger neck/shoulder continuation than a tight head-only crop; the opposite right edge stays clear.",
+      "The lower-left corner is occupied by the bird rather than white (sampled RGB 54,68,79); remaining corners are white or near white. This is an edge-entry deviation, not a separate background."
+    ],
+    "statusDecision": "approved; exact owner decision recorded from item 101 e1198"
+  },
+  "decisionSource": "owner item 101 e1198",
+  "decision": "通过，保留这张原图",
+  "ownerReviewedExactBytes": true,
+  "decisionRecordedAt": "2026-12-23T23:07:21.428680+00:00",
+  "pendingRecordedAt": "2026-12-23T12:48:57.769637+00:00"
+}

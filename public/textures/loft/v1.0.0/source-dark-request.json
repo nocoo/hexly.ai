@@ -1,0 +1,22 @@
+{
+  "startedAt": "2026-12-23T23:38:59.701802+00:00",
+  "provider": "local Magpie through installed system0-image-generation-gpt",
+  "endpoint": "http://127.0.0.1:3425/v1/images/generations",
+  "method": "POST",
+  "contentType": "application/json",
+  "parameters": {
+    "model": "gpt-image-2.5-flare",
+    "size": "1024x1024",
+    "quality": "high",
+    "n": 1
+  },
+  "promptFile": "prompt.txt",
+  "promptSha256": "7acfbc16ad9475eea2dc8b8352bf6f9a0ee8bec272e43f02f32d2175f4b7367a",
+  "referenceImages": [],
+  "theme": "dark",
+  "attempt": 1,
+  "helper": "/Users/nocoo/.agents/skills/system0-image-generation-gpt/scripts/generate.py",
+  "helperSha256": "66081cc8c49460a31eedd98a2dbfbd07b673a8c27f447c2bd0d2ef6988e80122",
+  "fallback": "none",
+  "automaticRetries": 0
+}

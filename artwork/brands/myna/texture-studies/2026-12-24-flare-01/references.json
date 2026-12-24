@@ -1,0 +1,62 @@
+{
+  "references": [
+    {
+      "project": "kiwy",
+      "theme": "light",
+      "path": "/Users/nocoo/workspace/personal/hexly.ai/artwork/brands/kiwy/texture-studies/2026-12-13-gpt-01/light/raw.png",
+      "sha256": "3e11db885dc26911316fea24bbce039aad190095460a43602228c215a0962a6f",
+      "bytes": 1981368,
+      "promptPath": "/Users/nocoo/workspace/personal/hexly.ai/artwork/brands/kiwy/texture-studies/2026-12-13-gpt-01/light/prompt.txt",
+      "approvalPath": "/Users/nocoo/workspace/personal/hexly.ai/artwork/brands/kiwy/texture-studies/2026-12-13-gpt-01/light/raw-review.json",
+      "approvalStatus": "approved",
+      "decisionSource": "owner-chat-2026-12-13-delegated-textures",
+      "ownerReviewedExactBytes": false,
+      "role": "same family card construction, quiet left 62%, low-chroma relief and right/lower edge continuation; not submitted to generation",
+      "submitted": false
+    },
+    {
+      "project": "larky",
+      "theme": "dark",
+      "path": "/Users/nocoo/workspace/personal/hexly.ai/artwork/brands/larky/texture-studies/2026-12-13-gpt-01/dark/raw.png",
+      "sha256": "0cc24de0021956cac04f79374b21e007ca177af93d3b0819eb9276520dd2ffd7",
+      "bytes": 1832277,
+      "promptPath": "/Users/nocoo/workspace/personal/hexly.ai/artwork/brands/larky/texture-studies/2026-12-13-gpt-01/dark/prompt.txt",
+      "approvalPath": "/Users/nocoo/workspace/personal/hexly.ai/artwork/brands/larky/texture-studies/2026-12-13-gpt-01/dark/raw-review.json",
+      "approvalStatus": "approved",
+      "decisionSource": "owner-chat-2026-12-13-delegated-textures",
+      "ownerReviewedExactBytes": false,
+      "role": "same family card construction, quiet left 62%, low-chroma relief and right/lower edge continuation; not submitted to generation",
+      "submitted": false
+    },
+    {
+      "project": "pi-agent-policy",
+      "theme": "light",
+      "path": "/Users/nocoo/workspace/personal/hexly.ai/artwork/brands/pi-agent-policy/texture-studies/2026-09-14-flare-01/light/prompt.txt",
+      "sha256": "f6c3bbd3cbb0d71c78d3bf68607dad745df66142f87a45e14a71f02476fe4401",
+      "role": "material-tool precedent for physical pressed surface and restrained product light only; never its reset motif or botanical language",
+      "submitted": false
+    }
+  ],
+  "checkoutRevision": "ffe339dc8be2d2b8c4898500bd613b8198ee0e2d",
+  "source": {
+    "repo": "nocoo/myna",
+    "revision": "892e667a273033c47e1e0229f24a67d88bd614ed",
+    "readmeGitBlob": "d774a3e679d1f735b0857e4d5dbbbfef27034b5b",
+    "readmeUrl": "https://github.com/nocoo/myna/blob/main/README.md"
+  },
+  "helper": {
+    "path": "/Users/nocoo/.agents/skills/system0-image-generation-gpt/scripts/generate.py",
+    "sha256": "66081cc8c49460a31eedd98a2dbfbd07b673a8c27f447c2bd0d2ef6988e80122",
+    "skillPath": "/Users/nocoo/.agents/skills/system0-image-generation-gpt/SKILL.md",
+    "skillSha256": "897423b51e20cb3eb48eb1b480fe0529f9e119ec392059e9bcf9d13733c9bb39",
+    "endpoint": "http://127.0.0.1:3425/v1/images/generations",
+    "requestedModel": "gpt-image-2.5-flare",
+    "size": "1024x1024",
+    "quality": "high",
+    "n": 1,
+    "referenceImages": [],
+    "fallback": "none",
+    "automaticRetries": 0
+  },
+  "catalogueProjectFile": "absent; intentionally not created"
+}

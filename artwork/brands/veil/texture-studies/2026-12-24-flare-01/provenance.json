@@ -1,0 +1,202 @@
+{
+  "study": "2026-12-24-flare-01",
+  "project": "veil",
+  "themes": {
+    "light": {
+      "rawSha256": "454e49a794ffeba7a58efea29b0861b145c9933ebea932724faec30435a1253f",
+      "format": "PNG",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "samples": {
+        "0,0": [
+          241,
+          233,
+          227
+        ],
+        "1023,0": [
+          242,
+          235,
+          226
+        ],
+        "0,1023": [
+          229,
+          226,
+          212
+        ],
+        "1023,1023": [
+          224,
+          218,
+          206
+        ],
+        "100,100": [
+          240,
+          239,
+          227
+        ],
+        "512,100": [
+          236,
+          234,
+          221
+        ],
+        "100,512": [
+          237,
+          235,
+          224
+        ],
+        "512,512": [
+          236,
+          233,
+          221
+        ],
+        "900,900": [
+          235,
+          232,
+          219
+        ]
+      },
+      "targetTokens": {
+        "page": "#f0f0e9",
+        "surface": "#f8f8f2",
+        "ink": "#30372e",
+        "muted": "#68705f"
+      },
+      "contrast": {
+        "left62Ink": {
+          "minimum": 1.1842,
+          "p01": 9.1218,
+          "median": 10.0878,
+          "samples": 650240
+        },
+        "left62Muted": {
+          "minimum": 1.0003,
+          "p01": 3.8347,
+          "median": 4.2407,
+          "samples": 650240
+        },
+        "fullInk": {
+          "minimum": 1.1842,
+          "p01": 3.3178,
+          "median": 10.0018,
+          "samples": 1048576
+        },
+        "fullMuted": {
+          "minimum": 1.0001,
+          "p01": 1.3981,
+          "median": 4.2046,
+          "samples": 1048576
+        }
+      },
+      "method": "Raw RGB contrast against real base.css tokens; left 62% x=0..634. No production overlay or raw modification.",
+      "isolatedCardContrast": {
+        "opacity": 0.45,
+        "pageToken": "#f0f0e9",
+        "inkToken": "#30372e",
+        "left62Minimum": 4.7337,
+        "left62P01": 9.9945,
+        "left62Median": 10.4402,
+        "scope": "Isolated arithmetic compositing for review only; raw unchanged; not a production opacity decision."
+      }
+    },
+    "dark": {
+      "rawSha256": "fe284d2a70d63268d2dda4b63396a5fcfc15eb43cc79a4589870f6b247c57bf0",
+      "format": "PNG",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "samples": {
+        "0,0": [
+          44,
+          51,
+          45
+        ],
+        "1023,0": [
+          23,
+          32,
+          28
+        ],
+        "0,1023": [
+          37,
+          41,
+          39
+        ],
+        "1023,1023": [
+          95,
+          91,
+          85
+        ],
+        "100,100": [
+          31,
+          38,
+          32
+        ],
+        "512,100": [
+          32,
+          40,
+          34
+        ],
+        "100,512": [
+          25,
+          32,
+          27
+        ],
+        "512,512": [
+          32,
+          39,
+          33
+        ],
+        "900,900": [
+          76,
+          83,
+          67
+        ]
+      },
+      "targetTokens": {
+        "page": "#1e2824",
+        "surface": "#27332c",
+        "ink": "#e6e9dc",
+        "muted": "#a0aa9a"
+      },
+      "contrast": {
+        "left62Ink": {
+          "minimum": 2.1214,
+          "p01": 11.1546,
+          "median": 12.5731,
+          "samples": 650240
+        },
+        "left62Muted": {
+          "minimum": 1.0836,
+          "p01": 5.6979,
+          "median": 6.4225,
+          "samples": 650240
+        },
+        "fullInk": {
+          "minimum": 1.8871,
+          "p01": 5.6266,
+          "median": 12.5731,
+          "samples": 1048576
+        },
+        "fullMuted": {
+          "minimum": 1.0213,
+          "p01": 2.8741,
+          "median": 6.4225,
+          "samples": 1048576
+        }
+      },
+      "method": "Raw RGB contrast against real base.css tokens; left 62% x=0..634. No production overlay or raw modification.",
+      "isolatedCardContrast": {
+        "opacity": 0.45,
+        "pageToken": "#1e2824",
+        "inkToken": "#e6e9dc",
+        "left62Minimum": 5.363,
+        "left62P01": 11.83,
+        "left62Median": 12.4615,
+        "scope": "Isolated arithmetic compositing for review only; raw unchanged; not a production opacity decision."
+      }
+    }
+  },
+  "references": "artwork/brands/veil/texture-studies/2026-12-24-flare-01/references.json",
+  "scope": "Isolated raw review only; 320px checks are derivatives in checks/, not production exports."
+}

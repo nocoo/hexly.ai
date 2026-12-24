@@ -1,5 +1,16 @@
 # Changelog
 
+## [1.17.0] - 2026-12-24
+
+### Features
+
+- Onboard Veil, Loft and Myna with approved logos, independent light/dark textures and textured presentation icons.
+- Align the recent catalogue and Profile order with the existing curated prefix and preserve the Snail redirect.
+
+### Fixes
+
+- Integrate the catalogue/profile source-order repair and verify the eight-project relative sequence.
+
 ## [1.16.1] - 2026-12-20
 
 ### Maintenance

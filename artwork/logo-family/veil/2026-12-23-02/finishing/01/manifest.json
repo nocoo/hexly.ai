@@ -1,0 +1,339 @@
+{
+	"createdAt": "2026-12-23T23:32:08.378Z",
+	"pass": "01",
+	"tool": "artwork/logo-family/tools/finish_study.mjs",
+	"toolSha256": "3e68fac6f8c8f55721d15b50ca5b6eddb6ab1176f121ca341333699c7056ab88",
+	"sharp": "0.35.6",
+	"input": {
+		"path": "../../raw/generated.jpeg",
+		"sha256": "9e6892639fb0ef7bebc09146f9b487d897f0b646739aad3fc6cf4797ef9f69e3",
+		"width": 2048,
+		"height": 2048
+	},
+	"method": "Border-connected near-white extraction with optional recorded interior background seeds and pale-anatomy protection; recipe-specific edge alpha matting and color decontamination. No global white deletion. Whole-group placement is recorded separately.",
+	"settings": {
+		"project": "veil",
+		"series": "character",
+		"sourceMode": "isolated-white",
+		"cornerRadius": 0.23,
+		"exportSizes": [
+			2048,
+			1024,
+			512,
+			256,
+			128,
+			64,
+			48,
+			32,
+			24,
+			16
+		],
+		"matte": {
+			"minimumChannel": 242,
+			"maximumChroma": 12,
+			"backgroundRgb": [
+				255,
+				255,
+				255
+			],
+			"edgeBand": 2,
+			"interiorDistance": 4,
+			"searchRadius": 7,
+			"minimumColorAlignment": 0.98,
+			"maximumMatteEnergy": 500,
+			"minimumComponentPixels": 0,
+			"backgroundSeedsAt2048": [],
+			"calibrationNote": "Native JPEG sampled: top modal RGB 255,255,255; corners and exterior are mostly 253–255. Threshold 242/chroma 12 removes matte noise while preserving pale aqua crown, enclosed eye highlights and disconnected details. No component deletion."
+		},
+		"background": {
+			"base": "#e4e5d9",
+			"light": "#f0f0e9",
+			"shade": "#c6cebc",
+			"motif": "#7b886b",
+			"grainAmplitude": 0.45,
+			"grainSeed": 61223022,
+			"motifOpacity": 0.12,
+			"highlightOpacity": 0.24,
+			"ribbonOpacity": 0.08,
+			"pattern": {
+				"name": "Veil — sparse savanna stem relief for local study preview",
+				"layers": [
+					{
+						"d": "M74 1030Q121 889 100 741M100 838Q58 798 25 784M112 790Q143 748 181 733M107 888Q149 845 174 840",
+						"tone": "motif",
+						"strokeWidth": 2
+					},
+					{
+						"d": "M80 1020Q123 888 111 789M107 828Q79 804 48 794",
+						"tone": "highlight",
+						"strokeWidth": 1.2
+					}
+				]
+			}
+		},
+		"framing": {
+			"scale": 1,
+			"offsetAt2048": [
+				0,
+				0
+			],
+			"intentionalEdges": [
+				"right",
+				"bottom"
+			],
+			"note": "Preserve exact approved native crop and opaque RGB; the right and lower feather continuation are intentional."
+		},
+		"shadows": [
+			{
+				"color": [
+					43,
+					66,
+					48
+				],
+				"opacity": 0.08,
+				"blurAt2048": 25,
+				"offsetAt2048": [
+					8,
+					18
+				]
+			}
+		]
+	},
+	"statistics": {
+		"backgroundPixels": 2397133,
+		"foregroundPixels": 1797171,
+		"softEdgePixels": 7019,
+		"removedComponents": 0,
+		"removedComponentPixels": 0,
+		"bounds": {
+			"left": 780,
+			"top": 259,
+			"right": 2047,
+			"bottom": 2047
+		}
+	},
+	"placement": {
+		"scale": 1,
+		"offsetAt2048": [
+			0,
+			0
+		],
+		"bounds": {
+			"left": 780,
+			"top": 259,
+			"right": 2047,
+			"bottom": 2047
+		},
+		"visibleAlphaThreshold": 16,
+		"minimumRoundedEdgeClearance": -194.40404963903603,
+		"clippedPixels": 47610
+	},
+	"emission": [],
+	"files": [
+		{
+			"path": "settings.json",
+			"bytes": 1645,
+			"sha256": "83b88a95783a0f0895f2cde17c270ab3d2fc3d2eb9185ee652a4a386c9115e0f"
+		},
+		{
+			"path": "raw-review.json",
+			"bytes": 2023,
+			"sha256": "b46df7ab2ff4829080e7988f4268625caafcb21f7a65e0bf9dc51f56ca63ff01"
+		},
+		{
+			"path": "tool-snapshot.mjs",
+			"bytes": 29501,
+			"sha256": "3e68fac6f8c8f55721d15b50ca5b6eddb6ab1176f121ca341333699c7056ab88"
+		},
+		{
+			"path": "extracted-foreground.png",
+			"bytes": 2810215,
+			"sha256": "a3fadb712c712171262208f26094df85f40711f6c2dcefab2c245eae0507ea14"
+		},
+		{
+			"path": "alpha-mask.png",
+			"bytes": 52639,
+			"sha256": "34a83817d09f76e72d653a6a9222d23daecdf97f0040a354773f5da99ebdb3bf"
+		},
+		{
+			"path": "background.svg",
+			"bytes": 734,
+			"sha256": "615ed95290c2f715a456fb63fc53ace021f3f79fe8343fe3d48805fbf975f25c"
+		},
+		{
+			"path": "background.png",
+			"bytes": 174065,
+			"sha256": "f5baa56044885af3baae8c6cb128a3d4b5841f0d268481440f91ac8d2fc56a30"
+		},
+		{
+			"path": "shadow-1.png",
+			"bytes": 110416,
+			"sha256": "ef550666e1f96f298d7282083edf3f1d226b3b8a8319a042a9a62c519ae5f9ed"
+		},
+		{
+			"path": "exports/veil-transparent-2048.png",
+			"bytes": 2810215,
+			"sha256": "a3fadb712c712171262208f26094df85f40711f6c2dcefab2c245eae0507ea14"
+		},
+		{
+			"path": "exports/veil-icon-2048.png",
+			"bytes": 2945118,
+			"sha256": "c738eb107152bbc91b4d7053c8c2b46e9d995793d8d06c39ac9cfd42d1d3656e"
+		},
+		{
+			"path": "exports/veil-rounded-2048.png",
+			"bytes": 2900304,
+			"sha256": "f1a05d454817bee097a7280ccee633f852a13a41d15bddf0a68291c08cbf48e6"
+		},
+		{
+			"path": "exports/veil-transparent-1024.png",
+			"bytes": 906135,
+			"sha256": "397a4308da1ea9c0288ca43eb461992c43f4c92846eef87bcfd250f97b21a60e"
+		},
+		{
+			"path": "exports/veil-icon-1024.png",
+			"bytes": 954587,
+			"sha256": "29b23cd5fa3338f78ce3a26b68a1257811018dd2d0beee7c3ebcff3c34aecf69"
+		},
+		{
+			"path": "exports/veil-rounded-1024.png",
+			"bytes": 952428,
+			"sha256": "261731eadd70ca04f491e62b8f4963e6fdd56ec6c3299473c3b6ae4534928f92"
+		},
+		{
+			"path": "exports/veil-transparent-512.png",
+			"bytes": 259846,
+			"sha256": "0d4f1fb10d4216bb7e4013bbf3e1fbedf4a2af702f00f5d5328243f06cb7fe52"
+		},
+		{
+			"path": "exports/veil-icon-512.png",
+			"bytes": 277850,
+			"sha256": "1bdfbaa95aaa5b04774e4fcdd59988e65fe36ffbfd87edebb1c87679e91e686c"
+		},
+		{
+			"path": "exports/veil-rounded-512.png",
+			"bytes": 280723,
+			"sha256": "f113779102e64988e86d3370d52e3ab5a307bb63430b7109e126bfc106a8aaf5"
+		},
+		{
+			"path": "exports/veil-transparent-256.png",
+			"bytes": 77643,
+			"sha256": "3ed87f51ffba83eff2871859e4dc9d344351153648ed2084bbe79b6b7f2d3500"
+		},
+		{
+			"path": "exports/veil-icon-256.png",
+			"bytes": 85005,
+			"sha256": "1b9ff8d283a1ee0adf9df11e1a0a54126cf714040bc1924d72ea4a5c89dc7919"
+		},
+		{
+			"path": "exports/veil-rounded-256.png",
+			"bytes": 87416,
+			"sha256": "45d2cd128b6b741331bcbb066f36aba9136192a125913effed548685b34ef914"
+		},
+		{
+			"path": "exports/veil-transparent-128.png",
+			"bytes": 23579,
+			"sha256": "c7b9dc0312684fd2dc5c150d6308dd6721422065ac058d2f0ad01539c9bfbd8b"
+		},
+		{
+			"path": "exports/veil-icon-128.png",
+			"bytes": 26525,
+			"sha256": "c572939398b92df101af19475acfa01c4fa531b0a788f00749b2258044d872ea"
+		},
+		{
+			"path": "exports/veil-rounded-128.png",
+			"bytes": 28035,
+			"sha256": "c69a254e67c25d53375746cc5bfa0ab59efc9f2348c6a059832978ada6ba49a2"
+		},
+		{
+			"path": "exports/veil-transparent-64.png",
+			"bytes": 6768,
+			"sha256": "e2f3a0681059862ca535cac2ed748374a0d582349511be0a2e563e0f1e63b8db"
+		},
+		{
+			"path": "exports/veil-icon-64.png",
+			"bytes": 8175,
+			"sha256": "080b1abfdcafc21e072f053dc6fc4bff88fdd46cf9c471caa70a792c38e60969"
+		},
+		{
+			"path": "exports/veil-rounded-64.png",
+			"bytes": 8823,
+			"sha256": "e56d75479604f2598eb6f8308c9b513ab49668097c8112755fc6d672bea1eecf"
+		},
+		{
+			"path": "exports/veil-transparent-48.png",
+			"bytes": 4067,
+			"sha256": "b11dada46ba286798a98bf3b0e7c5fee81437a922415e43b973ec469b5da0788"
+		},
+		{
+			"path": "exports/veil-icon-48.png",
+			"bytes": 4896,
+			"sha256": "cfdde459fa2d5147f268ed5e4eef578bd5f83e1a6f3ac181edf543456e0459d5"
+		},
+		{
+			"path": "exports/veil-rounded-48.png",
+			"bytes": 5388,
+			"sha256": "ba46fb05ea3c2bc62e71ce9fa452b22f8b72ab165f0fb61033e27ec6ed73327b"
+		},
+		{
+			"path": "exports/veil-transparent-32.png",
+			"bytes": 2010,
+			"sha256": "8aa8e6a9c24218af5581a0108bdb463d7a96abae291836909e511b03cf0febfe"
+		},
+		{
+			"path": "exports/veil-icon-32.png",
+			"bytes": 2604,
+			"sha256": "1263c52546cc4b14ce752359ce775ee7675697487bdc7d132aad4fbaba330386"
+		},
+		{
+			"path": "exports/veil-rounded-32.png",
+			"bytes": 2825,
+			"sha256": "c243bb4fd6bea44ad21a3a4a546944bf0769dfa517a761dbd137c077b84941b3"
+		},
+		{
+			"path": "exports/veil-transparent-24.png",
+			"bytes": 1271,
+			"sha256": "1f1eeef4d6d39504ee265bc87d05e4bb541afe4a7b9e114206e1e7f1f92d5c5e"
+		},
+		{
+			"path": "exports/veil-icon-24.png",
+			"bytes": 1614,
+			"sha256": "61c3d822ec6bba8166df4fe6293b1bf4e92b051efe938a17e3e43ec9f06d67d4"
+		},
+		{
+			"path": "exports/veil-rounded-24.png",
+			"bytes": 1786,
+			"sha256": "3a5b23eb552c481700ecb2658dd46290c1706ce0d7f64fda801d40b27752c0e9"
+		},
+		{
+			"path": "exports/veil-transparent-16.png",
+			"bytes": 696,
+			"sha256": "dc1d91d6854942c2db7c30738826ac0f531b014dcff64b7fb70adcb7194902da"
+		},
+		{
+			"path": "exports/veil-icon-16.png",
+			"bytes": 863,
+			"sha256": "b460fd0c014aa785543ec663bdf2c44bb5fa783d790cc446129a8cfc1e33a4b7"
+		},
+		{
+			"path": "exports/veil-rounded-16.png",
+			"bytes": 934,
+			"sha256": "5e27877107944124d538e3085661f5e1e3f37e400d4d84cb00cd7d00f8619a39"
+		},
+		{
+			"path": "exports/veil-white-2048.png",
+			"bytes": 2682736,
+			"sha256": "8d8d79660045bcd43d55216eb1df4b59f072b853614eb754fca494048668a60d"
+		},
+		{
+			"path": "previews/on-light-1024.png",
+			"bytes": 856770,
+			"sha256": "e7db3185d0b62900c872c38db0da31c393e2a488eb8c7716cfff8532345d051f"
+		},
+		{
+			"path": "previews/on-dark-1024.png",
+			"bytes": 859783,
+			"sha256": "ca7435bf0ca2e071adbf2b69cc5ba1a85de439a386e392e2f57d0378b2a64c83"
+		}
+	]
+}

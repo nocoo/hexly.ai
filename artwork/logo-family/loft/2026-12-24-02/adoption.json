@@ -1,0 +1,24 @@
+{
+  "project": "loft",
+  "study": "2026-12-24-02",
+  "finishing": "01",
+  "sourceRepository": "nocoo/loft",
+  "sourceRevision": "9b8dae8a4d5ef271ba64b2fd78684910a3e869dc",
+  "sourcePath": "logo.png",
+  "sourceLogoSha256": "8acb50896b167e22bcdd1b641ef2824ad915e9277135718ea28998c0b50ca9ad",
+  "nativeRawSha256": "85dbf5112eaff5befc970a86c3692c3d4feb65072f13a6f703c87bf823e66d66",
+  "nativeFormat": "JPEG",
+  "dimensions": [
+    2048,
+    2048
+  ],
+  "sourceConsumers": {
+    "readme": [
+      "README.md",
+      "docs/README.en.md"
+    ],
+    "platform": "assets/brand/icon.png; scripts/make-icon.swift; CFBundleIconFile; native bundle"
+  },
+  "verification": "Local lint, 149 unit tests, 3 integration tests, 3 E2E tests and release bundle passed; remote CI rerun pending.",
+  "publication": "Source brand commit pushed only; no product release version was changed."
+}

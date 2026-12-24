@@ -1,0 +1,62 @@
+{
+  "project": "veil",
+  "rawSha256": "9e6892639fb0ef7bebc09146f9b487d897f0b646739aad3fc6cf4797ef9f69e3",
+  "opaqueSourceRgbCompared": 1790152,
+  "opaqueChannelMismatches": 0,
+  "softEdgePixels": 7019,
+  "transparentPixels": 2397133,
+  "removedComponents": 0,
+  "placement": {
+    "scale": 1,
+    "offsetAt2048": [
+      0,
+      0
+    ],
+    "bounds": {
+      "left": 780,
+      "top": 259,
+      "right": 2047,
+      "bottom": 2047
+    },
+    "visibleAlphaThreshold": 16,
+    "minimumRoundedEdgeClearance": -194.40404963903603,
+    "clippedPixels": 47610
+  },
+  "smallSizes": {
+    "16": {
+      "width": 16,
+      "height": 16,
+      "alphaMin": 0,
+      "alphaMax": 255,
+      "opaque": 72,
+      "visible": 121
+    },
+    "24": {
+      "width": 24,
+      "height": 24,
+      "alphaMin": 0,
+      "alphaMax": 255,
+      "opaque": 187,
+      "visible": 266
+    },
+    "32": {
+      "width": 32,
+      "height": 32,
+      "alphaMin": 0,
+      "alphaMax": 255,
+      "opaque": 353,
+      "visible": 461
+    }
+  },
+  "checks": [
+    "Native opaque RGB compared through identical Sharp decoder",
+    "16/24/32 transparent PNGs decoded and alpha measured",
+    "Rounded-edge placement uses finisher manifest threshold 16",
+    "Native framing retained at scale 1; no object redraw"
+  ],
+  "visualFindings": "Crown, beak and lilac/blue-green feather focal area retained; 16 px silhouette/colors readable, 24/32 clearer; native right and bottom edge entry is intentional, causing rounded clipping.",
+  "brightDarkPreviews": "Both on-light and on-dark 1024px previews visually inspected.",
+  "sizeReview": "checks/size-review.png; isolated 4x nearest-neighbor QA view from the actual 16/24/32 exports, not a production derivative.",
+  "roundedOutline": "Intentional source edge intersections are not reframed.",
+  "transparentMasterSha256": "a3fadb712c712171262208f26094df85f40711f6c2dcefab2c245eae0507ea14"
+}

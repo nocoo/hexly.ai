@@ -1,0 +1,125 @@
+{
+	"project": "myna",
+	"version": "1.0.0",
+	"scope": {
+		"id": "hexly-campaign",
+		"productUIChanged": false,
+		"officialIdentityChanged": false,
+		"officialIdentityRecolored": false,
+		"campaignReplacesOfficialIdentity": false
+	},
+	"design": {
+		"identityType": "bird",
+		"language": "habitat-botanical",
+		"name": {
+			"en": "South Asian canopy leaves",
+			"zh": "南亚湿润林冠"
+		},
+		"description": {
+			"en": "Broad Ficus/banyan leaves and sparse fig-tree twigs from the common hill myna’s humid forest habitat.",
+			"zh": "鹩哥栖息的南亚湿润林冠：宽阔榕叶与稀疏榕枝沿右下缘入画。"
+		},
+		"motif": "Ficus/banyan broad leaves and sparse fig twigs",
+		"rationale": "Common hill mynas use humid South Asian wooded canopy; distinct from Veil’s sparse African savanna."
+	},
+	"productEvidence": {
+		"source": "https://github.com/nocoo/myna/blob/b39f810e73ea91146041d1b1bfef2450587cdb57/README.md",
+		"purpose": {
+			"en": "Real-time simultaneous speech translation workbench for YouTube videos powered by Gemini 4 Live",
+			"zh": "基于 Gemini 4 Live 的 YouTube 视频实时语音同传工作台"
+		},
+		"inspectedRevision": "b39f810e73ea91146041d1b1bfef2450587cdb57"
+	},
+	"officialProjectIdentity": {
+		"path": "/logos/originals/myna-family-2026-12-23-02-01.png",
+		"sha256": "b6e9a0db11dc871a85fc6d4e24f45ed359fd04bbeb77cae5a7eecee870f21435",
+		"rgbaSha256": "664b2a37a02e3affe41ba095bd5ee0da9e121eb4c99e1ed6128e04599d9bcd95",
+		"source": "https://github.com/nocoo/myna/blob/b39f810e73ea91146041d1b1bfef2450587cdb57/logo.png",
+		"bytes": 1856311,
+		"width": 2048,
+		"height": 2048,
+		"kind": "original"
+	},
+	"existingKit": null,
+	"sourceInventory": "artwork/brands/three-projects-2026-12-24/inventory.json",
+	"sourceInventorySha256": "09680fe87784302c87e02b52fef6a2e933c2f982163dbc28e49b8d380b37cce5",
+	"siteBaseline": {
+		"light": "#f0f0e9",
+		"lightSurface": "#f8f8f2",
+		"dark": "#1e2824",
+		"darkSurface": "#27332c"
+	},
+	"tokenSource": "src/styles/base.css",
+	"generations": [
+		{
+			"theme": "light",
+			"model": "gpt-image-2.5-flare",
+			"provider": "local Magpie through installed system0-image-generation-gpt",
+			"requestId": null,
+			"source": "artwork/brands/myna/texture-studies/2026-12-24-flare-01/light",
+			"request": "/textures/myna/v1.0.0/source-light-request.json",
+			"response": "/textures/myna/v1.0.0/source-light-response.json",
+			"prompt": "/textures/myna/v1.0.0/texture-light-prompt.txt",
+			"approval": "/textures/myna/v1.0.0/source-light-raw-review.json",
+			"raw": {
+				"path": "/textures/myna/v1.0.0/texture-light.png",
+				"sha256": "5383ad42d54d7a18c86791828a8ce888e5d84950c3be921e3ed2d901b0741129",
+				"bytes": 1729107,
+				"width": 1024,
+				"height": 1024
+			},
+			"acceptance": "owner",
+			"ownerReviewedExactBytes": true,
+			"crop": false,
+			"recolor": false
+		},
+		{
+			"theme": "dark",
+			"model": "gpt-image-2.5-flare",
+			"provider": "local Magpie through installed system0-image-generation-gpt",
+			"requestId": null,
+			"source": "artwork/brands/myna/texture-studies/2026-12-24-flare-01/dark",
+			"request": "/textures/myna/v1.0.0/source-dark-request.json",
+			"response": "/textures/myna/v1.0.0/source-dark-response.json",
+			"prompt": "/textures/myna/v1.0.0/texture-dark-prompt.txt",
+			"approval": "/textures/myna/v1.0.0/source-dark-raw-review.json",
+			"raw": {
+				"path": "/textures/myna/v1.0.0/texture-dark.png",
+				"sha256": "e5dcad4f9fff2fbc752f26f8d8fafaa15c4ab9934b7ae3becd53576626de58d9",
+				"bytes": 1621916,
+				"width": 1024,
+				"height": 1024
+			},
+			"acceptance": "owner",
+			"ownerReviewedExactBytes": true,
+			"crop": false,
+			"recolor": false
+		}
+	],
+	"rights": "Owner-commissioned local Magpie through installed system0-image-generation-gpt generated decoration under applicable provider terms. No third-party reference image or font was submitted. Existing Logo, font and product rights are unchanged. Do not describe raster output as handmade SVG or assert exclusive trademark rights.",
+	"delivery": {
+		"nativeSize": [
+			1024,
+			1024
+		],
+		"webpQuality": 90,
+		"cardSize": [
+			320,
+			320
+		],
+		"cardWebpQuality": 84,
+		"effort": 6,
+		"crop": false,
+		"recolor": false,
+		"repeat": false,
+		"surfaceOpacity": 0.35
+	},
+	"contrast": {
+		"method": "WCAG relative luminance on every native RGBA pixel composited over actual Hexly normal/hover surfaces, before the left-edge mask. Text remains fully opaque.",
+		"lightMinimum": 4.77728885007309,
+		"darkMinimum": 5.110909687050879,
+		"target": 4.7
+	},
+	"recordedAt": "2026-12-24T00:14:11.622Z",
+	"publication": "Export-time record. Upload receipts and the site release establish subsequent publication."
+}

@@ -1,6 +1,6 @@
 # Project profiles
 
-105 projects in `src/data/projects/`. Run `bun run docs:profiles` after edits.
+108 projects in `src/data/projects/`. Run `bun run docs:profiles` after edits.
 
 | Project | Catalogue artwork | Source primary | Source background |
 | --- | --- | --- | --- |
@@ -109,3 +109,6 @@
 | [🐦 Larky](104-larky.md) | Adopted family | #3b82f6 | #f2f2f2 |
 | [🥝 Kiwy](105-kiwy.md) | Adopted family | #3b82f6 | #f2f2f2 |
 | [🪶 Quill](106-quill.md) | Adopted family | #e84f1a | #f3eeea |
+| [🪟 Veil](107-veil.md) | Adopted family | #5aa3b2 | transparent |
+| [🧱 Loft](108-loft.md) | Adopted family | #0a7873 | #f2f5f8 |
+| [🦜 Myna](109-myna.md) | Adopted family | #c8321f | #f3efe6 |

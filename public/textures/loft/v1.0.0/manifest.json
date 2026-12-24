@@ -1,0 +1,206 @@
+{
+	"$schema": "https://hexly.ai/textures/schema-v1.json",
+	"schemaVersion": 1,
+	"kind": "hexly-project-texture",
+	"project": "loft",
+	"version": "1.0.0",
+	"root": "/textures/loft/v1.0.0",
+	"canonical": "https://hexly.ai/projects/loft#texture",
+	"scope": {
+		"id": "hexly-campaign",
+		"productUIChanged": false,
+		"officialIdentityChanged": false,
+		"officialIdentityRecolored": false,
+		"campaignReplacesOfficialIdentity": false
+	},
+	"catalogue": {
+		"root": "/textures/loft/v1.0.0",
+		"version": "1.0.0",
+		"scope": "hexly-campaign",
+		"name": {
+			"en": "Tier assembly bench",
+			"zh": "层板装配台"
+		},
+		"description": {
+			"en": "Shallow coaxial locating marks and datum lines pressed into a continuous matte assembly bench.",
+			"zh": "连续哑光装配台上的浅压同轴定位纹与基准线，表达层次而不画第二个图标。"
+		},
+		"format": "webp",
+		"display": "single",
+		"model": "gpt-image-2.5-flare",
+		"surfaceOpacity": 0.34
+	},
+	"officialProjectIdentity": {
+		"path": "/logos/originals/loft-family-2026-12-24-02-01.png",
+		"sha256": "8acb50896b167e22bcdd1b641ef2824ad915e9277135718ea28998c0b50ca9ad",
+		"rgbaSha256": "36b2ad0d0b8496012fcd36514c89d64545baa05662ca489af859a3afbd948227",
+		"source": "https://github.com/nocoo/loft/blob/9b8dae8a4d5ef271ba64b2fd78684910a3e869dc/logo.png",
+		"bytes": 1390494,
+		"width": 2048,
+		"height": 2048,
+		"kind": "original"
+	},
+	"existingKit": null,
+	"generations": [
+		{
+			"theme": "light",
+			"model": "gpt-image-2.5-flare",
+			"provider": "local Magpie through installed system0-image-generation-gpt",
+			"requestId": null,
+			"source": "artwork/brands/loft/texture-studies/2026-12-24-flare-01/light",
+			"request": "/textures/loft/v1.0.0/source-light-request.json",
+			"response": "/textures/loft/v1.0.0/source-light-response.json",
+			"prompt": "/textures/loft/v1.0.0/texture-light-prompt.txt",
+			"approval": "/textures/loft/v1.0.0/source-light-raw-review.json",
+			"raw": {
+				"path": "/textures/loft/v1.0.0/texture-light.png",
+				"sha256": "eb2c0f7370be94614dcaf601c850ccf0817940024d898cec718d06408de39656",
+				"bytes": 1542171,
+				"width": 1024,
+				"height": 1024
+			},
+			"acceptance": "owner",
+			"ownerReviewedExactBytes": true,
+			"crop": false,
+			"recolor": false
+		},
+		{
+			"theme": "dark",
+			"model": "gpt-image-2.5-flare",
+			"provider": "local Magpie through installed system0-image-generation-gpt",
+			"requestId": null,
+			"source": "artwork/brands/loft/texture-studies/2026-12-24-flare-01/dark",
+			"request": "/textures/loft/v1.0.0/source-dark-request.json",
+			"response": "/textures/loft/v1.0.0/source-dark-response.json",
+			"prompt": "/textures/loft/v1.0.0/texture-dark-prompt.txt",
+			"approval": "/textures/loft/v1.0.0/source-dark-raw-review.json",
+			"raw": {
+				"path": "/textures/loft/v1.0.0/texture-dark.png",
+				"sha256": "930a01eb47598931213babeac559bc5dfd417d34d7f2719514afa37bc52c751f",
+				"bytes": 1479519,
+				"width": 1024,
+				"height": 1024
+			},
+			"acceptance": "owner",
+			"ownerReviewedExactBytes": true,
+			"crop": false,
+			"recolor": false
+		}
+	],
+	"files": [
+		{
+			"path": "/textures/loft/v1.0.0/texture-light.png",
+			"role": "Untouched native GPT Image Flare PNG; full canvas and metadata preserved",
+			"bytes": 1542171,
+			"sha256": "eb2c0f7370be94614dcaf601c850ccf0817940024d898cec718d06408de39656"
+		},
+		{
+			"path": "/textures/loft/v1.0.0/texture-light.webp",
+			"role": "Full-size 1024-square WebP; complete canvas, no crop or recolor",
+			"bytes": 88246,
+			"sha256": "20f15ff69f27ad2f351df6eeeb5ae5fda764716a4c0f2ccf124ec9d2fdce740a"
+		},
+		{
+			"path": "/textures/loft/v1.0.0/texture-light-320.webp",
+			"role": "320-square lightweight card derivative; complete canvas, no crop or recolor",
+			"bytes": 2012,
+			"sha256": "ab572ed7b95f52491f99ec73a6254fe7115552f10975bad26e0aea35f4efd7f8"
+		},
+		{
+			"path": "/textures/loft/v1.0.0/texture-light-prompt.txt",
+			"role": "Exact archived generation/acceptance record; no credentials",
+			"bytes": 1559,
+			"sha256": "925c17e3613c317c3ea2595d80174fe53ea6afe6ea0b2cd514b518ecb3095ba3"
+		},
+		{
+			"path": "/textures/loft/v1.0.0/source-light-request.json",
+			"role": "Exact archived generation/acceptance record; no credentials",
+			"bytes": 769,
+			"sha256": "c37c4070689fbbe21d121364fddb33ee4d064bf865a3b1068b9cb5c1dca7dca3"
+		},
+		{
+			"path": "/textures/loft/v1.0.0/source-light-response.json",
+			"role": "Exact archived generation/acceptance record; no credentials",
+			"bytes": 1516,
+			"sha256": "421f0be721a92688b59229ccb9a59bd976f3ca385555dffea77a309e27931279"
+		},
+		{
+			"path": "/textures/loft/v1.0.0/source-light-raw-review.json",
+			"role": "Exact archived generation/acceptance record; no credentials",
+			"bytes": 3116,
+			"sha256": "54dac613aa64dabe58039f719628cce6640b87cbc97096dd31e573a4ee904acb"
+		},
+		{
+			"path": "/textures/loft/v1.0.0/texture-dark.png",
+			"role": "Untouched native GPT Image Flare PNG; full canvas and metadata preserved",
+			"bytes": 1479519,
+			"sha256": "930a01eb47598931213babeac559bc5dfd417d34d7f2719514afa37bc52c751f"
+		},
+		{
+			"path": "/textures/loft/v1.0.0/texture-dark.webp",
+			"role": "Full-size 1024-square WebP; complete canvas, no crop or recolor",
+			"bytes": 61834,
+			"sha256": "9f96d397ce6a4a98ddb8da2bf08387bc8dc1b7ea809034a846a0abdac4d97d26"
+		},
+		{
+			"path": "/textures/loft/v1.0.0/texture-dark-320.webp",
+			"role": "320-square lightweight card derivative; complete canvas, no crop or recolor",
+			"bytes": 2204,
+			"sha256": "5fe3f0af82e955665e180372e0e36c9ccf5b3890eab1832a9949443c5fdc84b4"
+		},
+		{
+			"path": "/textures/loft/v1.0.0/texture-dark-prompt.txt",
+			"role": "Exact archived generation/acceptance record; no credentials",
+			"bytes": 1625,
+			"sha256": "7acfbc16ad9475eea2dc8b8352bf6f9a0ee8bec272e43f02f32d2175f4b7367a"
+		},
+		{
+			"path": "/textures/loft/v1.0.0/source-dark-request.json",
+			"role": "Exact archived generation/acceptance record; no credentials",
+			"bytes": 768,
+			"sha256": "52cf1871b545c64e977847efd1b6dc3d13466f4a848e2961f6ebf74fc1d90c87"
+		},
+		{
+			"path": "/textures/loft/v1.0.0/source-dark-response.json",
+			"role": "Exact archived generation/acceptance record; no credentials",
+			"bytes": 1514,
+			"sha256": "af8c37bd8f0443fd8e9b035eddfea4ac7a2723397ce3ad0364cc50d26702bcb1"
+		},
+		{
+			"path": "/textures/loft/v1.0.0/source-dark-raw-review.json",
+			"role": "Exact archived generation/acceptance record; no credentials",
+			"bytes": 3068,
+			"sha256": "395cb35b30f6851ba5f560df457ea0c3420c6fb6720b4f9a9857465e28287679"
+		},
+		{
+			"path": "/textures/loft/v1.0.0/provenance.json",
+			"role": "Design evidence, provider provenance, unchanged identity hashes, derivative and contrast recipe",
+			"bytes": 4635,
+			"sha256": "74aa5a1714cb8c6f0ef100f33d72ceb8ceaf2428219ef70f2bae92becb211ebd"
+		},
+		{
+			"path": "/textures/loft/v1.0.0/brief.md",
+			"role": "Original product-specific design brief",
+			"bytes": 2182,
+			"sha256": "0860f1d70499ff9cbb98549f0819372d1ab31120ba84dc6c9063cfda8967d0f1"
+		},
+		{
+			"path": "/textures/loft/v1.0.0/license.txt",
+			"role": "Generated-output terms, MIT authored material, separate original identity and font rights",
+			"bytes": 1813,
+			"sha256": "965796d1328f10c6ef2c2054886ea7e56f9a11bdd7294b99a7dd49f8554352b1"
+		},
+		{
+			"path": "/textures/loft/v1.0.0/guide.md",
+			"role": "Reusable surface and theme guidance, exact generation discovery, independent version maintenance",
+			"bytes": 2511,
+			"sha256": "ba92a2f3db4ef9f13fef141fde645d44d10cfe31bb7c7559a30864c0d0829005"
+		},
+		{
+			"path": "/textures/loft/v1.0.0/review.html",
+			"role": "Responsive whole-canvas review document; material downloads served by R2",
+			"bytes": 3548,
+			"sha256": "7d1ae0c59cad59ea268bc821db8d93c53f48e85e59ee493ec672da39e2952dc7"
+		}
+	]
+}

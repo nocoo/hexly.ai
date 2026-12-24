@@ -71,19 +71,31 @@ describe("project catalogue", () => {
 			"clip",
 			"giraffe",
 		];
-		const recent = ["quill", "kiwy", "larky", "speedo", "roso"];
+		const recent = [
+			"veil",
+			"loft",
+			"myna",
+			"quill",
+			"kiwy",
+			"larky",
+			"speedo",
+			"roso",
+		];
 		const ordered = (items: Project[]) =>
 			filterProjects(items, "").map((p) => p.id);
-		expect(ordered(projects).slice(0, 31)).toEqual([...prefix, ...recent]);
-		expect(ordered(projects.toReversed()).slice(0, 31)).toEqual([
+		expect(ordered(projects).slice(0, 34)).toEqual([...prefix, ...recent]);
+		expect(ordered(projects.toReversed()).slice(0, 34)).toEqual([
 			...prefix,
 			...recent,
 		]);
-		expect(projectOrder.curated.slice(30, 40)).toEqual([
+		expect(projectOrder.curated.slice(30, 43)).toEqual([
 			"giraffe",
+			"veil",
+			"loft",
+			"myna",
 			"snaky",
 			"rooster",
-			...recent,
+			...recent.slice(3),
 			"ocelot",
 			"gaga",
 		]);
@@ -97,7 +109,10 @@ describe("project catalogue", () => {
 			filterProjects(projects, "", "ai")
 				.filter((p) => recent.includes(p.id))
 				.map((p) => p.id),
-		).toEqual(recent);
+		).toEqual(["veil", "myna", "quill", "kiwy", "larky", "speedo", "roso"]);
+		expect(
+			filterProjects(projects, "", "tools").filter((p) => p.id === "loft"),
+		).toHaveLength(1);
 		expect(
 			filterProjects(projects, "", "archive").some((p) =>
 				recent.includes(p.id),
@@ -106,7 +121,7 @@ describe("project catalogue", () => {
 	});
 
 	it("aligns active source sections and preserves npm and Play affordances", () => {
-		const revision = "675d13ef533f5880f525e9bee64386bc0d50c54f";
+		const revision = "30ca155f7f2eee7b24aed3276aade92c00fd10be";
 		for (const id of [
 			"infospace",
 			"base-ci",

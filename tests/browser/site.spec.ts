@@ -8,7 +8,16 @@ const archived = catalogue.filter((p) => p.archived);
 test("keeps recent Profile order in directory and logo wall", async ({
 	page,
 }) => {
-	const recent = ["quill", "kiwy", "larky", "speedo", "roso"];
+	const recent = [
+		"veil",
+		"loft",
+		"myna",
+		"quill",
+		"kiwy",
+		"larky",
+		"speedo",
+		"roso",
+	];
 	for (const [path, grid] of [
 		["/", ".project-grid"],
 		["/logos", ".logo-wall"],
@@ -21,15 +30,21 @@ test("keeps recent Profile order in directory and logo wall", async ({
 				items.map((item) => item.getAttribute("data-project")),
 			);
 		const initial = await ids();
-		expect(initial.slice(25, 31)).toEqual(["giraffe", ...recent]);
+		expect(initial.slice(25, 34)).toEqual(["giraffe", ...recent]);
 		expect(initial.filter((id) => id === "quill")).toHaveLength(1);
 		await page.getByRole("button", { name: /^AI & agents/ }).click();
 		await expect(cards).toHaveCount(
 			catalogue.filter((p) => p.category === "ai").length,
 		);
-		expect((await ids()).filter((id) => recent.includes(id ?? ""))).toEqual(
-			recent,
-		);
+		expect((await ids()).filter((id) => recent.includes(id ?? ""))).toEqual([
+			"veil",
+			"myna",
+			"quill",
+			"kiwy",
+			"larky",
+			"speedo",
+			"roso",
+		]);
 		await page.getByRole("button", { name: /^Developer tools/ }).click();
 		await expect(cards.first()).toHaveAttribute("data-project", "showtime");
 		await page.getByRole("button", { name: /^All projects/ }).click();

@@ -1,7 +1,6 @@
 // Export reviewed texture packs without copying or altering identity kits.
 // bun .agents/skills/hexly-brand-textures/scripts/export.ts --inventory <batch.json> [--project <id>]
 import assert from "node:assert/strict";
-import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { existsSync } from "node:fs";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
@@ -84,17 +83,7 @@ const escapeHtml = (value: string) =>
 			] ?? char,
 	);
 function jsonBytes(value: unknown) {
-	const result = spawnSync(
-		"node_modules/.bin/biome",
-		["format", "--stdin-file-path=texture.json"],
-		{
-			input: JSON.stringify(value),
-			encoding: "utf8",
-			maxBuffer: 4 * 1024 * 1024,
-		},
-	);
-	assert.equal(result.status, 0, result.stderr);
-	return Buffer.from(result.stdout);
+	return Buffer.from(`${JSON.stringify(value, null, "\t")}\n`);
 }
 const channel = (n: number) => {
 	const v = n / 255;
@@ -235,9 +224,10 @@ for (const row of rows) {
 			rawExt,
 			model: String(request.parameters.model),
 			provider:
-				request.parameters.model === "gemini-nano-banana-2.1"
+				request.provider ??
+				(request.parameters.model === "gemini-nano-banana-2.1"
 					? "Google Gemini"
-					: "Azure OpenAI",
+					: "Azure OpenAI"),
 			approval,
 			request,
 			response,
@@ -398,11 +388,11 @@ for (const row of rows) {
 	const modelLabel =
 		catalogue.model === "gemini-nano-banana-2.1"
 			? "Google Gemini Nano Banana"
-			: "Azure OpenAI gpt-image-2.5-flare";
+			: `gpt-image-2.5-flare via ${providerName}`;
 	const rawDownloadExt = sources[0]?.rawExt ?? "png";
 	add(
 		"license.txt",
-		`Hexly campaign texture pack: ${row.title} / ${row.version}\n\nGenerated raster images: ${modelLabel}, commissioned by the owner under applicable provider terms. Original native bytes retain their metadata. No third-party reference image or font was submitted. This is generated raster decoration, not a native SVG or hand-drawn artwork; no new exclusive trademark claim is made.\n\nThis pack does not copy or relicense the project Logo, fonts, icons or Hero. Their original bytes, rights and existing kit remain authoritative. The review page uses Hexly's separately licensed Space Grotesk font (SIL OFL 1.1) through the existing site font URL.\n\nAuthored code, prompts, documentation and assembly:\n\n${await readFile("LICENSE", "utf8")}\n`,
+		`Hexly campaign texture pack: ${row.title} / ${row.version}\n\nGenerated raster images: ${modelLabel}, commissioned by the owner under applicable provider terms. Original native bytes retain their metadata. No third-party reference image or font was submitted. This is generated raster decoration, not a native SVG or hand-drawn artwork; no new exclusive trademark claim is made.\n\nThis pack does not copy or relicense the project Logo, fonts, icons or Hero. Their original bytes, rights and existing kit remain authoritative. The review page uses Hexly's separately licensed Space Grotesk font (SIL OFL 1.1) through the existing site font URL.\n\nAuthored code, prompts, documentation and assembly:\n\n${(await readFile("LICENSE", "utf8")).trimEnd()}\n`,
 		"Generated-output terms, MIT authored material, separate original identity and font rights",
 	);
 	const guide = `# ${row.title} — ${row.design.name.en}\n\n${row.design.description.en}\n\n${row.design.description.zh}\n\n## Scope\n\nThis v${row.version} texture pack is independent of the existing Logo/brand kit. It decorates Hexly project pages and Hexly-created campaigns; it does not change the product's identity, palette, UI, release or archived status. ${row.reviewCandidate ? "The referenced identity is an unadopted Hexly review candidate, not an official product Logo" : "Preserve official Logo bytes and colors"}: ${reference.sha256}.\n\n${row.design.rationale}\n\n## Use\n\nUse texture-light.webp or texture-dark.webp for full specimens. The raw native outputs are untouched 1024 × 1024 responses; the WebP files are whole-canvas delivery encodings. Use the -320.webp files for cards. Light and dark were generated independently with ${modelLabel}.\n\nKeep aspect ratio 1:1, background-size: contain and background-repeat: no-repeat. Do not crop, stretch, mirror, patch edges or claim seamless repetition. Full specimens show the image at full opacity. Text-bearing regions use a separate background layer at opacity ${opacity}, softly masked at the left edge; text and Logo remain fully opaque. Use Hexly's real paper/ink tokens and minimum 4.5:1 normal text contrast. Measured worst-case contrasts at export are ${contrasts[0]?.toFixed(3)}:1 light and ${contrasts[1]?.toFixed(3)}:1 dark, including normal/hover surface colors before the mask.\n\n## Exact generation and reuse\n\nRead texture-light-prompt.txt and texture-dark-prompt.txt, plus the source request/response and raw-review records. ${sources.map((source) => `${source.theme}: ${source.approval.acceptance === "owner" ? "the owner reviewed and approved these exact native bytes" : "the owner delegated acceptance and Codex inspected the raw canvas; no personal owner review is claimed"}.`).join(" ")} Reuse the accepted files directly instead of regenerating them for each campaign. Check manifest.json hashes before adopting.\n\nSource batch: ${values.inventory}\nOriginal source study: ${row.study}\nExisting identity kit: ${row.existingKit?.root ?? (row.reviewCandidate ? "None; source-project identity adoption is pending." : "None; the archived original/emoji identity is retained.")}\n\nOld kit texture URLs remain historical and byte-identical. New texture revisions use a new independent pack version and an updated Project.brandTexture reference. Publication receipts remain in docs/assets/publication.jsonl; recover exact URLs with bun run assets:r2 -- url ${row.root}/manifest.json.\n`;

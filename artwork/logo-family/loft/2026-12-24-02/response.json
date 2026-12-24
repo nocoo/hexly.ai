@@ -1,0 +1,54 @@
+{
+  "finishedAt": "2026-12-23T23:25:12.708833+00:00",
+  "elapsedSeconds": 27.67,
+  "requestedModel": "group/gemini-image",
+  "attempt": 1,
+  "exitCode": 0,
+  "stdout": "Image saved to: /Users/nocoo/workspace/personal/hexly.ai/artwork/logo-family/loft/2026-12-24-02/raw/generated.image (2048x2048)\n",
+  "stderr": "",
+  "httpStatus": null,
+  "headers": null,
+  "upstreamModel": null,
+  "outputFormat": "JPEG",
+  "status": "succeeded",
+  "output": {
+    "path": "raw/generated.jpeg",
+    "width": 2048,
+    "height": 2048,
+    "bytes": 878009,
+    "sha256": "85dbf5112eaff5befc970a86c3692c3d4feb65072f13a6f703c87bf823e66d66",
+    "format": "JPEG",
+    "mode": "RGB",
+    "alphaExtrema": null,
+    "corners": [
+      [
+        254,
+        254,
+        254
+      ],
+      [
+        253,
+        253,
+        253
+      ],
+      [
+        254,
+        255,
+        250
+      ],
+      [
+        252,
+        252,
+        250
+      ]
+    ],
+    "nativeSizeMatchesRequest": true,
+    "rawResponseBytesPreserved": true
+  },
+  "preview": {
+    "command": "open -a Preview",
+    "exitCode": 0,
+    "stdout": "",
+    "stderr": ""
+  }
+}

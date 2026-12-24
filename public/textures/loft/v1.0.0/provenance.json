@@ -1,0 +1,125 @@
+{
+	"project": "loft",
+	"version": "1.0.0",
+	"scope": {
+		"id": "hexly-campaign",
+		"productUIChanged": false,
+		"officialIdentityChanged": false,
+		"officialIdentityRecolored": false,
+		"campaignReplacesOfficialIdentity": false
+	},
+	"design": {
+		"identityType": "material",
+		"language": "working-surface",
+		"name": {
+			"en": "Tier assembly bench",
+			"zh": "层板装配台"
+		},
+		"description": {
+			"en": "Shallow coaxial locating marks and datum lines pressed into a continuous matte assembly bench.",
+			"zh": "连续哑光装配台上的浅压同轴定位纹与基准线，表达层次而不画第二个图标。"
+		},
+		"motif": "Coaxial locating marks and shallow datum lines",
+		"rationale": "The tiered physical identity maps to a precision assembly bench; no second icon or literal console."
+	},
+	"productEvidence": {
+		"source": "https://github.com/nocoo/loft/blob/9b8dae8a4d5ef271ba64b2fd78684910a3e869dc/README.md",
+		"purpose": {
+			"en": "Native macOS port, process-tree and dual-mode service manager",
+			"zh": "macOS 原生端口、异构进程树与双模式服务管理器"
+		},
+		"inspectedRevision": "9b8dae8a4d5ef271ba64b2fd78684910a3e869dc"
+	},
+	"officialProjectIdentity": {
+		"path": "/logos/originals/loft-family-2026-12-24-02-01.png",
+		"sha256": "8acb50896b167e22bcdd1b641ef2824ad915e9277135718ea28998c0b50ca9ad",
+		"rgbaSha256": "36b2ad0d0b8496012fcd36514c89d64545baa05662ca489af859a3afbd948227",
+		"source": "https://github.com/nocoo/loft/blob/9b8dae8a4d5ef271ba64b2fd78684910a3e869dc/logo.png",
+		"bytes": 1390494,
+		"width": 2048,
+		"height": 2048,
+		"kind": "original"
+	},
+	"existingKit": null,
+	"sourceInventory": "artwork/brands/three-projects-2026-12-24/inventory.json",
+	"sourceInventorySha256": "7129ac48bdc852e49fb5c45e136c2ce529c592819a26b547f8e787bf969164ac",
+	"siteBaseline": {
+		"light": "#f0f0e9",
+		"lightSurface": "#f8f8f2",
+		"dark": "#1e2824",
+		"darkSurface": "#27332c"
+	},
+	"tokenSource": "src/styles/base.css",
+	"generations": [
+		{
+			"theme": "light",
+			"model": "gpt-image-2.5-flare",
+			"provider": "local Magpie through installed system0-image-generation-gpt",
+			"requestId": null,
+			"source": "artwork/brands/loft/texture-studies/2026-12-24-flare-01/light",
+			"request": "/textures/loft/v1.0.0/source-light-request.json",
+			"response": "/textures/loft/v1.0.0/source-light-response.json",
+			"prompt": "/textures/loft/v1.0.0/texture-light-prompt.txt",
+			"approval": "/textures/loft/v1.0.0/source-light-raw-review.json",
+			"raw": {
+				"path": "/textures/loft/v1.0.0/texture-light.png",
+				"sha256": "eb2c0f7370be94614dcaf601c850ccf0817940024d898cec718d06408de39656",
+				"bytes": 1542171,
+				"width": 1024,
+				"height": 1024
+			},
+			"acceptance": "owner",
+			"ownerReviewedExactBytes": true,
+			"crop": false,
+			"recolor": false
+		},
+		{
+			"theme": "dark",
+			"model": "gpt-image-2.5-flare",
+			"provider": "local Magpie through installed system0-image-generation-gpt",
+			"requestId": null,
+			"source": "artwork/brands/loft/texture-studies/2026-12-24-flare-01/dark",
+			"request": "/textures/loft/v1.0.0/source-dark-request.json",
+			"response": "/textures/loft/v1.0.0/source-dark-response.json",
+			"prompt": "/textures/loft/v1.0.0/texture-dark-prompt.txt",
+			"approval": "/textures/loft/v1.0.0/source-dark-raw-review.json",
+			"raw": {
+				"path": "/textures/loft/v1.0.0/texture-dark.png",
+				"sha256": "930a01eb47598931213babeac559bc5dfd417d34d7f2719514afa37bc52c751f",
+				"bytes": 1479519,
+				"width": 1024,
+				"height": 1024
+			},
+			"acceptance": "owner",
+			"ownerReviewedExactBytes": true,
+			"crop": false,
+			"recolor": false
+		}
+	],
+	"rights": "Owner-commissioned local Magpie through installed system0-image-generation-gpt generated decoration under applicable provider terms. No third-party reference image or font was submitted. Existing Logo, font and product rights are unchanged. Do not describe raster output as handmade SVG or assert exclusive trademark rights.",
+	"delivery": {
+		"nativeSize": [
+			1024,
+			1024
+		],
+		"webpQuality": 90,
+		"cardSize": [
+			320,
+			320
+		],
+		"cardWebpQuality": 84,
+		"effort": 6,
+		"crop": false,
+		"recolor": false,
+		"repeat": false,
+		"surfaceOpacity": 0.34
+	},
+	"contrast": {
+		"method": "WCAG relative luminance on every native RGBA pixel composited over actual Hexly normal/hover surfaces, before the left-edge mask. Text remains fully opaque.",
+		"lightMinimum": 5.4188172720023555,
+		"darkMinimum": 4.778674164950054,
+		"target": 4.7
+	},
+	"recordedAt": "2026-12-24T00:27:46.424Z",
+	"publication": "Export-time record. Upload receipts and the site release establish subsequent publication."
+}

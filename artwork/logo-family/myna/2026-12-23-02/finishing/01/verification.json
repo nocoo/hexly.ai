@@ -1,0 +1,62 @@
+{
+  "project": "myna",
+  "rawSha256": "aaf6b8f232c2dca3aae3d8b4349e79f87119ff4f1a39a9ae5cef488ff021acc1",
+  "opaqueSourceRgbCompared": 1256831,
+  "opaqueChannelMismatches": 0,
+  "softEdgePixels": 5359,
+  "transparentPixels": 2932114,
+  "removedComponents": 0,
+  "placement": {
+    "scale": 1,
+    "offsetAt2048": [
+      0,
+      0
+    ],
+    "bounds": {
+      "left": 0,
+      "top": 480,
+      "right": 1469,
+      "bottom": 2047
+    },
+    "visibleAlphaThreshold": 16,
+    "minimumRoundedEdgeClearance": -194.40404963903603,
+    "clippedPixels": 47559
+  },
+  "smallSizes": {
+    "16": {
+      "width": 16,
+      "height": 16,
+      "alphaMin": 0,
+      "alphaMax": 255,
+      "opaque": 41,
+      "visible": 92
+    },
+    "24": {
+      "width": 24,
+      "height": 24,
+      "alphaMin": 0,
+      "alphaMax": 255,
+      "opaque": 110,
+      "visible": 193
+    },
+    "32": {
+      "width": 32,
+      "height": 32,
+      "alphaMin": 0,
+      "alphaMax": 255,
+      "opaque": 228,
+      "visible": 337
+    }
+  },
+  "checks": [
+    "Native opaque RGB compared through identical Sharp decoder",
+    "16/24/32 transparent PNGs decoded and alpha measured",
+    "Rounded-edge placement uses finisher manifest threshold 16",
+    "Native framing retained at scale 1; no object redraw"
+  ],
+  "visualFindings": "Eye/wattle/beak retained; 16 px silhouette recognizable, 24/32 clearer; native left and bottom edge entry is intentional, causing rounded clipping.",
+  "brightDarkPreviews": "Both on-light and on-dark 1024px previews visually inspected.",
+  "sizeReview": "checks/size-review.png; isolated 4x nearest-neighbor QA view from the actual 16/24/32 exports, not a production derivative.",
+  "roundedOutline": "Intentional source edge intersections are not reframed.",
+  "transparentMasterSha256": "b6e9a0db11dc871a85fc6d4e24f45ed359fd04bbeb77cae5a7eecee870f21435"
+}

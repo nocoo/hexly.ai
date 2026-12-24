@@ -1,0 +1,54 @@
+{
+  "finishedAt": "2026-12-23T12:51:34.765752+00:00",
+  "elapsedSeconds": 32.71,
+  "requestedModel": "group/gemini-image",
+  "attempt": 1,
+  "exitCode": 0,
+  "stdout": "Image saved to: /Users/nocoo/workspace/personal/hexly.ai/artwork/logo-family/veil/2026-12-23-02/raw/generated.image (2048x2048)\n",
+  "stderr": "",
+  "httpStatus": null,
+  "headers": null,
+  "upstreamModel": null,
+  "outputFormat": "JPEG",
+  "status": "succeeded",
+  "output": {
+    "path": "raw/generated.jpeg",
+    "width": 2048,
+    "height": 2048,
+    "bytes": 1214807,
+    "sha256": "9e6892639fb0ef7bebc09146f9b487d897f0b646739aad3fc6cf4797ef9f69e3",
+    "format": "JPEG",
+    "mode": "RGB",
+    "alphaExtrema": null,
+    "corners": [
+      [
+        255,
+        255,
+        255
+      ],
+      [
+        254,
+        254,
+        254
+      ],
+      [
+        255,
+        255,
+        255
+      ],
+      [
+        85,
+        152,
+        160
+      ]
+    ],
+    "nativeSizeMatchesRequest": true,
+    "rawResponseBytesPreserved": true
+  },
+  "preview": {
+    "command": "open -a Preview",
+    "exitCode": 0,
+    "stdout": "",
+    "stderr": ""
+  }
+}

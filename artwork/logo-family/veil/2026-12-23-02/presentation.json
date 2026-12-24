@@ -1,0 +1,30 @@
+{
+  "project": "veil",
+  "series": "character",
+  "sourceMode": "isolated-white",
+  "cornerRadius": 0.23,
+  "exportSizes": [2048, 1024, 512, 256, 128, 64, 48, 32, 24, 16],
+  "matte": {
+    "minimumChannel": 242,
+    "maximumChroma": 12,
+    "backgroundRgb": [255, 255, 255],
+    "edgeBand": 2,
+    "interiorDistance": 4,
+    "searchRadius": 7,
+    "minimumColorAlignment": 0.98,
+    "maximumMatteEnergy": 500,
+    "minimumComponentPixels": 0,
+    "backgroundSeedsAt2048": [],
+    "calibrationNote": "Native JPEG sampled: top modal RGB 255,255,255; corners and exterior are mostly 253–255. Threshold 242/chroma 12 removes matte noise while preserving pale aqua crown, enclosed eye highlights and disconnected details. No component deletion."
+  },
+  "background": {
+    "base": "#e4e5d9", "light": "#f0f0e9", "shade": "#c6cebc", "motif": "#7b886b",
+    "grainAmplitude": 0.45, "grainSeed": 61223022, "motifOpacity": 0.12, "highlightOpacity": 0.24, "ribbonOpacity": 0.08,
+    "pattern": {"name": "Veil — sparse savanna stem relief for local study preview", "layers": [
+      {"d": "M74 1030Q121 889 100 741M100 838Q58 798 25 784M112 790Q143 748 181 733M107 888Q149 845 174 840", "tone": "motif", "strokeWidth": 2},
+      {"d": "M80 1020Q123 888 111 789M107 828Q79 804 48 794", "tone": "highlight", "strokeWidth": 1.2}
+    ]}
+  },
+  "framing": {"scale": 1, "offsetAt2048": [0, 0], "intentionalEdges": ["right", "bottom"], "note": "Preserve exact approved native crop and opaque RGB; the right and lower feather continuation are intentional."},
+  "shadows": [{"color": [43, 66, 48], "opacity": 0.08, "blurAt2048": 25, "offsetAt2048": [8, 18]}]
+}

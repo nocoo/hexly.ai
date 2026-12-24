@@ -1,0 +1,206 @@
+{
+	"$schema": "https://hexly.ai/textures/schema-v1.json",
+	"schemaVersion": 1,
+	"kind": "hexly-project-texture",
+	"project": "myna",
+	"version": "1.0.0",
+	"root": "/textures/myna/v1.0.0",
+	"canonical": "https://hexly.ai/projects/myna#texture",
+	"scope": {
+		"id": "hexly-campaign",
+		"productUIChanged": false,
+		"officialIdentityChanged": false,
+		"officialIdentityRecolored": false,
+		"campaignReplacesOfficialIdentity": false
+	},
+	"catalogue": {
+		"root": "/textures/myna/v1.0.0",
+		"version": "1.0.0",
+		"scope": "hexly-campaign",
+		"name": {
+			"en": "South Asian canopy leaves",
+			"zh": "南亚湿润林冠"
+		},
+		"description": {
+			"en": "Broad Ficus/banyan leaves and sparse fig-tree twigs from the common hill myna’s humid forest habitat.",
+			"zh": "鹩哥栖息的南亚湿润林冠：宽阔榕叶与稀疏榕枝沿右下缘入画。"
+		},
+		"format": "webp",
+		"display": "single",
+		"model": "gpt-image-2.5-flare",
+		"surfaceOpacity": 0.35
+	},
+	"officialProjectIdentity": {
+		"path": "/logos/originals/myna-family-2026-12-23-02-01.png",
+		"sha256": "b6e9a0db11dc871a85fc6d4e24f45ed359fd04bbeb77cae5a7eecee870f21435",
+		"rgbaSha256": "664b2a37a02e3affe41ba095bd5ee0da9e121eb4c99e1ed6128e04599d9bcd95",
+		"source": "https://github.com/nocoo/myna/blob/b39f810e73ea91146041d1b1bfef2450587cdb57/logo.png",
+		"bytes": 1856311,
+		"width": 2048,
+		"height": 2048,
+		"kind": "original"
+	},
+	"existingKit": null,
+	"generations": [
+		{
+			"theme": "light",
+			"model": "gpt-image-2.5-flare",
+			"provider": "local Magpie through installed system0-image-generation-gpt",
+			"requestId": null,
+			"source": "artwork/brands/myna/texture-studies/2026-12-24-flare-01/light",
+			"request": "/textures/myna/v1.0.0/source-light-request.json",
+			"response": "/textures/myna/v1.0.0/source-light-response.json",
+			"prompt": "/textures/myna/v1.0.0/texture-light-prompt.txt",
+			"approval": "/textures/myna/v1.0.0/source-light-raw-review.json",
+			"raw": {
+				"path": "/textures/myna/v1.0.0/texture-light.png",
+				"sha256": "5383ad42d54d7a18c86791828a8ce888e5d84950c3be921e3ed2d901b0741129",
+				"bytes": 1729107,
+				"width": 1024,
+				"height": 1024
+			},
+			"acceptance": "owner",
+			"ownerReviewedExactBytes": true,
+			"crop": false,
+			"recolor": false
+		},
+		{
+			"theme": "dark",
+			"model": "gpt-image-2.5-flare",
+			"provider": "local Magpie through installed system0-image-generation-gpt",
+			"requestId": null,
+			"source": "artwork/brands/myna/texture-studies/2026-12-24-flare-01/dark",
+			"request": "/textures/myna/v1.0.0/source-dark-request.json",
+			"response": "/textures/myna/v1.0.0/source-dark-response.json",
+			"prompt": "/textures/myna/v1.0.0/texture-dark-prompt.txt",
+			"approval": "/textures/myna/v1.0.0/source-dark-raw-review.json",
+			"raw": {
+				"path": "/textures/myna/v1.0.0/texture-dark.png",
+				"sha256": "e5dcad4f9fff2fbc752f26f8d8fafaa15c4ab9934b7ae3becd53576626de58d9",
+				"bytes": 1621916,
+				"width": 1024,
+				"height": 1024
+			},
+			"acceptance": "owner",
+			"ownerReviewedExactBytes": true,
+			"crop": false,
+			"recolor": false
+		}
+	],
+	"files": [
+		{
+			"path": "/textures/myna/v1.0.0/texture-light.png",
+			"role": "Untouched native GPT Image Flare PNG; full canvas and metadata preserved",
+			"bytes": 1729107,
+			"sha256": "5383ad42d54d7a18c86791828a8ce888e5d84950c3be921e3ed2d901b0741129"
+		},
+		{
+			"path": "/textures/myna/v1.0.0/texture-light.webp",
+			"role": "Full-size 1024-square WebP; complete canvas, no crop or recolor",
+			"bytes": 152210,
+			"sha256": "72fb29c6500fe93c378789f244191921fce86fdeb3d54b758646ab196b98ab7c"
+		},
+		{
+			"path": "/textures/myna/v1.0.0/texture-light-320.webp",
+			"role": "320-square lightweight card derivative; complete canvas, no crop or recolor",
+			"bytes": 7720,
+			"sha256": "7fbc2919c905031b855c862e3268f53a66d70d4a07e80e946298fdbf50229bb6"
+		},
+		{
+			"path": "/textures/myna/v1.0.0/texture-light-prompt.txt",
+			"role": "Exact archived generation/acceptance record; no credentials",
+			"bytes": 1561,
+			"sha256": "8c6e30b584bcb3c14703dbf4ed539560f7f5db9a86503cb23009380d001f980f"
+		},
+		{
+			"path": "/textures/myna/v1.0.0/source-light-request.json",
+			"role": "Exact archived generation/acceptance record; no credentials",
+			"bytes": 769,
+			"sha256": "84b118bc24704ae9847a41205535556a93f15a3227bbdcd6f31bf5d1339cc6a1"
+		},
+		{
+			"path": "/textures/myna/v1.0.0/source-light-response.json",
+			"role": "Exact archived generation/acceptance record; no credentials",
+			"bytes": 1516,
+			"sha256": "6a6f2ee049516f085e991a0a59d22e983f96d6d12a448166815bbd84bc3da87a"
+		},
+		{
+			"path": "/textures/myna/v1.0.0/source-light-raw-review.json",
+			"role": "Exact archived generation/acceptance record; no credentials",
+			"bytes": 3140,
+			"sha256": "0c9f802b19a46896145ba2efc68317ed5f38fb556bfecc1b334110314f3b5768"
+		},
+		{
+			"path": "/textures/myna/v1.0.0/texture-dark.png",
+			"role": "Untouched native GPT Image Flare PNG; full canvas and metadata preserved",
+			"bytes": 1621916,
+			"sha256": "e5dcad4f9fff2fbc752f26f8d8fafaa15c4ab9934b7ae3becd53576626de58d9"
+		},
+		{
+			"path": "/textures/myna/v1.0.0/texture-dark.webp",
+			"role": "Full-size 1024-square WebP; complete canvas, no crop or recolor",
+			"bytes": 106006,
+			"sha256": "ce256bc543d81542882d049dba47a7b996aa22d64940bd90f52474c923e2e0c4"
+		},
+		{
+			"path": "/textures/myna/v1.0.0/texture-dark-320.webp",
+			"role": "320-square lightweight card derivative; complete canvas, no crop or recolor",
+			"bytes": 6294,
+			"sha256": "dbe86e88e9cfec6c47788e5b32f51e895e6c4a76454e6bb24beb25b9a7c82e69"
+		},
+		{
+			"path": "/textures/myna/v1.0.0/texture-dark-prompt.txt",
+			"role": "Exact archived generation/acceptance record; no credentials",
+			"bytes": 1604,
+			"sha256": "06572abb7ece73c82e29d2b7da481495e01b01b242eea04dad74ea747062ff59"
+		},
+		{
+			"path": "/textures/myna/v1.0.0/source-dark-request.json",
+			"role": "Exact archived generation/acceptance record; no credentials",
+			"bytes": 768,
+			"sha256": "2a9c07682d35e23f63614f4e560020f3f02f26acf8be74019a778be0a382b435"
+		},
+		{
+			"path": "/textures/myna/v1.0.0/source-dark-response.json",
+			"role": "Exact archived generation/acceptance record; no credentials",
+			"bytes": 1514,
+			"sha256": "45cdbd2e6f1e4c1d4535be750aab63ddf790c806bfbc0a7f05235b316c1bb1bd"
+		},
+		{
+			"path": "/textures/myna/v1.0.0/source-dark-raw-review.json",
+			"role": "Exact archived generation/acceptance record; no credentials",
+			"bytes": 3019,
+			"sha256": "316bbf3f80756ac43a6655516d738ca9798ebd769a962019050fbffa43cf2626"
+		},
+		{
+			"path": "/textures/myna/v1.0.0/provenance.json",
+			"role": "Design evidence, provider provenance, unchanged identity hashes, derivative and contrast recipe",
+			"bytes": 4670,
+			"sha256": "102e003a490168046ee77bcd6fffce09611144db67d22f541748bea04a1ff8e5"
+		},
+		{
+			"path": "/textures/myna/v1.0.0/brief.md",
+			"role": "Original product-specific design brief",
+			"bytes": 1993,
+			"sha256": "7a3ad2452e936e1baef70f5afe65cbfd86f7b4b9af052d0631d842905458237e"
+		},
+		{
+			"path": "/textures/myna/v1.0.0/license.txt",
+			"role": "Generated-output terms, MIT authored material, separate original identity and font rights",
+			"bytes": 1813,
+			"sha256": "77e011ca42dd12a6b36dbb39690da8da458c1f72d49398e830fb8c3a0c69369a"
+		},
+		{
+			"path": "/textures/myna/v1.0.0/guide.md",
+			"role": "Reusable surface and theme guidance, exact generation discovery, independent version maintenance",
+			"bytes": 2510,
+			"sha256": "a3485a7011d2c082e7bc3f4d9eb04a11bf01cb9283e934b04a0c6ec9d236a9d8"
+		},
+		{
+			"path": "/textures/myna/v1.0.0/review.html",
+			"role": "Responsive whole-canvas review document; material downloads served by R2",
+			"bytes": 3557,
+			"sha256": "0437f5924f0ed799d1f43741e2226f784b2d5f0536c3cb94a8300ae3a29c7edd"
+		}
+	]
+}

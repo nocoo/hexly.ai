@@ -1,0 +1,62 @@
+{
+  "status": "succeeded",
+  "finishedAt": "2026-12-23T23:38:46.884684+00:00",
+  "elapsedSeconds": 22.19,
+  "requestedModel": "gpt-image-2.5-flare",
+  "model": "raven-local/gpt-image-2.5-flare",
+  "requestId": null,
+  "theme": "light",
+  "attempt": 1,
+  "httpStatus": 200,
+  "response": {
+    "httpStatus": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body": {
+      "created": 1798069104,
+      "model": "raven-local/gpt-image-2.5-flare",
+      "usage": {
+        "input_tokens": 336,
+        "output_tokens": 1756,
+        "total_tokens": 2092
+      },
+      "dataCount": 1
+    },
+    "data": [
+      {
+        "mime_type": "image/png"
+      }
+    ]
+  },
+  "output": {
+    "path": "raw.png",
+    "absolutePath": "/Users/nocoo/workspace/personal/hexly.ai/artwork/brands/loft/texture-studies/2026-12-24-flare-01/light/raw.png",
+    "width": 1024,
+    "height": 1024,
+    "format": "PNG",
+    "mode": "RGB",
+    "bytes": 1542171,
+    "sha256": "eb2c0f7370be94614dcaf601c850ccf0817940024d898cec718d06408de39656",
+    "nativeSizeMatchesRequest": true,
+    "rawResponseBytesPreserved": true,
+    "conversionPerformed": false
+  },
+  "outputs": [
+    {
+      "path": "raw.png",
+      "width": 1024,
+      "height": 1024,
+      "format": "PNG",
+      "mode": "RGB",
+      "bytes": 1542171,
+      "sha256": "eb2c0f7370be94614dcaf601c850ccf0817940024d898cec718d06408de39656"
+    }
+  ],
+  "preview": {
+    "command": "open -a Preview",
+    "exitCode": 0,
+    "stdout": "",
+    "stderr": ""
+  }
+}

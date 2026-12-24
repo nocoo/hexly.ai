@@ -447,25 +447,29 @@ export async function pool<T>(
 }
 
 function credentials() {
-	const token = process.env.CLOUDFLARE_API_TOKEN;
+	const token = process.env.CLOUDFLARE_API_TOKEN ?? "";
 	let account = process.env.CLOUDFLARE_ACCOUNT_ID;
-	if (!account) {
+	let authenticated = false;
+	if (!account || !token) {
 		const whoami = JSON.parse(
 			execFileSync("cf", ["auth", "whoami", "--json"], {
 				encoding: "utf8",
 				stdio: ["ignore", "pipe", "pipe"],
 			}),
 		) as {
+			authenticated?: boolean;
+			tokenValid?: boolean;
 			account?: { id?: string };
 			accounts?: { id: string }[];
 		};
-		account =
+		authenticated = whoami.authenticated === true && whoami.tokenValid === true;
+		account ??=
 			whoami.account?.id ??
 			(whoami.accounts?.length === 1 ? whoami.accounts[0]?.id : undefined);
 	}
-	if (!token || !account)
+	if (!account || (!token && !authenticated))
 		throw new Error(
-			"Set CLOUDFLARE_API_TOKEN and authenticate via `cf auth login` (or set CLOUDFLARE_ACCOUNT_ID).",
+			"Set CLOUDFLARE_API_TOKEN or authenticate via `cf auth login` (and select an account).",
 		);
 	return { token, account };
 }
@@ -493,7 +497,40 @@ export async function authenticatedRequest(
 function makeR2Client() {
 	const auth = credentials();
 	let refreshedAt = Date.now();
-	return (method: "PUT" | "DELETE", key: string, init: RequestInit = {}) => {
+	return (
+		method: "PUT" | "DELETE",
+		key: string,
+		init: RequestInit & { sourcePath?: string } = {},
+	) => {
+		if (!auth.token) {
+			if (method !== "PUT" || !init.sourcePath)
+				throw new Error(
+					"The authenticated cf CLI fallback supports uploads only.",
+				);
+			const contentType = new Headers(init.headers).get("Content-Type");
+			if (!contentType) throw new Error(`Missing upload MIME type: ${key}`);
+			execFileSync(
+				"cf",
+				[
+					"r2",
+					"objects",
+					"put",
+					key,
+					"--bucket-name",
+					storage.bucket,
+					"--file",
+					init.sourcePath,
+					"--content-type",
+					contentType,
+				],
+				{ encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] },
+			);
+			return Promise.resolve({
+				ok: true,
+				status: undefined,
+				arrayBuffer: async () => new ArrayBuffer(0),
+			});
+		}
 		if (Date.now() - refreshedAt > 30 * 60_000) {
 			const next = credentials();
 			if (next.account !== auth.account)
@@ -558,6 +595,7 @@ export async function publish(files: StoredAsset[], concurrency: number) {
 					await setTimeout(delay);
 					const res = await r2("PUT", file.key, {
 						body: bytes,
+						sourcePath: file.source,
 						headers: {
 							"Content-Type": file.contentType,
 							"Content-Length": String(file.bytes),
