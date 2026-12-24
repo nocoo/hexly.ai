@@ -1,0 +1,87 @@
+{
+  "startedAt": "2026-12-23T23:24:45.040750+00:00",
+  "provider": "local Magpie via installed system0-image-generation-nano-banana",
+  "endpoint": "http://127.0.0.1:3425/v1/images/edits",
+  "method": "POST",
+  "contentType": "multipart/form-data",
+  "parameters": {
+    "model": "group/gemini-image",
+    "size": "2048x2048",
+    "n": 1
+  },
+  "promptFile": "prompt.txt",
+  "promptSha256": "874c63b57d00e80a11f56c221e55c401c68ee390cbafe65d1cae01fc5b0e0128",
+  "references": [
+    {
+      "index": 1,
+      "path": "/Users/nocoo/workspace/personal/hexly.ai/artwork/logo-family/loft/2026-12-24-02/references/loft-installed-1024.png",
+      "relativePath": "artwork/logo-family/loft/2026-12-24-02/references/loft-installed-1024.png",
+      "sha256": "c8521b6f6ec37e12c8b4a2321d23659e98b42e0614859248a0fcd0757f72c0c2",
+      "bytes": 829815,
+      "mime": "image/png",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "format": "PNG",
+      "role": "primary shape, tier count/order, footprint alignment, rounded diamond outlines, pale-to-deep teal hierarchy and small dark center mark; never the dark tile, teal aura or external shadow",
+      "providedBy": "installed Loft.app current icon; project-owned source",
+      "provenancePath": "/Applications/Loft.app/Contents/Resources/AppIcon.icns",
+      "provenanceRevision": null,
+      "authorizationEvidence": "project-owned installed icon; exact packaged icon and source script cross-checked read-only; PNG was decoded from ic10 without modifying the source",
+      "sourceIconSha256": "6b40eaf2a8a27ee45893635a5c2b86fa37ff24a1bc2e5ecbfc88b3065056df64",
+      "sourceIconBytes": 263466,
+      "installedPlistPath": "/Applications/Loft.app/Contents/Info.plist",
+      "installedPlistSha256": "1080001e80498afba9a96bc08d490c60001cf7deca0b289e993004241b46ca2c",
+      "packagedIconPath": "/Users/nocoo/workspace/personal/loft/build/release/Loft.app/Contents/Resources/AppIcon.icns",
+      "packagedIconSha256": "6b40eaf2a8a27ee45893635a5c2b86fa37ff24a1bc2e5ecbfc88b3065056df64",
+      "packagedIconMatchesInstalled": true,
+      "sourceScriptPath": "/Users/nocoo/workspace/personal/loft/scripts/make-icon.swift",
+      "sourceScriptSha256": "ad086c2d4866783bd287cc95ccbfb62ef1467909b5369a52b5059bd8c1a93f01",
+      "sourceScriptRevision": "ee2273fca3280d54122c112427897dec0ef405c7",
+      "sourcePlistPath": "/Users/nocoo/workspace/personal/loft/Sources/LoftApp/Resources/Info.plist",
+      "sourcePlistSha256": "7b897216db42318b51dd58addb98ddc39f48fe9783215d2b76b46476dc8ced5c",
+      "decodeMethod": "Read-only extraction of ic10 (1024px JPEG 2000); macOS sips -s format png into temp; exact PNG copy archived",
+      "tempDecodedPath": "/var/folders/hh/5b1tphh13wbg8hj9jj_bxbqr0000gn/T/loft-current-icon-hhiplx8p/loft-current-1024.png",
+      "ic10ChunkSha256": "174fde24882cdf3658e9f0b5ad7f93059b219a479124006ab3f249fece1a88cb",
+      "host": "MBPWorkMSFT.local",
+      "visualInspection": "Opened the decoded PNG in macOS Preview and inspected; three equal aligned rounded diamond tiers, pale mint/teal/deep teal, dark center dot, navy rounded tile and teal aura"
+    },
+    {
+      "index": 2,
+      "path": "/Users/nocoo/workspace/personal/hexly.ai/artwork/logo-family/sleepy/2026-10-09-02/finishing/04/exports/sleepy-white-2048.png",
+      "relativePath": "artwork/logo-family/sleepy/2026-10-09-02/finishing/04/exports/sleepy-white-2048.png",
+      "sha256": "ac2256b6968a4fe80a362fa1799db65fdd7e955dfb0e2d403e040a5b477c1776",
+      "bytes": 3901981,
+      "mime": "image/png",
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "mode": "RGB",
+      "format": "PNG",
+      "role": "tactile 3D craft, continuous material light and crisp isolated edges only; never book, cloth, brass crescent, green palette or shape",
+      "providedBy": "Hexly owner-approved Sleepy artwork",
+      "provenancePath": "/Users/nocoo/workspace/personal/hexly.ai/artwork/logo-family/sleepy/2026-10-09-02/finishing/04/manifest.json",
+      "provenanceRevision": "24ead39be54d4b20d6b17684dbc5665da9148d7d",
+      "authorizationEvidence": "tracked manifest plus owner exact-byte approval; binary Git-ignored",
+      "approvalPath": "/Users/nocoo/workspace/personal/hexly.ai/artwork/logo-family/sleepy/2026-10-09-02/raw-review.json",
+      "approvalStatus": "approved",
+      "approvalDecisionSource": "owner exact-byte confirmation",
+      "approvalOwnerReviewedExactBytes": true,
+      "approvalRecordedAt": "2026-10-09T05:20:00.681664+00:00",
+      "approvedImageSha256": "4e69f7604e8066908b001a598358f3a9e0acc1953bd39b03e142d4844add6724",
+      "approvalRevision": "d4952c8fc8101bc2fbade154b88d8eba74e2f433"
+    }
+  ],
+  "helper": "/Users/nocoo/.agents/skills/system0-image-generation-nano-banana/scripts/generate.py",
+  "helperSha256": "f4ac29d4766ba7c78a5adfc6ff73ebfa7ab8172245c241fb0a44be9336f9ec36",
+  "preflight": {
+    "fallback": "none",
+    "automaticRetries": 0,
+    "qualityField": "not exposed by helper",
+    "backgroundField": "not exposed by helper; uniform opaque white requested in prompt",
+    "outputFormatField": "not exposed by helper; preserve exact response bytes"
+  }
+}

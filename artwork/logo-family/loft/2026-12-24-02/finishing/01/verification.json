@@ -1,0 +1,62 @@
+{
+  "project": "loft",
+  "rawSha256": "85dbf5112eaff5befc970a86c3692c3d4feb65072f13a6f703c87bf823e66d66",
+  "opaqueSourceRgbCompared": 729995,
+  "opaqueChannelMismatches": 0,
+  "softEdgePixels": 7144,
+  "transparentPixels": 3457165,
+  "removedComponents": 0,
+  "placement": {
+    "scale": 1,
+    "offsetAt2048": [
+      0,
+      0
+    ],
+    "bounds": {
+      "left": 574,
+      "top": 525,
+      "right": 1473,
+      "bottom": 1587
+    },
+    "visibleAlphaThreshold": 16,
+    "minimumRoundedEdgeClearance": 460.50000000000006,
+    "clippedPixels": 0
+  },
+  "smallSizes": {
+    "16": {
+      "width": 16,
+      "height": 16,
+      "alphaMin": 0,
+      "alphaMax": 255,
+      "opaque": 14,
+      "visible": 60
+    },
+    "24": {
+      "width": 24,
+      "height": 24,
+      "alphaMin": 0,
+      "alphaMax": 255,
+      "opaque": 42,
+      "visible": 124
+    },
+    "32": {
+      "width": 32,
+      "height": 32,
+      "alphaMin": 0,
+      "alphaMax": 255,
+      "opaque": 97,
+      "visible": 200
+    }
+  },
+  "checks": [
+    "Native opaque RGB compared through identical Sharp decoder",
+    "16/24/32 transparent PNGs decoded and alpha measured",
+    "Rounded-edge placement uses finisher manifest threshold 16",
+    "Native framing retained at scale 1; no object redraw"
+  ],
+  "visualFindings": "Pale top plate, dark center recess and all three tier gaps retained; 16 px is small but shows stacked hierarchy, 24/32 clearer; complete silhouette clears rounded outline.",
+  "brightDarkPreviews": "Both on-light and on-dark 1024px previews visually inspected.",
+  "sizeReview": "checks/size-review.png; isolated 4x nearest-neighbor QA view from the actual 16/24/32 exports, not a production derivative.",
+  "roundedOutline": "Complete silhouette clears the rounded boundary; no clipping.",
+  "transparentMasterSha256": "8acb50896b167e22bcdd1b641ef2824ad915e9277135718ea28998c0b50ca9ad"
+}

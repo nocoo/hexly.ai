@@ -1,0 +1,24 @@
+{
+  "project": "veil",
+  "study": "2026-12-23-02",
+  "finishing": "01",
+  "sourceRepository": "nocoo/veil",
+  "sourceRevision": "61a19df68f60e46be6b0ceaa343c57d52854ab03",
+  "sourcePath": "logo.png",
+  "sourceLogoSha256": "a3fadb712c712171262208f26094df85f40711f6c2dcefab2c245eae0507ea14",
+  "nativeRawSha256": "9e6892639fb0ef7bebc09146f9b487d897f0b646739aad3fc6cf4797ef9f69e3",
+  "nativeFormat": "JPEG",
+  "dimensions": [
+    2048,
+    2048
+  ],
+  "sourceConsumers": {
+    "readme": [
+      "README.md",
+      "docs/README.en.md"
+    ],
+    "platform": "assets/brand/icon.png; scripts/make-icon.swift; CFBundleIconFile; native bundle"
+  },
+  "verification": "No workflow exists; local Swift 20 tests and debug bundle passed.",
+  "publication": "Source brand commit pushed only; no product release version was changed."
+}

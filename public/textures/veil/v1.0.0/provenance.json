@@ -1,0 +1,125 @@
+{
+	"project": "veil",
+	"version": "1.0.0",
+	"scope": {
+		"id": "hexly-campaign",
+		"productUIChanged": false,
+		"officialIdentityChanged": false,
+		"officialIdentityRecolored": false,
+		"campaignReplacesOfficialIdentity": false
+	},
+	"design": {
+		"identityType": "bird",
+		"language": "habitat-botanical",
+		"name": {
+			"en": "African savanna leaf relief",
+			"zh": "非洲稀树草原枝叶"
+		},
+		"description": {
+			"en": "Sparse acacia compound leaflets and angled branches from the lilac-breasted roller’s open African habitat.",
+			"zh": "紫胸佛法僧栖息的非洲开阔草原：疏朗金合欢复叶与细枝沿右下缘入画。"
+		},
+		"motif": "Acacia compound leaves and sparse branches",
+		"rationale": "The lilac-breasted roller uses open African woodland and savanna; this is habitat analogy, not a Veil feature."
+	},
+	"productEvidence": {
+		"source": "https://github.com/nocoo/veil/blob/61a19df68f60e46be6b0ceaa343c57d52854ab03/README.md",
+		"purpose": {
+			"en": "Native macOS menu-bar real-time subtitle translation overlay",
+			"zh": "macOS 菜单栏全局实时翻译字幕浮窗"
+		},
+		"inspectedRevision": "61a19df68f60e46be6b0ceaa343c57d52854ab03"
+	},
+	"officialProjectIdentity": {
+		"path": "/logos/originals/veil-family-2026-12-23-02-01.png",
+		"sha256": "a3fadb712c712171262208f26094df85f40711f6c2dcefab2c245eae0507ea14",
+		"rgbaSha256": "809e6c9fbd669369d40c5b7e6dfc2919b1732f2bb571ba8ca93620e567a1fadb",
+		"source": "https://github.com/nocoo/veil/blob/61a19df68f60e46be6b0ceaa343c57d52854ab03/logo.png",
+		"bytes": 2810215,
+		"width": 2048,
+		"height": 2048,
+		"kind": "original"
+	},
+	"existingKit": null,
+	"sourceInventory": "artwork/brands/three-projects-2026-12-24/inventory.json",
+	"sourceInventorySha256": "09680fe87784302c87e02b52fef6a2e933c2f982163dbc28e49b8d380b37cce5",
+	"siteBaseline": {
+		"light": "#f0f0e9",
+		"lightSurface": "#f8f8f2",
+		"dark": "#1e2824",
+		"darkSurface": "#27332c"
+	},
+	"tokenSource": "src/styles/base.css",
+	"generations": [
+		{
+			"theme": "light",
+			"model": "gpt-image-2.5-flare",
+			"provider": "local Magpie through installed system0-image-generation-gpt",
+			"requestId": null,
+			"source": "artwork/brands/veil/texture-studies/2026-12-24-flare-01/light",
+			"request": "/textures/veil/v1.0.0/source-light-request.json",
+			"response": "/textures/veil/v1.0.0/source-light-response.json",
+			"prompt": "/textures/veil/v1.0.0/texture-light-prompt.txt",
+			"approval": "/textures/veil/v1.0.0/source-light-raw-review.json",
+			"raw": {
+				"path": "/textures/veil/v1.0.0/texture-light.png",
+				"sha256": "454e49a794ffeba7a58efea29b0861b145c9933ebea932724faec30435a1253f",
+				"bytes": 1651376,
+				"width": 1024,
+				"height": 1024
+			},
+			"acceptance": "owner",
+			"ownerReviewedExactBytes": true,
+			"crop": false,
+			"recolor": false
+		},
+		{
+			"theme": "dark",
+			"model": "gpt-image-2.5-flare",
+			"provider": "local Magpie through installed system0-image-generation-gpt",
+			"requestId": null,
+			"source": "artwork/brands/veil/texture-studies/2026-12-24-flare-01/dark",
+			"request": "/textures/veil/v1.0.0/source-dark-request.json",
+			"response": "/textures/veil/v1.0.0/source-dark-response.json",
+			"prompt": "/textures/veil/v1.0.0/texture-dark-prompt.txt",
+			"approval": "/textures/veil/v1.0.0/source-dark-raw-review.json",
+			"raw": {
+				"path": "/textures/veil/v1.0.0/texture-dark.png",
+				"sha256": "fe284d2a70d63268d2dda4b63396a5fcfc15eb43cc79a4589870f6b247c57bf0",
+				"bytes": 1546566,
+				"width": 1024,
+				"height": 1024
+			},
+			"acceptance": "owner",
+			"ownerReviewedExactBytes": true,
+			"crop": false,
+			"recolor": false
+		}
+	],
+	"rights": "Owner-commissioned local Magpie through installed system0-image-generation-gpt generated decoration under applicable provider terms. No third-party reference image or font was submitted. Existing Logo, font and product rights are unchanged. Do not describe raster output as handmade SVG or assert exclusive trademark rights.",
+	"delivery": {
+		"nativeSize": [
+			1024,
+			1024
+		],
+		"webpQuality": 90,
+		"cardSize": [
+			320,
+			320
+		],
+		"cardWebpQuality": 84,
+		"effort": 6,
+		"crop": false,
+		"recolor": false,
+		"repeat": false,
+		"surfaceOpacity": 0.41
+	},
+	"contrast": {
+		"method": "WCAG relative luminance on every native RGBA pixel composited over actual Hexly normal/hover surfaces, before the left-edge mask. Text remains fully opaque.",
+		"lightMinimum": 4.740434165248787,
+		"darkMinimum": 5.010446808237566,
+		"target": 4.7
+	},
+	"recordedAt": "2026-12-24T00:14:07.893Z",
+	"publication": "Export-time record. Upload receipts and the site release establish subsequent publication."
+}

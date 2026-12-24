@@ -151,6 +151,18 @@ describe("independent campaign textures", () => {
 			);
 
 		expect(textureManifestProblems(fixture)).toEqual([]);
+		expect(
+			textureManifestProblems({
+				...fixture,
+				generations: fixture.generations.map(
+					(generation: Record<string, unknown>) => ({
+						...generation,
+						provider:
+							"local Magpie through installed system0-image-generation-gpt",
+					}),
+				),
+			}),
+		).toEqual([]);
 		const src = fixture.generations[0];
 		for (const change of [
 			null,
@@ -188,6 +200,9 @@ describe("independent campaign textures", () => {
 				],
 			},
 			{ generations: [{ ...src, crop: true }, fixture.generations[1]] },
+			{
+				generations: [{ ...src, provider: "invented" }, fixture.generations[1]],
+			},
 		])
 			expect(
 				textureManifestProblems(

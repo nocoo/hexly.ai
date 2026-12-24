@@ -1,0 +1,16 @@
+{
+  "finishedAt": "2026-12-22T23:20:18.585332+00:00",
+  "elapsedSeconds": 0.12,
+  "requestedModel": "gpt-image-2.5-sunburst",
+  "attempt": 1,
+  "exitCode": 1,
+  "stdout": "",
+  "stderr": "HTTP 503: {\"error\":{\"code\":null,\"message\":\"127.0.0.1:7024: 503 Service Unavailable: The selected Copilot model does not declare /v1/images/edits. Refresh the Copilot model catalog.\",\"param\":null,\"type\":\"api_error\"}}\n\n",
+  "httpStatus": 503,
+  "headers": null,
+  "upstreamModel": null,
+  "outputFormat": null,
+  "errorBodyAsPrinted": "{\"error\":{\"code\":null,\"message\":\"127.0.0.1:7024: 503 Service Unavailable: The selected Copilot model does not declare /v1/images/edits. Refresh the Copilot model catalog.\",\"param\":null,\"type\":\"api_error\"}}",
+  "status": "failed",
+  "outputCreated": false
+}

@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-24",
+  "profileRevision": "30ca155f7f2eee7b24aed3276aade92c00fd10be",
+  "projects": {
+    "veil": {
+      "repository": "https://github.com/nocoo/veil",
+      "repositoryRevision": "61a19df68f60e46be6b0ceaa343c57d52854ab03",
+      "profileRevision": "30ca155f7f2eee7b24aed3276aade92c00fd10be",
+      "rawSha256": "9e6892639fb0ef7bebc09146f9b487d897f0b646739aad3fc6cf4797ef9f69e3",
+      "rawBytes": 1214807,
+      "logoSha256": "a3fadb712c712171262208f26094df85f40711f6c2dcefab2c245eae0507ea14",
+      "logoBytes": 2810215,
+      "logoPath": "logo.png",
+      "sources": [
+        "README.md",
+        "docs/README.en.md",
+        "AGENTS.md",
+        "Package.swift",
+        "docs/01-architecture.md"
+      ]
+    },
+    "loft": {
+      "repository": "https://github.com/nocoo/loft",
+      "repositoryRevision": "9b8dae8a4d5ef271ba64b2fd78684910a3e869dc",
+      "profileRevision": "30ca155f7f2eee7b24aed3276aade92c00fd10be",
+      "rawSha256": "85dbf5112eaff5befc970a86c3692c3d4feb65072f13a6f703c87bf823e66d66",
+      "rawBytes": 878009,
+      "logoSha256": "8acb50896b167e22bcdd1b641ef2824ad915e9277135718ea28998c0b50ca9ad",
+      "logoBytes": 1390494,
+      "logoPath": "logo.png",
+      "sources": [
+        "README.md",
+        "docs/README.en.md",
+        "AGENTS.md",
+        "Package.swift",
+        "docs/05-ui-and-interaction-design.md"
+      ]
+    },
+    "myna": {
+      "repository": "https://github.com/nocoo/myna",
+      "repositoryRevision": "b39f810e73ea91146041d1b1bfef2450587cdb57",
+      "profileRevision": "30ca155f7f2eee7b24aed3276aade92c00fd10be",
+      "rawSha256": "aaf6b8f232c2dca3aae3d8b4349e79f87119ff4f1a39a9ae5cef488ff021acc1",
+      "rawBytes": 1002338,
+      "logoSha256": "b6e9a0db11dc871a85fc6d4e24f45ed359fd04bbeb77cae5a7eecee870f21435",
+      "logoBytes": 1856311,
+      "logoPath": "logo.png",
+      "sources": [
+        "README.md",
+        "docs/README.en.md",
+        "AGENTS.md",
+        "package.json",
+        "PRODUCT.md"
+      ]
+    }
+  },
+  "owner": "nocoo",
+  "repositories": [
+    {
+      "name": "veil",
+      "revision": "61a19df68f60e46be6b0ceaa343c57d52854ab03",
+      "archived": false
+    },
+    {
+      "name": "loft",
+      "revision": "9b8dae8a4d5ef271ba64b2fd78684910a3e869dc",
+      "archived": false
+    },
+    {
+      "name": "myna",
+      "revision": "b39f810e73ea91146041d1b1bfef2450587cdb57",
+      "archived": false
+    }
+  ]
+}

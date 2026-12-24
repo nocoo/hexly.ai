@@ -1,0 +1,30 @@
+{
+  "project": "loft",
+  "series": "material",
+  "sourceMode": "isolated-white",
+  "cornerRadius": 0.23,
+  "exportSizes": [2048, 1024, 512, 256, 128, 64, 48, 32, 24, 16],
+  "matte": {
+    "minimumChannel": 242,
+    "maximumChroma": 12,
+    "backgroundRgb": [255, 255, 255],
+    "edgeBand": 2,
+    "interiorDistance": 4,
+    "searchRadius": 7,
+    "minimumColorAlignment": 0.98,
+    "maximumMatteEnergy": 500,
+    "minimumComponentPixels": 0,
+    "backgroundSeedsAt2048": [],
+    "calibrationNote": "Native JPEG sampled: top modal RGB 255,255,255; exterior mostly 253–255. Threshold 242/chroma 12 removes matte noise but is above the pale mint plate, so no global pale-color deletion. Enclosed dark center and inter-tier gaps are preserved; no component deletion."
+  },
+  "background": {
+    "base": "#dce4dc", "light": "#f0f0e9", "shade": "#bdcec2", "motif": "#6a8778",
+    "grainAmplitude": 0.45, "grainSeed": 61224021, "motifOpacity": 0.13, "highlightOpacity": 0.25, "ribbonOpacity": 0.08,
+    "pattern": {"name": "Loft — shallow assembly locating lines for local study preview", "layers": [
+      {"d": "M72 802h125m-125 23h91M810 122h120m-120 23h82M849 83v78m23-78v58", "tone": "motif", "strokeWidth": 1.5},
+      {"d": "M74 807h120M812 127h116", "tone": "highlight", "strokeWidth": 1.1}
+    ]}
+  },
+  "framing": {"scale": 1, "offsetAt2048": [0, 0], "intentionalEdges": [], "minimumClearanceAt2048": 128, "note": "Complete approved physical object; preserve native placement and opaque RGB. No crop or recentering."},
+  "shadows": [{"color": [33, 67, 60], "opacity": 0.08, "blurAt2048": 24, "offsetAt2048": [8, 18]}]
+}

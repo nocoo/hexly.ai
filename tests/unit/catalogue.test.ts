@@ -1,5 +1,6 @@
 import { describe, expect, it } from "bun:test";
 
+import projectOrder from "../../src/data/project-order.json" with { type: "json" };
 import { readProjects } from "../../src/data/read-projects";
 import {
 	catalogueProblems,
@@ -39,6 +40,111 @@ describe("project catalogue", () => {
 		expect(catalogueProblems(projects)).toEqual([]);
 		expect(active.filter((p) => !p.overview || !p.brandTexture)).toEqual([]);
 		for (const p of projects) expect(projectCategories).toContain(p.category);
+	});
+
+	it("keeps the curated prefix and recent Profile order without stale entries", () => {
+		const prefix = [
+			"raven",
+			"pew",
+			"xray",
+			"firefly",
+			"bat",
+			"neo",
+			"backy",
+			"otter",
+			"gecko",
+			"dove",
+			"lyre",
+			"wooly",
+			"surety",
+			"life-ai",
+			"zhe",
+			"noheir",
+			"ellie",
+			"owl",
+			"r2shot",
+			"hooky",
+			"meowth",
+			"bogo",
+			"octo",
+			"fundly",
+			"clip",
+			"giraffe",
+		];
+		const recent = [
+			"veil",
+			"loft",
+			"myna",
+			"quill",
+			"kiwy",
+			"larky",
+			"speedo",
+			"roso",
+		];
+		const ordered = (items: Project[]) =>
+			filterProjects(items, "").map((p) => p.id);
+		expect(ordered(projects).slice(0, 34)).toEqual([...prefix, ...recent]);
+		expect(ordered(projects.toReversed()).slice(0, 34)).toEqual([
+			...prefix,
+			...recent,
+		]);
+		expect(projectOrder.curated.slice(30, 43)).toEqual([
+			"giraffe",
+			"veil",
+			"loft",
+			"myna",
+			"snaky",
+			"rooster",
+			...recent.slice(3),
+			"ocelot",
+			"gaga",
+		]);
+		expect(
+			projectOrder.curated.filter((id) => !projects.some((p) => p.id === id)),
+		).toEqual([]);
+		expect(new Set(projectOrder.curated).size).toBe(
+			projectOrder.curated.length,
+		);
+		expect(
+			filterProjects(projects, "", "ai")
+				.filter((p) => recent.includes(p.id))
+				.map((p) => p.id),
+		).toEqual(["veil", "myna", "quill", "kiwy", "larky", "speedo", "roso"]);
+		expect(
+			filterProjects(projects, "", "tools").filter((p) => p.id === "loft"),
+		).toHaveLength(1);
+		expect(
+			filterProjects(projects, "", "archive").some((p) =>
+				recent.includes(p.id),
+			),
+		).toBe(false);
+	});
+
+	it("aligns active source sections and preserves npm and Play affordances", () => {
+		const revision = "30ca155f7f2eee7b24aed3276aade92c00fd10be";
+		for (const id of [
+			"infospace",
+			"base-ci",
+			"base-cli",
+			"base-mcp",
+			"next-ai",
+			"unseal",
+		]) {
+			const project = projects.find((p) => p.id === id);
+			expect(project?.source.profileRevision).toBe(revision);
+			expect(project?.source.profileSection).toBe(
+				id === "unseal" ? "CLI Tools" : "Libraries & Infrastructure",
+			);
+		}
+		const unseal = projects.find((p) => p.id === "unseal");
+		expect(unseal?.source.description).toEndWith("`npm i -g unseal`");
+		expect(unseal?.website).toBe("https://www.npmjs.com/package/unseal");
+		expect(unseal?.description.en).toBe(
+			"Find quarantined macOS apps and interactively remove their quarantine flags.",
+		);
+		const dreamro = projects.find((p) => p.id === "dreamro");
+		expect(dreamro?.archived).toBe(true);
+		expect(dreamro?.website).toBe("https://dreamro.hexly.ai");
 	});
 
 	it("resolves README paths and Chrome Web Store destinations", () => {

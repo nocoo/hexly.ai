@@ -1,0 +1,54 @@
+{
+  "finishedAt": "2026-12-23T12:48:57.723804+00:00",
+  "elapsedSeconds": 40.05,
+  "requestedModel": "group/gemini-image",
+  "attempt": 1,
+  "exitCode": 0,
+  "stdout": "Image saved to: /Users/nocoo/workspace/personal/hexly.ai/artwork/logo-family/myna/2026-12-23-02/raw/generated.image (2048x2048)\n",
+  "stderr": "",
+  "httpStatus": null,
+  "headers": null,
+  "upstreamModel": null,
+  "outputFormat": "JPEG",
+  "status": "succeeded",
+  "output": {
+    "path": "raw/generated.jpeg",
+    "width": 2048,
+    "height": 2048,
+    "bytes": 1002338,
+    "sha256": "aaf6b8f232c2dca3aae3d8b4349e79f87119ff4f1a39a9ae5cef488ff021acc1",
+    "format": "JPEG",
+    "mode": "RGB",
+    "alphaExtrema": null,
+    "corners": [
+      [
+        255,
+        255,
+        255
+      ],
+      [
+        255,
+        255,
+        255
+      ],
+      [
+        54,
+        68,
+        79
+      ],
+      [
+        251,
+        251,
+        251
+      ]
+    ],
+    "nativeSizeMatchesRequest": true,
+    "rawResponseBytesPreserved": true
+  },
+  "preview": {
+    "command": "open -a Preview",
+    "exitCode": 0,
+    "stdout": "",
+    "stderr": ""
+  }
+}

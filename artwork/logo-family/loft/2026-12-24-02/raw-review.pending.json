@@ -1,0 +1,90 @@
+{
+  "status": "pending",
+  "imageSha256": "85dbf5112eaff5befc970a86c3692c3d4feb65072f13a6f703c87bf823e66d66",
+  "recordedAt": "2026-12-23T23:25:12.742211+00:00",
+  "nextStep": "Open untouched original in macOS Preview and await independent owner confirmation before any processing.",
+  "dimensions": [
+    2048,
+    2048
+  ],
+  "bytes": 878009,
+  "inspection": {
+    "format": "JPEG",
+    "mode": "RGB",
+    "alphaExtrema": null,
+    "corners": [
+      [
+        254,
+        254,
+        254
+      ],
+      [
+        253,
+        253,
+        253
+      ],
+      [
+        254,
+        255,
+        250
+      ],
+      [
+        252,
+        252,
+        250
+      ]
+    ],
+    "nativeSizeMatchesRequest": true,
+    "preview": "macOS Preview opened the actual installed-icon PNG and new raw together for comparison",
+    "visualFindings": [
+      "Three aligned equal-footprint rounded diamond tiers preserve the current Loft icon’s most identifiable relationship, with pale mint top, teal middle and deep teal bottom.",
+      "Each tier has continuous real thickness and visible narrow gaps; an integral dark central support physically connects them, so the stack does not read as detached floating UI layers.",
+      "The small dark circular inset on the top tier echoes the current icon; the dark navy rounded tile and teal aura were deliberately omitted from the white raw.",
+      "The silhouette is complete with generous clear margins; no house, control console, bird, cable, text or floating symbol.",
+      "No obvious external cast shadow is visible; the background is near-white rather than strictly uniform #FFFFFF in this JPEG (four corners: 254,254,254; 253,253,253; 254,255,250; 252,252,250)."
+    ],
+    "backgroundSamples": {
+      "100,100": [
+        255,
+        255,
+        255
+      ],
+      "1948,100": [
+        255,
+        255,
+        255
+      ],
+      "100,1948": [
+        255,
+        255,
+        255
+      ],
+      "1948,1948": [
+        255,
+        255,
+        255
+      ],
+      "100,1024": [
+        255,
+        255,
+        255
+      ],
+      "1948,1024": [
+        255,
+        255,
+        255
+      ],
+      "1024,100": [
+        254,
+        254,
+        254
+      ],
+      "1024,1948": [
+        255,
+        255,
+        255
+      ]
+    },
+    "statusDecision": "pending; no owner approval or rejection recorded"
+  }
+}

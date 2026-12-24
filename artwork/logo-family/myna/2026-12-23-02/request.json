@@ -1,0 +1,89 @@
+{
+  "startedAt": "2026-12-23T12:48:17.673688+00:00",
+  "provider": "local Magpie via installed system0-image-generation-nano-banana",
+  "endpoint": "http://127.0.0.1:3425/v1/images/edits",
+  "method": "POST",
+  "contentType": "multipart/form-data",
+  "parameters": {
+    "model": "group/gemini-image",
+    "size": "2048x2048",
+    "n": 1
+  },
+  "promptFile": "prompt.txt",
+  "promptSha256": "f0f4fa353f064d0d3c03a423feef53ad39879a8961ad777b3fe2a875398af114",
+  "references": [
+    {
+      "index": 1,
+      "path": "/Users/nocoo/workspace/personal/hexly.ai/artwork/logo-family/references/ref01.jpeg",
+      "relativePath": "artwork/logo-family/references/ref01.jpeg",
+      "sha256": "b6ffbf6a769a73aacca94b0fcbd4d8c8ffa59ce9f18b48775e3dcd57897044ff",
+      "bytes": 370854,
+      "mime": "image/jpeg",
+      "role": "asymmetric composition and breathing room only; never 3D material, species or palette",
+      "providedBy": "project owner",
+      "provenancePath": "/Users/nocoo/workspace/personal/hexly.ai/artwork/logo-family/references/provenance.json",
+      "provenanceRevision": "c99c75ad28db763e7d67693302d8663d64304b93",
+      "authorizationEvidence": "provenance record explicitly attributes supplied board to project owner; binary is Git-ignored"
+    },
+    {
+      "index": 2,
+      "path": "/Users/nocoo/workspace/personal/hexly.ai/artwork/logo-family/references/ref02.jpeg",
+      "relativePath": "artwork/logo-family/references/ref02.jpeg",
+      "sha256": "f96dbc39658543ca168f16ea4b30ef550258d03a768684d902694e5dd245f018",
+      "bytes": 196683,
+      "mime": "image/jpeg",
+      "role": "asymmetric composition and breathing room only; never 3D material, species or palette",
+      "providedBy": "project owner",
+      "provenancePath": "/Users/nocoo/workspace/personal/hexly.ai/artwork/logo-family/references/provenance.json",
+      "provenanceRevision": "c99c75ad28db763e7d67693302d8663d64304b93",
+      "authorizationEvidence": "provenance record explicitly attributes supplied board to project owner; binary is Git-ignored"
+    },
+    {
+      "index": 3,
+      "path": "/Users/nocoo/workspace/personal/hexly.ai/artwork/logo-family/frogie/2026-09-06-01/finishing/03/exports/frogie-white-2048.png",
+      "relativePath": "artwork/logo-family/frogie/2026-09-06-01/finishing/03/exports/frogie-white-2048.png",
+      "sha256": "be335d2c2470b3001f588f2e94475b0d0ece30224aa7bd7f28ed468444859b3e",
+      "bytes": 3387872,
+      "mime": "image/png",
+      "role": "connected broad flat-facet scale only; never frog anatomy, green palette, open mouth, musical notes or other accessories",
+      "providedBy": "Hexly approved family artwork",
+      "provenancePath": "/Users/nocoo/workspace/personal/hexly.ai/artwork/logo-family/frogie/2026-09-06-01/finishing/03/manifest.json",
+      "provenanceRevision": "c4b2bb2c84fe70a50e0c40abb0ce495bdf1624b0",
+      "authorizationEvidence": "manifest revision above; binary itself Git-ignored; current approved raw-review records owner-selected exact original and source adoption",
+      "approvalPath": "/Users/nocoo/workspace/personal/hexly.ai/artwork/logo-family/frogie/2026-09-06-01/raw-review.json",
+      "approvalStatus": "approved",
+      "approvalBasis": "Retrospective record: the owner explicitly selected this Frogie image, requested source replacement, and subsequently requested background-only refinements.",
+      "approvalRecordedAt": "2026-09-06T10:27:52.274636+00:00",
+      "approvalRevision": "fa7a2c8883a2b521777652d0ed8d54febdf4efd5",
+      "approvedImageSha256": "2097aa50fe3af1c214058c3a3aec0863081e9071433e869900486cfbc3654efd"
+    },
+    {
+      "index": 4,
+      "path": "/Users/nocoo/workspace/personal/hexly.ai/artwork/logo-family/pew/2026-09-06-01/finishing/04/exports/pew-white-2048.png",
+      "relativePath": "artwork/logo-family/pew/2026-09-06-01/finishing/04/exports/pew-white-2048.png",
+      "sha256": "5d489e823c135d7e3725292d35a5bfa0d53b4eb3e8b0852d4f1a552d54e58f83",
+      "bytes": 2854245,
+      "mime": "image/png",
+      "role": "main/secondary balance only: natural subject plus one rich localized anatomical focal accent; never zebra, tongue, palette or decorations",
+      "providedBy": "Hexly approved retained foreground",
+      "provenancePath": "/Users/nocoo/workspace/personal/hexly.ai/artwork/logo-family/pew/2026-09-06-01/finishing/04/manifest.json",
+      "provenanceRevision": "fa7a2c8883a2b521777652d0ed8d54febdf4efd5",
+      "authorizationEvidence": "manifest revision above; binary itself Git-ignored; raw-review records owner requested a new Pew background while retaining this foreground",
+      "approvalPath": "/Users/nocoo/workspace/personal/hexly.ai/artwork/logo-family/pew/2026-09-06-01/raw-review.json",
+      "approvalStatus": "approved",
+      "approvalBasis": "Retrospective record for the retained foreground: the owner requested a different Pew background motif while retaining the existing zebra drawing. This authorizes the background-only pass; it does not adopt Pew in its source repository.",
+      "approvalRecordedAt": "2026-09-06T10:27:52.274636+00:00",
+      "approvalRevision": "fa7a2c8883a2b521777652d0ed8d54febdf4efd5",
+      "approvedImageSha256": "efa6aff9f478cb56ac3bcb390dc935aa6a6f7b9f56b5e98c7df4a1ea11a2746b"
+    }
+  ],
+  "helper": "/Users/nocoo/.agents/skills/system0-image-generation-nano-banana/scripts/generate.py",
+  "helperSha256": "f4ac29d4766ba7c78a5adfc6ff73ebfa7ab8172245c241fb0a44be9336f9ec36",
+  "preflight": {
+    "fallback": "none",
+    "automaticRetries": 0,
+    "qualityField": "not exposed by helper",
+    "backgroundField": "not exposed by helper; uniform opaque white requested in prompt",
+    "outputFormatField": "not exposed by helper; preserve exact response bytes"
+  }
+}

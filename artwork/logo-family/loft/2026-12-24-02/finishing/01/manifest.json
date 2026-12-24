@@ -1,0 +1,337 @@
+{
+	"createdAt": "2026-12-23T23:32:09.312Z",
+	"pass": "01",
+	"tool": "artwork/logo-family/tools/finish_study.mjs",
+	"toolSha256": "3e68fac6f8c8f55721d15b50ca5b6eddb6ab1176f121ca341333699c7056ab88",
+	"sharp": "0.35.6",
+	"input": {
+		"path": "../../raw/generated.jpeg",
+		"sha256": "85dbf5112eaff5befc970a86c3692c3d4feb65072f13a6f703c87bf823e66d66",
+		"width": 2048,
+		"height": 2048
+	},
+	"method": "Border-connected near-white extraction with optional recorded interior background seeds and pale-anatomy protection; recipe-specific edge alpha matting and color decontamination. No global white deletion. Whole-group placement is recorded separately.",
+	"settings": {
+		"project": "loft",
+		"series": "material",
+		"sourceMode": "isolated-white",
+		"cornerRadius": 0.23,
+		"exportSizes": [
+			2048,
+			1024,
+			512,
+			256,
+			128,
+			64,
+			48,
+			32,
+			24,
+			16
+		],
+		"matte": {
+			"minimumChannel": 242,
+			"maximumChroma": 12,
+			"backgroundRgb": [
+				255,
+				255,
+				255
+			],
+			"edgeBand": 2,
+			"interiorDistance": 4,
+			"searchRadius": 7,
+			"minimumColorAlignment": 0.98,
+			"maximumMatteEnergy": 500,
+			"minimumComponentPixels": 0,
+			"backgroundSeedsAt2048": [],
+			"calibrationNote": "Native JPEG sampled: top modal RGB 255,255,255; exterior mostly 253–255. Threshold 242/chroma 12 removes matte noise but is above the pale mint plate, so no global pale-color deletion. Enclosed dark center and inter-tier gaps are preserved; no component deletion."
+		},
+		"background": {
+			"base": "#dce4dc",
+			"light": "#f0f0e9",
+			"shade": "#bdcec2",
+			"motif": "#6a8778",
+			"grainAmplitude": 0.45,
+			"grainSeed": 61224021,
+			"motifOpacity": 0.13,
+			"highlightOpacity": 0.25,
+			"ribbonOpacity": 0.08,
+			"pattern": {
+				"name": "Loft — shallow assembly locating lines for local study preview",
+				"layers": [
+					{
+						"d": "M72 802h125m-125 23h91M810 122h120m-120 23h82M849 83v78m23-78v58",
+						"tone": "motif",
+						"strokeWidth": 1.5
+					},
+					{
+						"d": "M74 807h120M812 127h116",
+						"tone": "highlight",
+						"strokeWidth": 1.1
+					}
+				]
+			}
+		},
+		"framing": {
+			"scale": 1,
+			"offsetAt2048": [
+				0,
+				0
+			],
+			"intentionalEdges": [],
+			"minimumClearanceAt2048": 128,
+			"note": "Complete approved physical object; preserve native placement and opaque RGB. No crop or recentering."
+		},
+		"shadows": [
+			{
+				"color": [
+					33,
+					67,
+					60
+				],
+				"opacity": 0.08,
+				"blurAt2048": 24,
+				"offsetAt2048": [
+					8,
+					18
+				]
+			}
+		]
+	},
+	"statistics": {
+		"backgroundPixels": 3457165,
+		"foregroundPixels": 737139,
+		"softEdgePixels": 7144,
+		"removedComponents": 0,
+		"removedComponentPixels": 0,
+		"bounds": {
+			"left": 574,
+			"top": 525,
+			"right": 1473,
+			"bottom": 1587
+		}
+	},
+	"placement": {
+		"scale": 1,
+		"offsetAt2048": [
+			0,
+			0
+		],
+		"bounds": {
+			"left": 574,
+			"top": 525,
+			"right": 1473,
+			"bottom": 1587
+		},
+		"visibleAlphaThreshold": 16,
+		"minimumRoundedEdgeClearance": 460.50000000000006,
+		"clippedPixels": 0
+	},
+	"emission": [],
+	"files": [
+		{
+			"path": "settings.json",
+			"bytes": 1627,
+			"sha256": "a98e90cc72f732dc1b96cc2583643860cc808e494ec6696d7292bd72e872136c"
+		},
+		{
+			"path": "raw-review.json",
+			"bytes": 2643,
+			"sha256": "eb82159254d865d8ea25e18df8c40f9552ab277a672eeeb6cf6bc0e0319b901c"
+		},
+		{
+			"path": "tool-snapshot.mjs",
+			"bytes": 29501,
+			"sha256": "3e68fac6f8c8f55721d15b50ca5b6eddb6ab1176f121ca341333699c7056ab88"
+		},
+		{
+			"path": "extracted-foreground.png",
+			"bytes": 1390494,
+			"sha256": "8acb50896b167e22bcdd1b641ef2824ad915e9277135718ea28998c0b50ca9ad"
+		},
+		{
+			"path": "alpha-mask.png",
+			"bytes": 43517,
+			"sha256": "da07d23cd565016a4dd808a37cd70d7e0a8d5bec9f4934edd473c7a17954c02c"
+		},
+		{
+			"path": "background.svg",
+			"bytes": 688,
+			"sha256": "a37191f7ffc7cf1613a8c0803075909677e8d46834e1b48035a2a657b8df1d21"
+		},
+		{
+			"path": "background.png",
+			"bytes": 160832,
+			"sha256": "9767ab51780854a4f68a71713bcfc8ab9bc5631fc7c71413d96ef482ecfcaf8e"
+		},
+		{
+			"path": "shadow-1.png",
+			"bytes": 77443,
+			"sha256": "5ba83a3133acf85f1a6e9bdf13b25f2430b3e2d9a323bdba159be361fd28fa1f"
+		},
+		{
+			"path": "exports/loft-transparent-2048.png",
+			"bytes": 1390494,
+			"sha256": "8acb50896b167e22bcdd1b641ef2824ad915e9277135718ea28998c0b50ca9ad"
+		},
+		{
+			"path": "exports/loft-icon-2048.png",
+			"bytes": 1573321,
+			"sha256": "ac70720b9036e64c2c4cf05908c18e3a75f7c0c525f6b92ea65866a6b01c6ab2"
+		},
+		{
+			"path": "exports/loft-rounded-2048.png",
+			"bytes": 1577930,
+			"sha256": "3a71c260d584b793ab232a799c4a1f37ba5e6e4ea88ca6847ef7005de227aea3"
+		},
+		{
+			"path": "exports/loft-transparent-1024.png",
+			"bytes": 420190,
+			"sha256": "50d69f6ce08e2cd001358987df48b32c756f7dccc63a48aac238bd2948b36dd9"
+		},
+		{
+			"path": "exports/loft-icon-1024.png",
+			"bytes": 480017,
+			"sha256": "99e772992f8fe34dd476a5ea9a5ed4dba6730f191101c6c1ce2236d20661dcd4"
+		},
+		{
+			"path": "exports/loft-rounded-1024.png",
+			"bytes": 494630,
+			"sha256": "7201d665aadbacf118b3e41d27b6f579fed429cc2400a548762fa16579df4b91"
+		},
+		{
+			"path": "exports/loft-transparent-512.png",
+			"bytes": 113018,
+			"sha256": "041a623bb746ff09b4125d6d0b9a6ee9e6baee611632088dcde46934646f8699"
+		},
+		{
+			"path": "exports/loft-icon-512.png",
+			"bytes": 133664,
+			"sha256": "3075632f9ab99b03b5178effaf11bc80357da0b3e0f80447eb281ecbc0ff25a2"
+		},
+		{
+			"path": "exports/loft-rounded-512.png",
+			"bytes": 141695,
+			"sha256": "550b53600199d8dcc6d129550bfd81f5443e23257e23eaa396bb1be220d15051"
+		},
+		{
+			"path": "exports/loft-transparent-256.png",
+			"bytes": 32359,
+			"sha256": "c653adf8b44438231669ae19ac83eb7c6f4c84870f0e08f389bfcd5fbf5698d9"
+		},
+		{
+			"path": "exports/loft-icon-256.png",
+			"bytes": 41641,
+			"sha256": "486366b5324a04312721e7104120ecf6e50da8ed4ec1b802fc4f7da1838eabd9"
+		},
+		{
+			"path": "exports/loft-rounded-256.png",
+			"bytes": 45196,
+			"sha256": "27b9880ac4a0709db02b10fb23c0d78439a03d7d7a9c2667abd73f2cf479d30f"
+		},
+		{
+			"path": "exports/loft-transparent-128.png",
+			"bytes": 9771,
+			"sha256": "ceb5acee9e1a8c803626a8c001f5b6a856d577fb37011bdb6a55978bf9f22f84"
+		},
+		{
+			"path": "exports/loft-icon-128.png",
+			"bytes": 13673,
+			"sha256": "e988a6e778c86e46a185bd974341022090817ef8c18a7e2f80cfec974eee8f23"
+		},
+		{
+			"path": "exports/loft-rounded-128.png",
+			"bytes": 15655,
+			"sha256": "7d84261ec8b0aa46bfa49b8547dc9e268e6e2a5177c57a344343ea37e4f3de43"
+		},
+		{
+			"path": "exports/loft-transparent-64.png",
+			"bytes": 3232,
+			"sha256": "b2c1498fedb5cfb1acecfc533b5cdf59d5cb1a295c288a946bd25efeee970f9f"
+		},
+		{
+			"path": "exports/loft-icon-64.png",
+			"bytes": 5356,
+			"sha256": "5736a3d500f16b2d731e7b4e506a705c9f6432d925ada9d9d55a2917e3808709"
+		},
+		{
+			"path": "exports/loft-rounded-64.png",
+			"bytes": 6134,
+			"sha256": "023b5a84e9148021a597dfc4ece3c4c2729ece0110880cd7a4f15f723cbf24c1"
+		},
+		{
+			"path": "exports/loft-transparent-48.png",
+			"bytes": 2075,
+			"sha256": "57aebec5f2616b17b995065432a6c1825ae44fa81664d9a1387ea6c1dba2265c"
+		},
+		{
+			"path": "exports/loft-icon-48.png",
+			"bytes": 3338,
+			"sha256": "35ee884ec5b8afe72d7eaa3c008bd76c6b9e121c8af19c9eed4ae01579aec69d"
+		},
+		{
+			"path": "exports/loft-rounded-48.png",
+			"bytes": 3886,
+			"sha256": "ef18950107f1da9e0c5af503118a45c644b7c223a39cff54dae6c3098f67a281"
+		},
+		{
+			"path": "exports/loft-transparent-32.png",
+			"bytes": 1155,
+			"sha256": "6f662ef648331662ce9d336947303239b65360450ace73c39dde229d1f60a2a7"
+		},
+		{
+			"path": "exports/loft-icon-32.png",
+			"bytes": 2089,
+			"sha256": "5dfff96c83b90c97ba61bdbd8a1db1147de421fdc5a14d9016384e7d820d439d"
+		},
+		{
+			"path": "exports/loft-rounded-32.png",
+			"bytes": 2308,
+			"sha256": "f96998bdf87641230da8d66a247b760c51b6519e6beac81af19976e64e43c1e6"
+		},
+		{
+			"path": "exports/loft-transparent-24.png",
+			"bytes": 793,
+			"sha256": "7c601f83c577ca6eeca9e58bba65b521f3e3bd3a54085f886eada6f828d8efe8"
+		},
+		{
+			"path": "exports/loft-icon-24.png",
+			"bytes": 1361,
+			"sha256": "ce5194f904839629391b60ed801b08ef0d301cc4bdba99eed8789ad740da49b7"
+		},
+		{
+			"path": "exports/loft-rounded-24.png",
+			"bytes": 1530,
+			"sha256": "471bf9d6759555cad69d7b658133aa52be603f7fff17810254646fda48864a81"
+		},
+		{
+			"path": "exports/loft-transparent-16.png",
+			"bytes": 470,
+			"sha256": "071b79abd473b840e71f3c8696f65a2f53132ca4fc43b7fb8c6b2232801ca554"
+		},
+		{
+			"path": "exports/loft-icon-16.png",
+			"bytes": 785,
+			"sha256": "13e0d54286b631469c6be62fe73e530e66dfe01fcab7a51e886b692f0598c507"
+		},
+		{
+			"path": "exports/loft-rounded-16.png",
+			"bytes": 859,
+			"sha256": "9f5802f18eacc9fb6d18c941356b3ac9f94940cb76fe973fa848a3b777b33513"
+		},
+		{
+			"path": "exports/loft-white-2048.png",
+			"bytes": 1353573,
+			"sha256": "5078214b87a900d5dd119207f38b5c3cdb0d9305fc8f6f4b7b5984771956f0ee"
+		},
+		{
+			"path": "previews/on-light-1024.png",
+			"bytes": 404603,
+			"sha256": "d5a2511800a664e7f8fa55c215b1247fd8a2f1ee2998b3b355cab37b4cd3180c"
+		},
+		{
+			"path": "previews/on-dark-1024.png",
+			"bytes": 403660,
+			"sha256": "f37e30030465be5f366c933d341e193f6ee596f7c3cec7bfac535490103ab405"
+		}
+	]
+}

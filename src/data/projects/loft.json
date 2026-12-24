@@ -1,0 +1,246 @@
+{
+	"id": "loft",
+	"repo": "loft",
+	"title": "Loft",
+	"emoji": "🧱",
+	"description": {
+		"en": "Native macOS port, process-tree and dual-mode service manager",
+		"zh": "macOS 原生端口、异构进程树与双模式服务管理器"
+	},
+	"category": "tools",
+	"website": null,
+	"websiteSource": null,
+	"repository": "https://github.com/nocoo/loft",
+	"subject": "Three aligned teal metal tiers with a physical central support",
+	"reference": false,
+	"archived": false,
+	"logo": {
+		"kind": "original",
+		"original": "/logos/originals/loft-family-2026-12-24-02-01.png",
+		"thumbnail": "/logos/display/loft-family-2026-12-24-02-160.webp",
+		"display": "/logos/display/loft-family-2026-12-24-02-1024.webp",
+		"sourcePath": "logo.png",
+		"sourceUrl": "https://github.com/nocoo/loft/blob/9b8dae8a4d5ef271ba64b2fd78684910a3e869dc/logo.png",
+		"modified": false,
+		"width": 2048,
+		"height": 2048,
+		"bytes": 1390494,
+		"sha256": "8acb50896b167e22bcdd1b641ef2824ad915e9277135718ea28998c0b50ca9ad"
+	},
+	"family": {
+		"id": "2026-12-24-02",
+		"status": "adopted",
+		"updated": "2026-12-24",
+		"finishing": "01",
+		"root": "/logos/family/loft/2026-12-24-02/01",
+		"archive": "https://github.com/nocoo/hexly.ai/tree/main/artwork/logo-family/loft/2026-12-24-02",
+		"series": "material",
+		"model": "group/gemini-image",
+		"rawFile": "raw.jpg",
+		"foreground": {
+			"subject": {
+				"en": "Three aligned teal metal tiers with a physical central support",
+				"zh": "三层对齐青绿金属层板与真实中轴承托"
+			},
+			"original": "/logos/family/loft/2026-12-24-02/01/transparent.png",
+			"display": "/logos/family/loft/2026-12-24-02/01/transparent-1024.webp",
+			"width": 2048,
+			"height": 2048,
+			"sha256": "8acb50896b167e22bcdd1b641ef2824ad915e9277135718ea28998c0b50ca9ad"
+		},
+		"previous": null,
+		"direction": [
+			{
+				"aspect": "composition",
+				"title": {
+					"en": "Approved native framing",
+					"zh": "已批原生构图"
+				},
+				"description": {
+					"en": "Three aligned teal metal tiers with a physical central support; exact approved placement is retained.",
+					"zh": "三层对齐青绿金属层板与真实中轴承托；保留已批原生位置。"
+				}
+			},
+			{
+				"aspect": "drawing",
+				"title": {
+					"en": "Connected physical identity",
+					"zh": "连贯的品牌形态"
+				},
+				"description": {
+					"en": "The selected original is preserved without recoloring or redrawing.",
+					"zh": "沿用选定原图，不改色、不重画。"
+				}
+			},
+			{
+				"aspect": "presentation",
+				"title": {
+					"en": "Tier assembly bench",
+					"zh": "层板装配台"
+				},
+				"description": {
+					"en": "Shallow coaxial locating marks and datum lines pressed into a continuous matte assembly bench.",
+					"zh": "连续哑光装配台上的浅压同轴定位纹与基准线，表达层次而不画第二个图标。"
+				}
+			}
+		],
+		"palette": [
+			{
+				"color": "#96dfcc",
+				"role": "accent",
+				"label": {
+					"en": "Pale mint upper tier",
+					"zh": "浅薄荷上层"
+				},
+				"source": "Native 85dbf5112eaff5befc970a86c3692c3d4feb65072f13a6f703c87bf823e66d66, sRGB pixel (1000, 700); artwork/logo-family/loft/2026-12-24-02/raw/generated.jpeg"
+			},
+			{
+				"color": "#145b55",
+				"role": "primary",
+				"label": {
+					"en": "Teal middle tier",
+					"zh": "青绿中层"
+				},
+				"source": "Native 85dbf5112eaff5befc970a86c3692c3d4feb65072f13a6f703c87bf823e66d66, sRGB pixel (1000, 1100); artwork/logo-family/loft/2026-12-24-02/raw/generated.jpeg"
+			},
+			{
+				"color": "#002f2f",
+				"role": "accent",
+				"label": {
+					"en": "Deep teal lower tier",
+					"zh": "深青绿下层"
+				},
+				"source": "Native 85dbf5112eaff5befc970a86c3692c3d4feb65072f13a6f703c87bf823e66d66, sRGB pixel (1000, 1400); artwork/logo-family/loft/2026-12-24-02/raw/generated.jpeg"
+			}
+		],
+		"sizeNote": {
+			"en": "Transparent 16/24/32 px marks retain the approved silhouette; 24/32 px carry more detail.",
+			"zh": "16/24/32 px 透明标记保留已批轮廓；24/32 px 更易辨识。"
+		}
+	},
+	"theme": {
+		"primary": {
+			"value": "177 85% 26%",
+			"source": "Sources/LoftApp/Design/LoftPalette.swift accent #0a7873"
+		},
+		"background": {
+			"value": "210 33% 96%",
+			"source": "Sources/LoftApp/Design/LoftPalette.swift canvas #f2f5f8"
+		},
+		"ink": {
+			"value": "219 26% 11%",
+			"source": "Sources/LoftApp/Design/LoftPalette.swift console #141922"
+		}
+	},
+	"colors": {
+		"primary": "#0a7873",
+		"background": "#f2f5f8",
+		"ink": "#141922",
+		"palette": [
+			{
+				"color": "#96dfcc",
+				"role": "accent",
+				"label": {
+					"en": "Pale mint upper tier",
+					"zh": "浅薄荷上层"
+				},
+				"source": "Native 85dbf5112eaff5befc970a86c3692c3d4feb65072f13a6f703c87bf823e66d66, sRGB pixel (1000, 700); artwork/logo-family/loft/2026-12-24-02/raw/generated.jpeg"
+			},
+			{
+				"color": "#145b55",
+				"role": "primary",
+				"label": {
+					"en": "Teal middle tier",
+					"zh": "青绿中层"
+				},
+				"source": "Native 85dbf5112eaff5befc970a86c3692c3d4feb65072f13a6f703c87bf823e66d66, sRGB pixel (1000, 1100); artwork/logo-family/loft/2026-12-24-02/raw/generated.jpeg"
+			},
+			{
+				"color": "#002f2f",
+				"role": "accent",
+				"label": {
+					"en": "Deep teal lower tier",
+					"zh": "深青绿下层"
+				},
+				"source": "Native 85dbf5112eaff5befc970a86c3692c3d4feb65072f13a6f703c87bf823e66d66, sRGB pixel (1000, 1400); artwork/logo-family/loft/2026-12-24-02/raw/generated.jpeg"
+			}
+		]
+	},
+	"source": {
+		"profileRevision": "30ca155f7f2eee7b24aed3276aade92c00fd10be",
+		"profileSection": "Recent Projects",
+		"description": "Native macOS port, process-tree and dual-mode service manager",
+		"repositoryRevision": "9b8dae8a4d5ef271ba64b2fd78684910a3e869dc",
+		"statusEvidence": {
+			"path": "docs/sources/onboarding-veil-loft-myna-2026-12-24.json",
+			"sha256": "8ab5b41136994c8631634c80b2a1535398f593a0b934cd94df5925796ab9bf9f"
+		}
+	},
+	"overview": {
+		"goal": {
+			"en": "A native macOS 14+ menu-bar/workbench and CLI for machine-wide TCP listeners, heterogeneous process trees and Mode A/B service management.",
+			"zh": "面向 macOS 14+ 的原生菜单栏/工作台与 CLI，管理全机 TCP 监听、异构进程树及 Mode A/B 服务。"
+		},
+		"techStack": [
+			{
+				"name": "Swift 6 / SwiftPM",
+				"role": {
+					"en": "Zero third-party runtime dependencies",
+					"zh": "零第三方运行时依赖"
+				}
+			},
+			{
+				"name": "SwiftUI / AppKit",
+				"role": {
+					"en": "Native menu bar and workbench",
+					"zh": "原生菜单栏与工作台"
+				}
+			},
+			{
+				"name": "Darwin libproc / sysctl",
+				"role": {
+					"en": "Port and process-tree scanning",
+					"zh": "端口与进程树扫描"
+				}
+			}
+		],
+		"verified": {
+			"date": "2026-12-24",
+			"revision": "9b8dae8a4d5ef271ba64b2fd78684910a3e869dc",
+			"readmes": {
+				"en": "docs/README.en.md",
+				"zh": "README.md"
+			},
+			"sources": [
+				"README.md",
+				"docs/README.en.md",
+				"AGENTS.md",
+				"Package.swift",
+				"docs/05-ui-and-interaction-design.md"
+			]
+		}
+	},
+	"presentationIcon": {
+		"version": "1.0.0",
+		"root": "/icons/loft/v1.0.0",
+		"width": 2048,
+		"height": 2048
+	},
+	"brandTexture": {
+		"root": "/textures/loft/v1.0.0",
+		"version": "1.0.0",
+		"scope": "hexly-campaign",
+		"name": {
+			"en": "Tier assembly bench",
+			"zh": "层板装配台"
+		},
+		"description": {
+			"en": "Shallow coaxial locating marks and datum lines pressed into a continuous matte assembly bench.",
+			"zh": "连续哑光装配台上的浅压同轴定位纹与基准线，表达层次而不画第二个图标。"
+		},
+		"format": "webp",
+		"display": "single",
+		"model": "gpt-image-2.5-flare",
+		"surfaceOpacity": 0.34
+	}
+}

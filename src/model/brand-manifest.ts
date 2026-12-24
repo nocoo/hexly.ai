@@ -164,7 +164,11 @@ export function textureManifestProblems(value: unknown): string[] {
 					"gpt-image-2.5-sunburst",
 					"gemini-nano-banana-2.1",
 				].includes(model) ||
-				g.provider !== (gemini ? "Google Gemini" : "Azure OpenAI") ||
+				(gemini
+					? g.provider !== "Google Gemini"
+					: g.provider !== "Azure OpenAI" &&
+						g.provider !==
+							"local Magpie through installed system0-image-generation-gpt") ||
 				!text(g.source) ||
 				g.crop !== false ||
 				g.recolor !== false ||

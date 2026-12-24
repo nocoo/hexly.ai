@@ -1,0 +1,339 @@
+{
+	"createdAt": "2026-12-23T23:32:07.152Z",
+	"pass": "01",
+	"tool": "artwork/logo-family/tools/finish_study.mjs",
+	"toolSha256": "3e68fac6f8c8f55721d15b50ca5b6eddb6ab1176f121ca341333699c7056ab88",
+	"sharp": "0.35.6",
+	"input": {
+		"path": "../../raw/generated.jpeg",
+		"sha256": "aaf6b8f232c2dca3aae3d8b4349e79f87119ff4f1a39a9ae5cef488ff021acc1",
+		"width": 2048,
+		"height": 2048
+	},
+	"method": "Border-connected near-white extraction with optional recorded interior background seeds and pale-anatomy protection; recipe-specific edge alpha matting and color decontamination. No global white deletion. Whole-group placement is recorded separately.",
+	"settings": {
+		"project": "myna",
+		"series": "character",
+		"sourceMode": "isolated-white",
+		"cornerRadius": 0.23,
+		"exportSizes": [
+			2048,
+			1024,
+			512,
+			256,
+			128,
+			64,
+			48,
+			32,
+			24,
+			16
+		],
+		"matte": {
+			"minimumChannel": 242,
+			"maximumChroma": 12,
+			"backgroundRgb": [
+				255,
+				255,
+				255
+			],
+			"edgeBand": 2,
+			"interiorDistance": 4,
+			"searchRadius": 7,
+			"minimumColorAlignment": 0.98,
+			"maximumMatteEnergy": 500,
+			"minimumComponentPixels": 0,
+			"backgroundSeedsAt2048": [],
+			"calibrationNote": "Native JPEG sampled: top modal RGB 255,255,255; corners and exterior are mostly 253–255. Threshold 242/chroma 12 removes JPEG matte noise without deleting enclosed eye highlights or foreground components. No component deletion or global white removal."
+		},
+		"background": {
+			"base": "#dce4d7",
+			"light": "#f0f0e9",
+			"shade": "#bdcbbb",
+			"motif": "#71856d",
+			"grainAmplitude": 0.45,
+			"grainSeed": 61223021,
+			"motifOpacity": 0.13,
+			"highlightOpacity": 0.25,
+			"ribbonOpacity": 0.08,
+			"pattern": {
+				"name": "Myna — quiet banyan leaf relief for local study preview",
+				"layers": [
+					{
+						"d": "M1030 865Q934 803 889 697M1030 762Q938 737 906 671M951 825Q908 792 878 745M1028 930Q972 900 924 854",
+						"tone": "motif",
+						"strokeWidth": 2
+					},
+					{
+						"d": "M1031 872Q950 820 901 723M964 834Q929 800 901 760",
+						"tone": "highlight",
+						"strokeWidth": 1.2
+					}
+				]
+			}
+		},
+		"framing": {
+			"scale": 1,
+			"offsetAt2048": [
+				0,
+				0
+			],
+			"intentionalEdges": [
+				"left",
+				"bottom"
+			],
+			"note": "Preserve exact approved native crop and all opaque subject RGB; left and lower continuation are intentional."
+		},
+		"shadows": [
+			{
+				"color": [
+					38,
+					62,
+					46
+				],
+				"opacity": 0.09,
+				"blurAt2048": 25,
+				"offsetAt2048": [
+					8,
+					18
+				]
+			}
+		]
+	},
+	"statistics": {
+		"backgroundPixels": 2932114,
+		"foregroundPixels": 1262190,
+		"softEdgePixels": 5359,
+		"removedComponents": 0,
+		"removedComponentPixels": 0,
+		"bounds": {
+			"left": 0,
+			"top": 480,
+			"right": 1469,
+			"bottom": 2047
+		}
+	},
+	"placement": {
+		"scale": 1,
+		"offsetAt2048": [
+			0,
+			0
+		],
+		"bounds": {
+			"left": 0,
+			"top": 480,
+			"right": 1469,
+			"bottom": 2047
+		},
+		"visibleAlphaThreshold": 16,
+		"minimumRoundedEdgeClearance": -194.40404963903603,
+		"clippedPixels": 47559
+	},
+	"emission": [],
+	"files": [
+		{
+			"path": "settings.json",
+			"bytes": 1661,
+			"sha256": "20f04ae24b0cb6e8fe8075d0ce7a584c7b383fe9c07dbc35c3c70d5715c6f06b"
+		},
+		{
+			"path": "raw-review.json",
+			"bytes": 2047,
+			"sha256": "5a1f188b7c8029c0eb2a09f3ba4942ab6d44ac4a14fdcf5adb35c698625e9d4e"
+		},
+		{
+			"path": "tool-snapshot.mjs",
+			"bytes": 29501,
+			"sha256": "3e68fac6f8c8f55721d15b50ca5b6eddb6ab1176f121ca341333699c7056ab88"
+		},
+		{
+			"path": "extracted-foreground.png",
+			"bytes": 1856311,
+			"sha256": "b6e9a0db11dc871a85fc6d4e24f45ed359fd04bbeb77cae5a7eecee870f21435"
+		},
+		{
+			"path": "alpha-mask.png",
+			"bytes": 42517,
+			"sha256": "9cd5b52d42ffe0d6d4fdd31e8b1bf76001fd986fb9c8243451433dc34b1539a1"
+		},
+		{
+			"path": "background.svg",
+			"bytes": 740,
+			"sha256": "12e9a58efe5c7774fa55f6d1a48595c415049722dfa2ba67ab552ede0484e578"
+		},
+		{
+			"path": "background.png",
+			"bytes": 178450,
+			"sha256": "e12bd37f33c60f93d88e26885e78b274196ac52c95991bf8c08c3b185cc5ebcd"
+		},
+		{
+			"path": "shadow-1.png",
+			"bytes": 95154,
+			"sha256": "4fc8f0fcba14612cb17ac27804fa0a585421fb7176be8da568407578d16d8431"
+		},
+		{
+			"path": "exports/myna-transparent-2048.png",
+			"bytes": 1856311,
+			"sha256": "b6e9a0db11dc871a85fc6d4e24f45ed359fd04bbeb77cae5a7eecee870f21435"
+		},
+		{
+			"path": "exports/myna-icon-2048.png",
+			"bytes": 2045401,
+			"sha256": "7f2f88efb238f2de24d38f55fe8480b6f71d6ee66f4b050c57ae93dee7532465"
+		},
+		{
+			"path": "exports/myna-rounded-2048.png",
+			"bytes": 2008907,
+			"sha256": "9394a75546f85cec4e066642b2683e10de49233b55546a9c10f2f567f3bc0b71"
+		},
+		{
+			"path": "exports/myna-transparent-1024.png",
+			"bytes": 601056,
+			"sha256": "6cb34194a93fd61f9f468df448292d2e5df0cedd088203787ca3a159b8bf84ab"
+		},
+		{
+			"path": "exports/myna-icon-1024.png",
+			"bytes": 668555,
+			"sha256": "88520997185bed00e4635ccb6bcfa5de2c118f4dfdae5eaa55bc9a57c14ee019"
+		},
+		{
+			"path": "exports/myna-rounded-1024.png",
+			"bytes": 668587,
+			"sha256": "f5ef39e8f911dc26eab978d42788bbd1cac11e2ca16cd79834f92079d143161b"
+		},
+		{
+			"path": "exports/myna-transparent-512.png",
+			"bytes": 168895,
+			"sha256": "624b35ccc49e2118bb1919f6ad3eed9ed542a83ee7689dd881514f2bb5287323"
+		},
+		{
+			"path": "exports/myna-icon-512.png",
+			"bytes": 193564,
+			"sha256": "7106293173d1b8d83cf83e3cc5374251e46975eac4a5875b6fcc4c0b8af09894"
+		},
+		{
+			"path": "exports/myna-rounded-512.png",
+			"bytes": 197089,
+			"sha256": "87e94588cf5b3e6154b973b2187db37fbd61187f89d7d669df48fc887440f764"
+		},
+		{
+			"path": "exports/myna-transparent-256.png",
+			"bytes": 48824,
+			"sha256": "79cdf1601bca50dfea3ca2ac76a9bb2137f83def547f87721fb0450303e806e1"
+		},
+		{
+			"path": "exports/myna-icon-256.png",
+			"bytes": 59168,
+			"sha256": "8f4daf52939c53a82117b038c1820c711d0ae08696f654bbe4840a841c7404a2"
+		},
+		{
+			"path": "exports/myna-rounded-256.png",
+			"bytes": 61969,
+			"sha256": "c3c1bd48594a59d99662cbf8abb83eae5065f437f07d007424ce1cac7eb0ef76"
+		},
+		{
+			"path": "exports/myna-transparent-128.png",
+			"bytes": 15212,
+			"sha256": "ae51dbc6d537df98632ce87adb83412c61f6256f083fbfdd6b4985362ff30475"
+		},
+		{
+			"path": "exports/myna-icon-128.png",
+			"bytes": 19229,
+			"sha256": "9ed3919851e37cef4890eb1e885b6cf209245dff64d268ff413d25d77747e263"
+		},
+		{
+			"path": "exports/myna-rounded-128.png",
+			"bytes": 20711,
+			"sha256": "dd51690ef4cf9aa567c2436e830bce18c7e09cee08e61430fbe0992c55d60ee4"
+		},
+		{
+			"path": "exports/myna-transparent-64.png",
+			"bytes": 4669,
+			"sha256": "4ba5442f2a0d60c519c188447f38f3a3ed5f6b80da47d3ed3b9a9c3e19cb1360"
+		},
+		{
+			"path": "exports/myna-icon-64.png",
+			"bytes": 6800,
+			"sha256": "7902f888728f38e3d930a68f392ef889b3ddba43bd1c4308a3fb5e5195fa5188"
+		},
+		{
+			"path": "exports/myna-rounded-64.png",
+			"bytes": 7457,
+			"sha256": "96dfe9a873509d0248fb19e7b60b07c1a06bc554488852eeb635057caaa46171"
+		},
+		{
+			"path": "exports/myna-transparent-48.png",
+			"bytes": 2891,
+			"sha256": "6d718e7f7f1610245bb693336557e6ecda2f49764d4bf69c8176c85daafe97f1"
+		},
+		{
+			"path": "exports/myna-icon-48.png",
+			"bytes": 4218,
+			"sha256": "c8e79940e4f5db6260dd00047077816f7aed722855ff1f7a3ccbde21d64668cd"
+		},
+		{
+			"path": "exports/myna-rounded-48.png",
+			"bytes": 4706,
+			"sha256": "753af6e6cb9d1b8011e5c0afc748a3ae28b520ae1584a3020822d7db9a2f2feb"
+		},
+		{
+			"path": "exports/myna-transparent-32.png",
+			"bytes": 1540,
+			"sha256": "bea0f138db2119e339cad4c39fb8dc418aa5a1d0e36634529bfc24849d6069c6"
+		},
+		{
+			"path": "exports/myna-icon-32.png",
+			"bytes": 2449,
+			"sha256": "8e0e1b7145f4900cfb12faa7c8782b7a93327c9852a4c0638859a5c408d795ec"
+		},
+		{
+			"path": "exports/myna-rounded-32.png",
+			"bytes": 2650,
+			"sha256": "0a6001c22253209b8241e7a6aa00b6a47611bf2202e5adae9432ec557e209af4"
+		},
+		{
+			"path": "exports/myna-transparent-24.png",
+			"bytes": 1019,
+			"sha256": "971a3c5c259d17b42a257850cc96aa000fa4a1ac9cd3abb7fd73b851bc8f7f97"
+		},
+		{
+			"path": "exports/myna-icon-24.png",
+			"bytes": 1553,
+			"sha256": "d52de515002a65e6b317f243d316f04b5eb33808daed43e8aeb5bd583a4dd03d"
+		},
+		{
+			"path": "exports/myna-rounded-24.png",
+			"bytes": 1734,
+			"sha256": "1e53e9ce9fab22d6ea231bdee0078ffc1c43ba7b52c63abbb25e8aef85aae609"
+		},
+		{
+			"path": "exports/myna-transparent-16.png",
+			"bytes": 587,
+			"sha256": "1542226aa40e686f58b7572a574e89d27c9dac3b0bd240d7a1b656e70808ed90"
+		},
+		{
+			"path": "exports/myna-icon-16.png",
+			"bytes": 899,
+			"sha256": "81a5c52494b9a19dd5916ad7343a35bf2b48490b29b3b34c48c95383f508f953"
+		},
+		{
+			"path": "exports/myna-rounded-16.png",
+			"bytes": 945,
+			"sha256": "c3ed5e9a48f65e2d27e0b5463a9de5b2348a5a581da73bdf56b7967571eaca90"
+		},
+		{
+			"path": "exports/myna-white-2048.png",
+			"bytes": 1775759,
+			"sha256": "cf6db2255b7aca6eb42e4ede647b668ac4b20c888551799157b5efdaca6320c2"
+		},
+		{
+			"path": "previews/on-light-1024.png",
+			"bytes": 574515,
+			"sha256": "110b547c8f8fc91da15e294d9a9b129f3757c6a126fdb99f0e92e26177b25164"
+		},
+		{
+			"path": "previews/on-dark-1024.png",
+			"bytes": 567452,
+			"sha256": "ebdebda9a89207dab40e792f02381bef1a0d33c8e16c223265d13bd58ad5b75b"
+		}
+	]
+}

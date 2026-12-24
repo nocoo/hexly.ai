@@ -1,0 +1,206 @@
+{
+	"$schema": "https://hexly.ai/textures/schema-v1.json",
+	"schemaVersion": 1,
+	"kind": "hexly-project-texture",
+	"project": "veil",
+	"version": "1.0.0",
+	"root": "/textures/veil/v1.0.0",
+	"canonical": "https://hexly.ai/projects/veil#texture",
+	"scope": {
+		"id": "hexly-campaign",
+		"productUIChanged": false,
+		"officialIdentityChanged": false,
+		"officialIdentityRecolored": false,
+		"campaignReplacesOfficialIdentity": false
+	},
+	"catalogue": {
+		"root": "/textures/veil/v1.0.0",
+		"version": "1.0.0",
+		"scope": "hexly-campaign",
+		"name": {
+			"en": "African savanna leaf relief",
+			"zh": "非洲稀树草原枝叶"
+		},
+		"description": {
+			"en": "Sparse acacia compound leaflets and angled branches from the lilac-breasted roller’s open African habitat.",
+			"zh": "紫胸佛法僧栖息的非洲开阔草原：疏朗金合欢复叶与细枝沿右下缘入画。"
+		},
+		"format": "webp",
+		"display": "single",
+		"model": "gpt-image-2.5-flare",
+		"surfaceOpacity": 0.41
+	},
+	"officialProjectIdentity": {
+		"path": "/logos/originals/veil-family-2026-12-23-02-01.png",
+		"sha256": "a3fadb712c712171262208f26094df85f40711f6c2dcefab2c245eae0507ea14",
+		"rgbaSha256": "809e6c9fbd669369d40c5b7e6dfc2919b1732f2bb571ba8ca93620e567a1fadb",
+		"source": "https://github.com/nocoo/veil/blob/61a19df68f60e46be6b0ceaa343c57d52854ab03/logo.png",
+		"bytes": 2810215,
+		"width": 2048,
+		"height": 2048,
+		"kind": "original"
+	},
+	"existingKit": null,
+	"generations": [
+		{
+			"theme": "light",
+			"model": "gpt-image-2.5-flare",
+			"provider": "local Magpie through installed system0-image-generation-gpt",
+			"requestId": null,
+			"source": "artwork/brands/veil/texture-studies/2026-12-24-flare-01/light",
+			"request": "/textures/veil/v1.0.0/source-light-request.json",
+			"response": "/textures/veil/v1.0.0/source-light-response.json",
+			"prompt": "/textures/veil/v1.0.0/texture-light-prompt.txt",
+			"approval": "/textures/veil/v1.0.0/source-light-raw-review.json",
+			"raw": {
+				"path": "/textures/veil/v1.0.0/texture-light.png",
+				"sha256": "454e49a794ffeba7a58efea29b0861b145c9933ebea932724faec30435a1253f",
+				"bytes": 1651376,
+				"width": 1024,
+				"height": 1024
+			},
+			"acceptance": "owner",
+			"ownerReviewedExactBytes": true,
+			"crop": false,
+			"recolor": false
+		},
+		{
+			"theme": "dark",
+			"model": "gpt-image-2.5-flare",
+			"provider": "local Magpie through installed system0-image-generation-gpt",
+			"requestId": null,
+			"source": "artwork/brands/veil/texture-studies/2026-12-24-flare-01/dark",
+			"request": "/textures/veil/v1.0.0/source-dark-request.json",
+			"response": "/textures/veil/v1.0.0/source-dark-response.json",
+			"prompt": "/textures/veil/v1.0.0/texture-dark-prompt.txt",
+			"approval": "/textures/veil/v1.0.0/source-dark-raw-review.json",
+			"raw": {
+				"path": "/textures/veil/v1.0.0/texture-dark.png",
+				"sha256": "fe284d2a70d63268d2dda4b63396a5fcfc15eb43cc79a4589870f6b247c57bf0",
+				"bytes": 1546566,
+				"width": 1024,
+				"height": 1024
+			},
+			"acceptance": "owner",
+			"ownerReviewedExactBytes": true,
+			"crop": false,
+			"recolor": false
+		}
+	],
+	"files": [
+		{
+			"path": "/textures/veil/v1.0.0/texture-light.png",
+			"role": "Untouched native GPT Image Flare PNG; full canvas and metadata preserved",
+			"bytes": 1651376,
+			"sha256": "454e49a794ffeba7a58efea29b0861b145c9933ebea932724faec30435a1253f"
+		},
+		{
+			"path": "/textures/veil/v1.0.0/texture-light.webp",
+			"role": "Full-size 1024-square WebP; complete canvas, no crop or recolor",
+			"bytes": 121354,
+			"sha256": "c1960735760aea1fc2154325495840419f832bf6c2f60679dbc28f2344c9d7f5"
+		},
+		{
+			"path": "/textures/veil/v1.0.0/texture-light-320.webp",
+			"role": "320-square lightweight card derivative; complete canvas, no crop or recolor",
+			"bytes": 7640,
+			"sha256": "28b35b3504967ec80a490763be231335b0ba031436943b5ee42107118d257fd1"
+		},
+		{
+			"path": "/textures/veil/v1.0.0/texture-light-prompt.txt",
+			"role": "Exact archived generation/acceptance record; no credentials",
+			"bytes": 1475,
+			"sha256": "3470ce63dddc2002e9bc22c6baa5c2a3bb77a9f61ca40ffba58aacc1de242ba2"
+		},
+		{
+			"path": "/textures/veil/v1.0.0/source-light-request.json",
+			"role": "Exact archived generation/acceptance record; no credentials",
+			"bytes": 769,
+			"sha256": "146664f2977bc3e2084dcc59ff1a73a69f89232e1a30dd9c0f04dcf38a571fcc"
+		},
+		{
+			"path": "/textures/veil/v1.0.0/source-light-response.json",
+			"role": "Exact archived generation/acceptance record; no credentials",
+			"bytes": 1516,
+			"sha256": "0bb6426919ab3c438c547e58afdd14cda6a8db9f2eedf873acd7e01a9d88a92a"
+		},
+		{
+			"path": "/textures/veil/v1.0.0/source-light-raw-review.json",
+			"role": "Exact archived generation/acceptance record; no credentials",
+			"bytes": 3117,
+			"sha256": "b16072b7d15674e43f11f39772df121f65d08edb3189deaa02549ecf2de2913f"
+		},
+		{
+			"path": "/textures/veil/v1.0.0/texture-dark.png",
+			"role": "Untouched native GPT Image Flare PNG; full canvas and metadata preserved",
+			"bytes": 1546566,
+			"sha256": "fe284d2a70d63268d2dda4b63396a5fcfc15eb43cc79a4589870f6b247c57bf0"
+		},
+		{
+			"path": "/textures/veil/v1.0.0/texture-dark.webp",
+			"role": "Full-size 1024-square WebP; complete canvas, no crop or recolor",
+			"bytes": 98390,
+			"sha256": "1f0fbfcdda3892b7d6a5c8b1fc89472b8fd7c1d4ccea32e80c47db144ffc9505"
+		},
+		{
+			"path": "/textures/veil/v1.0.0/texture-dark-320.webp",
+			"role": "320-square lightweight card derivative; complete canvas, no crop or recolor",
+			"bytes": 5256,
+			"sha256": "4b3ea012e0d5f87c77a8a89548b77495ea5accfab7af980d5b3f09474921a438"
+		},
+		{
+			"path": "/textures/veil/v1.0.0/texture-dark-prompt.txt",
+			"role": "Exact archived generation/acceptance record; no credentials",
+			"bytes": 1513,
+			"sha256": "c9ed1445c4b0f86249d013e272aa6ae472676e084dc1e0777337f914a9e94261"
+		},
+		{
+			"path": "/textures/veil/v1.0.0/source-dark-request.json",
+			"role": "Exact archived generation/acceptance record; no credentials",
+			"bytes": 768,
+			"sha256": "cc361c6588c8a4999c25ed94cc4f84b5d0f69b494252b01d4c58b68d010b861f"
+		},
+		{
+			"path": "/textures/veil/v1.0.0/source-dark-response.json",
+			"role": "Exact archived generation/acceptance record; no credentials",
+			"bytes": 1514,
+			"sha256": "0bfb58bb13eff8f3c565189a50fac587cfa3fabc037d3823bf14b37a52703146"
+		},
+		{
+			"path": "/textures/veil/v1.0.0/source-dark-raw-review.json",
+			"role": "Exact archived generation/acceptance record; no credentials",
+			"bytes": 3037,
+			"sha256": "66c1c4756718a2ef968737e1437789d334e44c317d008e2aa5af5086a8f62926"
+		},
+		{
+			"path": "/textures/veil/v1.0.0/provenance.json",
+			"role": "Design evidence, provider provenance, unchanged identity hashes, derivative and contrast recipe",
+			"bytes": 4645,
+			"sha256": "21bd65bf3ba929a0f458d2b88b21187ddb9254d456e890fcff43d9841ba34731"
+		},
+		{
+			"path": "/textures/veil/v1.0.0/brief.md",
+			"role": "Original product-specific design brief",
+			"bytes": 2061,
+			"sha256": "a1c7fe62e2c100fe86038bd8e30d49ca9cac3b26706aa4f9b9e1f8da5c033ef7"
+		},
+		{
+			"path": "/textures/veil/v1.0.0/license.txt",
+			"role": "Generated-output terms, MIT authored material, separate original identity and font rights",
+			"bytes": 1813,
+			"sha256": "16c4f163663569d78055afd730f6497c3f7389e541f74bf343a10126737e7bbe"
+		},
+		{
+			"path": "/textures/veil/v1.0.0/guide.md",
+			"role": "Reusable surface and theme guidance, exact generation discovery, independent version maintenance",
+			"bytes": 2538,
+			"sha256": "a4d1566ff4b9cfef98d4590f94f036675889d0baecd4b83301b7bec988e46183"
+		},
+		{
+			"path": "/textures/veil/v1.0.0/review.html",
+			"role": "Responsive whole-canvas review document; material downloads served by R2",
+			"bytes": 3580,
+			"sha256": "8e915d2c80125fbcf190c975ab69794cf286e77aff618860d283617fb5c64bf4"
+		}
+	]
+}

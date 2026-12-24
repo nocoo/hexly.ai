@@ -1,0 +1,72 @@
+{
+  "startedAt": "2026-12-23T23:09:10.415741+00:00",
+  "provider": "local Magpie via installed system0-image-generation-nano-banana",
+  "endpoint": "http://127.0.0.1:3425/v1/images/edits",
+  "method": "POST",
+  "contentType": "multipart/form-data",
+  "parameters": {
+    "model": "group/gemini-image",
+    "size": "2048x2048",
+    "n": 1
+  },
+  "promptFile": "prompt.txt",
+  "promptSha256": "8d192436d50089d2789914ae7eda1dc921d601435340943eff20c63f03a52b13",
+  "references": [
+    {
+      "index": 1,
+      "path": "/Users/nocoo/workspace/personal/hexly.ai/artwork/logo-family/ipsafe/2026-09-07-01/finishing/01/exports/ipsafe-white-2048.png",
+      "relativePath": "artwork/logo-family/ipsafe/2026-09-07-01/finishing/01/exports/ipsafe-white-2048.png",
+      "sha256": "d2906de806a0c22ee8ce597dfd76893d0d401cda1eaec7a48b60f976dca49db8",
+      "bytes": 2800534,
+      "mime": "image/png",
+      "role": "approved 3D metal rendering, tactile restraint, physical contours and soft product light only; never green palette, cable loop, lamps or tester shape",
+      "providedBy": "Hexly owner-delegated approved IPSafe artwork",
+      "provenancePath": "/Users/nocoo/workspace/personal/hexly.ai/artwork/logo-family/ipsafe/2026-09-07-01/finishing/01/manifest.json",
+      "provenanceRevision": "562cb2a6d797b75da943443636ed972ac259ecf4",
+      "authorizationEvidence": "owner-delegated named batch approval; the raw-review and authorization are tracked; binary Git-ignored",
+      "approvalPath": "/Users/nocoo/workspace/personal/hexly.ai/artwork/logo-family/ipsafe/2026-09-07-01/raw-review.json",
+      "approvalStatus": "approved",
+      "approvalDecisionSource": "owner-delegated batch acceptance",
+      "approvalOwnerReviewedExactBytes": false,
+      "approvalRecordedAt": "2026-09-07T10:10:55.881002+00:00",
+      "approvedImageSha256": "949f4e0683eec804d9f2ff290ec0fa2f64957cb3f02c0b0234d0f4af5b0059b2",
+      "authorizationPath": "/Users/nocoo/workspace/personal/hexly.ai/artwork/logo-family/ipsafe/2026-09-07-01/authorization.json",
+      "approvalRevision": "562cb2a6d797b75da943443636ed972ac259ecf4"
+    },
+    {
+      "index": 2,
+      "path": "/Users/nocoo/workspace/personal/hexly.ai/artwork/logo-family/references/ref01.jpeg",
+      "relativePath": "artwork/logo-family/references/ref01.jpeg",
+      "sha256": "b6ffbf6a769a73aacca94b0fcbd4d8c8ffa59ce9f18b48775e3dcd57897044ff",
+      "bytes": 370854,
+      "mime": "image/jpeg",
+      "role": "calm composition and tactile material/light quality only; never species, palette or decorations",
+      "providedBy": "project owner",
+      "provenancePath": "/Users/nocoo/workspace/personal/hexly.ai/artwork/logo-family/references/provenance.json",
+      "provenanceRevision": "c99c75ad28db763e7d67693302d8663d64304b93",
+      "authorizationEvidence": "project owner explicitly attributed by tracked provenance; binary Git-ignored"
+    },
+    {
+      "index": 3,
+      "path": "/Users/nocoo/workspace/personal/hexly.ai/artwork/logo-family/references/ref02.jpeg",
+      "relativePath": "artwork/logo-family/references/ref02.jpeg",
+      "sha256": "f96dbc39658543ca168f16ea4b30ef550258d03a768684d902694e5dd245f018",
+      "bytes": 196683,
+      "mime": "image/jpeg",
+      "role": "calm composition and tactile material/light quality only; never species, palette or decorations",
+      "providedBy": "project owner",
+      "provenancePath": "/Users/nocoo/workspace/personal/hexly.ai/artwork/logo-family/references/provenance.json",
+      "provenanceRevision": "c99c75ad28db763e7d67693302d8663d64304b93",
+      "authorizationEvidence": "project owner explicitly attributed by tracked provenance; binary Git-ignored"
+    }
+  ],
+  "helper": "/Users/nocoo/.agents/skills/system0-image-generation-nano-banana/scripts/generate.py",
+  "helperSha256": "f4ac29d4766ba7c78a5adfc6ff73ebfa7ab8172245c241fb0a44be9336f9ec36",
+  "preflight": {
+    "fallback": "none",
+    "automaticRetries": 0,
+    "qualityField": "not exposed by helper",
+    "backgroundField": "not exposed by helper; uniform opaque white requested in prompt",
+    "outputFormatField": "not exposed by helper; preserve exact response bytes"
+  }
+}

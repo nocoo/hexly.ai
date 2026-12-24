@@ -1,0 +1,62 @@
+{
+  "status": "succeeded",
+  "finishedAt": "2026-12-23T23:40:33.923108+00:00",
+  "elapsedSeconds": 23.63,
+  "requestedModel": "gpt-image-2.5-flare",
+  "model": "raven-local/gpt-image-2.5-flare",
+  "requestId": null,
+  "theme": "dark",
+  "attempt": 1,
+  "httpStatus": 200,
+  "response": {
+    "httpStatus": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body": {
+      "created": 1798069210,
+      "model": "raven-local/gpt-image-2.5-flare",
+      "usage": {
+        "input_tokens": 345,
+        "output_tokens": 1756,
+        "total_tokens": 2101
+      },
+      "dataCount": 1
+    },
+    "data": [
+      {
+        "mime_type": "image/png"
+      }
+    ]
+  },
+  "output": {
+    "path": "raw.png",
+    "absolutePath": "/Users/nocoo/workspace/personal/hexly.ai/artwork/brands/myna/texture-studies/2026-12-24-flare-01/dark/raw.png",
+    "width": 1024,
+    "height": 1024,
+    "format": "PNG",
+    "mode": "RGB",
+    "bytes": 1621916,
+    "sha256": "e5dcad4f9fff2fbc752f26f8d8fafaa15c4ab9934b7ae3becd53576626de58d9",
+    "nativeSizeMatchesRequest": true,
+    "rawResponseBytesPreserved": true,
+    "conversionPerformed": false
+  },
+  "outputs": [
+    {
+      "path": "raw.png",
+      "width": 1024,
+      "height": 1024,
+      "format": "PNG",
+      "mode": "RGB",
+      "bytes": 1621916,
+      "sha256": "e5dcad4f9fff2fbc752f26f8d8fafaa15c4ab9934b7ae3becd53576626de58d9"
+    }
+  ],
+  "preview": {
+    "command": "open -a Preview",
+    "exitCode": 0,
+    "stdout": "",
+    "stderr": ""
+  }
+}
