@@ -1,37 +1,27 @@
 # Status page: storage and scheduling review
 
-Status: migrated to Cloudflare Workers KV (`hexly-status`, binding `STATUS_KV`) on 2026-11-30; original D1 design approved on 2026-09-11 has been retired.
+Status: migrated to Cloudflare Workers KV (`hexly-status`, binding `STATUS_KV`) on 2026-11-30 and updated to 10-minute cadence with exact `LivePath` support (`/api/live` | `/live.json`) on 2026-12-28; original D1 design approved on 2026-09-11 has been retired.
 
-## KV storage architecture (2026-11-30)
+## KV storage architecture (current)
 
-The five-minute Cron (`*/5 * * * *`) is the sole writer (288 puts/day regardless of monitored site count), and `/api/status` only reads each service's `latest` check and UTC hourly aggregates over a rolling 7-day window. Replacing D1 with a single Workers KV key (`status:state:v1` storing per-`(project_id, endpoint)` `latest` + 7-day hourly buckets with 12-bit `slotMask` deduplication and `maxCheckedAt` retention pruning) eliminates D1 row-read amplification, index write amplification, and schema migrations. Local `dev` and `test` environments bind isolated local-only KV namespaces (`00000000000000000000000000000004` / `00000000000000000000000000000005`) with a `_test_marker` ownership guard.
-
-## Historical recommendation (2026-09-11, superseded)
-
-Extend the existing Worker with a Cloudflare Cron Trigger and one D1 database.
-Use the existing React application for `/status`, also served at the root of
-`status.hexly.ai`. Keep the catalogue as the source of monitored projects, with
-the owner's three additional personal sites defined in `src/model/status.ts`.
+The ten-minute Cron (`*/10 * * * *`) is the sole writer (144 puts/day regardless of monitored site count), and `/api/status` only reads each service's `latest` check and UTC hourly aggregates over a rolling 7-day window. A single Workers KV key (`status:state:v1`) stores per-`(id, endpoint)` `latest` records and 7-day hourly buckets with 12-bit 5-minute `slotMask` deduplication (`SLOT_GRANULARITY_MS = 300_000`) and `maxCheckedAt` retention pruning. Keeping 5-minute bitmap slots allows 10-minute runs (`00/10/20/30/40/50`) to write even bits (`0, 2, 4, 6, 8, 10`) without colliding with existing 5-minute bits during mid-hour cutover. When a target migrates from `/api/live` to `/live.json`, `readStatus()` merges retained 7-day buckets from the legacy `${id}\n${origin}/api/live` key so history remains continuous until the legacy key expires naturally. Local `dev` and `test` environments bind isolated local-only KV namespaces (`00000000000000000000000000000004` / `00000000000000000000000000000005`) with a `_test_marker` ownership guard.
 
 ```mermaid
 flowchart LR
-    C[Cloudflare Cron: every 5 minutes] --> W[Existing Worker: probe /api/live]
-    W --> D[(D1: one checks table)]
-    D --> A[Worker: GET /api/status]
+    C[Cloudflare Cron: every 10 minutes] --> W[Existing Worker: probe /api/live or /live.json]
+    W --> K[(Workers KV: status:state:v1)]
+    K --> A[Worker: GET /api/status]
     A --> P[hexly.ai/status and status.hexly.ai]
 ```
 
-D1 directly supports the required inserts, retention deletes, and time-range
-queries. Durable Objects would also work, but these independent scheduled probes
-do not need an actor, per-object alarms, or persistent connections. No additional
-runtime dependency or separately deployed status application is needed.
-
 ## Fixed constraints
 
-- Probe every five minutes, with `*/5 * * * *` in Wrangler configuration.
-- Retain a rolling seven days of individual check results.
+- Probe every ten minutes, with `*/10 * * * *` in `cloudflare.config.ts`.
+- Retain a rolling seven days of hourly rollups and latest observations in KV.
 - Monitor non-archived catalogue projects with an independent public website.
-- Derive the target as the website origin plus `/api/live`.
+- Derive targets through a single `resolveLiveEndpoint(website, livePath)` helper
+  with exact whitelist `type LivePath = "/api/live" | "/live.json"` (default
+  `/api/live`), asserting `new URL(endpoint).origin === new URL(website).origin`.
 - Links to package registries and app stores are not independent project sites.
 - Exclude `*.worker.hexly.ai` and `*.workers.dev` backend/preview domains.
 - Keep projects without a site visible in a separate coverage section, outside
@@ -49,7 +39,9 @@ rows. Project rows follow the catalogue's curated order, not health severity or
 alphabetical order; filtering preserves that order. These use the existing Hexly Logo and unique
 IDs `lizheng-dev`, `lizheng-me`, `hexly-ai`; they are Status entries, not additional
 project catalogue records. No `www` aliases or `status.hexly.ai` self-monitor are
-added. All targets retain the origin plus `/api/live` convention.
+added. Static-asset sites (`lizheng-dev`, `lizheng-me`, and A-class catalogue
+projects with `livePath: "/live.json"`) probe `/live.json`; dynamic sites retain
+`/api/live`.
 
 `statusSites()` supplies the shared display metadata and `statusTargets()` strips
 it to the ID/endpoint manifest used by the Worker, local fixtures and deployment
@@ -88,41 +80,30 @@ belong to their original check and do not add another statistical sample.
 
 ## Storage
 
-One `checks` table, with these fields:
+The Worker stores all monitoring state in a single Workers KV key
+(`status:state:v1`, schema `version: 1`) keyed by `${id}\n${endpoint}`:
 
 | Field | Purpose |
 | --- | --- |
-| `project_id` | Stable catalogue project or additional site ID |
-| `endpoint` | Exact public health-check URL, to separate endpoint changes |
-| `slot` | UTC five-minute schedule bucket; deduplication key |
-| `checked_at` | Actual completion timestamp |
-| `status` | Operational, degraded, unavailable, or invalid endpoint response |
-| `http_status` | HTTP status, nullable for connection failures |
-| `latency_ms` | Observed response time |
-| `error_code` | Bounded public error category; no raw error or response body |
-| `version` | Optional, bounded public version string |
+| `endpoint` | Exact public health-check URL, separating endpoint changes |
+| `latest` | Most recent `CheckResult` (`slot`, `checkedAt`, `status`, `httpStatus`, `latencyMs`, `error`, `version`) |
+| `hours[]` | UTC hourly buckets (`total`, `passed`, `degraded`, `down`, `unconfigured`, `latencySum`, `latencyCount`, `slotMask`, `maxCheckedAt`) |
 
-Use a composite primary key `(project_id, slot)` and an index on `checked_at`.
-Insert with `ON CONFLICT DO NOTHING`. Cloudflare rescheduling or a repeated
-invocation cannot double-count the same project and five-minute slot.
+`slotMask` retains 5-minute bitmap granularity (`SLOT_GRANULARITY_MS = 300_000`,
+12 bits per hour). Ten-minute Cron schedules write even bits (`0, 2, 4, 6, 8, 10`),
+so duplicate invocations are skipped and mid-hour cutover from 5-minute to
+10-minute cadence never collides with previously recorded bits. Availability
+percentages always compute `passed / total` across recorded samples.
 
-After probing, submit the inserts and
-`DELETE FROM checks WHERE checked_at < ?` in one D1 batch transaction. The cutoff
-is the current time minus seven days. Run cleanup even if the project list is
-empty or probes fail. Normal cleanup lag is at most one five-minute interval;
-after an interrupted schedule, the next successful run catches up.
+After probing, `mergeChecksIntoStore()` updates the store and prunes buckets and
+`latest` entries older than seven days (`RETENTION`), even if probes fail or the
+target list is empty. Every `readStatus()` call applies the same 7-day cutoff and
+merges any retained legacy `${id}\n${origin}/api/live` buckets when reading a
+target whose endpoint is `/live.json`.
 
-Every read also applies the seven-day cutoff. Old records never reappear in the
-public API if a cleanup run is delayed. Current state, sample availability, and
-hourly history are computed from this small table; there are no separate rollup,
-latest-state, incident, or queue tables to keep consistent.
-
-Both read queries materialize the target manifest once to reuse its parsed IDs
-and endpoints. The latest-state query selects one matching slot per target,
-ordered by actual completion time and then slot, and retrieves its record through
-the existing composite primary key. This avoids ranking the entire retained
-history with a window function. Hourly aggregation continues to scan the retained
-samples with the same endpoint and time filters; no additional index is needed.
+> Historical note: the initial 2026-09-11 design used a D1 `checks` table with
+> composite key `(project_id, slot)`; it was retired on 2026-11-30 in favor of
+> Workers KV to avoid D1 row-read and index write amplification.
 
 ## Scheduling and failure behavior
 
@@ -141,8 +122,9 @@ needed.
 
 Missing samples are unknown. They are not fabricated as uptime or downtime.
 Show sample availability together with sampling coverage. A last result older
-than ten minutes is stale and must not continue to claim current operational
-status. Latency represents this Cloudflare probe, not a global average.
+than twenty minutes (2× the 10-minute check interval) is stale and must not
+continue to claim current operational status. Latency represents this Cloudflare
+probe, not a global average.
 
 ## Public page and API
 
@@ -166,37 +148,38 @@ status. Latency represents this Cloudflare probe, not a global average.
 
 ## Validation before deployment
 
-Use a separate local/test D1 binding and explicit test fixtures. Verify archive
-and distribution-link filtering, JSON versus HTML responses, timeouts, duplicate
-samples, rolling retention, missing data, and stale status. Check real SQL in the
-local Workers runtime, and browser layout/accessibility in both themes on desktop
-and mobile. Production endpoints must not be called by automated tests.
+Use a separate local/test KV binding and explicit test fixtures. Verify archive
+and distribution-link filtering, `LivePath` whitelist and origin assertions,
+JSON versus HTML responses, timeouts, duplicate samples, mid-hour 5-min to
+10-min `slotMask` compatibility, `/api/live` to `/live.json` 7-day history
+continuity, rolling retention, missing data, and stale status. Check real KV
+reads/writes in Miniflare, and browser layout/accessibility in both themes on
+desktop and mobile. Production endpoints must not be called by automated tests.
 
 ## Local mock data
 
-`bun run dev` starts Vite at `http://127.0.0.1:7048` and Wrangler at `37048`.
-The local `/status` page reads the real Worker API against Wrangler's SQLite D1,
-not an intercepted API response. `scripts/local-status.ts` applies migrations and
-seeds seven days of synthetic checks, including outages, recovery, degraded
-responses, an unconfigured endpoint, missing hours, and a never-sampled service.
+`bun run dev` starts Vite at `http://127.0.0.1:7048` and Miniflare at `37048`.
+The local `/status` page reads the real Worker API against local Miniflare KV,
+not an intercepted API response. `scripts/local-status.ts` seeds seven days of
+synthetic checks, including outages, recovery, degraded responses, an
+unconfigured endpoint, missing hours, and a never-sampled service.
 The API marks the snapshot `mode: "demo"`; the page shows a visible disclosure.
-Fixtures refresh every five minutes in development and stay fixed during tests.
+Fixtures refresh every ten minutes in development and stay fixed during tests.
 
-Production uses database `hexly-status`
-(`4d79ab15-804e-4b4c-893d-796986eaf954`). Local environments use fake IDs and
-separate SQLite paths: `.wrangler/dev`, `.wrangler/preview`, `.wrangler/http`, and
-`.wrangler/browser`. Cron is disabled in local configuration. Calling a local
-test schedule only prunes expired data; public probes require `STATUS_MODE=live`.
+Production uses Workers KV namespace `hexly-status`
+(`56e7ad47677447dfb4744ee72a13c579`). Local environments use fake IDs
+(`00000000000000000000000000000004` / `00000000000000000000000000000005`) and
+separate state paths under `.cloudflare/state/` or temp directories. Cron is
+disabled in local configuration. Calling a local test schedule only prunes
+expired data; public probes require `STATUS_MODE=live`.
 
-Deployment applies `migrations/` with the existing CD token before deploying the
-Worker. Cloudflare manages the custom domain's DNS and TLS. The first public
-history is empty until the first Cron run; it is never backfilled with fixtures.
+Cloudflare manages the custom domain's DNS and TLS. The first public history is
+empty until the first Cron run; it is never backfilled with fixtures.
 
 ## References
 
 - [Cloudflare Cron Triggers](https://developers.cloudflare.com/workers/configuration/cron-triggers/)
-- [D1 batch transactions](https://developers.cloudflare.com/d1/worker-api/d1-database/#batch)
-- [Durable Objects SQLite storage](https://developers.cloudflare.com/durable-objects/api/sqlite-storage-api/)
+- [Cloudflare Workers KV](https://developers.cloudflare.com/kv/)
 - [UptimeFlare](https://github.com/lyc8503/UptimeFlare) — existing Cloudflare status
-  application; its current implementation uses D1. Used as a reference, not a
-  replacement for the site's design and deployment.
+  application used as a reference, not a replacement for the site's design and
+  deployment.

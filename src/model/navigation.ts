@@ -119,7 +119,7 @@ export function pageMeta(pathname: string, projects: Project[]) {
 		return {
 			title: "Service status — hexly.ai",
 			description:
-				"Live health checks for the Hexly universe. Active websites are checked every five minutes, with seven days of availability history.",
+				"Live health checks for the Hexly universe. Active websites are checked every ten minutes, with seven days of availability history.",
 			canonical,
 			guide,
 		};

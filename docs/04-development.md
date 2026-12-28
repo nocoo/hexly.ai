@@ -40,11 +40,11 @@ The Worker deployment contains no material binaries and is limited to 20 MiB.
 See [asset storage and recovery](21-asset-storage.md).
 
 `bun run dev` first builds the catalogue manifest, then starts Vite on `7048` and
-a local Wrangler Worker on `37048`. `/api/status` is proxied to that Worker.
-The script applies D1 migrations and seeds seven days of deterministic demo
-checks into Wrangler's SQLite database in `.wrangler/dev`. The page at `/status`
-labels those observations as demo data. The fixture refreshes every five minutes
-while the development server runs. Both processes stop together on Ctrl-C.
+a local Miniflare Worker on `37048`. `/api/status` is proxied to that Worker.
+The script seeds seven days of deterministic demo checks into local KV state in
+`.cloudflare/state/dev`. The page at `/status` labels those observations as demo
+data. The fixture refreshes every ten minutes while the development server runs.
+Both processes stop together on Ctrl-C.
 
 Development and test bindings use local-only database IDs, `--local`, and no
 Cron triggers. Their scheduled handler only exercises cleanup; it never probes
@@ -102,13 +102,14 @@ The package registry on this machine is filtered. Use a temporary allowed mirror
 ## Cloudflare Workers
 
 The application uses Workers Static Assets behind `worker/gateway.ts`. The same
-Worker runs five-minute status checks and reads D1 database `hexly-status` through
-the `STATUS_DB` binding. `wrangler.jsonc` declares `hexly.ai`, `www.hexly.ai`, and
-`status.hexly.ai`; the status subdomain serves `/status` at its root. See
-[status storage and scheduling](11-status-monitoring.md) for retention and
-monitoring semantics. `/api/live` remains build-generated static JSON containing
-the package version and Git revision. `/api/share.json` and `/api/share/<id>.json`
-remain generated sharing metadata; see [social share metadata](10-social-share.md).
+Worker runs ten-minute status checks and reads Workers KV namespace `hexly-status`
+through the `STATUS_KV` binding. `cloudflare.config.ts` declares `hexly.ai`,
+`www.hexly.ai`, and `status.hexly.ai`; the status subdomain serves `/status` at
+its root. See [status storage and scheduling](11-status-monitoring.md) for
+retention and monitoring semantics. `/api/live` remains build-generated static
+JSON containing the package version and Git revision. `/api/share.json` and
+`/api/share/<id>.json` remain generated sharing metadata; see
+[social share metadata](10-social-share.md).
 
 ```sh
 bun run build

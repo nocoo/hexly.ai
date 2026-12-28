@@ -126,6 +126,9 @@ describe("crawler discovery documents", () => {
 		expect(pageForPath("/status", projects).bodyHtml).toContain(
 			'rel="nofollow">/api/live</a>',
 		);
+		expect(pageForPath("/status", projects).bodyHtml).toContain(
+			'rel="nofollow">/live.json</a>',
+		);
 		expect(home.jsonLd).toMatchObject({
 			"@graph": [
 				{ "@type": "WebSite" },

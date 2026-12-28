@@ -93,7 +93,7 @@ export function buildDemoStore(now = Date.now()) {
 			else if (target.id === "bogo" && i < 7) status = "degraded";
 			else if (idx % 4 === 0 && i >= 36 + idx * 17 && i <= 42 + idx * 17)
 				status = "down";
-			else if (idx % 3 === 0 && i >= 1400 && i <= 1420) status = "degraded";
+			else if (idx % 3 === 0 && i >= 700 && i <= 710) status = "degraded";
 			const slot = lastSlot - i * CHECK_INTERVAL;
 			checks.push({
 				id: target.id,

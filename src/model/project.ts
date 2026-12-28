@@ -1,6 +1,8 @@
 export type Locale = "en" | "zh";
 export type Theme = "light" | "dark";
 export type View = "directory" | "logos" | "project" | "brand" | "status";
+export const LIVE_PATHS = ["/api/live", "/live.json"] as const;
+export type LivePath = (typeof LIVE_PATHS)[number];
 /** Stored product category. Archive state lives on the separate `archived` flag. */
 export type ProjectCategory =
 	"ai" | "tools" | "libs" | "everyday" | "design" | "games" | "extensions";
@@ -102,6 +104,7 @@ export interface Project {
 	category: ProjectCategory;
 	website: string | null;
 	websiteSource: string | null;
+	livePath?: LivePath;
 	repository: string;
 	subject: string;
 	reference: boolean;

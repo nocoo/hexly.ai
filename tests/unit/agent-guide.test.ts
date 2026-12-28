@@ -51,7 +51,7 @@ describe("page-specific agent handoffs", () => {
 		const status = agentGuide("/status", projects).body;
 		for (const t of [
 			"GET /api/status",
-			"five minutes",
+			"ten minutes",
 			"seven days",
 			"UTC",
 			"login pages are never healthy",

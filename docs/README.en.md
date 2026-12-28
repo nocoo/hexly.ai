@@ -19,7 +19,7 @@ R2 serves images, fonts and finished videos through `https://h.no.mt`; Git and t
 - **Projects** — Browse categories and search Chinese/English names and descriptions at `/`. Each `/projects/<id>` page combines project selection, category/search controls, introduction, optional video/screenshots, technical overview and brand archive. Hooky/R2Shot link to official Chrome store listings. Videos load only after clicking their cover. Screenshots retain their full proportions and open a lightbox with thumbnails, arrow keys and Esc. Pages without media lead directly into project content. See [screenshot maintenance](../.agents/skills/hexly-r2-media/references/project-screenshots.md).
 - **Templates** — At `/templates`, combine five covers, five body layouts (Launch / Essential / Showcase / Columns / Bento) and five outros for catalogue projects. Use official light/dark themes, Video/Deck previews, screenshot/configuration downloads and offline MP4/PPTX/PDF exports. [Five standard outros](https://hexly.ai/templates#outros) can be appended across projects without regeneration, with original MP4s, HTML-rendered 4K stills and Agent handoff instructions.
 - **Agent access** — Published pages expose copyable instructions, plain Markdown and HTML discovery links. Original prompts and design notes in project archives are copyable. See [Agent guides](25-agent-guides.md).
-- **Service status** — [status.hexly.ai](https://status.hexly.ai) checks active websites' `/api/live` endpoints every five minutes, retains seven days, and offers hourly history, response times and incident filtering.
+- **Service status** — [status.hexly.ai](https://status.hexly.ai) checks active websites' health endpoints (`/api/live` or `/live.json`) every ten minutes, retains seven days, and offers hourly history, response times and incident filtering.
 - **Logo gallery** — `/logos` is an image wall linking to each project's `#brand` section, with old/new comparisons, icon/transparent/white-background views, actual sizes, usage contexts, palettes, prompts and original downloads.
 - **Actual palettes** — Inspect and copy foreground, background and accent colors from each project.
 - **Original backups** — Download byte-preserved originals and trace source paths, repository revisions and SHA-256 hashes.
@@ -51,7 +51,7 @@ bun run build
 
 Vite runs at `127.0.0.1:7048` and the local Worker at 37048; the Caddy URL is https://index.dev.hexly.ai. Daily development reads CDN assets without downloading historical galleries. Before brand changes or offline previews of the complete historical archive, run `bun run assets:hydrate` to restore missing assets by hash without overwriting local changes.
 
-Local `/status` uses the real Worker API and SQLite with clearly labeled simulated data; it does not probe production websites. Project sources live in `src/data/projects/`; the browser-facing `/data/projects.json` is generated. `src/model/` holds pure logic, and `worker/` owns routes/status/scheduled checks.
+Local `/status` uses the real Worker API and local KV with clearly labeled simulated data; it does not probe production websites. Project sources live in `src/data/projects/`; the browser-facing `/data/projects.json` is generated. `src/model/` holds pure logic, and `worker/` owns routes/status/scheduled checks.
 
 See [maintenance](29-project-maintenance.md) for catalogue/profile synchronization, asset uploads and publication.
 
@@ -72,7 +72,7 @@ Vitest covers models and logic; HTTP tests start a local Worker, while Playwrigh
 | Vite · Bun | Development, builds and scripts |
 | Cloudflare Workers | Static hosting and custom domains |
 | Cloudflare R2 | CDN storage for images, fonts, brand packages and videos |
-| Cloudflare D1 · Cron Triggers | Status history, five-minute probes and seven-day retention |
+| Cloudflare Workers KV · Cron Triggers | Status history, ten-minute probes and seven-day retention |
 | Sharp | Image resizing and original verification |
 | Vitest · Playwright | Unit, HTTP and browser tests |
 | Biome · OSV · Gitleaks | Formatting, static analysis and security checks |

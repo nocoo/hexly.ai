@@ -13,7 +13,7 @@ Docs: [README](README.md) · [Docs](docs/README.md) · [Identity](docs/02-identi
 
 ## Invariants
 
-- **Status**: 5-min Cron + 7-day UTC KV rollups; visitors read-only; exclude stores/Worker hosts; local demos never seed prod.
+- **Status**: 10-min Cron + 7-day UTC KV rollups (5-min `slotMask`); visitors read-only; exact `LivePath` whitelist (`/api/live` | `/live.json`); exclude stores/Worker hosts; local demos never seed prod.
 - **Catalogue**: `category` in `ai|tools|libs|everyday|design|games|extensions` + `archived` bool; align with `nocoo/nocoo`.
 - **Identity & purity**: Original bytes/licenses rule; `check:purity` bans external code/docs in `docs/sources/` or `artwork/`.
 - **Storage**: R2 (`h.no.mt`, Worker <20 MiB) holds Web-First CDN assets only; cold-archive 2048px/artwork to Drive (`cold-storage.json`).

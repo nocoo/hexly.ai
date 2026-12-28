@@ -1,6 +1,12 @@
 import mediaStorage from "../data/media-storage.json" with { type: "json" };
 import projectOrder from "../data/project-order.json" with { type: "json" };
-import type { Category, Locale, Project, ProjectCategory } from "./project";
+import {
+	type Category,
+	LIVE_PATHS,
+	type Locale,
+	type Project,
+	type ProjectCategory,
+} from "./project";
 import { slugRe } from "./routes";
 
 const curatedOrder = new Map(
@@ -352,6 +358,11 @@ export function catalogueProblems(projects: Project[]): string[] {
 			check(
 				/^https:\/\/[^\s/]+(?:\/[^\s]*)?$/.test(url),
 				`Invalid external link: ${p.id}`,
+			);
+		if (p.livePath !== undefined)
+			check(
+				(LIVE_PATHS as readonly string[]).includes(p.livePath),
+				`Invalid livePath: ${p.id}`,
 			);
 		if (p.family?.archive)
 			check(

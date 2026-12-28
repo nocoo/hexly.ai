@@ -1,11 +1,24 @@
 import identity from "../data/projects/hexly-ai.json" with { type: "json" };
 import { filterProjects } from "./catalogue";
-import type { Locale, Project } from "./project";
+import {
+	LIVE_PATHS,
+	type LivePath,
+	type Locale,
+	type Project,
+} from "./project";
 
-export const CHECK_INTERVAL = 300_000;
+export { LIVE_PATHS, type LivePath };
+
+export const CHECK_INTERVAL = 600_000;
+export const SLOT_GRANULARITY_MS = 300_000;
 export const RETENTION = 7 * 24 * 60 * 60 * 1000;
 export const HOUR = 60 * 60 * 1000;
 export const STATUS_STATE_KEY = "status:state:v1";
+
+const ACCEPTED_INTERVAL_SECONDS = [
+	SLOT_GRANULARITY_MS / 1000,
+	CHECK_INTERVAL / 1000,
+] as const;
 
 const checkStatuses = [
 	"operational",
@@ -30,7 +43,7 @@ interface StoredHour extends StatusCounts {
 	slotMask: number;
 	maxCheckedAt: number;
 }
-interface StoredServiceState {
+export interface StoredServiceState {
 	endpoint: string;
 	latest: CheckResult | null;
 	hours: StoredHour[];
@@ -107,7 +120,9 @@ export function mergeChecksIntoStore(
 			services[key] = entry;
 		}
 		const hour = Math.floor(c.checkedAt / HOUR) * HOUR;
-		const bit = 1 << (((Math.floor(c.slot / CHECK_INTERVAL) % 12) + 12) % 12);
+		// Keep 5-minute bitmap slots (12 bits/hour) so 10-minute cadence writes even bits cleanly across mid-hour cutover.
+		const bit =
+			1 << (((Math.floor(c.slot / SLOT_GRANULARITY_MS) % 12) + 12) % 12);
 		let bucket = entry.hours.find((h) => h.hour === hour);
 		if (!bucket) {
 			bucket = {
@@ -164,12 +179,15 @@ const distributionHosts = new Set([
 	"github.com",
 ]);
 
-export function healthEndpoint(
-	project: Pick<Project, "website" | "archived">,
+export function resolveLiveEndpoint(
+	website: string | null | undefined,
+	livePath: LivePath = "/api/live",
 ): string | null {
-	if (project.archived || !project.website) return null;
+	if (!(LIVE_PATHS as readonly string[]).includes(livePath))
+		throw new Error(`Invalid livePath: ${String(livePath)}`);
+	if (!website) return null;
 	try {
-		const url = new URL(project.website);
+		const url = new URL(website);
 		if (
 			url.protocol !== "https:" ||
 			url.username ||
@@ -179,10 +197,25 @@ export function healthEndpoint(
 			distributionHosts.has(url.hostname)
 		)
 			return null;
-		return `${url.origin}/api/live`;
-	} catch {
+		const endpoint = `${url.origin}${livePath}`;
+		if (new URL(endpoint).origin !== url.origin)
+			throw new Error(`Origin mismatch for live endpoint: ${endpoint}`);
+		return endpoint;
+	} catch (error) {
+		if (
+			error instanceof Error &&
+			error.message.startsWith("Origin mismatch for live endpoint:")
+		)
+			throw error;
 		return null;
 	}
+}
+
+export function healthEndpoint(
+	project: Pick<Project, "website" | "archived" | "livePath">,
+): string | null {
+	if (project.archived) return null;
+	return resolveLiveEndpoint(project.website, project.livePath);
 }
 
 export function statusSites(projects: Project[]): StatusSite[] {
@@ -203,17 +236,33 @@ export function statusSites(projects: Project[]): StatusSite[] {
 	});
 	// Personal sites share Hexly's identity, but keep independent histories.
 	for (const [i, site] of [
-		{ id: "lizheng-dev", website: "https://lizheng.dev" },
-		{ id: "lizheng-me", website: "https://lizheng.me" },
-		{ id: identity.id, website: identity.website },
-	].entries())
+		{
+			id: "lizheng-dev",
+			website: "https://lizheng.dev",
+			livePath: "/live.json" as const,
+		},
+		{
+			id: "lizheng-me",
+			website: "https://lizheng.me",
+			livePath: "/live.json" as const,
+		},
+		{
+			id: identity.id,
+			website: identity.website,
+			livePath: "/api/live" as const,
+		},
+	].entries()) {
+		const endpoint = resolveLiveEndpoint(site.website, site.livePath);
+		if (!endpoint) continue;
 		sites.push({
-			...site,
+			id: site.id,
+			website: site.website,
 			title: new URL(site.website).hostname,
-			endpoint: `${site.website}/api/live`,
+			endpoint,
 			project: identity as Project,
 			trailingOrder: i + 1,
 		});
+	}
 	return sites;
 }
 
@@ -265,7 +314,9 @@ export function parseStatusSnapshot(value: unknown): StatusSnapshot {
 		["live", "demo"].includes(s.mode) &&
 		Number.isFinite(s.generatedAt) &&
 		Number.isFinite(s.windowStart) &&
-		s.intervalSeconds === CHECK_INTERVAL / 1000 &&
+		(ACCEPTED_INTERVAL_SECONDS as readonly number[]).includes(
+			s.intervalSeconds,
+		) &&
 		s.retentionDays === RETENTION / (24 * HOUR) &&
 		Array.isArray(s.services) &&
 		s.services.every(

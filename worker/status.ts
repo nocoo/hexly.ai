@@ -9,6 +9,7 @@ import {
 	type StatusSnapshot,
 	type StatusStore,
 	type StatusTarget,
+	type StoredServiceState,
 } from "../src/model/status";
 
 type ProbeFetch = (input: string, init: RequestInit) => Promise<Response>;
@@ -223,6 +224,16 @@ export async function runStatusChecks(
 	);
 }
 
+function legacyLiveKey(target: StatusTarget): string | null {
+	try {
+		const url = new URL(target.endpoint);
+		if (url.pathname !== "/live.json") return null;
+		return statusServiceKey(target.id, `${url.origin}/api/live`);
+	} catch {
+		return null;
+	}
+}
+
 export async function readStatus(
 	kv: KVNamespace,
 	targets: StatusTarget[],
@@ -231,6 +242,12 @@ export async function readStatus(
 ): Promise<StatusSnapshot> {
 	const store = await loadStore(kv, now);
 	const cutoff = now - RETENTION;
+	const validLatest = (entry?: StoredServiceState) =>
+		entry?.latest &&
+		entry.latest.checkedAt >= cutoff &&
+		entry.latest.checkedAt <= now
+			? entry.latest
+			: null;
 	return {
 		mode,
 		generatedAt: now,
@@ -238,29 +255,57 @@ export async function readStatus(
 		intervalSeconds: CHECK_INTERVAL / 1000,
 		retentionDays: 7,
 		services: targets.map((target) => {
-			const entry =
+			const current =
 				store.services[statusServiceKey(target.id, target.endpoint)];
-			const latest =
-				entry?.latest &&
-				entry.latest.checkedAt >= cutoff &&
-				entry.latest.checkedAt <= now
-					? entry.latest
-					: null;
-			const history: StatusHour[] = (entry?.hours ?? [])
-				.filter((b) => b.maxCheckedAt >= cutoff && b.maxCheckedAt <= now)
-				.map(
-					({
-						latencySum,
-						latencyCount,
-						slotMask: _,
-						maxCheckedAt: __,
-						...b
-					}) => ({
-						...b,
-						latencyMs:
-							latencyCount > 0 ? Math.round(latencySum / latencyCount) : null,
-					}),
-				);
+			const legacyKey = legacyLiveKey(target);
+			const legacy = legacyKey ? store.services[legacyKey] : undefined;
+			const latest = validLatest(current) ?? validLatest(legacy);
+			const buckets = new Map<
+				number,
+				{
+					hour: number;
+					total: number;
+					passed: number;
+					degraded: number;
+					down: number;
+					unconfigured: number;
+					latencySum: number;
+					latencyCount: number;
+				}
+			>();
+			for (const entry of [legacy, current]) {
+				for (const b of entry?.hours ?? []) {
+					if (b.maxCheckedAt < cutoff || b.maxCheckedAt > now) continue;
+					const existing = buckets.get(b.hour);
+					if (existing) {
+						existing.total += b.total;
+						existing.passed += b.passed;
+						existing.degraded += b.degraded;
+						existing.down += b.down;
+						existing.unconfigured += b.unconfigured;
+						existing.latencySum += b.latencySum;
+						existing.latencyCount += b.latencyCount;
+					} else {
+						buckets.set(b.hour, {
+							hour: b.hour,
+							total: b.total,
+							passed: b.passed,
+							degraded: b.degraded,
+							down: b.down,
+							unconfigured: b.unconfigured,
+							latencySum: b.latencySum,
+							latencyCount: b.latencyCount,
+						});
+					}
+				}
+			}
+			const history: StatusHour[] = [...buckets.values()]
+				.sort((a, b) => a.hour - b.hour)
+				.map(({ latencySum, latencyCount, ...b }) => ({
+					...b,
+					latencyMs:
+						latencyCount > 0 ? Math.round(latencySum / latencyCount) : null,
+				}));
 			return { ...target, latest, history };
 		}),
 	};

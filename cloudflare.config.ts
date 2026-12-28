@@ -73,7 +73,7 @@ export default defineConfig((ctx) => {
 					domains: ["hexly.ai", "www.hexly.ai", "status.hexly.ai"],
 					triggers: [
 						triggers.scheduled({
-							schedule: "*/5 * * * *",
+							schedule: "*/10 * * * *",
 						}),
 					],
 					env: {

@@ -123,7 +123,7 @@ describe("local gates and test isolation", () => {
 			{ workersDev: true },
 			{ domains: ["hexly.ai"] },
 			{ routes: ["hexly.ai"] },
-			{ triggers: [{ type: "scheduled", schedule: "*/5 * * * *" }] },
+			{ triggers: [{ type: "scheduled", schedule: "*/10 * * * *" }] },
 			{ env: undefined },
 			{ env: { STATUS_MODE: { type: "text", value: "live" } } },
 			{

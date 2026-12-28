@@ -354,6 +354,11 @@ describe("project catalogue", () => {
 			colors: { ...frogie.colors, primary: "red" },
 		};
 		expect(catalogueProblems([damaged]).length).toBeGreaterThanOrEqual(7);
+		expect(
+			catalogueProblems([
+				{ ...frogie, livePath: "/health" as Project["livePath"] },
+			]),
+		).toContain("Invalid livePath: frogie");
 		expect(catalogueProblems([frogie, frogie])).toContain(
 			"Invalid or duplicate id: frogie",
 		);

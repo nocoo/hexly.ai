@@ -11,10 +11,15 @@ import {
 	historySlots,
 	HOUR,
 	hourStatus,
+	type LivePath,
+	mergeChecksIntoStore,
 	parseStatusSnapshot,
+	resolveLiveEndpoint,
 	RETENTION,
 	sampleTotals,
+	SLOT_GRANULARITY_MS,
 	type StatusHour,
+	statusServiceKey,
 	statusSites,
 	type StatusSnapshot,
 	statusTargets,
@@ -45,7 +50,7 @@ const snapshot: StatusSnapshot = {
 	mode: "live",
 	generatedAt: now,
 	windowStart: now - RETENTION,
-	intervalSeconds: 300,
+	intervalSeconds: 600,
 	retentionDays: 7,
 	services: [
 		{ id: check.id, endpoint: check.endpoint, latest: check, history: [hour] },
@@ -64,11 +69,46 @@ describe("status coverage and history", () => {
 			"hexly-ai",
 		]);
 		const targets = statusTargets(projects);
+		expect(targets).toHaveLength(45);
 		expect(new Set(targets.map((t) => t.id)).size).toBe(targets.length);
 		expect(targets).toContainEqual({
 			id: "backy",
 			endpoint: "https://backy.hexly.ai/api/live",
 		});
+		expect(targets).toContainEqual({
+			id: "wooly",
+			endpoint: "https://wooly.hexly.ai/api/live",
+		});
+		expect(targets).toContainEqual({
+			id: "hexly-ai",
+			endpoint: "https://hexly.ai/api/live",
+		});
+		expect(targets).toContainEqual({
+			id: "pokepocket",
+			endpoint: "https://pokepocket.hexly.ai/api/live",
+		});
+		const staticTargets = targets.filter((t) =>
+			t.endpoint.endsWith("/live.json"),
+		);
+		const dynamicTargets = targets.filter((t) =>
+			t.endpoint.endsWith("/api/live"),
+		);
+		expect(staticTargets).toHaveLength(12);
+		expect(dynamicTargets).toHaveLength(33);
+		expect(staticTargets.map((t) => t.id).sort()).toEqual([
+			"basalt",
+			"chamelo",
+			"coffee",
+			"dotty",
+			"gaga",
+			"linie",
+			"lizheng-dev",
+			"lizheng-me",
+			"mao",
+			"matrix",
+			"zeppelin",
+			"zoo",
+		]);
 		expect(
 			targets.some((t) =>
 				["hooky", "unseal", "uptime-kuma-skill"].includes(t.id),
@@ -81,6 +121,28 @@ describe("status coverage and history", () => {
 			}),
 		).toBe("https://example.com/api/live");
 		expect(
+			healthEndpoint({
+				website: "https://example.com/path?q=1#h",
+				archived: false,
+				livePath: "/live.json",
+			}),
+		).toBe("https://example.com/live.json");
+		expect(resolveLiveEndpoint("https://example.com/sub", "/live.json")).toBe(
+			"https://example.com/live.json",
+		);
+		expect(resolveLiveEndpoint("https://example.com")).toBe(
+			"https://example.com/api/live",
+		);
+		for (const badPath of [
+			"/health",
+			"/api/live?x=1",
+			"//evil.example/live.json",
+			"live.json",
+		])
+			expect(() =>
+				resolveLiveEndpoint("https://example.com", badPath as LivePath),
+			).toThrow("Invalid livePath");
+		expect(
 			healthEndpoint({ website: "https://example.com", archived: true }),
 		).toBeNull();
 		for (const website of [
@@ -89,6 +151,8 @@ describe("status coverage and history", () => {
 			"invalid",
 			"http://example.com",
 			"https://user:pass@example.com",
+			"https://foo.worker.hexly.ai",
+			"https://bar.workers.dev",
 			"https://chromewebstore.google.com/detail/example",
 			"https://www.npmjs.com/package/unseal",
 		])
@@ -122,6 +186,10 @@ describe("status coverage and history", () => {
 		});
 		expect(parseStatusSnapshot(snapshot)).toEqual(snapshot);
 		expect(
+			parseStatusSnapshot({ ...snapshot, intervalSeconds: 300 })
+				.intervalSeconds,
+		).toBe(300);
+		expect(
 			parseStatusSnapshot({
 				...snapshot,
 				mode: "demo",
@@ -135,6 +203,7 @@ describe("status coverage and history", () => {
 			{ ...snapshot, generatedAt: Number.NaN },
 			{ ...snapshot, windowStart: Number.POSITIVE_INFINITY },
 			{ ...snapshot, intervalSeconds: 60 },
+			{ ...snapshot, intervalSeconds: 900 },
 			{ ...snapshot, retentionDays: 30 },
 			{ ...snapshot, services: {} },
 			...[
@@ -151,5 +220,58 @@ describe("status coverage and history", () => {
 			].map((s) => ({ ...snapshot, services: [s] })),
 		])
 			expect(() => parseStatusSnapshot(bad)).toThrow("Invalid status response");
+	});
+
+	it("preserves 5-minute slotMask bits during mid-hour 10-minute cutover", () => {
+		const hourStart = Date.UTC(2026, 11, 28, 12, 0);
+		const mk = (
+			minute: number,
+			status: CheckResult["status"] = "operational",
+			checkedOffsetMs = 1_000,
+		): CheckResult => ({
+			...check,
+			slot: hourStart + minute * 60_000,
+			checkedAt: hourStart + minute * 60_000 + checkedOffsetMs,
+			status,
+		});
+		expect(CHECK_INTERVAL).toBe(600_000);
+		expect(SLOT_GRANULARITY_MS).toBe(300_000);
+		// Existing 5-min samples at :00, :05, :10, :15 set bits 0, 1, 2, 3.
+		const beforeCutover = mergeChecksIntoStore(
+			{ version: 1, updatedAt: hourStart, services: {} },
+			[mk(0), mk(5), mk(10, "down"), mk(15)],
+			hourStart + 16 * 60_000,
+		);
+		const key = statusServiceKey(check.id, check.endpoint);
+		expect(beforeCutover.services[key]?.hours[0]?.slotMask).toBe(
+			0b0000_0000_1111,
+		);
+		// 10-min cadence after cutover writes even bits 4 (:20), 6 (:30), 8 (:40), 10 (:50); duplicate :20 is skipped.
+		const afterCutover = mergeChecksIntoStore(
+			beforeCutover,
+			[mk(20), mk(20, "down"), mk(30), mk(40), mk(50)],
+			hourStart + 51 * 60_000,
+		);
+		const bucket = afterCutover.services[key]?.hours[0];
+		expect(bucket?.slotMask).toBe(0b0101_0101_1111);
+		expect(bucket?.total).toBe(8);
+		expect(bucket?.passed).toBe(7);
+		expect(bucket?.down).toBe(1);
+		expect(afterCutover.services[key]?.latest?.slot).toBe(
+			hourStart + 50 * 60_000,
+		);
+		expect(
+			sampleTotals([
+				{
+					hour: hourStart,
+					total: bucket?.total ?? 0,
+					passed: bucket?.passed ?? 0,
+					degraded: bucket?.degraded ?? 0,
+					down: bucket?.down ?? 0,
+					unconfigured: bucket?.unconfigured ?? 0,
+					latencyMs: 120,
+				},
+			]),
+		).toEqual({ total: 8, passed: 7, percentage: 87.5 });
 	});
 });

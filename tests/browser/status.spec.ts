@@ -158,7 +158,7 @@ test("handles empty, stale, and 503 feeds with recovery", async ({
 				...snapshot,
 				services: snapshot.services.map((s: { latest: object | null }) => ({
 					...s,
-					latest: s.latest ? { ...s.latest, checkedAt: now - 900_000 } : null,
+					latest: s.latest ? { ...s.latest, checkedAt: now - 1_500_000 } : null,
 				})),
 			},
 		}),

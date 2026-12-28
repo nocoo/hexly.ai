@@ -17,7 +17,7 @@ const status = {
 	mode: "live",
 	generatedAt: 1,
 	windowStart: 0,
-	intervalSeconds: 300,
+	intervalSeconds: 600,
 	retentionDays: 7,
 	services: statusTargets(readProjects()).map((t) => ({
 		...t,
@@ -152,6 +152,13 @@ describe("production deployment verification", () => {
 						? Response.json({ ...status, mode: "demo" })
 						: undefined,
 				"Production must not serve demo status data.",
+			],
+			[
+				(p: string) =>
+					p === "/api/status"
+						? Response.json({ ...status, intervalSeconds: 300 })
+						: undefined,
+				"Waiting for status interval 600s (received 300s).",
 			],
 			[
 				(p: string) =>

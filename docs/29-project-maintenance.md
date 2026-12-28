@@ -26,8 +26,8 @@
 
 ## 目录、品牌与交互边界
 
-- Serve the Vite build through the existing Worker and Static Assets. `/api/live` and `/api/share` remain build artifacts. The gateway also runs status Cron and reads D1; there is no authentication or runtime GitHub dependency.
-- The catalogue is the monitor list: only non-archived independent HTTPS websites, at their origin plus `/api/live`. Exclude store/distribution links. D1 `hexly-status` uses `STATUS_DB`; Cron runs every five minutes. Each write deletes checks older than seven days, reads apply the same cutoff, and `(project_id, slot)` prevents duplicates.
+- Serve the Vite build through the existing Worker and Static Assets. `/api/live` and `/api/share` remain build artifacts. The gateway also runs status Cron and reads Workers KV; there is no authentication or runtime GitHub dependency.
+- The catalogue is the monitor list: only non-archived independent HTTPS websites, at their origin plus `/api/live` (or `/live.json` via the exact `LivePath` whitelist). Exclude store/distribution links. Workers KV `hexly-status` uses `STATUS_KV`; Cron runs every ten minutes (`*/10 * * * *`). Each write prunes checks older than seven days, reads apply the same cutoff, and 5-minute `slotMask` bits prevent duplicates across mid-hour cutover.
 - Visitors only read observations. Missing/stale checks remain unknown; HTML fallbacks, redirects, and login pages are never healthy. Local mock data is labeled and must never seed production.
 - Status timestamps, hourly buckets, retention, and availability calculations remain UTC. Display times in the browser's current time zone by default; the top selector remembers an explicit choice, and Local follows the browser. Use `Intl` for date-specific offsets and daylight-saving transitions.
 - Preserve English/Chinese, light/dark, desktop/mobile, keyboard access, preference persistence, and shareable navigation. Main navigation is Projects / Templates / Brand / Status (项目 / 模板 / 品牌 / 状态); retain Play / Journal / Résumé / Portfolio as the related-site links.

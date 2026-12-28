@@ -4,7 +4,11 @@ import { setTimeout } from "node:timers/promises";
 import manifest from "../package.json";
 import identity from "../src/data/projects/hexly-ai.json";
 import { readProjects } from "../src/data/read-projects";
-import { parseStatusSnapshot, statusTargets } from "../src/model/status";
+import {
+	CHECK_INTERVAL,
+	parseStatusSnapshot,
+	statusTargets,
+} from "../src/model/status";
 import { digest, readInventory } from "./asset-storage";
 
 export async function verifyDeployment(
@@ -44,6 +48,10 @@ export async function verifyDeployment(
 		);
 		if (snapshot.mode !== "live")
 			throw new Error("Production must not serve demo status data.");
+		if (snapshot.intervalSeconds !== CHECK_INTERVAL / 1000)
+			throw new Error(
+				`Waiting for status interval ${CHECK_INTERVAL / 1000}s (received ${snapshot.intervalSeconds}s).`,
+			);
 		for (const t of statusTargets(readProjects()))
 			if (
 				!snapshot.services.some(

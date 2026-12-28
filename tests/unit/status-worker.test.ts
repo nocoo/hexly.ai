@@ -351,6 +351,128 @@ describe("Cloudflare KV retention and scheduled writes", () => {
 		expect(snap3.windowStart).toBe(now - RETENTION);
 	});
 
+	it("preserves 7-day history across /api/live to /live.json path cutover", async () => {
+		const staticTarget = {
+			id: "chamelo",
+			endpoint: "https://chamelo.hexly.ai/live.json",
+		};
+		const legacyEndpoint = "https://chamelo.hexly.ai/api/live";
+		const prevHour = Math.floor(now / HOUR) * HOUR - HOUR;
+		const curHour = Math.floor(now / HOUR) * HOUR;
+		// Seed legacy /api/live history across previous hour and start of current hour.
+		await storeChecks(
+			env.STATUS_KV,
+			[
+				result({
+					id: "chamelo",
+					endpoint: legacyEndpoint,
+					slot: prevHour,
+					checkedAt: prevHour + 1_000,
+					latencyMs: 100,
+					version: "1.0.0",
+				}),
+				result({
+					id: "chamelo",
+					endpoint: legacyEndpoint,
+					slot: curHour,
+					checkedAt: curHour + 1_000,
+					latencyMs: 200,
+					version: "1.0.0",
+				}),
+				result({
+					id: "chamelo",
+					endpoint: "https://other.invalid/api/live",
+					slot: prevHour,
+					checkedAt: prevHour + 2_000,
+					status: "down",
+					httpStatus: 503,
+					error: "http_error",
+				}),
+			],
+			now,
+		);
+		// Before the first /live.json probe, readStatus falls back to legacy latest and 7-day history.
+		const beforeProbe = await readStatus(
+			env.STATUS_KV,
+			[staticTarget],
+			now,
+			"live",
+		);
+		expect(beforeProbe.intervalSeconds).toBe(600);
+		expect(beforeProbe.services[0]?.latest).toMatchObject({
+			endpoint: legacyEndpoint,
+			status: "operational",
+			version: "1.0.0",
+		});
+		expect(beforeProbe.services[0]?.history).toEqual([
+			{
+				hour: prevHour,
+				total: 1,
+				passed: 1,
+				degraded: 0,
+				down: 0,
+				unconfigured: 0,
+				latencyMs: 100,
+			},
+			{
+				hour: curHour,
+				total: 1,
+				passed: 1,
+				degraded: 0,
+				down: 0,
+				unconfigured: 0,
+				latencyMs: 200,
+			},
+		]);
+
+		// After the first /live.json probe in the same hour, latest prefers new key and buckets merge.
+		await storeChecks(
+			env.STATUS_KV,
+			[
+				result({
+					id: "chamelo",
+					endpoint: staticTarget.endpoint,
+					slot: curHour + CHECK_INTERVAL,
+					checkedAt: curHour + CHECK_INTERVAL + 1_000,
+					latencyMs: 40,
+					version: "1.0.1",
+				}),
+			],
+			now,
+		);
+		const afterProbe = await readStatus(
+			env.STATUS_KV,
+			[staticTarget],
+			now,
+			"live",
+		);
+		expect(afterProbe.services[0]?.latest).toMatchObject({
+			endpoint: staticTarget.endpoint,
+			status: "operational",
+			version: "1.0.1",
+		});
+		expect(afterProbe.services[0]?.history).toEqual([
+			{
+				hour: prevHour,
+				total: 1,
+				passed: 1,
+				degraded: 0,
+				down: 0,
+				unconfigured: 0,
+				latencyMs: 100,
+			},
+			{
+				hour: curHour,
+				total: 2,
+				passed: 2,
+				degraded: 0,
+				down: 0,
+				unconfigured: 0,
+				latencyMs: 120,
+			},
+		]);
+	});
+
 	it("handles test cleanup, manifest failure, scheduled writes, and read-only feed", async () => {
 		const time = Date.now();
 		const seed = () =>

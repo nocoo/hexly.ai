@@ -74,7 +74,7 @@ for its original fetched text. Retained/supplied artwork continues to expose a
 instructions are clearly separate from those historical records. Copying a
 prompt neither executes it nor grants an instruction to regenerate an identity.
 
-Status guides explain the real API, UTC calculations, five-minute sampling and
+Status guides explain the real API, UTC calculations, ten-minute sampling and
 seven-day retention; they do not embed or invent current health observations.
 
 ## Verification and maintenance

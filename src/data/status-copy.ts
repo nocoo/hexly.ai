@@ -5,7 +5,7 @@ export const statusCopy = {
 		heroSecond: "Live pulse",
 		description:
 			"A live pulse on our little universe of tools, apps, and public services.",
-		cadence: "CHECKED EVERY 5 MINUTES",
+		cadence: "CHECKED EVERY 10 MINUTES",
 		retention: "7 DAYS OF HISTORY",
 		timeZone: "Time zone",
 		localTime: "Local",
@@ -25,7 +25,7 @@ export const statusCopy = {
 		waitingDescription:
 			"The first scheduled check will appear here automatically.",
 		staleDescription:
-			"Some services have no checks in the last 10 minutes. Their current state is unknown.",
+			"Some services have no checks in the last 20 minutes. Their current state is unknown.",
 		errorDescription:
 			"The status feed could not be reached. Please try refreshing.",
 		responding: "Responding now",
@@ -69,7 +69,7 @@ export const statusCopy = {
 			"Desktop apps, libraries, and extensions live here too. They are outside these availability figures.",
 		methodTitle: "A clear view. An honest record.",
 		method:
-			"We check each active website’s /api/live endpoint every five minutes. A successful check requires a healthy JSON response. History is kept for seven days.",
+			"We check each active website’s health endpoint (/api/live or /live.json) every ten minutes. A successful check requires a healthy JSON response. History is kept for seven days.",
 		methodDetail:
 			"Availability is the share of recorded checks that passed. Gaps remain unmeasured; a quiet bar does not mean a healthy service. Times follow your selected time zone.",
 		methodScope:
@@ -78,7 +78,7 @@ export const statusCopy = {
 			timeout: "The endpoint did not respond in time.",
 			network: "The endpoint could not be reached.",
 			http_error: "The endpoint returned an unsuccessful HTTP status.",
-			not_found: "This website does not expose /api/live.",
+			not_found: "This website does not expose a health endpoint.",
 			redirect: "The endpoint redirects instead of returning health data.",
 			invalid_json: "The endpoint returned a page instead of JSON health data.",
 			invalid_health:
@@ -93,7 +93,7 @@ export const statusCopy = {
 		heroFirst: "服务状态，",
 		heroSecond: "实时运行脉搏",
 		description: "实时追踪这片小宇宙里每个工具、应用与公共服务的运行近况。",
-		cadence: "每 5 分钟检查一次",
+		cadence: "每 10 分钟检查一次",
 		retention: "保留最近 7 天记录",
 		timeZone: "时区",
 		localTime: "当前时区",
@@ -112,7 +112,7 @@ export const statusCopy = {
 		attentionDescription: "每个服务的最新结果，都可以在下方查看。",
 		waitingDescription: "首次定时检查完成后，结果会自动出现在这里。",
 		staleDescription:
-			"部分服务在最近 10 分钟内没有检查记录，当前状态尚不确定。",
+			"部分服务在最近 20 分钟内没有检查记录，当前状态尚不确定。",
 		errorDescription: "暂时无法连接状态数据接口，请稍后刷新。",
 		responding: "当前正常响应",
 		checksPassed: "检查通过率 · 最近 7 天",
@@ -153,7 +153,7 @@ export const statusCopy = {
 			"桌面应用、库和扩展同样属于这个小宇宙，它们不计入这里的可用率。",
 		methodTitle: "看得清楚，也记得真实。",
 		method:
-			"每 5 分钟检查一次活跃网站的 /api/live 接口，返回健康的 JSON 响应才算通过。记录滚动保留 7 天。",
+			"每 10 分钟检查一次活跃网站的健康检查接口（/api/live 或 /live.json），返回健康的 JSON 响应才算通过。记录滚动保留 7 天。",
 		methodDetail:
 			"通过率以实际记录的检查为准。缺失时段保持空白，空白并不代表正常。时间按所选时区显示。",
 		methodScope: "已归档项目不参与监测。响应时间来自 Cloudflare 的探测位置。",
@@ -161,7 +161,7 @@ export const statusCopy = {
 			timeout: "接口未能在时限内响应。",
 			network: "暂时无法连接该接口。",
 			http_error: "接口返回了非成功 HTTP 状态码。",
-			not_found: "这个网站尚未提供 /api/live 接口。",
+			not_found: "这个网站尚未提供健康检查接口。",
 			redirect: "接口发生了跳转，没有返回健康数据。",
 			invalid_json: "接口返回了网页，而非 JSON 健康数据。",
 			invalid_health: "JSON 响应中没有可识别的健康状态。",

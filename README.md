@@ -19,7 +19,7 @@ hexly.ai 是个人项目导航站，也是项目视觉身份的档案库。从 [
 - **项目** — `/` 按分类浏览、搜索中英文名称与描述；`/projects/<id>` 顶部集中选择项目、分类和搜索，下方依次展示项目介绍、可选成片/截图、技术概览与品牌档案。Hooky/R2Shot 提供官方 Chrome 商店安装入口。视频点击封面才加载；截图保持完整比例，点开高清 Lightbox，以底部缩略图或方向键切换、Esc 关闭。没有媒体时自然接到项目内容。[截图与 R2 维护方式](.agents/skills/hexly-r2-media/references/project-screenshots.md)。
 - **模板** — 在 `/templates` 选择目录项目，自由组合 5 个封面、Launch / Essential / Showcase / Columns / Bento 五种正文、5 个片尾；各有官网明暗主题，支持 Video/Deck 双预览、截图和配置下载、离线 MP4/PPTX/PDF 导出。[5 个标准片尾](https://hexly.ai/templates#outros)可跨项目直接拼接使用，无需重新生成，提供原始 MP4、HTML 渲染的 4K 静帧和一键 Agent 交接说明。
 - **Agent 使用** — 每个正式页面提供可复制的使用说明、纯 Markdown 与 HTML 发现链接；项目档案的原始 Prompt / 设计说明可直接复制。[维护约定](docs/25-agent-guides.md)。
-- **服务状态** — 在 [status.hexly.ai](https://status.hexly.ai) 查看活跃网站的 `/api/live`，每 5 分钟检查一次，保留最近 7 天记录，支持小时历史、响应时间和异常筛选。
+- **服务状态** — 在 [status.hexly.ai](https://status.hexly.ai) 查看活跃网站的健康接口（`/api/live` 或 `/live.json`），每 10 分钟检查一次，保留最近 7 天记录，支持小时历史、响应时间和异常筛选。
 - **Logo 图鉴** — `/logos` 是项目下的图片墙，点击进入项目详情的 `#brand`。保留新旧对照、图标/透明/白底视图、实际尺寸、场景、色板、生成提示词和原始文件下载。
 - **真实色板** — 展示项目的前景色、背景色与点缀色，点击复制颜色值。
 - **原标备份** — 下载保留原始字节的图像，追溯来源路径、提交版本与 SHA-256。
@@ -51,7 +51,7 @@ bun run build
 
 Vite 位于 `127.0.0.1:7048`，本地 Worker 位于 37048；Caddy 地址是 https://index.dev.hexly.ai。日常开发直接读取 CDN，不必下载历史图库。品牌修改或完整历史档案离线预览前运行 `bun run assets:hydrate`，按哈希恢复缺失素材，不覆盖已有改动。
 
-本地 `/status` 使用真实 Worker API 和 SQLite，自动填充明确标注的模拟数据，不探测生产站点。项目源数据位于 `src/data/projects/`，浏览器加载的 `/data/projects.json` 由构建生成。`src/model/` 管纯逻辑，`worker/` 管路由、状态 API 与定时检查。
+本地 `/status` 使用真实 Worker API 和本地 KV，自动填充明确标注的模拟数据，不探测生产站点。项目源数据位于 `src/data/projects/`，浏览器加载的 `/data/projects.json` 由构建生成。`src/model/` 管纯逻辑，`worker/` 管路由、状态 API 与定时检查。
 
 目录与 GitHub profile 同步、资源上传和发布见 [维护流程](docs/29-project-maintenance.md)。
 
@@ -72,7 +72,7 @@ Vitest 检查模型与逻辑；HTTP 测试启动本地 Worker，Playwright 覆�
 | [Vite](https://vite.dev/) · [Bun](https://bun.sh/)                                                                                               | 开发、构建与脚本                       |
 | [Cloudflare Workers](https://developers.cloudflare.com/workers/static-assets/)                                                                   | 静态资源托管与自定义域名               |
 | [Cloudflare R2](https://developers.cloudflare.com/r2/)                                                                                           | 图像、字体、品牌包与成片的 CDN 存储    |
-| [Cloudflare D1](https://developers.cloudflare.com/d1/) · [Cron Triggers](https://developers.cloudflare.com/workers/configuration/cron-triggers/) | 状态记录、每 5 分钟探测和 7 天自动清理 |
+| [Cloudflare Workers KV](https://developers.cloudflare.com/kv/) · [Cron Triggers](https://developers.cloudflare.com/workers/configuration/cron-triggers/) | 状态记录、每 10 分钟探测和 7 天自动清理 |
 | [Sharp](https://sharp.pixelplumbing.com/)                                                                                                        | 图像尺寸转换与原图校验                 |
 | [Vitest](https://vitest.dev/) · [Playwright](https://playwright.dev/)                                                                            | 单元、HTTP 与浏览器测试                |
 | [Biome](https://biomejs.dev/) · [OSV](https://google.github.io/osv-scanner/) · [Gitleaks](https://github.com/gitleaks/gitleaks)                  | 格式、静态分析和安全检查               |

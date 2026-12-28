@@ -415,7 +415,7 @@ function brandPage(): DiscoveryPage {
 
 function statusPage(projects: Project[]): DiscoveryPage {
 	const description =
-		"Live health checks for the Hexly universe. Active websites are checked every five minutes, with seven days of availability history.";
+		"Live health checks for the Hexly universe. Active websites are checked every ten minutes, with seven days of availability history.";
 	return makePage(
 		"/status",
 		"Service status — hexly.ai",
@@ -494,7 +494,7 @@ function snapshotHtml(
 			? `<ul>${statusSites(projects)
 					.map(
 						(s) =>
-							`<li><a href="${escapeHtml(s.website)}">${escapeHtml(s.title)}</a> — <a href="${escapeHtml(s.endpoint)}" rel="nofollow">/api/live</a></li>`,
+							`<li><a href="${escapeHtml(s.website)}">${escapeHtml(s.title)}</a> — <a href="${escapeHtml(s.endpoint)}" rel="nofollow">${escapeHtml(new URL(s.endpoint).pathname)}</a></li>`,
 					)
 					.join("")}</ul>`
 			: `<ul>${projects.map((e) => `<li><a href="/projects/${e.id}">${escapeHtml(e.title)}</a> — ${escapeHtml(e.description.en)}</li>`).join("")}</ul>`;
