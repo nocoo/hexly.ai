@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.17.1] - 2026-12-28
+
+### Features
+
+- add live path and 10m cron cadence ([ac891b1](https://github.com/nocoo/hexly.ai/commit/ac891b1a4b70d09fbcaf62273cc8de92ca235c7c))
+
 ## [1.17.0] - 2026-12-24
 
 ### Maintenance
