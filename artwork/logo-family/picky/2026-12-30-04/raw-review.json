@@ -1,0 +1,82 @@
+{
+  "status": "approved",
+  "imageSha256": "c36d4d3b374e23eda8a66f43ac582622cff98fae0fc8a82d34d515017bf41282",
+  "recordedAt": "2026-12-30T08:44:36.668347+00:00",
+  "nextStep": "Finish this exact raw without regeneration; texture raw themes remain individually pending.",
+  "dimensions": [
+    2048,
+    2048
+  ],
+  "bytes": 3219339,
+  "inspection": {
+    "format": "PNG",
+    "mode": "RGB",
+    "alphaExtrema": null,
+    "corners": [
+      [
+        251,
+        250,
+        251
+      ],
+      [
+        252,
+        251,
+        253
+      ],
+      [
+        252,
+        252,
+        252
+      ],
+      [
+        117,
+        35,
+        11
+      ]
+    ],
+    "nativeSizeMatchesRequest": true,
+    "preview": true,
+    "visualFindings": [
+      {
+        "item": "open-mouth smile",
+        "finding": "Compared with the prior closed curved smile, the lower jaw now relaxes and a clear small-to-moderate mouth opening shows warm dark plum/brown interior. The corners curve upward naturally along the short muzzle; no visible human-like teeth, tongue, wide gape or exaggerated laughing expression."
+      },
+      {
+        "item": "eyes and ears",
+        "finding": "Both eyes remain open and bright with catchlights; the eye expression remains gentle. Both ears are complete and unclipped, with the far viewer-right ear still slightly angular from its facets, as in the reference."
+      },
+      {
+        "item": "identity and composition",
+        "finding": "The broad ivory cheeks, dark eye patches, natural chestnut-red coat, head proportions, gentle tilt and lower-right head/neck entry are recognizably retained. The uninterrupted upper-left negative space remains large; no subject or prop was added."
+      },
+      {
+        "item": "accent",
+        "finding": "The single connected prismatic cheek cluster remains below and toward the viewer-left of the near eye at the ivory-cheek junction. Teal/blue/violet with warmer gold-orange remain visible; it does not cover the eye or float away."
+      },
+      {
+        "item": "matte",
+        "finding": "Opaque RGB PNG. The unoccupied upper-left field is still near-white rather than exact uniform #FFFFFF (corners 251/250/251, 252/251/253 and 252/252/252); lower-right corner is occupied by intentional fur (117/35/11)."
+      }
+    ],
+    "statusDecision": "approved by owner exact-byte confirmation; no regeneration",
+    "matteDeviation": "Near-white rather than exact uniform #FFFFFF; natural lower-right fur entry is intentional.",
+    "visualInspection": "Untouched original inspected visually against the prior raw and opened in macOS Preview; no derivative or modification.",
+    "c2paChunk": {
+      "type": "caBX",
+      "bytes": 19536,
+      "preserved": "Exact raw PNG bytes retained; chunk observed, not separately decoded or verified."
+    },
+    "smallSize": "No thumbnail or 32px render created; actual small-size rendering not tested.",
+    "inspectedAt": "2026-12-30T08:45:09.362214+00:00"
+  },
+  "priorRawSha256": "551daa4736f7fe96ba1eb5053bd1df57c64b3f874db5e0e395568fa2ec37f4c4",
+  "decision": "approved",
+  "decisionSource": "owner exact-byte confirmation in current Orca chat",
+  "decisionRecordedAt": "2026-12-30T08:48:11.233687+00:00",
+  "ownerFeedback": "这个不错，通过，继续后面流程。",
+  "ownerReviewedExactBytes": true,
+  "scope": "2026-12-30-04 open-mouth natural smile; approved exact raw; continue logo finishing and independent light/dark texture raw generation, stop for per-theme texture approval",
+  "basis": "Owner explicitly approved the 2026-12-30-04 open-mouth natural smile displayed in Preview and authorized continuation.",
+  "pendingHistoryPath": "/Users/nocoo/workspace/personal/hexly.ai/artwork/logo-family/picky/2026-12-30-04/raw-review.pending.json",
+  "pendingHistorySha256": "9ca833c38747f326b63336cfbb0ce4ed9811fd0ca8de24ada4b3897e2ce1e954"
+}

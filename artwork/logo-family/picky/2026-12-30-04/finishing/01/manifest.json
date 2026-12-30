@@ -1,0 +1,363 @@
+{
+	"createdAt": "2026-12-30T08:52:28.991Z",
+	"pass": "01",
+	"tool": "artwork/logo-family/tools/finish_study.mjs",
+	"toolSha256": "3e68fac6f8c8f55721d15b50ca5b6eddb6ab1176f121ca341333699c7056ab88",
+	"sharp": "0.35.6",
+	"input": {
+		"path": "../../raw/generated.png",
+		"sha256": "c36d4d3b374e23eda8a66f43ac582622cff98fae0fc8a82d34d515017bf41282",
+		"width": 2048,
+		"height": 2048
+	},
+	"method": "Border-connected near-white extraction with optional recorded interior background seeds and pale-anatomy protection; recipe-specific edge alpha matting and color decontamination. No global white deletion. Whole-group placement is recorded separately.",
+	"settings": {
+		"project": "picky",
+		"series": "character",
+		"sourceMode": "isolated-white",
+		"cornerRadius": 0.23,
+		"exportSizes": [
+			2048,
+			1024,
+			512,
+			256,
+			128,
+			64,
+			48,
+			32,
+			24,
+			16
+		],
+		"upscaledExportSizes": [],
+		"matte": {
+			"minimumChannel": 239,
+			"maximumChroma": 10,
+			"backgroundRgb": [
+				252,
+				252,
+				252
+			],
+			"edgeBand": 1,
+			"interiorDistance": 4,
+			"searchRadius": 7,
+			"minimumColorAlignment": 0.98,
+			"maximumMatteEnergy": 400,
+			"minimumComponentPixels": 0,
+			"backgroundSeedsAt2048": [],
+			"calibrationNote": "Native 2048 RGB matte modal (252,252,252); upper-left corner (251,250,251), open region samples 250–253. Flood-fill only from exterior: threshold 239/chroma 10 removes connected near-white without touching the warm ivory cheeks, ears, eye highlights or prismatic accent. No component deletion. The right/bottom neck entry is intentional and not a matte error."
+		},
+		"background": {
+			"base": "#e8ebdf",
+			"light": "#f8f8f2",
+			"shade": "#d4d8cb",
+			"motif": "#68705f",
+			"grainAmplitude": 0.45,
+			"grainSeed": 2026123004,
+			"motifOpacity": 0.1,
+			"highlightOpacity": 0.2,
+			"ribbonOpacity": 0.08,
+			"pattern": {
+				"name": "Himalayan bamboo paper relief",
+				"description": "Sparse, independently authored bamboo stems, paired leaves and a small fern tip on the upper-left/top margins; they stay quiet behind the lower-right red-panda entry and are not the generated card texture.",
+				"layers": [
+					{
+						"d": "M-34 330Q94 234 166 118Q216 32 259-36 M84 214Q202 191 304 144 M147 136Q130 74 157-8",
+						"tone": "motif",
+						"strokeWidth": 2
+					},
+					{
+						"d": "M98 204Q61 155 84 126Q118 163 98 204Z M153 151Q141 97 170 74Q184 115 153 151Z M191 167Q230 125 263 131Q241 161 191 167Z M242 68Q236 22 264 3Q275 42 242 68Z",
+						"tone": "ribbon"
+					},
+					{
+						"d": "M-12 378Q88 307 126 252 M177 124l-9 17 M214 159l-8 13 M274 14l-7 13",
+						"tone": "highlight",
+						"strokeWidth": 1.4
+					}
+				]
+			}
+		},
+		"framing": {
+			"scale": 1,
+			"offsetAt2048": [
+				0,
+				0
+			],
+			"intentionalEdges": [
+				"right",
+				"bottom"
+			],
+			"note": "Exact native 2048 composition retained with no scaling, crop or repositioning; lower-right neck/shoulder contacts are intentional, while ears, eyes, mouth and prismatic accent remain complete."
+		},
+		"shadows": [
+			{
+				"color": [
+					71,
+					78,
+					60
+				],
+				"opacity": 0.08,
+				"blurAt2048": 28,
+				"offsetAt2048": [
+					8,
+					16
+				]
+			},
+			{
+				"color": [
+					48,
+					55,
+					46
+				],
+				"opacity": 0.05,
+				"blurAt2048": 7,
+				"offsetAt2048": [
+					2,
+					5
+				]
+			}
+		]
+	},
+	"statistics": {
+		"backgroundPixels": 2298677,
+		"foregroundPixels": 1895627,
+		"softEdgePixels": 4448,
+		"removedComponents": 0,
+		"removedComponentPixels": 0,
+		"bounds": {
+			"left": 481,
+			"top": 395,
+			"right": 2047,
+			"bottom": 2047
+		}
+	},
+	"placement": {
+		"scale": 1,
+		"offsetAt2048": [
+			0,
+			0
+		],
+		"bounds": {
+			"left": 481,
+			"top": 395,
+			"right": 2047,
+			"bottom": 2047
+		},
+		"visibleAlphaThreshold": 16,
+		"minimumRoundedEdgeClearance": -194.40404963903603,
+		"clippedPixels": 47610
+	},
+	"emission": [],
+	"files": [
+		{
+			"path": "settings.json",
+			"bytes": 2355,
+			"sha256": "2961cc6cb9a189ca777eee79447ce431c22d61c88e6ecfef41a89533fa0e0373"
+		},
+		{
+			"path": "raw-review.json",
+			"bytes": 3877,
+			"sha256": "a46aa5c069a4ac9d79e00cab60fab494d0f710b9dc0f42051fbf5c9e10cfb08c"
+		},
+		{
+			"path": "tool-snapshot.mjs",
+			"bytes": 29501,
+			"sha256": "3e68fac6f8c8f55721d15b50ca5b6eddb6ab1176f121ca341333699c7056ab88"
+		},
+		{
+			"path": "extracted-foreground.png",
+			"bytes": 2995009,
+			"sha256": "c3c46f0c291432927c022e6e5bb5dc07f7cc2ad72938eb5d1c32c1cca1c1b542"
+		},
+		{
+			"path": "alpha-mask.png",
+			"bytes": 40156,
+			"sha256": "f803d34feed4f45ee6d5393d7ac0e56ab74091a42fdccc9990a4208a126893f7"
+		},
+		{
+			"path": "background.svg",
+			"bytes": 910,
+			"sha256": "1935708a7777ee98e556ff70fcc4e6d75517be25a040f5979b7d55178cbc9d41"
+		},
+		{
+			"path": "background.png",
+			"bytes": 168929,
+			"sha256": "56420af4c00d808c9bf5dfd7f0a6dd547d2840f6824c22150ea522d8d169123f"
+		},
+		{
+			"path": "shadow-1.png",
+			"bytes": 119354,
+			"sha256": "8a851ba675f19c60f6e4ccaa657dffff1985594375381b5ce229471e05183d35"
+		},
+		{
+			"path": "shadow-2.png",
+			"bytes": 86959,
+			"sha256": "2106c580737cbcceb08f7b75125faef75ec015ad1fca641608195575e566293e"
+		},
+		{
+			"path": "exports/picky-transparent-2048.png",
+			"bytes": 2995009,
+			"sha256": "c3c46f0c291432927c022e6e5bb5dc07f7cc2ad72938eb5d1c32c1cca1c1b542"
+		},
+		{
+			"path": "exports/picky-icon-2048.png",
+			"bytes": 3141520,
+			"sha256": "6c9e2f9001fc0117b7f8aa45fc9fc921c6f7da7ba41af030a85c0c473cb621db"
+		},
+		{
+			"path": "exports/picky-rounded-2048.png",
+			"bytes": 3093878,
+			"sha256": "0151ca2b82819a4ea841712a852554b2526011dcd4f32b0a86266c4798c54593"
+		},
+		{
+			"path": "exports/picky-transparent-1024.png",
+			"bytes": 955360,
+			"sha256": "d1c5b979995112fee8d2c975d3cd373bcaa19d4980da40f2736730abc46231ce"
+		},
+		{
+			"path": "exports/picky-icon-1024.png",
+			"bytes": 1006979,
+			"sha256": "e612b0b8ddc92e6a1fbd514c8a1747d1a7344dbbf8efd5458b4c71396d9f7b40"
+		},
+		{
+			"path": "exports/picky-rounded-1024.png",
+			"bytes": 1004435,
+			"sha256": "d776c97b334b93665eeaad0884413bd3fdc9c38b821cb62f520aad149dbc125c"
+		},
+		{
+			"path": "exports/picky-transparent-512.png",
+			"bytes": 289478,
+			"sha256": "77791b5d53d0d244c54a5b025d9437424c6330edc988523f277b20d86b5f1c8e"
+		},
+		{
+			"path": "exports/picky-icon-512.png",
+			"bytes": 308544,
+			"sha256": "dc51b8ceb70a20c03580dba51b170b3cd32f8ced8524fd27698d183b7e038997"
+		},
+		{
+			"path": "exports/picky-rounded-512.png",
+			"bytes": 310708,
+			"sha256": "69b238f27711e9ad8a7a8fae72e7b240113de0a8aa3d7bf1d63876757f6cf4ba"
+		},
+		{
+			"path": "exports/picky-transparent-256.png",
+			"bytes": 85661,
+			"sha256": "53508c308834aadf88fd9c0f2dd18d7f2f4b1af809379907f10104e19850ee5f"
+		},
+		{
+			"path": "exports/picky-icon-256.png",
+			"bytes": 93431,
+			"sha256": "80f7b3a4db3c826175fa3642387611aa68332428bd17a70daf39b72e5f7d46fb"
+		},
+		{
+			"path": "exports/picky-rounded-256.png",
+			"bytes": 95465,
+			"sha256": "2b724e174e42efd8f67f212444cbead1e8a591887cc3ade2c6713a97bf208ae3"
+		},
+		{
+			"path": "exports/picky-transparent-128.png",
+			"bytes": 24983,
+			"sha256": "863c7e50cf6bc44befdd95a47b3fb0fac1b4708a5e5c9435773d0782c6d5ddfc"
+		},
+		{
+			"path": "exports/picky-icon-128.png",
+			"bytes": 27983,
+			"sha256": "35501c6ba4fc5ca6e8f00ef8a5edc00040e984b42cc1f87635da68e03a4504af"
+		},
+		{
+			"path": "exports/picky-rounded-128.png",
+			"bytes": 29241,
+			"sha256": "c3c36e8955f9cf29af9a095db73dd5796e772fe22a29bbc8b5a05680b91b5c2d"
+		},
+		{
+			"path": "exports/picky-transparent-64.png",
+			"bytes": 7104,
+			"sha256": "c400a64165bf3a1a2c4dbac7cc0901297c5109fc91975df6ac2e2f383b81c6ca"
+		},
+		{
+			"path": "exports/picky-icon-64.png",
+			"bytes": 8399,
+			"sha256": "cd73458aba6b2a7759d304fec75e59fbe8084ce626c4d8dd95cff81df2734276"
+		},
+		{
+			"path": "exports/picky-rounded-64.png",
+			"bytes": 8897,
+			"sha256": "34899d6ee8512a915898991cda72ebeca5d232313dba7f61f44fe6c1dbc72204"
+		},
+		{
+			"path": "exports/picky-transparent-48.png",
+			"bytes": 4246,
+			"sha256": "34d409700c06b5df12345f2191549910030188db89ade56758f1eee29b2ae12f"
+		},
+		{
+			"path": "exports/picky-icon-48.png",
+			"bytes": 5108,
+			"sha256": "b42f64ab77068af88798a496ca2ce5d8a57e516110df568bb4c7d88d72b78b3a"
+		},
+		{
+			"path": "exports/picky-rounded-48.png",
+			"bytes": 5468,
+			"sha256": "f93506f6c5e55e6f4fbeefee963db0647e671b9d6aa65ef0a8d740bc5bdb3832"
+		},
+		{
+			"path": "exports/picky-transparent-32.png",
+			"bytes": 2133,
+			"sha256": "9d39c14dc4d001ed0b16902a37d50c040ea3472963203ea4adf4eefb387f31b4"
+		},
+		{
+			"path": "exports/picky-icon-32.png",
+			"bytes": 2665,
+			"sha256": "e20f766cfb7e8d57d31ebcb7ea31570beb9725f8bd23460def4ff90583e84978"
+		},
+		{
+			"path": "exports/picky-rounded-32.png",
+			"bytes": 2882,
+			"sha256": "0e1243f7ddddf7e2f15772dae9282e92f623d4ddf78fac6eab8399794931d779"
+		},
+		{
+			"path": "exports/picky-transparent-24.png",
+			"bytes": 1367,
+			"sha256": "21e146ac20c685a53325d20bdf309e02fc95979bf52848191af14e34e3b462db"
+		},
+		{
+			"path": "exports/picky-icon-24.png",
+			"bytes": 1654,
+			"sha256": "e18533091908bad05af0ab0db54003e69261e1773a3a9ce111b10e362e862b5c"
+		},
+		{
+			"path": "exports/picky-rounded-24.png",
+			"bytes": 1809,
+			"sha256": "3bd184646eb172df87e796739eb1437a0dadce46cb1209030414b3aba32d282a"
+		},
+		{
+			"path": "exports/picky-transparent-16.png",
+			"bytes": 742,
+			"sha256": "8761b1f76d39745e2666b9c8c3b8605bfabefa4eabe63a11a4d599c023309335"
+		},
+		{
+			"path": "exports/picky-icon-16.png",
+			"bytes": 924,
+			"sha256": "36b784ae6d51a9a55aaeeb61b79c1a53b0804da7d0c64abcb349ef777249248c"
+		},
+		{
+			"path": "exports/picky-rounded-16.png",
+			"bytes": 972,
+			"sha256": "dfa3eb4dbc0d251c5e9888430881d21324e46d96e9b945b78880b87b5fa5754d"
+		},
+		{
+			"path": "exports/picky-white-2048.png",
+			"bytes": 2846452,
+			"sha256": "fe7d2adb936cdbb0d6b97df83103794003169f18ffe65999ddf2b41b44ae4740"
+		},
+		{
+			"path": "previews/on-light-1024.png",
+			"bytes": 918029,
+			"sha256": "3fb101599da56ed2adf826250b0830a1140414e4a1d1f30f8cc390d535134117"
+		},
+		{
+			"path": "previews/on-dark-1024.png",
+			"bytes": 921449,
+			"sha256": "4b68ef04b97c4db48dc457e8ddf0541f5fdbcba62163fba1d4e21e08645be423"
+		}
+	]
+}

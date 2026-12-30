@@ -1,0 +1,77 @@
+{
+  "status": "pending",
+  "imageSha256": "551daa4736f7fe96ba1eb5053bd1df57c64b3f874db5e0e395568fa2ec37f4c4",
+  "recordedAt": "2026-12-30T08:40:08.877516+00:00",
+  "nextStep": "Owner reviews untouched original in macOS Preview; await explicit exact-byte confirmation.",
+  "dimensions": [
+    2048,
+    2048
+  ],
+  "bytes": 3229397,
+  "inspection": {
+    "format": "PNG",
+    "mode": "RGB",
+    "alphaExtrema": null,
+    "corners": [
+      [
+        251,
+        250,
+        250
+      ],
+      [
+        252,
+        251,
+        253
+      ],
+      [
+        252,
+        252,
+        252
+      ],
+      [
+        118,
+        37,
+        14
+      ]
+    ],
+    "nativeSizeMatchesRequest": true,
+    "preview": true,
+    "visualFindings": [
+      {
+        "item": "expression comparison",
+        "finding": "The old candidate looked neutral/attentive with a short, nearly straight mouth mark; the new candidate has a visibly curved, gently upturned smile, with a slight cheek lift and a warmer, happier read. The real short muzzle remains intact; no teeth, tongue, open laughter, wink or exaggerated mascot face."
+      },
+      {
+        "item": "eyes and ears",
+        "finding": "Both eyes remain open and bright with dark pupils and compact catchlights; neither is covered. Both ears remain fully visible and unclipped; the far viewer-right ear remains a little angular from its facets, as in the reference."
+      },
+      {
+        "item": "identity and composition",
+        "finding": "The broad ivory cheeks, dark eye patches, chestnut-red coat, head ratio, gentle tilt and lower-right head/neck entry are recognizably retained. The uninterrupted upper-left negative space remains large; no subject or prop was added."
+      },
+      {
+        "item": "accent",
+        "finding": "The single connected prismatic patch remains below and toward the viewer-left of the near eye at the ivory-cheek junction. Teal/blue/violet remain clear, with warm orange/gold at the top; it does not cover the eye or float away."
+      },
+      {
+        "item": "drawing",
+        "finding": "Broad connected flat facet rhythm remains dominant; a small amount of lower-face/cheek facet reflow supports the smile. No major silhouette, pose, color, background or accessory redesign is visible."
+      },
+      {
+        "item": "matte",
+        "finding": "RGB PNG remains opaque. The open upper-left field is still near-white rather than exact uniform #FFFFFF (corners 251/250/250, 252/251/253 and 252/252/252); lower-right corner is occupied by intentional chestnut fur (118/37/14)."
+      }
+    ],
+    "statusDecision": "pending; no owner approval or rejection recorded",
+    "matteDeviation": "Near-white, not exact #FFFFFF; natural lower-right fur entry is intentional.",
+    "visualInspection": "Untouched original inspected visually against the prior raw and opened in macOS Preview; no derivative or modification.",
+    "c2paChunk": {
+      "type": "caBX",
+      "bytes": 19536,
+      "preserved": "Exact raw PNG bytes retained; chunk observed, not separately decoded or verified."
+    },
+    "smallSize": "No thumbnail or 32px render created; actual small-size rendering not tested.",
+    "inspectedAt": "2026-12-30T08:40:57.457589+00:00"
+  },
+  "priorRawSha256": "41f658ed77fbfbe0eb4e8426f9080e86b74e4a43cd4810edc1a8d53088e58f94"
+}

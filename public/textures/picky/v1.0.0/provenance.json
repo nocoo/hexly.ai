@@ -1,0 +1,124 @@
+{
+	"project": "picky",
+	"version": "1.0.0",
+	"scope": {
+		"id": "hexly-campaign",
+		"productUIChanged": false,
+		"officialIdentityChanged": false,
+		"officialIdentityRecolored": false,
+		"campaignReplacesOfficialIdentity": false
+	},
+	"design": {
+		"identityType": "animal",
+		"language": "habitat-botanical",
+		"name": {
+			"en": "Himalayan bamboo paper relief",
+			"zh": "喜马拉雅竹叶纸面"
+		},
+		"description": {
+			"en": "Fine bamboo leaves and nodes with a few fern fronds pressed into quiet album-page paper.",
+			"zh": "细竹叶、竹节与少量蕨叶浅压在相册纸面，沿右侧与下缘自然铺开。"
+		},
+		"motif": "Himalayan montane forest understory: fine bamboo leaves, bamboo nodes and sparse fern fronds.",
+		"rationale": "The Himalayan red panda determines habitat foliage; Picky keeps daily family photo memories and triages burst frames. No camera or frame is drawn."
+	},
+	"productEvidence": {
+		"source": "docs/sources/picky-2026-12-30.json",
+		"purpose": {
+			"en": "Personal hybrid-cloud photo album and daily-memory workbench around Apple Photos.",
+			"zh": "以 Apple Photos 为母库的个人混合云相册与每日回忆工作台。"
+		},
+		"inspectedRevision": "466be6f55c6e32bdb702d78702d07c6e6a87b89e"
+	},
+	"officialProjectIdentity": null,
+	"reviewCandidate": {
+		"path": "/logos/originals/picky-family-2026-12-30-04-01.png",
+		"sha256": "c3c46f0c291432927c022e6e5bb5dc07f7cc2ad72938eb5d1c32c1cca1c1b542",
+		"rgbaSha256": "86f12da58212965eab222316321b820ad48ccd37dbe3e7615b921ded113050fe",
+		"width": 2048,
+		"height": 2048,
+		"bytes": 2995009,
+		"source": "https://github.com/nocoo/picky/blob/1272ddc7ae62b0c82d112218717a662f474d8076/logo.png",
+		"kind": "candidate",
+		"localCandidate": true,
+		"remoteAdoption": false,
+		"baselineRevision": "466be6f55c6e32bdb702d78702d07c6e6a87b89e"
+	},
+	"existingKit": null,
+	"sourceInventory": "artwork/brands/picky/texture-studies/2026-12-30-flare-01/inventory.json",
+	"sourceInventorySha256": "122b91088a9284755b75870d2a7ed3c484458194704c9c6bd87a129784cafeb5",
+	"siteBaseline": "4614a4d64400b1875ca396c9457f5b2982b364b4",
+	"tokenSource": "src/styles/base.css",
+	"generations": [
+		{
+			"theme": "light",
+			"model": "gpt-image-2.5-flare",
+			"provider": "local Magpie through installed system0-image-generation-gpt",
+			"requestId": null,
+			"source": "artwork/brands/picky/texture-studies/2026-12-30-flare-01/light",
+			"request": "/textures/picky/v1.0.0/source-light-request.json",
+			"response": "/textures/picky/v1.0.0/source-light-response.json",
+			"prompt": "/textures/picky/v1.0.0/texture-light-prompt.txt",
+			"approval": "/textures/picky/v1.0.0/source-light-raw-review.json",
+			"raw": {
+				"path": "/textures/picky/v1.0.0/texture-light.png",
+				"sha256": "9ea5b6a0ab47c3faf5f38d8fb87a2792876d675f4fe0a4607c2ca35ee2e781cd",
+				"bytes": 1785056,
+				"width": 1024,
+				"height": 1024
+			},
+			"acceptance": "owner",
+			"ownerReviewedExactBytes": true,
+			"crop": false,
+			"recolor": false
+		},
+		{
+			"theme": "dark",
+			"model": "gpt-image-2.5-flare",
+			"provider": "local Magpie through installed system0-image-generation-gpt",
+			"requestId": null,
+			"source": "artwork/brands/picky/texture-studies/2026-12-30-flare-01/dark",
+			"request": "/textures/picky/v1.0.0/source-dark-request.json",
+			"response": "/textures/picky/v1.0.0/source-dark-response.json",
+			"prompt": "/textures/picky/v1.0.0/texture-dark-prompt.txt",
+			"approval": "/textures/picky/v1.0.0/source-dark-raw-review.json",
+			"raw": {
+				"path": "/textures/picky/v1.0.0/texture-dark.png",
+				"sha256": "024e67c9d20ac9feacc9ec9bb4dc6628e661ee0cd04b4fd10afdf3c073825299",
+				"bytes": 1819123,
+				"width": 1024,
+				"height": 1024
+			},
+			"acceptance": "owner",
+			"ownerReviewedExactBytes": true,
+			"crop": false,
+			"recolor": false
+		}
+	],
+	"rights": "Owner-commissioned local Magpie through installed system0-image-generation-gpt generated decoration under applicable provider terms. No third-party reference image or font was submitted. Existing Logo, font and product rights are unchanged. Do not describe raster output as handmade SVG or assert exclusive trademark rights.",
+	"delivery": {
+		"nativeSize": [
+			1024,
+			1024
+		],
+		"webpQuality": 90,
+		"cardSize": [
+			320,
+			320
+		],
+		"cardWebpQuality": 84,
+		"effort": 6,
+		"crop": false,
+		"recolor": false,
+		"repeat": false,
+		"surfaceOpacity": 0.33
+	},
+	"contrast": {
+		"method": "WCAG relative luminance on every native RGBA pixel composited over actual Hexly normal/hover surfaces, before the left-edge mask. Text remains fully opaque.",
+		"lightMinimum": 5.102488862489335,
+		"darkMinimum": 4.706326450857676,
+		"target": 4.7
+	},
+	"recordedAt": "2026-12-30T22:05:56.230Z",
+	"publication": "Export-time record. Upload receipts and the site release establish subsequent publication."
+}

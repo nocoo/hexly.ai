@@ -1,0 +1,111 @@
+{
+  "type": "isolated single-card QA only; not a production texture derivative or texture icon",
+  "viewport": {
+    "width": 360,
+    "height": 260,
+    "deviceScaleFactor": 1
+  },
+  "cardWidth": 320,
+  "opacity": 0.45,
+  "method": "Actual Hexly tokens.css, directory.css and brand-kits.css; intercepted local QA routes serving raw PNG bytes; approved transparent Logo at 128px; no external service.",
+  "themes": {
+    "light": {
+      "screenshot": "inspection/card-light.png",
+      "card": {
+        "width": 320,
+        "height": 173.796875
+      },
+      "textContrast": [
+        {
+          "selector": "h3",
+          "text": [
+            48,
+            55,
+            46
+          ],
+          "minimum": 6.619,
+          "maximum": 10.808,
+          "samples": 165
+        },
+        {
+          "selector": ".project-description",
+          "text": [
+            48,
+            55,
+            46
+          ],
+          "minimum": 6.674,
+          "maximum": 10.808,
+          "samples": 363
+        },
+        {
+          "selector": ".card-category",
+          "text": [
+            48,
+            55,
+            46
+          ],
+          "minimum": 10.808,
+          "maximum": 10.808,
+          "samples": 16
+        }
+      ],
+      "pseudo": {
+        "width": "171.797px",
+        "height": "171.797px",
+        "background": "url(\"http://picky-qa.local/light.png\")",
+        "opacity": "0.45"
+      },
+      "overflow": false
+    },
+    "dark": {
+      "screenshot": "inspection/card-dark.png",
+      "card": {
+        "width": 320,
+        "height": 173.796875
+      },
+      "textContrast": [
+        {
+          "selector": "h3",
+          "text": [
+            248,
+            248,
+            242
+          ],
+          "minimum": 10.234,
+          "maximum": 14.77,
+          "samples": 165
+        },
+        {
+          "selector": ".project-description",
+          "text": [
+            248,
+            248,
+            242
+          ],
+          "minimum": 10.685,
+          "maximum": 15.432,
+          "samples": 363
+        },
+        {
+          "selector": ".card-category",
+          "text": [
+            248,
+            248,
+            242
+          ],
+          "minimum": 14.232,
+          "maximum": 14.232,
+          "samples": 16
+        }
+      ],
+      "pseudo": {
+        "width": "171.797px",
+        "height": "171.797px",
+        "background": "url(\"http://picky-qa.local/dark.png\")",
+        "opacity": "0.45"
+      },
+      "overflow": false
+    }
+  }
+}

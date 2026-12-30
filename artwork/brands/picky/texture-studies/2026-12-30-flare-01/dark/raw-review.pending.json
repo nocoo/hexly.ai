@@ -1,0 +1,129 @@
+{
+  "status": "pending",
+  "project": "picky",
+  "theme": "dark",
+  "imagePath": "dark/raw.png",
+  "imageSha256": "024e67c9d20ac9feacc9ec9bb4dc6628e661ee0cd04b4fd10afdf3c073825299",
+  "width": 1024,
+  "height": 1024,
+  "bytes": 1819123,
+  "acceptance": "pending",
+  "ownerReviewedExactBytes": false,
+  "recordedAt": "2026-12-30T08:55:44.700658+00:00",
+  "inspection": {
+    "fullCanvas": true,
+    "productionCrop": false,
+    "repeat": false,
+    "format": "PNG",
+    "mode": "RGB",
+    "nativeSizeMatchesRequest": true,
+    "preview": true,
+    "visualFindings": [
+      {
+        "item": "botanical subject",
+        "finding": "Fine lanceolate bamboo leaves and clear bamboo node bands are visible, with a smaller fern-like understory cluster. No animal, camera, frame, rainbow or second focal object."
+      },
+      {
+        "item": "composition",
+        "finding": "Loose overlapping foliage follows the right and lower margins and continues beyond both edges; upper-left/central text area stays spacious. It is a complete single canvas, not a repeat claim."
+      },
+      {
+        "item": "material",
+        "finding": "Matte shallow paper/pressed botanical relief, with visible fine leaf and node detail; not a photographic scene or glossy surface."
+      },
+      {
+        "item": "palette deviation",
+        "finding": "Light: actual base is a little warmer/darker than Hexly page token (left-62 median RGB 233,229,217 vs 240,240,233); dark: close to Hexly dark page (left-62 median 33,41,35 vs 30,40,36), slightly lighter in the upper-left corner."
+      },
+      {
+        "item": "card QA",
+        "finding": "320px single card inspected at actual CSS opacity 0.45 with no overflow; foliage is visible at the right/bottom while title/description remain readable. No production texture derivative or formal texture icon created."
+      }
+    ],
+    "card": {
+      "screenshot": "inspection/card-dark.png",
+      "card": {
+        "width": 320,
+        "height": 173.796875
+      },
+      "textContrast": [
+        {
+          "selector": "h3",
+          "text": [
+            248,
+            248,
+            242
+          ],
+          "minimum": 10.234,
+          "maximum": 14.77,
+          "samples": 165
+        },
+        {
+          "selector": ".project-description",
+          "text": [
+            248,
+            248,
+            242
+          ],
+          "minimum": 10.685,
+          "maximum": 15.432,
+          "samples": 363
+        },
+        {
+          "selector": ".card-category",
+          "text": [
+            248,
+            248,
+            242
+          ],
+          "minimum": 14.232,
+          "maximum": 14.232,
+          "samples": 16
+        }
+      ],
+      "pseudo": {
+        "width": "171.797px",
+        "height": "171.797px",
+        "background": "url(\"http://picky-qa.local/dark.png\")",
+        "opacity": "0.45"
+      },
+      "overflow": false
+    },
+    "contrast": {
+      "left62MeanRgb": [
+        34.07,
+        41.91,
+        36.21
+      ],
+      "left62MedianRgb": [
+        33.0,
+        41.0,
+        35.0
+      ],
+      "pageToken": [
+        30,
+        40,
+        36
+      ],
+      "inkToken": [
+        230,
+        233,
+        220
+      ],
+      "rawMode": "RGB",
+      "rawSize": [
+        1024,
+        1024
+      ],
+      "left62EffectiveAt045MinimumContrast": 5.8474,
+      "fullEffectiveAt045MinimumContrast": 3.8873,
+      "rawFullCanvasMinimumContrast": 1.2423,
+      "rawLeft62MinimumContrast": 2.5059,
+      "contrastNote": "Raw minima include motif ink-colored pixels; actual text regions use separate 0.45 opacity and left-edge mask, measured in card.json."
+    },
+    "inspectedAt": "2026-12-30T09:16:04.746483+00:00",
+    "rawBytesUnchanged": true
+  },
+  "notes": "Pending per theme; raw PNG and C2PA chunk preserved exactly. Isolated 320px card screenshots are QA only, not a production texture derivative.",
+  "absoluteImagePath": "/Users/nocoo/workspace/personal/hexly.ai/artwork/brands/picky/texture-studies/2026-12-30-flare-01/dark/raw.png"
+}

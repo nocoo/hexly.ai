@@ -1,0 +1,82 @@
+{
+	"project": "picky",
+	"repository": "https://github.com/nocoo/picky",
+	"owner": "nocoo",
+	"remoteDefaultBranch": "main",
+	"remoteBaseline": "466be6f55c6e32bdb702d78702d07c6e6a87b89e",
+	"remoteMetadata": {
+		"private": false,
+		"archived": false,
+		"fork": false,
+		"mirror": false,
+		"description": null,
+		"homepage": null,
+		"topics": [],
+		"openPullRequests": []
+	},
+	"product": {
+		"audience": "Personal or single-household use",
+		"purpose": "Hybrid-cloud Apple Photos companion for daily memories and burst triage",
+		"web": "React + Basalt browser workbench",
+		"bridge": "Thin macOS Swift PickyBridge; not a native primary UI",
+		"productionDomain": "https://picky.hexly.ai",
+		"publicAccess": "Cloudflare Access protected; not probed or added to public status"
+	},
+	"emoji": {
+		"existing": null,
+		"proposed": "📷",
+		"reason": "No emoji was present in repository README, description or existing Profile entry; camera represents the photo product without claiming a dedicated red-panda emoji."
+	},
+	"description": {
+		"before": null,
+		"after": "📷 Hybrid-cloud Apple Photos album for daily memories and burst triage",
+		"published": false
+	},
+	"profile": {
+		"remoteBaseline": "30ca155f7f2eee7b24aed3276aade92c00fd10be",
+		"localCandidateCommit": "167c9af08509a25f786513a7ebbcb4a7bd535520",
+		"section": "Recent Projects",
+		"position": "top",
+		"published": false
+	},
+	"sourceLogo": {
+		"localCandidateCommit": "1272ddc7ae62b0c82d112218717a662f474d8076",
+		"remoteAdoption": false,
+		"sourcePath": "logo.png",
+		"candidateUrl": "https://github.com/nocoo/picky/blob/1272ddc7ae62b0c82d112218717a662f474d8076/logo.png",
+		"sha256": "c3c46f0c291432927c022e6e5bb5dc07f7cc2ad72938eb5d1c32c1cca1c1b542",
+		"nativeSize": [
+			2048,
+			2048
+		]
+	},
+	"logo": {
+		"raw": "artwork/logo-family/picky/2026-12-30-04/raw/generated.png",
+		"rawSha256": "c36d4d3b374e23eda8a66f43ac582622cff98fae0fc8a82d34d515017bf41282",
+		"ownerApproval": "Orca item e2619; open-mouth natural smile approved",
+		"finishing": "01",
+		"status": "review; local candidate, remote source adoption pending"
+	},
+	"textures": {
+		"study": "artwork/brands/picky/texture-studies/2026-12-30-flare-01",
+		"light": "9ea5b6a0ab47c3faf5f38d8fb87a2792876d675f4fe0a4607c2ca35ee2e781cd",
+		"dark": "024e67c9d20ac9feacc9ec9bb4dc6628e661ee0cd04b4fd10afdf3c073825299",
+		"approval": "Owner Orca item 152 e2651, exact responses to e2642; both owner-reviewed exact bytes"
+	},
+	"nextExternalSteps": [
+		"Push Picky local commit and verify remote SHA contains logo.png",
+		"Set GitHub description only after approval",
+		"Push nocoo/nocoo Profile commit and verify remote SHA",
+		"Update Hexly formal source/profile revisions, publish assets and site only after authorization"
+	],
+	"repositories": [
+		{
+			"name": "picky",
+			"revision": null,
+			"archived": false,
+			"remoteBaseline": "466be6f55c6e32bdb702d78702d07c6e6a87b89e",
+			"localCandidateCommit": "1272ddc7ae62b0c82d112218717a662f474d8076",
+			"remoteAdoption": false
+		}
+	]
+}

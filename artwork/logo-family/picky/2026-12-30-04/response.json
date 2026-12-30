@@ -1,0 +1,86 @@
+{
+  "finishedAt": "2026-12-30T08:44:36.514687+00:00",
+  "elapsedSeconds": 51.587,
+  "requestedModel": "gpt-image-2.5-flare",
+  "attempt": 1,
+  "exitCode": 0,
+  "stdout": "Image saved to: /Users/nocoo/workspace/personal/hexly.ai/artwork/logo-family/picky/2026-12-30-04/raw/generated.image (2048x2048, quality=high)\n",
+  "stderr": "",
+  "httpStatus": 200,
+  "headers": {
+    "content-type": "application/json",
+    "date": "Wed, 30 Dec 2026 08:44:36 GMT"
+  },
+  "transportError": null,
+  "upstreamModel": "raven-local/gpt-image-2.5-flare",
+  "responseBodySanitized": {
+    "created": 1798620224,
+    "data": [
+      {
+        "b64_json": {
+          "redacted": true,
+          "base64Length": 4292452,
+          "decodedBytes": 3219339,
+          "decodedSha256": "c36d4d3b374e23eda8a66f43ac582622cff98fae0fc8a82d34d515017bf41282"
+        },
+        "mime_type": "image/png"
+      }
+    ],
+    "model": "raven-local/gpt-image-2.5-flare",
+    "usage": {
+      "input_tokens": 8507,
+      "output_tokens": 3568,
+      "total_tokens": 12075
+    }
+  },
+  "status": "succeeded",
+  "outputCreated": true,
+  "output": {
+    "path": "raw/generated.png",
+    "absolutePath": "/Users/nocoo/workspace/personal/hexly.ai/artwork/logo-family/picky/2026-12-30-04/raw/generated.png",
+    "bytes": 3219339,
+    "sha256": "c36d4d3b374e23eda8a66f43ac582622cff98fae0fc8a82d34d515017bf41282",
+    "format": "PNG",
+    "mode": "RGB",
+    "width": 2048,
+    "height": 2048,
+    "nativeSizeMatchesRequest": true,
+    "alphaExtrema": null,
+    "corners": [
+      [
+        251,
+        250,
+        251
+      ],
+      [
+        252,
+        251,
+        253
+      ],
+      [
+        252,
+        252,
+        252
+      ],
+      [
+        117,
+        35,
+        11
+      ]
+    ],
+    "c2paChunk": {
+      "type": "caBX",
+      "bytes": 19536,
+      "preserved": true
+    },
+    "shaMatchesDecodedResponse": true,
+    "matteDeviation": "Near-white rather than exact uniform #FFFFFF; natural lower-right fur entry is intentional."
+  },
+  "preview": {
+    "command": "open -a Preview",
+    "path": "/Users/nocoo/workspace/personal/hexly.ai/artwork/logo-family/picky/2026-12-30-04/raw/generated.png",
+    "exitCode": 0,
+    "stdout": "",
+    "stderr": ""
+  }
+}
