@@ -1,6 +1,6 @@
 {
-	"$schema": "https://hexly.ai/textures/schema-v2.json",
-	"schemaVersion": 2,
+	"$schema": "https://hexly.ai/textures/schema-v1.json",
+	"schemaVersion": 1,
 	"kind": "hexly-project-texture",
 	"project": "picky",
 	"version": "1.0.0",
@@ -30,19 +30,18 @@
 		"model": "gpt-image-2.5-flare",
 		"surfaceOpacity": 0.33
 	},
-	"officialProjectIdentity": null,
-	"reviewCandidate": {
+	"officialProjectIdentity": {
 		"path": "/logos/originals/picky-family-2026-12-30-04-01.png",
 		"sha256": "c3c46f0c291432927c022e6e5bb5dc07f7cc2ad72938eb5d1c32c1cca1c1b542",
 		"rgbaSha256": "86f12da58212965eab222316321b820ad48ccd37dbe3e7615b921ded113050fe",
 		"width": 2048,
 		"height": 2048,
 		"bytes": 2995009,
-		"source": "https://github.com/nocoo/picky/blob/1272ddc7ae62b0c82d112218717a662f474d8076/logo.png",
-		"kind": "candidate",
-		"localCandidate": true,
-		"remoteAdoption": false,
-		"baselineRevision": "466be6f55c6e32bdb702d78702d07c6e6a87b89e"
+		"source": "https://github.com/nocoo/picky/blob/cd1818470a0a0f7085e63094f8b24764b28f30c6/logo.png",
+		"kind": "original",
+		"remoteAdoption": true,
+		"baselineRevision": "466be6f55c6e32bdb702d78702d07c6e6a87b89e",
+		"remoteRevision": "cd1818470a0a0f7085e63094f8b24764b28f30c6"
 	},
 	"existingKit": null,
 	"generations": [
@@ -179,8 +178,8 @@
 		{
 			"path": "/textures/picky/v1.0.0/provenance.json",
 			"role": "Design evidence, provider provenance, unchanged identity hashes, derivative and contrast recipe",
-			"bytes": 4828,
-			"sha256": "706ce8a79e311113ccf27ab9c4a4bbde64e86be0eb0db2744e4d8bdaae59ca45"
+			"bytes": 4838,
+			"sha256": "2b2c93a41a0f422be97e2bd01985ba9512752dd84b316fcfb16183fcbb57da51"
 		},
 		{
 			"path": "/textures/picky/v1.0.0/brief.md",
@@ -197,14 +196,14 @@
 		{
 			"path": "/textures/picky/v1.0.0/guide.md",
 			"role": "Reusable surface and theme guidance, exact generation discovery, independent version maintenance",
-			"bytes": 2617,
-			"sha256": "ece736fd81caa2adf11839b66342a3abf9bd6af482c9d40dcd75acce4cdbcd91"
+			"bytes": 2569,
+			"sha256": "1fb5ec2aa6bb95e535138282dce6bbea6611b0f6cb0ec424ce9b471b7addfc95"
 		},
 		{
 			"path": "/textures/picky/v1.0.0/review.html",
 			"role": "Responsive whole-canvas review document; material downloads served by R2",
-			"bytes": 3586,
-			"sha256": "172ff883a3adf01d76b38963464ff80d5957261c85ca167120747e1e0ccabb80"
+			"bytes": 3574,
+			"sha256": "20fcbb50b0acc68e227bf5c4141398401de05530e69b2825bcc3012691971936"
 		}
 	]
 }

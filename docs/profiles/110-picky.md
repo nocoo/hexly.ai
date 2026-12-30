@@ -24,10 +24,10 @@ A personal hybrid-cloud photo album and life-memory workbench that keeps origina
 
 ## Current logo
 
-![Picky](https://hexly.ai/logos/display/picky-family-2026-12-30-04-160.webp)
+![Picky](https://h.no.mt/projects/picky/identity/v1.0.0/picky-family-2026-12-30-04-160-86785286a779.webp)
 
-- Kind: candidate · Subject: Himalayan red panda with a natural open-mouth smile and one prismatic cheek accent
-- [Source](https://github.com/nocoo/picky/blob/1272ddc7ae62b0c82d112218717a662f474d8076/logo.png): `logo.png` · [Preserved asset](https://hexly.ai/logos/display/picky-family-2026-12-30-04-1024.webp)
+- Kind: original · Subject: Himalayan red panda with a natural open-mouth smile and one prismatic cheek accent
+- [Source](https://github.com/nocoo/picky/blob/cd1818470a0a0f7085e63094f8b24764b28f30c6/logo.png): `logo.png` · [Preserved asset](https://h.no.mt/projects/picky/identity/v1.0.0/picky-family-2026-12-30-04-1024-6bb7fc51226e.webp)
 - 2048 × 2048 · 2995009 bytes · SHA-256: `c3c46f0c291432927c022e6e5bb5dc07f7cc2ad72938eb5d1c32c1cca1c1b542`
 
 | Role | Value | Evidence |
@@ -41,9 +41,9 @@ A personal hybrid-cloud photo album and life-memory workbench that keeps origina
 
 ## Current textured icons
 
-![Picky icon](https://h.no.mt/projects/picky/icons/v1.0.0/rounded-160.webp)
+![Picky icon](https://h.no.mt/projects/picky/icons/v1.0.0/rounded-160-ba401b1a6524.webp)
 
-- [Square WebP](https://h.no.mt/projects/picky/icons/v1.0.0/icon-1024.webp) · [Rounded WebP](https://h.no.mt/projects/picky/icons/v1.0.0/rounded-1024.webp) · [Manifest](https://h.no.mt/projects/picky/icons/v1.0.0/manifest.json)
+- [Square WebP](https://h.no.mt/projects/picky/icons/v1.0.0/icon-1024-de5eeb0d1685.webp) · [Rounded WebP](https://h.no.mt/projects/picky/icons/v1.0.0/rounded-1024-f043b6279395.webp) · [Manifest](https://h.no.mt/projects/picky/icons/v1.0.0/manifest.json)
 
 ## Current campaign texture
 
@@ -54,5 +54,5 @@ A personal hybrid-cloud photo album and life-memory workbench that keeps origina
 
 ![Picky refined](https://h.no.mt/logos/family/picky/2026-12-30-04/01/icon-160.webp)
 
-- Status: review · Study `2026-12-30-04` · Finishing `01` · Updated 2026-12-30
-- [Review HTML](../../artwork/logo-family/picky/2026-12-30-04/review.html) · [Transparent](https://h.no.mt/logos/family/picky/2026-12-30-04/01/transparent-1024.webp) · [Prompt](https://h.no.mt/logos/family/picky/2026-12-30-04/01/prompt.txt)
+- Status: adopted · Study `2026-12-30-04` · Finishing `01` · Updated 2026-12-30
+- [Review HTML](../../artwork/logo-family/picky/2026-12-30-04/review.html) · [Transparent](https://h.no.mt/projects/picky/identity/v1.0.0/picky-family-2026-12-30-04-1024-6bb7fc51226e.webp) · [Prompt](https://h.no.mt/logos/family/picky/2026-12-30-04/01/prompt.txt)

@@ -6,7 +6,7 @@ Fine bamboo leaves and nodes with a few fern fronds pressed into quiet album-pag
 
 ## Scope
 
-This v1.0.0 texture pack is independent of the existing Logo/brand kit. It decorates Hexly project pages and Hexly-created campaigns; it does not change the product's identity, palette, UI, release or archived status. The referenced identity is an unadopted Hexly review candidate, not an official product Logo: c3c46f0c291432927c022e6e5bb5dc07f7cc2ad72938eb5d1c32c1cca1c1b542.
+This v1.0.0 texture pack is independent of the existing Logo/brand kit. It decorates Hexly project pages and Hexly-created campaigns; it does not change the product's identity, palette, UI, release or archived status. Preserve official Logo bytes and colors: c3c46f0c291432927c022e6e5bb5dc07f7cc2ad72938eb5d1c32c1cca1c1b542.
 
 The Himalayan red panda determines habitat foliage; Picky keeps daily family photo memories and triages burst frames. No camera or frame is drawn.
 
@@ -22,6 +22,6 @@ Read texture-light-prompt.txt and texture-dark-prompt.txt, plus the source reque
 
 Source batch: artwork/brands/picky/texture-studies/2026-12-30-flare-01/inventory.json
 Original source study: artwork/brands/picky/texture-studies/2026-12-30-flare-01
-Existing identity kit: None; source-project identity adoption is pending.
+Existing identity kit: None; the archived original/emoji identity is retained.
 
 Old kit texture URLs remain historical and byte-identical. New texture revisions use a new independent pack version and an updated Project.brandTexture reference. Publication receipts remain in docs/assets/publication.jsonl; recover exact URLs with bun run assets:r2 -- url /textures/picky/v1.0.0/manifest.json.

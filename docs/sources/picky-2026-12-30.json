@@ -9,7 +9,7 @@
 		"archived": false,
 		"fork": false,
 		"mirror": false,
-		"description": null,
+		"description": "📷 Hybrid-cloud Apple Photos album for daily memories and burst triage",
 		"homepage": null,
 		"topics": [],
 		"openPullRequests": []
@@ -30,32 +30,37 @@
 	"description": {
 		"before": null,
 		"after": "📷 Hybrid-cloud Apple Photos album for daily memories and burst triage",
-		"published": false
+		"published": true
 	},
 	"profile": {
 		"remoteBaseline": "30ca155f7f2eee7b24aed3276aade92c00fd10be",
 		"localCandidateCommit": "167c9af08509a25f786513a7ebbcb4a7bd535520",
 		"section": "Recent Projects",
 		"position": "top",
-		"published": false
+		"published": true,
+		"remoteRevision": "167c9af08509a25f786513a7ebbcb4a7bd535520"
 	},
 	"sourceLogo": {
 		"localCandidateCommit": "1272ddc7ae62b0c82d112218717a662f474d8076",
-		"remoteAdoption": false,
+		"remoteAdoption": true,
 		"sourcePath": "logo.png",
 		"candidateUrl": "https://github.com/nocoo/picky/blob/1272ddc7ae62b0c82d112218717a662f474d8076/logo.png",
 		"sha256": "c3c46f0c291432927c022e6e5bb5dc07f7cc2ad72938eb5d1c32c1cca1c1b542",
 		"nativeSize": [
 			2048,
 			2048
-		]
+		],
+		"remoteCommit": "cd1818470a0a0f7085e63094f8b24764b28f30c6",
+		"sourceUrl": "https://github.com/nocoo/picky/blob/cd1818470a0a0f7085e63094f8b24764b28f30c6/logo.png",
+		"pr": 8,
+		"mergedAt": "2026-12-30T23:17:42Z"
 	},
 	"logo": {
 		"raw": "artwork/logo-family/picky/2026-12-30-04/raw/generated.png",
 		"rawSha256": "c36d4d3b374e23eda8a66f43ac582622cff98fae0fc8a82d34d515017bf41282",
 		"ownerApproval": "Orca item e2619; open-mouth natural smile approved",
 		"finishing": "01",
-		"status": "review; local candidate, remote source adoption pending"
+		"status": "adopted; source logo verified on remote merge commit"
 	},
 	"textures": {
 		"study": "artwork/brands/picky/texture-studies/2026-12-30-flare-01",
@@ -64,19 +69,52 @@
 		"approval": "Owner Orca item 152 e2651, exact responses to e2642; both owner-reviewed exact bytes"
 	},
 	"nextExternalSteps": [
-		"Push Picky local commit and verify remote SHA contains logo.png",
-		"Set GitHub description only after approval",
-		"Push nocoo/nocoo Profile commit and verify remote SHA",
-		"Update Hexly formal source/profile revisions, publish assets and site only after authorization"
+		"Publish Picky R2 objects only after cold-backup verification",
+		"Push Hexly feature branch and open PR",
+		"Wait for required quality gate and owner approval before merge/release"
 	],
 	"repositories": [
 		{
 			"name": "picky",
-			"revision": null,
+			"revision": "cd1818470a0a0f7085e63094f8b24764b28f30c6",
 			"archived": false,
 			"remoteBaseline": "466be6f55c6e32bdb702d78702d07c6e6a87b89e",
 			"localCandidateCommit": "1272ddc7ae62b0c82d112218717a662f474d8076",
-			"remoteAdoption": false
+			"remoteAdoption": true
 		}
-	]
+	],
+	"coldBackup": {
+		"method": "Google Drive desktop DriveFS sync",
+		"account": "architie@gmail.com",
+		"folderId": "1JTKowhtSVL4CrbJK_qxhnTEOvSh74oxD",
+		"parentId": "1hUXSAaoZ8bV-p7e93sRFoEHW2qEIXsvx",
+		"operations": 0,
+		"files": [
+			{
+				"name": "picky-2026-12-30.tar.zst",
+				"cloudId": "1fHAQr84Xox2C_PNop0ZFHEBDCtKRCIZM",
+				"bytes": 27941678,
+				"sha256": "2cdd9b18cbd72ec4db29d6ca22e744750abe12148706c5222cc9ca867498ec80"
+			},
+			{
+				"name": "picky-2026-12-30.manifest.json",
+				"cloudId": "1WbcS8D2_DhVLivAMJSI3J1-Wr19EepCZ",
+				"bytes": 16685,
+				"sha256": "c74d7ec5f61e14e4edf24579ac48cb8e7dbc85a0316ed1cb92396b29f99347a9"
+			}
+		]
+	},
+	"r2": {
+		"bucket": "hexlyai",
+		"origin": "https://h.no.mt",
+		"project": "picky",
+		"sourcePaths": 51,
+		"objects": 50,
+		"bytes": 1290423,
+		"verifiedObjects": 50,
+		"forbidden": [],
+		"publicationReceipts": "docs/assets/publication.jsonl",
+		"verifiedAt": "2026-12-30T23:30:37.472Z",
+		"note": "R2 upload and per-object SHA/size/MIME verification completed; no 2048px PNG or artwork working file uploaded."
+	}
 }

@@ -12,7 +12,7 @@
 | [🐘 Ellie](06-ellie.md) | GPT Image · Animal campaign kit | #016698 | #ffffff |
 | [🔐 Neo](07-neo.md) | Retained original campaign kit | #3c83f6 | #eeeff2 |
 | [🦒 Giraffe](08-giraffe.md) | GPT Image · Animal campaign kit | #598128 | #eeeff2 |
-| [📷 Picky](110-picky.md) | Refined preview | #7f1f09 | transparent |
+| [📷 Picky](110-picky.md) | Adopted family | #7f1f09 | transparent |
 | [🐢 Backy](09-backy.md) | GPT Image · Animal campaign kit | #2e8553 | #eeeff2 |
 | [🦦 Otter](10-otter.md) | GPT Image · Animal campaign kit | #1b99a7 | #eeeff2 |
 | [🦎 Gecko](11-gecko.md) | Retained original campaign kit | #2e8553 | #eef2ef |
