@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.19.0] - 2026-12-31
+
+### Features
+
+- onboard cinemist and publish identity assets (#188) ([3742138](https://github.com/nocoo/hexly.ai/commit/3742138bb8ec4b92e90902986cf399486395338e))
+
 ## [1.18.0] - 2026-12-31
 
 ### Features
