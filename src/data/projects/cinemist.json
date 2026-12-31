@@ -9,7 +9,7 @@
 	},
 	"category": "ai",
 	"website": "https://cinemist.hexly.ai",
-	"websiteSource": "GitHub repository homepage; public HTTP 200; /api/health currently returns ok=true, D1+R2, one issue; canonical /api/live pending source release",
+	"websiteSource": "GitHub repository homepage; public HTTP 200; canonical /api/live returns status=ok and db=ok; /api/health remains compatible",
 	"repository": "https://github.com/nocoo/cinemist",
 	"subject": "Giant panda with a single compact prismatic cheek accent",
 	"reference": false,
@@ -20,7 +20,7 @@
 		"thumbnail": "/logos/display/cinemist-family-2026-12-31-160.webp",
 		"display": "/logos/display/cinemist-family-2026-12-31-1024.webp",
 		"sourcePath": "logo.png",
-		"sourceUrl": "https://github.com/nocoo/cinemist/blob/c481db0f83214f41a8c00ffc49dbb5aa91c15341/logo.png",
+		"sourceUrl": "https://github.com/nocoo/cinemist/blob/e55600d1e6627138d1d6c3748b9a552c28637d85/logo.png",
 		"modified": false,
 		"width": 1024,
 		"height": 1024,
@@ -146,7 +146,11 @@
 		"profileRevision": "ca142ec106c625d0d8c6bdb1a0be34d8e4b53c53",
 		"profileSection": "Recent Projects",
 		"description": "AI short-film directing workflow, repertoire hall and DI screening studio",
-		"repositoryRevision": "c481db0f83214f41a8c00ffc49dbb5aa91c15341"
+		"repositoryRevision": "e55600d1e6627138d1d6c3748b9a552c28637d85",
+		"statusEvidence": {
+			"path": "docs/sources/onboarding-cinemist-2026-12-31.json",
+			"sha256": "ec5d2ad52041c2899d32df34521da774fc57cf790538c5ab5e039cd636392fb2"
+		}
 	},
 	"overview": {
 		"goal": {
@@ -171,7 +175,7 @@
 		],
 		"verified": {
 			"date": "2026-12-31",
-			"revision": "c481db0f83214f41a8c00ffc49dbb5aa91c15341",
+			"revision": "e55600d1e6627138d1d6c3748b9a552c28637d85",
 			"readmes": {
 				"en": "docs/README.en.md",
 				"zh": "README.md"
@@ -180,6 +184,7 @@
 				"README.md",
 				"docs/README.en.md",
 				"studio/src/styles/tokens.css",
+				"https://cinemist.hexly.ai/api/live",
 				"https://cinemist.hexly.ai/api/health"
 			]
 		}

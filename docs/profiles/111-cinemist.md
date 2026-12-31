@@ -26,7 +26,7 @@ A reproducible AI short-film directing and editing workflow with a multi-issue r
 ![Cinemist](https://h.no.mt/projects/cinemist/identity/v1.0.0/cinemist-family-2026-12-31-160-4fb250aa8dab.webp)
 
 - Kind: original · Subject: Giant panda with a single compact prismatic cheek accent
-- [Source](https://github.com/nocoo/cinemist/blob/c481db0f83214f41a8c00ffc49dbb5aa91c15341/logo.png): `logo.png` · [Preserved asset](https://h.no.mt/projects/cinemist/identity/v1.0.0/cinemist-family-2026-12-31-1024-78e4180e862c.webp)
+- [Source](https://github.com/nocoo/cinemist/blob/e55600d1e6627138d1d6c3748b9a552c28637d85/logo.png): `logo.png` · [Preserved asset](https://h.no.mt/projects/cinemist/identity/v1.0.0/cinemist-family-2026-12-31-1024-78e4180e862c.webp)
 - 1024 × 1024 · 890444 bytes · SHA-256: `4b54fe0f66f2229deb4bce478c474723bf1862ab9ea27ed63ccd1261b70354c7`
 
 | Role | Value | Evidence |
