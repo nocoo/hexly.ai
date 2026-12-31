@@ -1,5 +1,20 @@
 # Changelog
 
+## [1.18.0] - 2026-12-31
+
+### Features
+
+- onboard logo and texture assets ([5f4bfe6](https://github.com/nocoo/hexly.ai/commit/5f4bfe6a745fd4207eeeede002d6612a6343edb6))
+- adopt remote logo and publish assets ([d35662a](https://github.com/nocoo/hexly.ai/commit/d35662ae749fecf9fc2f18787527a56cb6b9aeee))
+
+### Fixes
+
+- patch ws gate advisory ([8e8e6c9](https://github.com/nocoo/hexly.ai/commit/8e8e6c903f1a1b5005edcdaaa6f353935e85b626))
+
+### Maintenance
+
+- Merge pull request #187 from nocoo/user/nocoli/picky-brand ([46b3a54](https://github.com/nocoo/hexly.ai/commit/46b3a542d17d2736fead14159b8cd1137a186af8))
+
 ## [1.17.1] - 2026-12-28
 
 ### Features
