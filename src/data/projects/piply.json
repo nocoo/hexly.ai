@@ -1,0 +1,235 @@
+{
+	"id": "piply",
+	"repo": "piply",
+	"title": "Piply",
+	"emoji": "🐦",
+	"description": {
+		"en": "Native macOS menu-bar and CLI SOCKS5 transport manager",
+		"zh": "原生 macOS 菜单栏与 CLI SOCKS5 传输管理器"
+	},
+	"category": "tools",
+	"website": null,
+	"websiteSource": null,
+	"repository": "https://github.com/nocoo/piply",
+	"subject": "Common kingfisher with a complete spear bill and one violet cheek accent",
+	"reference": false,
+	"archived": false,
+	"logo": {
+		"kind": "original",
+		"original": "/logos/originals/piply-family-2026-12-31-01-01.png",
+		"thumbnail": "/logos/display/piply-family-2026-12-31-01-160.webp",
+		"display": "/logos/display/piply-family-2026-12-31-01-1024.webp",
+		"sourcePath": "logo.png",
+		"sourceUrl": "https://github.com/nocoo/piply/blob/9d2b3cbc220e42569a09fc5846fecdb298c0adff/logo.png",
+		"modified": false,
+		"width": 1024,
+		"height": 1024,
+		"bytes": 878772,
+		"sha256": "bc7659f92fd501744805d0b3a26e995efc70d0cf479fec48a636a668c45bb0e8"
+	},
+	"family": {
+		"id": "2026-12-31-01",
+		"status": "adopted",
+		"updated": "2026-12-31",
+		"finishing": "01",
+		"root": "/logos/family/piply/2026-12-31-01/01",
+		"archive": "https://github.com/nocoo/hexly.ai/tree/main/artwork/logo-family/piply/2026-12-31-01",
+		"series": "character",
+		"model": "gpt-image-2.5-flare",
+		"rawFile": "raw.png",
+		"foreground": {
+			"subject": {
+				"en": "Common kingfisher with a single violet cheek accent",
+				"zh": "单处紫色面颊亮点的普通翠鸟"
+			},
+			"original": "/logos/family/piply/2026-12-31-01/01/transparent.png",
+			"display": "/logos/family/piply/2026-12-31-01/01/transparent-1024.webp",
+			"width": 1024,
+			"height": 1024,
+			"sha256": "bc7659f92fd501744805d0b3a26e995efc70d0cf479fec48a636a668c45bb0e8"
+		},
+		"previous": null,
+		"direction": [
+			{
+				"aspect": "composition",
+				"title": {
+					"en": "Lower-right edge entry",
+					"zh": "右下入画"
+				},
+				"description": {
+					"en": "The alert kingfisher enters from the lower right; its long bill stays complete and the upper-left field stays open.",
+					"zh": "灵动翠鸟由右下入画，长喙完整，左上留白。"
+				}
+			},
+			{
+				"aspect": "drawing",
+				"title": {
+					"en": "Natural kingfisher",
+					"zh": "自然翠鸟"
+				},
+				"description": {
+					"en": "Cyan/cobalt crown and rust-orange cheek retain connected facets; one violet transition sits immediately behind the near eye.",
+					"zh": "青蓝冠羽、锈橙面颊保留连贯切面；近眼后方仅有一处紫色过渡。"
+				}
+			},
+			{
+				"aspect": "presentation",
+				"title": {
+					"en": "Streamside habitat",
+					"zh": "溪畔栖息地"
+				},
+				"description": {
+					"en": "Independent reed, willow and grass-like branchlet relief supports the unchanged foreground.",
+					"zh": "独立芦苇、垂柳及草状枝梢底纹衬托不变前景。"
+				}
+			}
+		],
+		"palette": [
+			{
+				"color": "#0075cc",
+				"role": "primary",
+				"label": {
+					"en": "Cobalt crown",
+					"zh": "钴蓝冠羽"
+				},
+				"source": "Native cca7e9d2623a6db56ac323a1b6439b4dabaaec08d3a85eb96f9bbd557c5e075b, sRGB pixel (1200,900)"
+			},
+			{
+				"color": "#fd9025",
+				"role": "accent",
+				"label": {
+					"en": "Rust-orange cheek",
+					"zh": "锈橙面颊"
+				},
+				"source": "Native cca7e9d2623a6db56ac323a1b6439b4dabaaec08d3a85eb96f9bbd557c5e075b, sRGB pixel (1800,1200)"
+			},
+			{
+				"color": "#181d29",
+				"role": "accent",
+				"label": {
+					"en": "Dark eye",
+					"zh": "深色眼部"
+				},
+				"source": "Native cca7e9d2623a6db56ac323a1b6439b4dabaaec08d3a85eb96f9bbd557c5e075b, sRGB pixel (1500,1000)"
+			}
+		],
+		"sizeNote": {
+			"en": "At 32px the bill and eye remain clear; 16px retains the bill silhouette, with little eye detail.",
+			"zh": "32px 保留清晰喙与眼；16px 保留喙轮廓，眼部细节较少。"
+		}
+	},
+	"theme": {
+		"primary": {
+			"value": "231 63% 52%",
+			"source": "Sources/PiplyApp/Design/PiplyTheme.swift accent light #364cd1"
+		},
+		"background": {
+			"value": "223 41% 97%",
+			"source": "Sources/PiplyApp/Design/PiplyTheme.swift canvas light #f3f5fa"
+		},
+		"ink": {
+			"value": "224 28% 10%",
+			"source": "Sources/PiplyApp/Design/PiplyTheme.swift console light #131722"
+		}
+	},
+	"colors": {
+		"primary": "#364cd1",
+		"background": "#f3f5fa",
+		"ink": "#131722",
+		"palette": [
+			{
+				"color": "#364cd1",
+				"role": "primary",
+				"source": "Sources/PiplyApp/Design/PiplyTheme.swift accent light"
+			},
+			{
+				"color": "#f3f5fa",
+				"role": "background",
+				"source": "Sources/PiplyApp/Design/PiplyTheme.swift canvas light"
+			},
+			{
+				"color": "#0075cc",
+				"role": "accent",
+				"source": "Native kingfisher crown, sRGB pixel (1200,900)"
+			}
+		]
+	},
+	"source": {
+		"profileRevision": "4c4f85214d360ffb0a2e79beaad7c2ac5f247423",
+		"profileSection": "Recent Projects",
+		"description": "Native macOS menu-bar and CLI SOCKS5 transport manager",
+		"repositoryRevision": "9d2b3cbc220e42569a09fc5846fecdb298c0adff",
+		"statusEvidence": {
+			"path": "docs/sources/onboarding-piply-2026-12-31.json",
+			"sha256": "5b09a22d123729e8ea232d8f68000016f15dba74e032023ef30ae537460f98e0"
+		}
+	},
+	"overview": {
+		"goal": {
+			"en": "Unify local transport plugins behind standard loopback/LAN SOCKS5 endpoints on macOS.",
+			"zh": "将本机传输插件统一为 macOS 上的标准回环/局域网 SOCKS5 端点。"
+		},
+		"techStack": [
+			{
+				"name": "Swift 6 / SwiftPM",
+				"role": {
+					"en": "Zero third-party runtime dependencies",
+					"zh": "零第三方运行时依赖"
+				}
+			},
+			{
+				"name": "AppKit / SwiftUI",
+				"role": {
+					"en": "Native menu bar and workspace",
+					"zh": "原生菜单栏与工作台"
+				}
+			},
+			{
+				"name": "Darwin / SOCKS5",
+				"role": {
+					"en": "Process supervision, authenticated IPC and RFC 1928 verification",
+					"zh": "进程托管、身份验证 IPC 与 RFC 1928 校验"
+				}
+			}
+		],
+		"verified": {
+			"date": "2026-12-31",
+			"revision": "9d2b3cbc220e42569a09fc5846fecdb298c0adff",
+			"readmes": {
+				"en": "docs/README.en.md",
+				"zh": "README.md"
+			},
+			"sources": [
+				"README.md",
+				"docs/README.en.md",
+				"AGENTS.md",
+				"Package.swift",
+				"Sources/PiplyApp/Design/PiplyTheme.swift",
+				"scripts/make-icon.swift"
+			]
+		}
+	},
+	"presentationIcon": {
+		"version": "1.0.0",
+		"root": "/icons/piply/v1.0.0",
+		"width": 1024,
+		"height": 1024
+	},
+	"brandTexture": {
+		"root": "/textures/piply/v1.0.0",
+		"version": "1.0.0",
+		"scope": "hexly-campaign",
+		"name": {
+			"en": "Common kingfisher streamside",
+			"zh": "普通翠鸟溪畔"
+		},
+		"description": {
+			"en": "Sparse streamside reeds, fine weeping-willow leaves and grass-like branchlets on quiet light and dark paper.",
+			"zh": "稀疏溪畔芦苇、垂柳细叶与草状枝梢，独立浅深纸面。"
+		},
+		"format": "webp",
+		"display": "single",
+		"model": "gpt-image-2.5-flare",
+		"surfaceOpacity": 0.38
+	}
+}

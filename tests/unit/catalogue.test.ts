@@ -83,20 +83,23 @@ describe("project catalogue", () => {
 		];
 		const ordered = (items: Project[]) =>
 			filterProjects(items, "").map((p) => p.id);
-		expect(ordered(projects).slice(0, 36)).toEqual([
+		expect(ordered(projects).slice(0, 37)).toEqual([
 			...prefix,
+			"piply",
 			"cinemist",
 			"picky",
 			...recent,
 		]);
-		expect(ordered(projects.toReversed()).slice(0, 36)).toEqual([
+		expect(ordered(projects.toReversed()).slice(0, 37)).toEqual([
 			...prefix,
+			"piply",
 			"cinemist",
 			"picky",
 			...recent,
 		]);
-		expect(projectOrder.curated.slice(30, 45)).toEqual([
+		expect(projectOrder.curated.slice(30, 46)).toEqual([
 			"giraffe",
+			"piply",
 			"cinemist",
 			"picky",
 			"veil",

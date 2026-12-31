@@ -1,0 +1,88 @@
+{
+  "startedAt": "2026-12-31T05:43:27.389809+00:00",
+  "provider": "local Magpie via installed system0-image-generation-gpt official Python helper",
+  "endpoint": "http://127.0.0.1:3425/v1/images/generations",
+  "requestedModel": "gpt-image-2.5-flare",
+  "theme": "light",
+  "attempt": 1,
+  "automaticRetries": 0,
+  "requestSha256": "55b42322ba286c2c5f0ee9c9d63bdf3c21b178d1f0880dad5952d834539c83c9",
+  "promptSha256": "2e9ed337a02149d00a16ae0391fdab267d04eb1647f83d40c3467c296c2fe393",
+  "output": {
+    "path": "raw.png",
+    "absolutePath": "/Users/nocoo/workspace/personal/hexly.ai/artwork/brands/piply/texture-studies/2026-12-31-flare-01/light/raw.png",
+    "bytes": 1738054,
+    "sha256": "682f80e909440aa772b6c02e8617ed344a9fae7be3519316c114b53e71333ec4",
+    "rawResponseBytesPreserved": true,
+    "conversionPerformed": false,
+    "format": "png",
+    "mode": "RGB",
+    "width": 1024,
+    "height": 1024,
+    "nativeSizeMatchesRequest": true,
+    "alphaChannelPresent": false,
+    "opaque": true
+  },
+  "httpStatus": 200,
+  "headers": {
+    "content-type": "application/json",
+    "date": "Thu, 31 Dec 2026 05:43:52 GMT"
+  },
+  "responseBodyBytes": 2317592,
+  "responseBodySha256": "db62b196ce673ef8bc44d58f225dd1a80642d2b874496ca3141b7be095a7e3a1",
+  "body": {
+    "created": 1798695807,
+    "data": [
+      {
+        "b64_json": {
+          "omitted": true,
+          "base64Length": 2317408
+        },
+        "mime_type": "image/png"
+      }
+    ],
+    "model": "raven-local/gpt-image-2.5-flare",
+    "usage": {
+      "input_tokens": 510,
+      "output_tokens": 1756,
+      "total_tokens": 2266
+    }
+  },
+  "finishedAt": "2026-12-31T05:43:52.904842+00:00",
+  "elapsedSeconds": 25.515,
+  "exitCode": 0,
+  "stdout": "Image saved to: /Users/nocoo/workspace/personal/hexly.ai/artwork/brands/piply/texture-studies/2026-12-31-flare-01/light/raw.png (1024x1024, quality=high)\n",
+  "stderr": "",
+  "status": "succeeded",
+  "preview": {
+    "command": "open -a Preview",
+    "path": "/Users/nocoo/workspace/personal/hexly.ai/artwork/brands/piply/texture-studies/2026-12-31-flare-01/light/raw.png",
+    "exitCode": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "model": "raven-local/gpt-image-2.5-flare",
+  "usage": {
+    "input_tokens": 510,
+    "output_tokens": 1756,
+    "total_tokens": 2266
+  },
+  "requestId": null,
+  "outputs": [
+    {
+      "path": "raw.png",
+      "absolutePath": "/Users/nocoo/workspace/personal/hexly.ai/artwork/brands/piply/texture-studies/2026-12-31-flare-01/light/raw.png",
+      "bytes": 1738054,
+      "sha256": "682f80e909440aa772b6c02e8617ed344a9fae7be3519316c114b53e71333ec4",
+      "rawResponseBytesPreserved": true,
+      "conversionPerformed": false,
+      "format": "png",
+      "mode": "RGB",
+      "width": 1024,
+      "height": 1024,
+      "nativeSizeMatchesRequest": true,
+      "alphaChannelPresent": false,
+      "opaque": true
+    }
+  ]
+}

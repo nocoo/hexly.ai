@@ -1,0 +1,62 @@
+{
+  "startedAt": "2026-12-31T05:35:43.517770+00:00",
+  "provider": "local Magpie via installed system0-image-generation-gpt official Python helper",
+  "endpoint": "http://127.0.0.1:3425/v1/images/edits",
+  "requestedModel": "gpt-image-2.5-flare",
+  "attempt": 1,
+  "automaticRetries": 0,
+  "requestSha256": "e0d7347824c7bc6b9028d2bec289bc3c6722ed7f76f460f23788f38925a0b7fd",
+  "promptSha256": "1880e3c809914d481dfe0f83603164bba841995230f77bf70794056d75a54543",
+  "output": {
+    "path": "raw/generated.png",
+    "bytes": 3273926,
+    "sha256": "cca7e9d2623a6db56ac323a1b6439b4dabaaec08d3a85eb96f9bbd557c5e075b",
+    "rawResponseBytesPreserved": true,
+    "format": "PNG",
+    "mode": "RGB",
+    "width": 2048,
+    "height": 2048,
+    "nativeSizeMatchesRequest": true,
+    "opaqueAlpha": null,
+    "alphaChannelPresent": false,
+    "opaque": true
+  },
+  "httpStatus": 200,
+  "headers": {
+    "content-type": "application/json",
+    "date": "Thu, 31 Dec 2026 05:36:17 GMT"
+  },
+  "responseBodyBytes": 4365422,
+  "responseBodySha256": "d017cd28f74158f0426b9d05042bf6c7460d513b5c01b06c9662ddc3fe6f2dbe",
+  "body": {
+    "created": 1798695343,
+    "data": [
+      {
+        "b64_json": {
+          "omitted": true,
+          "base64Length": 4365236
+        },
+        "mime_type": "image/png"
+      }
+    ],
+    "model": "raven-local/gpt-image-2.5-flare",
+    "usage": {
+      "input_tokens": 6912,
+      "output_tokens": 3568,
+      "total_tokens": 10480
+    }
+  },
+  "exitCode": 0,
+  "stdout": "Image saved to: /Users/nocoo/workspace/personal/hexly.ai/artwork/logo-family/piply/2026-12-31-01/raw/generated.png (2048x2048, quality=high)\n",
+  "stderr": "",
+  "finishedAt": "2026-12-31T05:36:17.271169+00:00",
+  "elapsedSeconds": 33.753,
+  "status": "succeeded",
+  "preview": {
+    "command": "open -a Preview",
+    "path": "/Users/nocoo/workspace/personal/hexly.ai/artwork/logo-family/piply/2026-12-31-01/raw/generated.png",
+    "exitCode": 0,
+    "stdout": "",
+    "stderr": ""
+  }
+}

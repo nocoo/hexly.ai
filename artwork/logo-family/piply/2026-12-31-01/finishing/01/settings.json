@@ -1,0 +1,44 @@
+{
+  "project": "piply",
+  "series": "character",
+  "sourceMode": "isolated-white",
+  "cornerRadius": 0.23,
+  "exportSizes": [2048, 1024, 512, 256, 128, 64, 48, 32, 24, 16],
+  "upscaledExportSizes": [],
+  "matte": {
+    "minimumChannel": 238,
+    "maximumChroma": 12,
+    "backgroundRgb": [252, 252, 252],
+    "edgeBand": 2,
+    "interiorDistance": 4,
+    "searchRadius": 7,
+    "minimumColorAlignment": 0.98,
+    "maximumMatteEnergy": 500,
+    "minimumComponentPixels": 0,
+    "backgroundSeedsAt2048": [],
+    "calibrationNote": "Native PNG exterior modal matte RGB 252,252,252; exterior ROI minimum 247 and 99th percentile chroma 2. Threshold 238/chroma 12 only removes exterior-connected near-white, with 0 minimum component deletion: enclosed eye glints and disconnected details stay protected. No recoloring; edge unmatting only where alpha is below 255."
+  },
+  "background": {
+    "base": "#f0f0e9",
+    "light": "#f0f0e9",
+    "shade": "#f0f0e9",
+    "motif": "#f0f0e9",
+    "grainAmplitude": 0,
+    "grainSeed": 2026123101,
+    "motifOpacity": 0,
+    "highlightOpacity": 0,
+    "ribbonOpacity": 0,
+    "pattern": {
+      "name": "Piply local neutral paper field; no production texture",
+      "description": "Hexly light paper is a temporary local presentation field so rounded-1024 can be checked; the 1px hidden path satisfies the finisher schema and all motif/lighting opacities are zero. The two independently requested habitat textures remain pending and are not composited into this pass.",
+      "layers": [{ "d": "M0 0h1v1H0z", "tone": "motif" }]
+    }
+  },
+  "framing": {
+    "scale": 1,
+    "offsetAt2048": [0, 0],
+    "intentionalEdges": ["right", "bottom"],
+    "note": "Exact native foreground remains unscaled and unreframed. The head/neck intentionally enters at bottom-right; no correction to the long beak, crown, eye or expression. The rounded presentation is local only, not a production textured icon."
+  },
+  "shadows": [{ "color": [38, 56, 48], "opacity": 0.08, "blurAt2048": 25, "offsetAt2048": [8, 18] }]
+}

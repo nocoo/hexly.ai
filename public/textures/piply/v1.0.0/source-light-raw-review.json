@@ -1,0 +1,45 @@
+{
+  "status": "approved",
+  "project": "piply",
+  "theme": "light",
+  "imagePath": "raw.png",
+  "imageSha256": "682f80e909440aa772b6c02e8617ed344a9fae7be3519316c114b53e71333ec4",
+  "dimensions": [
+    1024,
+    1024
+  ],
+  "bytes": 1738054,
+  "ownerReviewedExactBytes": true,
+  "recordedAt": "2026-12-31T06:36:51Z",
+  "scope": "Hexly campaign decoration only; the separately approved original Logo is unchanged.",
+  "nextStep": "Owner exact-byte approval received; proceed with authorized production, cold backup and publication.",
+  "inspection": {
+    "format": "PNG",
+    "mode": "RGB",
+    "opaque": true,
+    "nativeSizeMatchesRequest": true,
+    "preview": {
+      "command": "open -a Preview",
+      "path": "/Users/nocoo/workspace/personal/hexly.ai/artwork/brands/piply/texture-studies/2026-12-31-flare-01/light/raw.png",
+      "exitCode": 0
+    },
+    "agentVisualInspection": true,
+    "fullCanvas": true,
+    "productionCrop": false,
+    "repeat": false,
+    "contrast": "contrast.json",
+    "findings": [
+      "Sparse reed stems and narrow leaves, fine hanging willow leaves and small grass-like branchlets are distinguishable at 320px; right and bottom edges continue, no bird, pipe, icon or text.",
+      "The lower cluster extends into the left half (approximately 45–50% from the left); those are sparse branchlets at the bottom, while the center and main text region remain open. The right-side geometry is restrained, not an all-over pattern.",
+      "The base is warmer and more beige than the Hexly #f0f0e9 page: native central sample (235, 231, 219), versus (240, 240, 233); the leaves are low-chroma gray-sage with soft relief. This is a noticeable base-color deviation, not a match to exact paper hue.",
+      "320px left-62% raw ink minimum 3.5434:1 (1st percentile 8.4347:1); muted minimum 1.4896:1 (1st percentile 3.5458:1). At 0.45 opacity over page the ink minimum is 6.8779:1; muted minimum remains 2.8914:1. The 0.45 figure is evidence only, not a production decision."
+    ]
+  },
+  "statusDecision": "approved by owner; pending history preserved",
+  "acceptance": "owner",
+  "decision": "approved",
+  "decisionSource": "owner approval in item 161; exact bytes independently rehashed",
+  "decisionRecordedAt": "2026-12-31T06:44:35Z",
+  "pendingHistoryPath": "/Users/nocoo/workspace/personal/hexly.ai/artwork/brands/piply/texture-studies/2026-12-31-flare-01/light/raw-review.pending.json",
+  "pendingHistorySha256": "4a755555c24b351854c3d48c1732bfe68f5ecb3c9e690458b537421952090d37"
+}

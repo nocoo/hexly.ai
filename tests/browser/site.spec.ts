@@ -30,8 +30,9 @@ test("keeps recent Profile order in directory and logo wall", async ({
 				items.map((item) => item.getAttribute("data-project")),
 			);
 		const initial = await ids();
-		expect(initial.slice(25, 36)).toEqual([
+		expect(initial.slice(25, 37)).toEqual([
 			"giraffe",
+			"piply",
 			"cinemist",
 			"picky",
 			...recent,
