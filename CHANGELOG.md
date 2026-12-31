@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.20.0] - 2026-12-31
+
+### Features
+
+- onboard piply and streamside textures (#189) ([27b26af](https://github.com/nocoo/hexly.ai/commit/27b26af09fea0b056b73a3c7fd2abe3a60590266))
+
 ## [1.19.0] - 2026-12-31
 
 ### Features
