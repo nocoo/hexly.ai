@@ -1,0 +1,29 @@
+{
+  "finishedAt": "2026-12-30T08:11:13.468389+00:00",
+  "elapsedSeconds": 0.055,
+  "requestedModel": "gpt-image-2.5-sunburst",
+  "attempt": 1,
+  "exitCode": 1,
+  "stdout": "",
+  "stderr": "HTTP 503: \n",
+  "httpStatus": 503,
+  "headers": {
+    "content-type": "application/json",
+    "date": "Wed, 30 Dec 2026 08:11:13 GMT"
+  },
+  "transportError": null,
+  "upstreamModel": null,
+  "responseBodySanitized": {
+    "error": {
+      "code": null,
+      "message": "127.0.0.1:7024: 503 Service Unavailable: The selected Copilot model does not declare /v1/images/edits. Refresh the Copilot model catalog.",
+      "param": null,
+      "type": "api_error"
+    }
+  },
+  "status": "failed",
+  "outputCreated": false,
+  "receiptCaptureNote": "The real HTTP 503 JSON body was captured from the response stream before the installed helper printed its HTTP status; the helper then saw an empty stream, hence its stderr only contained HTTP 503. The captured responseBodySanitized is the unaltered upstream error object; no automatic retry or alternate model was attempted.",
+  "rawReview": "not-created: no returned image bytes or image SHA-256 exist",
+  "preview": "not-opened: no original exists"
+}

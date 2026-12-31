@@ -1,0 +1,110 @@
+{
+  "checks": [
+    {
+      "surface": "project",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "theme": "light",
+      "promptStatus": 200,
+      "texture": 1,
+      "textureVisible": true,
+      "overflow": false,
+      "errors": [],
+      "failed": [
+        {
+          "url": "http://127.0.0.1:17048/logos/family/picky/2026-12-30-04/01/prompt.txt",
+          "error": "net::ERR_ABORTED"
+        }
+      ]
+    },
+    {
+      "surface": "project",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "theme": "dark",
+      "promptStatus": 200,
+      "texture": 1,
+      "textureVisible": true,
+      "overflow": false,
+      "errors": [],
+      "failed": [
+        {
+          "url": "http://127.0.0.1:17048/logos/family/picky/2026-12-30-04/01/prompt.txt",
+          "error": "net::ERR_ABORTED"
+        }
+      ]
+    },
+    {
+      "surface": "project",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "theme": "light",
+      "promptStatus": 200,
+      "texture": 1,
+      "textureVisible": true,
+      "overflow": false,
+      "errors": [],
+      "failed": [
+        {
+          "url": "http://127.0.0.1:17048/logos/family/picky/2026-12-30-04/01/prompt.txt",
+          "error": "net::ERR_ABORTED"
+        }
+      ]
+    },
+    {
+      "surface": "project",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "theme": "dark",
+      "promptStatus": 200,
+      "texture": 1,
+      "textureVisible": true,
+      "overflow": false,
+      "errors": [],
+      "failed": [
+        {
+          "url": "http://127.0.0.1:17048/logos/family/picky/2026-12-30-04/01/prompt.txt",
+          "error": "net::ERR_ABORTED"
+        }
+      ]
+    },
+    {
+      "surface": "study",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "overflow": {
+        "overflow": false,
+        "scroll": 1440,
+        "width": 1440
+      },
+      "natural": 1024,
+      "transparent": "./finishing/01/exports/picky-transparent-1024.png",
+      "white": "./finishing/01/exports/picky-white-2048.png"
+    },
+    {
+      "surface": "study",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "overflow": {
+        "overflow": false,
+        "scroll": 390,
+        "width": 390
+      },
+      "natural": 1024,
+      "transparent": "./finishing/01/exports/picky-transparent-1024.png",
+      "white": "./finishing/01/exports/picky-white-2048.png"
+    }
+  ]
+}

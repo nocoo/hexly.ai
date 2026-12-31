@@ -1,0 +1,86 @@
+{
+  "project": "picky",
+  "sourceProject": "nocoo/picky",
+  "sourceRevision": "466be6f55c6e32bdb702d78702d07c6e6a87b89e",
+  "logoRawPath": "/Users/nocoo/workspace/personal/hexly.ai/artwork/logo-family/picky/2026-12-30-04/raw/generated.png",
+  "logoRawSha256": "c36d4d3b374e23eda8a66f43ac582622cff98fae0fc8a82d34d515017bf41282",
+  "checkoutRevision": "ffe339dc8be2d2b8c4898500bd613b8198ee0e2d",
+  "helperPath": "/Users/nocoo/.agents/skills/system0-image-generation-gpt/scripts/generate.py",
+  "helperSha256": "66081cc8c49460a31eedd98a2dbfbd07b673a8c27f447c2bd0d2ef6988e80122",
+  "skillPath": "/Users/nocoo/.agents/skills/system0-image-generation-gpt/SKILL.md",
+  "skillSha256": "d9d021d7664e6fccc5d396ebf2f93c93966c717593378a36d73466e85b1ae2a3",
+  "model": "gpt-image-2.5-flare",
+  "endpoint": "http://127.0.0.1:3425/v1/images/generations",
+  "referenceImagesSubmitted": false,
+  "referenceEvidence": [
+    {
+      "project": "roso",
+      "theme": "light",
+      "path": "/Users/nocoo/workspace/personal/hexly.ai/artwork/brands/roso/texture-studies/2026-12-09-gpt-01/light/prompt.txt",
+      "sha256": "94e39510fed0f0f425b63a78f927335e68a94f03e76e4252f3bc3859ba818d1e",
+      "revision": "24854d9b72acc2339e83fc3aa31ac147034ac692",
+      "role": "same-family construction and quiet botanical hierarchy only; never copy species or geometry; not submitted to model",
+      "rawPath": "/Users/nocoo/workspace/personal/hexly.ai/artwork/brands/roso/texture-studies/2026-12-09-gpt-01/light/raw.png",
+      "rawSha256": "8044a3c0d8ee079739dc45c572f0fa28756b8ab6090248e6bdc12d5a6336092a"
+    },
+    {
+      "project": "roso",
+      "theme": "dark",
+      "path": "/Users/nocoo/workspace/personal/hexly.ai/artwork/brands/roso/texture-studies/2026-12-09-gpt-01/dark/prompt.txt",
+      "sha256": "13614ba1e25913d4154cba3548c86d62bb93870df21dee7c8266688ea4904828",
+      "revision": "24854d9b72acc2339e83fc3aa31ac147034ac692",
+      "role": "same-family construction and quiet botanical hierarchy only; never copy species or geometry; not submitted to model",
+      "rawPath": "/Users/nocoo/workspace/personal/hexly.ai/artwork/brands/roso/texture-studies/2026-12-09-gpt-01/dark/raw.png",
+      "rawSha256": "ab12f770813bfcde72ef94bfd116510eb2dbed9167d9524e0f89078fe05ad36d"
+    },
+    {
+      "project": "squirrel",
+      "theme": "light",
+      "path": "/Users/nocoo/workspace/personal/hexly.ai/artwork/brands/squirrel/texture-studies/2026-11-26-nano-01/light/prompt.txt",
+      "sha256": "3a1c20453ddcf4d7608f3d7c18f8258ec9920189f8e6fa41b6235ded79993578",
+      "revision": "776c98b74d2675cca5d55fcd40eb607e9ac282ac",
+      "role": "same-family construction and quiet botanical hierarchy only; never copy species or geometry; not submitted to model"
+    },
+    {
+      "project": "squirrel",
+      "theme": "dark",
+      "path": "/Users/nocoo/workspace/personal/hexly.ai/artwork/brands/squirrel/texture-studies/2026-11-26-nano-01/dark/prompt.txt",
+      "sha256": "e8759ba2b8f061e3849e1aa261ed5ba4226022be3e07345ca7dd3b7c0b068280",
+      "revision": "776c98b74d2675cca5d55fcd40eb607e9ac282ac",
+      "role": "same-family construction and quiet botanical hierarchy only; never copy species or geometry; not submitted to model"
+    }
+  ],
+  "hexlyTokens": {
+    "light": {
+      "page": "#f0f0e9",
+      "surface": "#f8f8f2",
+      "soft": "#e8ebdf",
+      "line": "#d4d8cb",
+      "ink": "#30372e",
+      "muted": "#68705f"
+    },
+    "dark": {
+      "page": "#1e2824",
+      "surface": "#27332c",
+      "soft": "#26352b",
+      "line": "#3d4940",
+      "ink": "#e6e9dc",
+      "muted": "#a0aa9a"
+    }
+  },
+  "ownerScope": "Picky independent raw textures only; per-theme owner exact-byte approval required before production derivatives; no catalogue or source edits",
+  "inspection": {
+    "fullCanvas": "visually inspected, no repeat claim",
+    "singleCard": "320px actual CSS isolated QA, no external service",
+    "cardEvidence": "inspection/card.json",
+    "contrastEvidence": "inspection/contrast.json",
+    "fullRawMinimumContrast": {
+      "light": 1.0,
+      "dark": 1.2423
+    },
+    "left62EffectiveAt045MinimumContrast": {
+      "light": 5.068,
+      "dark": 5.8474
+    }
+  }
+}

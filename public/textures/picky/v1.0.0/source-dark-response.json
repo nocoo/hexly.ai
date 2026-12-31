@@ -1,0 +1,97 @@
+{
+  "finishedAt": "2026-12-30T08:55:44.585606+00:00",
+  "elapsedSeconds": 28.646,
+  "requestedModel": "gpt-image-2.5-flare",
+  "theme": "dark",
+  "attempt": 1,
+  "exitCode": 0,
+  "stdout": "Image saved to: /Users/nocoo/workspace/personal/hexly.ai/artwork/brands/picky/texture-studies/2026-12-30-flare-01/dark/raw.image (1024x1024, quality=high)\n",
+  "stderr": "",
+  "httpStatus": 200,
+  "headers": {
+    "content-type": "application/json",
+    "date": "Wed, 30 Dec 2026 08:55:44 GMT"
+  },
+  "transportError": null,
+  "upstreamModel": "raven-local/gpt-image-2.5-flare",
+  "responseBodySanitized": {
+    "created": 1798620915,
+    "data": [
+      {
+        "b64_json": {
+          "redacted": true,
+          "base64Length": 2425500,
+          "decodedBytes": 1819123,
+          "decodedSha256": "024e67c9d20ac9feacc9ec9bb4dc6628e661ee0cd04b4fd10afdf3c073825299"
+        },
+        "mime_type": "image/png"
+      }
+    ],
+    "model": "raven-local/gpt-image-2.5-flare",
+    "usage": {
+      "input_tokens": 474,
+      "output_tokens": 1756,
+      "total_tokens": 2230
+    }
+  },
+  "status": "succeeded",
+  "outputCreated": true,
+  "output": {
+    "path": "dark/raw.png",
+    "absolutePath": "/Users/nocoo/workspace/personal/hexly.ai/artwork/brands/picky/texture-studies/2026-12-30-flare-01/dark/raw.png",
+    "bytes": 1819123,
+    "sha256": "024e67c9d20ac9feacc9ec9bb4dc6628e661ee0cd04b4fd10afdf3c073825299",
+    "format": "PNG",
+    "mode": "RGB",
+    "width": 1024,
+    "height": 1024,
+    "nativeSizeMatchesRequest": true,
+    "alphaExtrema": null,
+    "corners": [
+      [
+        51,
+        58,
+        51
+      ],
+      [
+        29,
+        33,
+        32
+      ],
+      [
+        37,
+        43,
+        40
+      ],
+      [
+        39,
+        47,
+        36
+      ]
+    ],
+    "c2paChunk": {
+      "type": "caBX",
+      "bytes": 19523,
+      "preserved": true
+    },
+    "shaMatchesDecodedResponse": true
+  },
+  "preview": {
+    "command": "open -a Preview",
+    "path": "/Users/nocoo/workspace/personal/hexly.ai/artwork/brands/picky/texture-studies/2026-12-30-flare-01/dark/raw.png",
+    "exitCode": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "outputs": [
+    {
+      "path": "raw.png",
+      "format": "png",
+      "sha256": "024e67c9d20ac9feacc9ec9bb4dc6628e661ee0cd04b4fd10afdf3c073825299",
+      "bytes": 1819123,
+      "width": 1024,
+      "height": 1024
+    }
+  ],
+  "normalizedFrom": "output (actual helper response decoded SHA and native PNG metadata); original response snapshot preserved"
+}

@@ -1,0 +1,209 @@
+{
+	"$schema": "https://hexly.ai/textures/schema-v1.json",
+	"schemaVersion": 1,
+	"kind": "hexly-project-texture",
+	"project": "picky",
+	"version": "1.0.0",
+	"root": "/textures/picky/v1.0.0",
+	"canonical": "https://hexly.ai/projects/picky#texture",
+	"scope": {
+		"id": "hexly-campaign",
+		"productUIChanged": false,
+		"officialIdentityChanged": false,
+		"officialIdentityRecolored": false,
+		"campaignReplacesOfficialIdentity": false
+	},
+	"catalogue": {
+		"root": "/textures/picky/v1.0.0",
+		"version": "1.0.0",
+		"scope": "hexly-campaign",
+		"name": {
+			"en": "Himalayan bamboo paper relief",
+			"zh": "喜马拉雅竹叶纸面"
+		},
+		"description": {
+			"en": "Fine bamboo leaves and nodes with a few fern fronds pressed into quiet album-page paper.",
+			"zh": "细竹叶、竹节与少量蕨叶浅压在相册纸面，沿右侧与下缘自然铺开。"
+		},
+		"format": "webp",
+		"display": "single",
+		"model": "gpt-image-2.5-flare",
+		"surfaceOpacity": 0.33
+	},
+	"officialProjectIdentity": {
+		"path": "/logos/originals/picky-family-2026-12-30-04-01.png",
+		"sha256": "c3c46f0c291432927c022e6e5bb5dc07f7cc2ad72938eb5d1c32c1cca1c1b542",
+		"rgbaSha256": "86f12da58212965eab222316321b820ad48ccd37dbe3e7615b921ded113050fe",
+		"width": 2048,
+		"height": 2048,
+		"bytes": 2995009,
+		"source": "https://github.com/nocoo/picky/blob/cd1818470a0a0f7085e63094f8b24764b28f30c6/logo.png",
+		"kind": "original",
+		"remoteAdoption": true,
+		"baselineRevision": "466be6f55c6e32bdb702d78702d07c6e6a87b89e",
+		"remoteRevision": "cd1818470a0a0f7085e63094f8b24764b28f30c6"
+	},
+	"existingKit": null,
+	"generations": [
+		{
+			"theme": "light",
+			"model": "gpt-image-2.5-flare",
+			"provider": "local Magpie through installed system0-image-generation-gpt",
+			"requestId": null,
+			"source": "artwork/brands/picky/texture-studies/2026-12-30-flare-01/light",
+			"request": "/textures/picky/v1.0.0/source-light-request.json",
+			"response": "/textures/picky/v1.0.0/source-light-response.json",
+			"prompt": "/textures/picky/v1.0.0/texture-light-prompt.txt",
+			"approval": "/textures/picky/v1.0.0/source-light-raw-review.json",
+			"raw": {
+				"path": "/textures/picky/v1.0.0/texture-light.png",
+				"sha256": "9ea5b6a0ab47c3faf5f38d8fb87a2792876d675f4fe0a4607c2ca35ee2e781cd",
+				"bytes": 1785056,
+				"width": 1024,
+				"height": 1024
+			},
+			"acceptance": "owner",
+			"ownerReviewedExactBytes": true,
+			"crop": false,
+			"recolor": false
+		},
+		{
+			"theme": "dark",
+			"model": "gpt-image-2.5-flare",
+			"provider": "local Magpie through installed system0-image-generation-gpt",
+			"requestId": null,
+			"source": "artwork/brands/picky/texture-studies/2026-12-30-flare-01/dark",
+			"request": "/textures/picky/v1.0.0/source-dark-request.json",
+			"response": "/textures/picky/v1.0.0/source-dark-response.json",
+			"prompt": "/textures/picky/v1.0.0/texture-dark-prompt.txt",
+			"approval": "/textures/picky/v1.0.0/source-dark-raw-review.json",
+			"raw": {
+				"path": "/textures/picky/v1.0.0/texture-dark.png",
+				"sha256": "024e67c9d20ac9feacc9ec9bb4dc6628e661ee0cd04b4fd10afdf3c073825299",
+				"bytes": 1819123,
+				"width": 1024,
+				"height": 1024
+			},
+			"acceptance": "owner",
+			"ownerReviewedExactBytes": true,
+			"crop": false,
+			"recolor": false
+		}
+	],
+	"files": [
+		{
+			"path": "/textures/picky/v1.0.0/texture-light.png",
+			"role": "Untouched native GPT Image Flare PNG; full canvas and metadata preserved",
+			"bytes": 1785056,
+			"sha256": "9ea5b6a0ab47c3faf5f38d8fb87a2792876d675f4fe0a4607c2ca35ee2e781cd"
+		},
+		{
+			"path": "/textures/picky/v1.0.0/texture-light.webp",
+			"role": "Full-size 1024-square WebP; complete canvas, no crop or recolor",
+			"bytes": 179666,
+			"sha256": "d342b79d674e084ddc35916d78cff37aea0183a32b4fc78f14a46ebe40e26722"
+		},
+		{
+			"path": "/textures/picky/v1.0.0/texture-light-320.webp",
+			"role": "320-square lightweight card derivative; complete canvas, no crop or recolor",
+			"bytes": 9528,
+			"sha256": "931a08ede90fbde78f33c51f11df79a90419b789de1a89467e1179ba4334ec15"
+		},
+		{
+			"path": "/textures/picky/v1.0.0/texture-light-prompt.txt",
+			"role": "Exact archived generation/acceptance record; no credentials",
+			"bytes": 2186,
+			"sha256": "15438fe9997a0fcca83c98dc4fd3c2cf3fdb9fa3bafe301d1ee108fe3a934589"
+		},
+		{
+			"path": "/textures/picky/v1.0.0/source-light-request.json",
+			"role": "Exact archived generation/acceptance record; no credentials",
+			"bytes": 1275,
+			"sha256": "9f8df64d7a7e4b277719f5dba066ab1d4f2b2a740051668f4c524bad55bc64c1"
+		},
+		{
+			"path": "/textures/picky/v1.0.0/source-light-response.json",
+			"role": "Exact archived generation/acceptance record; no credentials",
+			"bytes": 2530,
+			"sha256": "9affd051d74b25cad02c35f664a5913cdeafaaebb39301556b43a267bfff4cd4"
+		},
+		{
+			"path": "/textures/picky/v1.0.0/source-light-raw-review.json",
+			"role": "Exact archived generation/acceptance record; no credentials",
+			"bytes": 4518,
+			"sha256": "0b2c65556866b6dca2898c8a6432fc221d0ec86103f3c5720465d4bc974ada90"
+		},
+		{
+			"path": "/textures/picky/v1.0.0/texture-dark.png",
+			"role": "Untouched native GPT Image Flare PNG; full canvas and metadata preserved",
+			"bytes": 1819123,
+			"sha256": "024e67c9d20ac9feacc9ec9bb4dc6628e661ee0cd04b4fd10afdf3c073825299"
+		},
+		{
+			"path": "/textures/picky/v1.0.0/texture-dark.webp",
+			"role": "Full-size 1024-square WebP; complete canvas, no crop or recolor",
+			"bytes": 225924,
+			"sha256": "385c2fc3cf06aa8568df51c1ad46f2b44bafc48c5a4ff2213d0f77932a5b0866"
+		},
+		{
+			"path": "/textures/picky/v1.0.0/texture-dark-320.webp",
+			"role": "320-square lightweight card derivative; complete canvas, no crop or recolor",
+			"bytes": 8468,
+			"sha256": "532b76abda72f9a2a836cfec8ab711c62b5c6d81a58a3a18e239f480101f9046"
+		},
+		{
+			"path": "/textures/picky/v1.0.0/texture-dark-prompt.txt",
+			"role": "Exact archived generation/acceptance record; no credentials",
+			"bytes": 2231,
+			"sha256": "56b0eb3f06fbebf3cf3f3bbf2d1f12122a61f53bb349531036a93d9977c524dd"
+		},
+		{
+			"path": "/textures/picky/v1.0.0/source-dark-request.json",
+			"role": "Exact archived generation/acceptance record; no credentials",
+			"bytes": 1274,
+			"sha256": "9758b3b2507097366f5483b87f6bc168056419332f959dd2e150f5b7726de7cd"
+		},
+		{
+			"path": "/textures/picky/v1.0.0/source-dark-response.json",
+			"role": "Exact archived generation/acceptance record; no credentials",
+			"bytes": 2513,
+			"sha256": "dbd4ecdde55e3ec58e76c42797ec1c232395709b465692792149492f27892b80"
+		},
+		{
+			"path": "/textures/picky/v1.0.0/source-dark-raw-review.json",
+			"role": "Exact archived generation/acceptance record; no credentials",
+			"bytes": 4520,
+			"sha256": "5c5b57072a7ff0e7f8f54ccbea2df8149ac8245fa0fbf9336ad9cd32cf2435b9"
+		},
+		{
+			"path": "/textures/picky/v1.0.0/provenance.json",
+			"role": "Design evidence, provider provenance, unchanged identity hashes, derivative and contrast recipe",
+			"bytes": 4838,
+			"sha256": "2b2c93a41a0f422be97e2bd01985ba9512752dd84b316fcfb16183fcbb57da51"
+		},
+		{
+			"path": "/textures/picky/v1.0.0/brief.md",
+			"role": "Original product-specific design brief",
+			"bytes": 2752,
+			"sha256": "93c664c5fd766c4ac5f1bde7e339ff60f067a1584e2c76f75f74a627324ef53e"
+		},
+		{
+			"path": "/textures/picky/v1.0.0/license.txt",
+			"role": "Generated-output terms, MIT authored material, separate original identity and font rights",
+			"bytes": 1814,
+			"sha256": "605729d1fce070273ff88e308183ba006af0c21e63fbed159a412d4bf0be0b91"
+		},
+		{
+			"path": "/textures/picky/v1.0.0/guide.md",
+			"role": "Reusable surface and theme guidance, exact generation discovery, independent version maintenance",
+			"bytes": 2569,
+			"sha256": "1fb5ec2aa6bb95e535138282dce6bbea6611b0f6cb0ec424ce9b471b7addfc95"
+		},
+		{
+			"path": "/textures/picky/v1.0.0/review.html",
+			"role": "Responsive whole-canvas review document; material downloads served by R2",
+			"bytes": 3574,
+			"sha256": "20fcbb50b0acc68e227bf5c4141398401de05530e69b2825bcc3012691971936"
+		}
+	]
+}

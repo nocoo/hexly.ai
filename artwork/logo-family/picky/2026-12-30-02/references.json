@@ -1,0 +1,144 @@
+{
+  "referenceOrder": [
+    {
+      "index": 1,
+      "path": "/Users/nocoo/workspace/personal/hexly.ai/artwork/logo-family/references/ref01.jpeg",
+      "relativePath": "artwork/logo-family/references/ref01.jpeg",
+      "sha256": "b6ffbf6a769a73aacca94b0fcbd4d8c8ffa59ce9f18b48775e3dcd57897044ff",
+      "bytes": 370854,
+      "mime": "image/jpeg",
+      "width": 2000,
+      "height": 1125,
+      "format": "JPEG",
+      "mode": "RGB",
+      "role": "asymmetric composition and breathing room only; never species, palette or 3D material",
+      "providedBy": "project owner",
+      "provenancePath": "/Users/nocoo/workspace/personal/hexly.ai/artwork/logo-family/references/provenance.json",
+      "provenanceRevision": "c99c75ad28db763e7d67693302d8663d64304b93",
+      "referenceNote": "Owner-supplied board; binary Git-ignored, provenance JSON records owner and hash."
+    },
+    {
+      "index": 2,
+      "path": "/Users/nocoo/workspace/personal/hexly.ai/artwork/logo-family/references/ref02.jpeg",
+      "relativePath": "artwork/logo-family/references/ref02.jpeg",
+      "sha256": "f96dbc39658543ca168f16ea4b30ef550258d03a768684d902694e5dd245f018",
+      "bytes": 196683,
+      "mime": "image/jpeg",
+      "width": 3000,
+      "height": 2000,
+      "format": "JPEG",
+      "mode": "RGB",
+      "role": "asymmetric composition and breathing room only; never species, palette or 3D material",
+      "providedBy": "project owner",
+      "provenancePath": "/Users/nocoo/workspace/personal/hexly.ai/artwork/logo-family/references/provenance.json",
+      "provenanceRevision": "c99c75ad28db763e7d67693302d8663d64304b93",
+      "referenceNote": "Owner-supplied board; binary Git-ignored, provenance JSON records owner and hash."
+    },
+    {
+      "index": 3,
+      "path": "/Users/nocoo/workspace/personal/hexly.ai/artwork/logo-family/frogie/2026-09-06-01/raw/generated-white.png",
+      "relativePath": "artwork/logo-family/frogie/2026-09-06-01/raw/generated-white.png",
+      "sha256": "2097aa50fe3af1c214058c3a3aec0863081e9071433e869900486cfbc3654efd",
+      "bytes": 2334848,
+      "mime": "image/png",
+      "width": 2048,
+      "height": 2048,
+      "format": "PNG",
+      "mode": "RGB",
+      "role": "connected broad flat-facet scale only; never frog anatomy, green palette, open mouth, music notes or accessories",
+      "providedBy": "Hexly approved family artwork",
+      "provenancePath": "/Users/nocoo/workspace/personal/hexly.ai/artwork/logo-family/frogie/2026-09-06-01/finishing/03/manifest.json",
+      "provenanceRevision": "c4b2bb2c84fe70a50e0c40abb0ce495bdf1624b0",
+      "approvalPath": "/Users/nocoo/workspace/personal/hexly.ai/artwork/logo-family/frogie/2026-09-06-01/raw-review.json",
+      "approvalStatus": "approved",
+      "approvalRevision": "fa7a2c8883a2b521777652d0ed8d54febdf4efd5",
+      "approvedImageSha256": "2097aa50fe3af1c214058c3a3aec0863081e9071433e869900486cfbc3654efd",
+      "authorizationEvidence": "Retrospective record: the owner explicitly selected this Frogie image, requested source replacement, and subsequently requested background-only refinements.",
+      "referenceNote": "Native RGB white-matte source; not the pure-white silhouette derivative or colored presentation tile."
+    },
+    {
+      "index": 4,
+      "path": "/Users/nocoo/workspace/personal/hexly.ai/artwork/logo-family/pew/2026-09-06-01/raw/generated-white.png",
+      "relativePath": "artwork/logo-family/pew/2026-09-06-01/raw/generated-white.png",
+      "sha256": "efa6aff9f478cb56ac3bcb390dc935aa6a6f7b9f56b5e98c7df4a1ea11a2746b",
+      "bytes": 2127739,
+      "mime": "image/png",
+      "width": 2048,
+      "height": 2048,
+      "format": "PNG",
+      "mode": "RGB",
+      "role": "dominant natural subject versus one small rich localized focal point, and natural frame entry only; never zebra, tongue, wink, palette or decorations",
+      "providedBy": "Hexly approved retained foreground",
+      "provenancePath": "/Users/nocoo/workspace/personal/hexly.ai/artwork/logo-family/pew/2026-09-06-01/finishing/04/manifest.json",
+      "provenanceRevision": "fa7a2c8883a2b521777652d0ed8d54febdf4efd5",
+      "approvalPath": "/Users/nocoo/workspace/personal/hexly.ai/artwork/logo-family/pew/2026-09-06-01/raw-review.json",
+      "approvalStatus": "approved",
+      "approvalRevision": "fa7a2c8883a2b521777652d0ed8d54febdf4efd5",
+      "approvedImageSha256": "efa6aff9f478cb56ac3bcb390dc935aa6a6f7b9f56b5e98c7df4a1ea11a2746b",
+      "authorizationEvidence": "Retrospective record for the retained foreground: the owner requested a different Pew background motif while retaining the existing zebra drawing. This authorizes the background-only pass; it does not adopt Pew in its source repository.",
+      "referenceNote": "Native RGB white-matte source; not the pure-white silhouette derivative or colored presentation tile."
+    }
+  ],
+  "checkoutRevision": "ffe339dc8be2d2b8c4898500bd613b8198ee0e2d",
+  "helper": {
+    "path": "/Users/nocoo/.agents/skills/system0-image-generation-gpt/scripts/generate.py",
+    "sha256": "66081cc8c49460a31eedd98a2dbfbd07b673a8c27f447c2bd0d2ef6988e80122",
+    "skillPath": "/Users/nocoo/.agents/skills/system0-image-generation-gpt/SKILL.md",
+    "skillSha256": "d9d021d7664e6fccc5d396ebf2f93c93966c717593378a36d73466e85b1ae2a3",
+    "endpoint": "http://127.0.0.1:3425/v1/images/edits",
+    "requestedModel": "gpt-image-2.5-flare",
+    "requestedSize": "2048x2048",
+    "requestedNumber": 1,
+    "quality": "high",
+    "background": "opaque",
+    "outputFormatField": "not exposed by helper; preserve exact response bytes"
+  },
+  "historicalPromptsRead": [
+    "artwork/logo-family/frogie/2026-09-06-01/prompt.txt",
+    "artwork/logo-family/pew/2026-09-06-01/prompt.txt",
+    "artwork/logo-family/ocelot/2026-09-11-01/prompt.txt"
+  ],
+  "historicalPromptProvenance": {
+    "frogie": "c99c75ad28db763e7d67693302d8663d64304b93",
+    "pew": "a16c50eda3228e2a5ee1faeaa87390d8fb0ed144",
+    "ocelot": "4c9fb0cf9c526afc8f3ebf03461ee715002758b9"
+  },
+  "priorStudy": {
+    "path": "/Users/nocoo/workspace/personal/hexly.ai/artwork/logo-family/picky/2026-12-30-01",
+    "promptSha256": "2ddad5154764c6dcedcadd91e4a27d59e6e691fc946f6e31fadfc300179e464a",
+    "responsePath": "/Users/nocoo/workspace/personal/hexly.ai/artwork/logo-family/picky/2026-12-30-01/response.json",
+    "responseSha256": "51dd95333832a8dd3afa9f6f79bccae2a58fdaf32a5da717eb44f5ea2858c5aa",
+    "status": "failed",
+    "requestedModel": "gpt-image-2.5-sunburst",
+    "httpStatus": 503
+  },
+  "ownerDirection": {
+    "scope": "Picky Logo only",
+    "item": "152 e2614",
+    "instruction": "切换为 gpt-image-2.5-flare 去画。",
+    "automaticRetry": false,
+    "alternateModelAfterFailure": false
+  },
+  "referenceRevalidation": [
+    {
+      "index": 1,
+      "sha256": "b6ffbf6a769a73aacca94b0fcbd4d8c8ffa59ce9f18b48775e3dcd57897044ff",
+      "bytes": 370854
+    },
+    {
+      "index": 2,
+      "sha256": "f96dbc39658543ca168f16ea4b30ef550258d03a768684d902694e5dd245f018",
+      "bytes": 196683
+    },
+    {
+      "index": 3,
+      "sha256": "2097aa50fe3af1c214058c3a3aec0863081e9071433e869900486cfbc3654efd",
+      "bytes": 2334848
+    },
+    {
+      "index": 4,
+      "sha256": "efa6aff9f478cb56ac3bcb390dc935aa6a6f7b9f56b5e98c7df4a1ea11a2746b",
+      "bytes": 2127739
+    }
+  ]
+}

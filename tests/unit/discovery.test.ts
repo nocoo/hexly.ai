@@ -160,7 +160,7 @@ describe("crawler discovery documents", () => {
 			const anchors = [
 				...snapshot.bodyHtml.matchAll(/href="\/projects\/([^"]+)"/g),
 			].map((match) => match[1]);
-			expect(anchors.slice(25, 34)).toEqual(["giraffe", ...recent]);
+			expect(anchors.slice(25, 35)).toEqual(["giraffe", "picky", ...recent]);
 			expect(anchors.filter((id) => id === "quill")).toHaveLength(1);
 		}
 		expect(page).toMatchObject({

@@ -1,0 +1,521 @@
+{
+  "rawSha256": "c36d4d3b374e23eda8a66f43ac582622cff98fae0fc8a82d34d515017bf41282",
+  "foregroundSha256": "c3c46f0c291432927c022e6e5bb5dc07f7cc2ad72938eb5d1c32c1cca1c1b542",
+  "whiteDerivativeSha256": "fe7d2adb936cdbb0d6b97df83103794003169f18ffe65999ddf2b41b44ae4740",
+  "sourceRecord": "response.json",
+  "manifestPass": "01",
+  "placement": {
+    "scale": 1,
+    "offsetAt2048": [
+      0,
+      0
+    ],
+    "bounds": {
+      "left": 481,
+      "top": 395,
+      "right": 2047,
+      "bottom": 2047
+    },
+    "visibleAlphaThreshold": 16,
+    "minimumRoundedEdgeClearance": -194.40404963903603,
+    "clippedPixels": 47610
+  },
+  "statistics": {
+    "backgroundPixels": 2298677,
+    "foregroundPixels": 1895627,
+    "softEdgePixels": 4448,
+    "removedComponents": 0,
+    "removedComponentPixels": 0,
+    "bounds": {
+      "left": 481,
+      "top": 395,
+      "right": 2047,
+      "bottom": 2047
+    }
+  },
+  "filesVerified": 42,
+  "fileHashFailures": [],
+  "alphaCounts": {
+    "transparent": 2298677,
+    "partial": 4448,
+    "opaque": 1891179
+  },
+  "opaqueRgb": {
+    "pixels": 1891179,
+    "mismatches": 0,
+    "maxChannelDifference": 0,
+    "examples": []
+  },
+  "whiteDerivativeTransparentMismatch": 0,
+  "protectedRoundedClearanceAt2048": {
+    "leftEar": {
+      "minimum": 620.5,
+      "point": [
+        620,
+        840
+      ],
+      "visiblePixels": 64400
+    },
+    "rightEar": {
+      "minimum": 148.49954796336016,
+      "point": [
+        1899,
+        470
+      ],
+      "visiblePixels": 63800
+    },
+    "nearEye": {
+      "minimum": 728.5,
+      "point": [
+        1080,
+        1319
+      ],
+      "visiblePixels": 48400
+    },
+    "farEye": {
+      "minimum": 318.50000000000006,
+      "point": [
+        1729,
+        1000
+      ],
+      "visiblePixels": 37800
+    },
+    "mouth": {
+      "minimum": 422.8974699460031,
+      "point": [
+        1619,
+        1599
+      ],
+      "visiblePixels": 64000
+    },
+    "accent": {
+      "minimum": 498.50000000000006,
+      "point": [
+        900,
+        1549
+      ],
+      "visiblePixels": 75000
+    },
+    "ivoryCheek": {
+      "minimum": 598.5,
+      "point": [
+        1449,
+        1300
+      ],
+      "visiblePixels": 34500
+    },
+    "farIvoryCheek": {
+      "minimum": 148.50000000000006,
+      "point": [
+        1899,
+        1150
+      ],
+      "visiblePixels": 45000
+    }
+  },
+  "samples": {
+    "leftEarInterior": {
+      "point": [
+        800,
+        950
+      ],
+      "raw": [
+        74,
+        39,
+        22
+      ],
+      "output": [
+        74,
+        39,
+        22,
+        255
+      ],
+      "white": [
+        74,
+        39,
+        22
+      ]
+    },
+    "rightEarInterior": {
+      "point": [
+        1790,
+        570
+      ],
+      "raw": [
+        104,
+        61,
+        42
+      ],
+      "output": [
+        104,
+        61,
+        42,
+        255
+      ],
+      "white": [
+        104,
+        61,
+        42
+      ]
+    },
+    "nearEye": {
+      "point": [
+        1180,
+        1200
+      ],
+      "raw": [
+        144,
+        51,
+        14
+      ],
+      "output": [
+        144,
+        51,
+        14,
+        255
+      ],
+      "white": [
+        144,
+        51,
+        14
+      ]
+    },
+    "farEye": {
+      "point": [
+        1650,
+        1100
+      ],
+      "raw": [
+        17,
+        5,
+        5
+      ],
+      "output": [
+        17,
+        5,
+        5,
+        255
+      ],
+      "white": [
+        17,
+        5,
+        5
+      ]
+    },
+    "ivoryCheek": {
+      "point": [
+        1300,
+        1400
+      ],
+      "raw": [
+        253,
+        236,
+        212
+      ],
+      "output": [
+        253,
+        236,
+        212,
+        255
+      ],
+      "white": [
+        253,
+        236,
+        212
+      ]
+    },
+    "farIvoryCheek": {
+      "point": [
+        1600,
+        1300
+      ],
+      "raw": [
+        252,
+        240,
+        213
+      ],
+      "output": [
+        252,
+        240,
+        213,
+        255
+      ],
+      "white": [
+        252,
+        240,
+        213
+      ]
+    },
+    "mouthCorner": {
+      "point": [
+        1580,
+        1402
+      ],
+      "raw": [
+        12,
+        2,
+        0
+      ],
+      "output": [
+        12,
+        2,
+        0,
+        255
+      ]
+    },
+    "mouthInterior": {
+      "point": [
+        1450,
+        1450
+      ],
+      "raw": [
+        227,
+        197,
+        170
+      ],
+      "output": [
+        227,
+        197,
+        170,
+        255
+      ]
+    },
+    "accentGold": {
+      "point": [
+        1000,
+        1400
+      ],
+      "raw": [
+        250,
+        201,
+        90
+      ],
+      "output": [
+        250,
+        201,
+        90,
+        255
+      ],
+      "white": [
+        250,
+        201,
+        90
+      ]
+    },
+    "accentTeal": {
+      "point": [
+        1050,
+        1400
+      ],
+      "raw": [
+        122,
+        204,
+        147
+      ],
+      "output": [
+        122,
+        204,
+        147,
+        255
+      ],
+      "white": [
+        122,
+        204,
+        147
+      ]
+    },
+    "accentCyan": {
+      "point": [
+        1000,
+        1500
+      ],
+      "raw": [
+        73,
+        203,
+        233
+      ],
+      "output": [
+        73,
+        203,
+        233,
+        255
+      ],
+      "white": [
+        73,
+        203,
+        233
+      ]
+    },
+    "accentViolet": {
+      "point": [
+        1100,
+        1500
+      ],
+      "raw": [
+        120,
+        129,
+        231
+      ],
+      "output": [
+        120,
+        129,
+        231,
+        255
+      ],
+      "white": [
+        120,
+        129,
+        231
+      ]
+    },
+    "chestnut": {
+      "point": [
+        1900,
+        1900
+      ],
+      "raw": [
+        127,
+        31,
+        9
+      ],
+      "output": [
+        127,
+        31,
+        9,
+        255
+      ],
+      "white": [
+        127,
+        31,
+        9
+      ]
+    },
+    "background": {
+      "point": [
+        400,
+        400
+      ],
+      "raw": [
+        252,
+        251,
+        251
+      ],
+      "output": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "white": [
+        255,
+        255,
+        255
+      ]
+    },
+    "nearEyeHighlight": {
+      "point": [
+        1205,
+        1246
+      ],
+      "raw": [
+        255,
+        254,
+        255
+      ],
+      "output": [
+        255,
+        254,
+        255,
+        255
+      ]
+    },
+    "farEyeHighlight": {
+      "point": [
+        1627,
+        1106
+      ],
+      "raw": [
+        255,
+        255,
+        255
+      ],
+      "output": [
+        255,
+        255,
+        255,
+        255
+      ]
+    }
+  },
+  "matte": {
+    "modal": [
+      252,
+      252,
+      252
+    ],
+    "upperLeftCorner": [
+      251,
+      250,
+      251
+    ],
+    "upperRightCorner": [
+      252,
+      251,
+      253
+    ],
+    "lowerLeftCorner": [
+      252,
+      252,
+      252
+    ],
+    "lowerRightIntentionalFur": [
+      117,
+      35,
+      11
+    ]
+  },
+  "exportSizes": [
+    2048,
+    1024,
+    512,
+    256,
+    128,
+    64,
+    48,
+    32,
+    24,
+    16
+  ],
+  "finishedAt": "2026-12-30T08:54:42.786196+00:00",
+  "inspectionScope": "Isolated logo finishing QA; pass manifest remains tool-generated and frozen.",
+  "intentionalEdgeNote": "Global rounded clearance -194.404 and 47,610 clipped pixels are the intentional right/bottom neck entry; protected facial regions remain positive.",
+  "smallSizeVisual": {
+    "32": "Head/ears/ivory cheek/eye patches and colored accent recognizable; mouth gap small but visible.",
+    "24": "Head and ears recognizable; accent tiny.",
+    "16": "Silhouette and red/ivory grouping recognizable; individual eyes/mouth detail is tiny.",
+    "method": "Actual exports opened visually, no extra derivative created."
+  },
+  "lightDarkEdgeVisual": "Both 1024 previews inspected: pale ear/cheek pixels remain opaque and clean on dark, no white halo; dark contour remains distinct on light.",
+  "masters": {
+    "transparent": {
+      "path": "/Users/nocoo/workspace/personal/hexly.ai/artwork/logo-family/picky/2026-12-30-04/finishing/01/exports/picky-transparent-2048.png",
+      "sha256": "c3c46f0c291432927c022e6e5bb5dc07f7cc2ad72938eb5d1c32c1cca1c1b542",
+      "bytes": 2995009
+    },
+    "icon": {
+      "path": "/Users/nocoo/workspace/personal/hexly.ai/artwork/logo-family/picky/2026-12-30-04/finishing/01/exports/picky-icon-2048.png",
+      "sha256": "6c9e2f9001fc0117b7f8aa45fc9fc921c6f7da7ba41af030a85c0c473cb621db",
+      "bytes": 3141520
+    },
+    "rounded": {
+      "path": "/Users/nocoo/workspace/personal/hexly.ai/artwork/logo-family/picky/2026-12-30-04/finishing/01/exports/picky-rounded-2048.png",
+      "sha256": "0151ca2b82819a4ea841712a852554b2526011dcd4f32b0a86266c4798c54593",
+      "bytes": 3093878
+    },
+    "white": {
+      "path": "/Users/nocoo/workspace/personal/hexly.ai/artwork/logo-family/picky/2026-12-30-04/finishing/01/exports/picky-white-2048.png",
+      "sha256": "fe7d2adb936cdbb0d6b97df83103794003169f18ffe65999ddf2b41b44ae4740",
+      "bytes": 2846452
+    }
+  }
+}

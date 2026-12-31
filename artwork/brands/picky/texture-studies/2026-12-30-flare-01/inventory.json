@@ -1,0 +1,61 @@
+{
+	"schemaVersion": 1,
+	"recordedAt": "2026-12-30T09:30:00Z",
+	"siteBaseline": "4614a4d64400b1875ca396c9457f5b2982b364b4",
+	"catalogueSource": "src/data/projects/index.json",
+	"scope": "hexly-campaign",
+	"model": "gpt-image-2.5-flare",
+	"nativeSize": [
+		1024,
+		1024
+	],
+	"tokenSource": "src/styles/base.css",
+	"projects": [
+		{
+			"id": "picky",
+			"title": "Picky",
+			"archived": false,
+			"category": "everyday",
+			"action": "generate",
+			"root": "/textures/picky/v1.0.0",
+			"version": "1.0.0",
+			"study": "artwork/brands/picky/texture-studies/2026-12-30-flare-01",
+			"officialProjectIdentity": {
+				"path": "/logos/originals/picky-family-2026-12-30-04-01.png",
+				"sha256": "c3c46f0c291432927c022e6e5bb5dc07f7cc2ad72938eb5d1c32c1cca1c1b542",
+				"rgbaSha256": "86f12da58212965eab222316321b820ad48ccd37dbe3e7615b921ded113050fe",
+				"width": 2048,
+				"height": 2048,
+				"bytes": 2995009,
+				"source": "https://github.com/nocoo/picky/blob/cd1818470a0a0f7085e63094f8b24764b28f30c6/logo.png",
+				"kind": "original",
+				"remoteAdoption": true,
+				"baselineRevision": "466be6f55c6e32bdb702d78702d07c6e6a87b89e",
+				"remoteRevision": "cd1818470a0a0f7085e63094f8b24764b28f30c6"
+			},
+			"existingKit": null,
+			"design": {
+				"identityType": "animal",
+				"language": "habitat-botanical",
+				"name": {
+					"en": "Himalayan bamboo paper relief",
+					"zh": "喜马拉雅竹叶纸面"
+				},
+				"description": {
+					"en": "Fine bamboo leaves and nodes with a few fern fronds pressed into quiet album-page paper.",
+					"zh": "细竹叶、竹节与少量蕨叶浅压在相册纸面，沿右侧与下缘自然铺开。"
+				},
+				"motif": "Himalayan montane forest understory: fine bamboo leaves, bamboo nodes and sparse fern fronds.",
+				"rationale": "The Himalayan red panda determines habitat foliage; Picky keeps daily family photo memories and triages burst frames. No camera or frame is drawn."
+			},
+			"productEvidence": {
+				"source": "docs/sources/picky-2026-12-30.json",
+				"purpose": {
+					"en": "Personal hybrid-cloud photo album and daily-memory workbench around Apple Photos.",
+					"zh": "以 Apple Photos 为母库的个人混合云相册与每日回忆工作台。"
+				},
+				"inspectedRevision": "cd1818470a0a0f7085e63094f8b24764b28f30c6"
+			}
+		}
+	]
+}

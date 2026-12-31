@@ -1,0 +1,89 @@
+{
+  "status": "rejected",
+  "imageSha256": "41f658ed77fbfbe0eb4e8426f9080e86b74e4a43cd4810edc1a8d53088e58f94",
+  "recordedAt": "2026-12-30T08:32:02.457313+00:00",
+  "nextStep": "Preserve this exact raw and its pending history; use it as primary reference for the new expression-only study.",
+  "dimensions": [
+    2048,
+    2048
+  ],
+  "bytes": 3172736,
+  "inspection": {
+    "format": "PNG",
+    "mode": "RGB",
+    "alphaExtrema": null,
+    "corners": [
+      [
+        250,
+        250,
+        250
+      ],
+      [
+        252,
+        252,
+        253
+      ],
+      [
+        252,
+        252,
+        252
+      ],
+      [
+        111,
+        38,
+        13
+      ]
+    ],
+    "nativeSizeMatchesRequest": true,
+    "preview": true,
+    "visualFindings": [
+      {
+        "item": "species and silhouette",
+        "finding": "Clearly reads as a red panda rather than a fox or squirrel: broad face, wide ivory cheeks, short muzzle, dark eye patches, rich chestnut-red fur and paired round-ish ears."
+      },
+      {
+        "item": "ears and eyes",
+        "finding": "Both ears are complete and unclipped; the viewer-left ear is broader and rounder, while the far viewer-right ear is a little narrower and angular at the tip from the facets. Both eyes are visible, the near eye is expressive, and neither is covered by the accent."
+      },
+      {
+        "item": "composition",
+        "finding": "The head and short continuous neck enter from the lower-right, with the neck reaching the bottom and right boundaries; the opposite upper-left field remains broadly empty. The head is visually dominant and occupies roughly half the image including the short continuation."
+      },
+      {
+        "item": "prismatic accent",
+        "finding": "One compact connected diagonal cluster is on the near-eye/ivory-cheek junction below and to the viewer-left of the eye; teal/cyan, blue and violet are clearest, with gold/orange at the upper edge. Coral red is not separately distinct from the neighboring warm fur. The cluster does not cover the eye and is not a floating beam or accessory."
+      },
+      {
+        "item": "drawing",
+        "finding": "Large connected flat facets across the forehead, cheeks and neck; no detached shards, full body, held object, camera, film, photo or extra subject. There are dark polygon edges/shadows used as natural facial markings, not a separate outline."
+      },
+      {
+        "item": "matte",
+        "finding": "Opaque RGB PNG. The unoccupied upper-left field is near white but not uniform exact #FFFFFF: sampled pixels range from 250 to 253, and the top-left corner is (250,250,250). The lower-right corner is occupied by the natural fur continuation (111,38,13), not an extra background."
+      },
+      {
+        "item": "small-size check",
+        "finding": "No thumbnail or 32px derivative was made; native silhouette and broad facial markings are visually readable, but an actual 32px render has not been tested."
+      }
+    ],
+    "statusDecision": "rejected as an unfinalized exact image for revision; style accepted, expression needs adjustment",
+    "matteDeviation": "Near-white rather than exact uniform #FFFFFF; no opaque alpha channel, PNG is RGB; lower-right occupied by intentional edge entry.",
+    "visualInspection": "Untouched original inspected visually and opened in macOS Preview; no derivative or modification.",
+    "c2paChunk": {
+      "type": "caBX",
+      "bytes": 19536,
+      "preserved": "Exact raw PNG bytes retained; chunk observed, not separately decoded or verified."
+    },
+    "inspectedAt": "2026-12-30T08:33:31.216508+00:00"
+  },
+  "decision": "revision-requested",
+  "decisionSource": "owner Preview feedback",
+  "decisionRecordedAt": "2026-12-30T08:37:46.710543+00:00",
+  "ownerFeedback": "基本风格ok，表情优化一下，开心一点",
+  "styleAccepted": true,
+  "imageFinalized": false,
+  "basis": "Owner accepted the basic visual style but requested a happier expression; this exact candidate is not finalized and is superseded for an expression-only revision.",
+  "pendingHistoryPath": "/Users/nocoo/workspace/personal/hexly.ai/artwork/logo-family/picky/2026-12-30-02/raw-review.pending.json",
+  "pendingHistorySha256": "f8542d963c77aaba5f13f3e60180c3cc9459a2118de7a6ed1fca30b56deee452",
+  "supersededBy": "2026-12-30-03"
+}

@@ -1,0 +1,86 @@
+{
+  "finishedAt": "2026-12-30T08:40:08.750555+00:00",
+  "elapsedSeconds": 39.435,
+  "requestedModel": "gpt-image-2.5-flare",
+  "attempt": 1,
+  "exitCode": 0,
+  "stdout": "Image saved to: /Users/nocoo/workspace/personal/hexly.ai/artwork/logo-family/picky/2026-12-30-03/raw/generated.image (2048x2048, quality=high)\n",
+  "stderr": "",
+  "httpStatus": 200,
+  "headers": {
+    "content-type": "application/json",
+    "date": "Wed, 30 Dec 2026 08:40:08 GMT"
+  },
+  "transportError": null,
+  "upstreamModel": "raven-local/gpt-image-2.5-flare",
+  "responseBodySanitized": {
+    "created": 1798619969,
+    "data": [
+      {
+        "b64_json": {
+          "redacted": true,
+          "base64Length": 4305864,
+          "decodedBytes": 3229397,
+          "decodedSha256": "551daa4736f7fe96ba1eb5053bd1df57c64b3f874db5e0e395568fa2ec37f4c4"
+        },
+        "mime_type": "image/png"
+      }
+    ],
+    "model": "raven-local/gpt-image-2.5-flare",
+    "usage": {
+      "input_tokens": 8507,
+      "output_tokens": 3568,
+      "total_tokens": 12075
+    }
+  },
+  "status": "succeeded",
+  "outputCreated": true,
+  "output": {
+    "path": "raw/generated.png",
+    "absolutePath": "/Users/nocoo/workspace/personal/hexly.ai/artwork/logo-family/picky/2026-12-30-03/raw/generated.png",
+    "bytes": 3229397,
+    "sha256": "551daa4736f7fe96ba1eb5053bd1df57c64b3f874db5e0e395568fa2ec37f4c4",
+    "format": "PNG",
+    "mode": "RGB",
+    "width": 2048,
+    "height": 2048,
+    "nativeSizeMatchesRequest": true,
+    "alphaExtrema": null,
+    "corners": [
+      [
+        251,
+        250,
+        250
+      ],
+      [
+        252,
+        251,
+        253
+      ],
+      [
+        252,
+        252,
+        252
+      ],
+      [
+        118,
+        37,
+        14
+      ]
+    ],
+    "c2paChunk": {
+      "type": "caBX",
+      "bytes": 19536,
+      "preserved": true
+    },
+    "shaMatchesDecodedResponse": true,
+    "matteDeviation": "Near-white, not exact #FFFFFF; natural lower-right fur entry is intentional."
+  },
+  "preview": {
+    "command": "open -a Preview",
+    "path": "/Users/nocoo/workspace/personal/hexly.ai/artwork/logo-family/picky/2026-12-30-03/raw/generated.png",
+    "exitCode": 0,
+    "stdout": "",
+    "stderr": ""
+  }
+}

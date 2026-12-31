@@ -1,0 +1,51 @@
+{
+	"project": "picky",
+	"series": "character",
+	"sourceMode": "isolated-white",
+	"cornerRadius": 0.23,
+	"exportSizes": [2048, 1024, 512, 256, 128, 64, 48, 32, 24, 16],
+	"upscaledExportSizes": [],
+	"matte": {
+		"minimumChannel": 239,
+		"maximumChroma": 10,
+		"backgroundRgb": [252, 252, 252],
+		"edgeBand": 1,
+		"interiorDistance": 4,
+		"searchRadius": 7,
+		"minimumColorAlignment": 0.98,
+		"maximumMatteEnergy": 400,
+		"minimumComponentPixels": 0,
+		"backgroundSeedsAt2048": [],
+		"calibrationNote": "Native 2048 RGB matte modal (252,252,252); upper-left corner (251,250,251), open region samples 250–253. Flood-fill only from exterior: threshold 239/chroma 10 removes connected near-white without touching the warm ivory cheeks, ears, eye highlights or prismatic accent. No component deletion. The right/bottom neck entry is intentional and not a matte error."
+	},
+	"background": {
+		"base": "#e8ebdf",
+		"light": "#f8f8f2",
+		"shade": "#d4d8cb",
+		"motif": "#68705f",
+		"grainAmplitude": 0.45,
+		"grainSeed": 2026123004,
+		"motifOpacity": 0.10,
+		"highlightOpacity": 0.20,
+		"ribbonOpacity": 0.08,
+		"pattern": {
+			"name": "Himalayan bamboo paper relief",
+			"description": "Sparse, independently authored bamboo stems, paired leaves and a small fern tip on the upper-left/top margins; they stay quiet behind the lower-right red-panda entry and are not the generated card texture.",
+			"layers": [
+				{"d": "M-34 330Q94 234 166 118Q216 32 259-36 M84 214Q202 191 304 144 M147 136Q130 74 157-8", "tone": "motif", "strokeWidth": 2},
+				{"d": "M98 204Q61 155 84 126Q118 163 98 204Z M153 151Q141 97 170 74Q184 115 153 151Z M191 167Q230 125 263 131Q241 161 191 167Z M242 68Q236 22 264 3Q275 42 242 68Z", "tone": "ribbon"},
+				{"d": "M-12 378Q88 307 126 252 M177 124l-9 17 M214 159l-8 13 M274 14l-7 13", "tone": "highlight", "strokeWidth": 1.4}
+			]
+		}
+	},
+	"framing": {
+		"scale": 1,
+		"offsetAt2048": [0, 0],
+		"intentionalEdges": ["right", "bottom"],
+		"note": "Exact native 2048 composition retained with no scaling, crop or repositioning; lower-right neck/shoulder contacts are intentional, while ears, eyes, mouth and prismatic accent remain complete."
+	},
+	"shadows": [
+		{"color": [71, 78, 60], "opacity": 0.08, "blurAt2048": 28, "offsetAt2048": [8, 16]},
+		{"color": [48, 55, 46], "opacity": 0.05, "blurAt2048": 7, "offsetAt2048": [2, 5]}
+	]
+}
