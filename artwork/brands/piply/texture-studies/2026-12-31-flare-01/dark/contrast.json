@@ -1,0 +1,93 @@
+{
+  "scope": "read-only Pillow check; 320px is resized in memory only (Lanczos); no derivative file; raw unchanged",
+  "tokens": {
+    "page": "#1e2824",
+    "surface": "#27332c",
+    "ink": "#e6e9dc",
+    "muted": "#a0aa9a"
+  },
+  "bodyTextTarget": 4.5,
+  "opacityEvidenceOnly": 0.45,
+  "checks": {
+    "native": {
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "left62Pixels": 635,
+      "left62Ink": {
+        "minimum": 3.8158,
+        "p01": 11.0661,
+        "median": 12.3142,
+        "samples": 650240
+      },
+      "left62Muted": {
+        "minimum": 1.9492,
+        "p01": 5.6527,
+        "median": 6.2903,
+        "samples": 650240
+      },
+      "fullInk": {
+        "minimum": 1.6926,
+        "p01": 5.0843,
+        "median": 12.2862,
+        "samples": 1048576
+      },
+      "fullMuted": {
+        "minimum": 1.0009,
+        "p01": 2.5971,
+        "median": 6.276,
+        "samples": 1048576
+      }
+    },
+    "320px": {
+      "dimensions": [
+        320,
+        320
+      ],
+      "left62Pixels": 199,
+      "left62Ink": {
+        "minimum": 6.194,
+        "p01": 11.3579,
+        "median": 12.3142,
+        "samples": 63680
+      },
+      "left62Muted": {
+        "minimum": 3.164,
+        "p01": 5.8018,
+        "median": 6.2903,
+        "samples": 63680
+      },
+      "fullInk": {
+        "minimum": 3.6534,
+        "p01": 5.8291,
+        "median": 12.2862,
+        "samples": 102400
+      },
+      "fullMuted": {
+        "minimum": 1.8662,
+        "p01": 2.9776,
+        "median": 6.276,
+        "samples": 102400
+      },
+      "left62InkOnPageAt045": {
+        "minimum": 9.1707,
+        "p01": 11.8507,
+        "median": 12.3243,
+        "samples": 63680
+      },
+      "left62MutedOnPageAt045": {
+        "minimum": 4.6845,
+        "p01": 6.0535,
+        "median": 6.2954,
+        "samples": 63680
+      },
+      "left62InkOnSurfaceAt045": {
+        "minimum": 8.4004,
+        "p01": 10.9583,
+        "median": 11.4231,
+        "samples": 63680
+      }
+    }
+  }
+}

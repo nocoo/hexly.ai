@@ -1,0 +1,42 @@
+{
+  "status": "approved",
+  "ownerReviewedExactBytes": true,
+  "imageSha256": "cca7e9d2623a6db56ac323a1b6439b4dabaaec08d3a85eb96f9bbd557c5e075b",
+  "imagePath": "/Users/nocoo/workspace/personal/hexly.ai/artwork/logo-family/piply/2026-12-31-01/raw/generated.png",
+  "relativeImagePath": "raw/generated.png",
+  "recordedAt": "2026-12-31T05:36:17.271169+00:00",
+  "nextStep": "Owner exact-byte approval received; only finishing and separate pending texture studies are authorized in this task. No catalogue, Profile, source, production export, commit, push, upload or publication.",
+  "approvedAt": "2026-12-31T05:39:40Z",
+  "decisionSource": "owner exact-byte approval in item 161 (task instruction explicitly cites prior owner approval in item 161)",
+  "decisionEvidence": "Owner explicitly approved ordinary kingfisher raw piply/2026-12-31-01/raw/generated.png, SHA-256 cca7e9d2623a6db56ac323a1b6439b4dabaaec08d3a85eb96f9bbd557c5e075b; the native file was independently rehashed unchanged before recording approval.",
+  "pendingHistory": "raw-review.pending.json",
+  "dimensions": [2048, 2048],
+  "bytes": 3273926,
+  "inspection": {
+    "format": "PNG",
+    "mode": "RGB",
+    "alphaChannelPresent": false,
+    "opaque": true,
+    "nativeSizeMatchesRequest": true,
+    "sha256Algorithm": "SHA-256",
+    "corners": [[250, 250, 250], [252, 251, 253], [252, 252, 252], [5, 85, 164]],
+    "edgeMidpoints": [[252, 253, 252], [252, 252, 252], [253, 253, 253], [252, 253, 252]],
+    "cornerOrder": ["top-left", "top-right", "bottom-left", "bottom-right"],
+    "edgeMidpointOrder": ["top", "left", "right", "bottom"],
+    "matte": "Empty field is visually white and untextured, but not exact uniform #FFFFFF; corner and edge samples range from 250 to 253. Bottom-right corner is subject blue, not matte; the subject is allowed to cross its named entry edge.",
+    "preview": {
+      "command": "open -a Preview",
+      "exitCode": 0,
+      "visuallyInspected": true,
+      "inspectionMethod": "Untouched native PNG viewed directly; no derivative or 32px export was produced."
+    },
+    "visualFindings": [
+      "Common Kingfisher cues are strong: large round head, very long dark spear-like bill with a complete rounded tip, cyan/cobalt crown and nape, rust-orange cheek/lower face and a dark bright-eyed expression. It is not a raptor or songbird silhouette; no accessory, text, scenery or floating decoration is present.",
+      "The head enters from the bottom-right and the bill points toward the upper-left open region. The top and left edges are clear; the lower-right corner is occupied by the subject. The continuation below the head is quite long and broad, and the head is not a tight isolated crop; the lower neck also reaches the bottom edge. The beak remains wholly inside the frame and is not clipped.",
+      "The small violet-magenta transition just behind the near eye is the one vivid focal accent; the rest of the blue crown and orange cheek remain in natural kingfisher hues. There is no scattered rainbow. The orange cheek and blue crown facets are broad, but crown and lower-neck angular fragmentation is visibly busier than the requested calm scale; some facets meet at high-contrast joins.",
+      "The near eye is oversized and expressive, with an obvious large catchlight plus smaller reflections; the far eye is smaller and visible. The eye, silhouette and bill are clear at native view; a 32px render was not made at this checkpoint.",
+      "A distinct white throat/side-neck feather patch is not clearly visible: the white immediately below the bill reads largely as empty canvas. The matte is not exact #FFFFFF at the sampled empty corners/edge midpoints; no cast shadow or patterned background is present."
+    ],
+    "statusDecision": "approved by owner for these exact bytes; prior visual findings remain as recorded and are not silently repaired or reinterpreted"
+  }
+}

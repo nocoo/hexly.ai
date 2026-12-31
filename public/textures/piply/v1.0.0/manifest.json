@@ -1,0 +1,206 @@
+{
+	"$schema": "https://hexly.ai/textures/schema-v1.json",
+	"schemaVersion": 1,
+	"kind": "hexly-project-texture",
+	"project": "piply",
+	"version": "1.0.0",
+	"root": "/textures/piply/v1.0.0",
+	"canonical": "https://hexly.ai/projects/piply#texture",
+	"scope": {
+		"id": "hexly-campaign",
+		"productUIChanged": false,
+		"officialIdentityChanged": false,
+		"officialIdentityRecolored": false,
+		"campaignReplacesOfficialIdentity": false
+	},
+	"catalogue": {
+		"root": "/textures/piply/v1.0.0",
+		"version": "1.0.0",
+		"scope": "hexly-campaign",
+		"name": {
+			"en": "Common kingfisher streamside",
+			"zh": "普通翠鸟溪畔"
+		},
+		"description": {
+			"en": "Sparse streamside reeds, fine weeping-willow leaves and grass-like branchlets on quiet light and dark paper.",
+			"zh": "稀疏溪畔芦苇、垂柳细叶与草状枝梢，独立浅深纸面。"
+		},
+		"format": "webp",
+		"display": "single",
+		"model": "gpt-image-2.5-flare",
+		"surfaceOpacity": 0.38
+	},
+	"officialProjectIdentity": {
+		"path": "/logos/originals/piply-family-2026-12-31-01-01.png",
+		"sha256": "bc7659f92fd501744805d0b3a26e995efc70d0cf479fec48a636a668c45bb0e8",
+		"rgbaSha256": "9f3435861992b9f730f349fed376b4cd0df1ea0039c40c7b75ebd405bdf71388",
+		"source": "https://github.com/nocoo/piply/blob/9d2b3cbc220e42569a09fc5846fecdb298c0adff/logo.png",
+		"bytes": 878772,
+		"width": 1024,
+		"height": 1024,
+		"kind": "original"
+	},
+	"existingKit": null,
+	"generations": [
+		{
+			"theme": "light",
+			"model": "gpt-image-2.5-flare",
+			"provider": "local Magpie through installed system0-image-generation-gpt",
+			"requestId": null,
+			"source": "artwork/brands/piply/texture-studies/2026-12-31-flare-01/light",
+			"request": "/textures/piply/v1.0.0/source-light-request.json",
+			"response": "/textures/piply/v1.0.0/source-light-response.json",
+			"prompt": "/textures/piply/v1.0.0/texture-light-prompt.txt",
+			"approval": "/textures/piply/v1.0.0/source-light-raw-review.json",
+			"raw": {
+				"path": "/textures/piply/v1.0.0/texture-light.png",
+				"sha256": "682f80e909440aa772b6c02e8617ed344a9fae7be3519316c114b53e71333ec4",
+				"bytes": 1738054,
+				"width": 1024,
+				"height": 1024
+			},
+			"acceptance": "owner",
+			"ownerReviewedExactBytes": true,
+			"crop": false,
+			"recolor": false
+		},
+		{
+			"theme": "dark",
+			"model": "gpt-image-2.5-flare",
+			"provider": "local Magpie through installed system0-image-generation-gpt",
+			"requestId": null,
+			"source": "artwork/brands/piply/texture-studies/2026-12-31-flare-01/dark",
+			"request": "/textures/piply/v1.0.0/source-dark-request.json",
+			"response": "/textures/piply/v1.0.0/source-dark-response.json",
+			"prompt": "/textures/piply/v1.0.0/texture-dark-prompt.txt",
+			"approval": "/textures/piply/v1.0.0/source-dark-raw-review.json",
+			"raw": {
+				"path": "/textures/piply/v1.0.0/texture-dark.png",
+				"sha256": "c660ae3ab3c5086ebf050733b640615a0e8fab6447ec0fb9d55001e5bbfd28c9",
+				"bytes": 1636124,
+				"width": 1024,
+				"height": 1024
+			},
+			"acceptance": "owner",
+			"ownerReviewedExactBytes": true,
+			"crop": false,
+			"recolor": false
+		}
+	],
+	"files": [
+		{
+			"path": "/textures/piply/v1.0.0/texture-light.png",
+			"role": "Untouched native GPT Image Flare PNG; full canvas and metadata preserved",
+			"bytes": 1738054,
+			"sha256": "682f80e909440aa772b6c02e8617ed344a9fae7be3519316c114b53e71333ec4"
+		},
+		{
+			"path": "/textures/piply/v1.0.0/texture-light.webp",
+			"role": "Full-size 1024-square WebP; complete canvas, no crop or recolor",
+			"bytes": 138936,
+			"sha256": "6f6ec9b652cddb036980dbe458fc1868958c0121c6911c5ca0028b7e7dd8ae75"
+		},
+		{
+			"path": "/textures/piply/v1.0.0/texture-light-320.webp",
+			"role": "320-square lightweight card derivative; complete canvas, no crop or recolor",
+			"bytes": 7774,
+			"sha256": "0815f19ed0b6df275fb866c81c1e3c747c1fa59f20f4d616d91a15afd59d9076"
+		},
+		{
+			"path": "/textures/piply/v1.0.0/texture-light-prompt.txt",
+			"role": "Exact archived generation/acceptance record; no credentials",
+			"bytes": 2348,
+			"sha256": "2e9ed337a02149d00a16ae0391fdab267d04eb1647f83d40c3467c296c2fe393"
+		},
+		{
+			"path": "/textures/piply/v1.0.0/source-light-request.json",
+			"role": "Exact archived generation/acceptance record; no credentials",
+			"bytes": 1532,
+			"sha256": "55b42322ba286c2c5f0ee9c9d63bdf3c21b178d1f0880dad5952d834539c83c9"
+		},
+		{
+			"path": "/textures/piply/v1.0.0/source-light-response.json",
+			"role": "Exact archived generation/acceptance record; no credentials",
+			"bytes": 2890,
+			"sha256": "6366304a6824ec2ce8d2478b0ed83f5d824fd678fe80825d1613490abf908b52"
+		},
+		{
+			"path": "/textures/piply/v1.0.0/source-light-raw-review.json",
+			"role": "Exact archived generation/acceptance record; no credentials",
+			"bytes": 2517,
+			"sha256": "d1ee9589ad8463b7adeb8636fcfe49eaa348c50f17dc4e74fd39806b5bd4e17d"
+		},
+		{
+			"path": "/textures/piply/v1.0.0/texture-dark.png",
+			"role": "Untouched native GPT Image Flare PNG; full canvas and metadata preserved",
+			"bytes": 1636124,
+			"sha256": "c660ae3ab3c5086ebf050733b640615a0e8fab6447ec0fb9d55001e5bbfd28c9"
+		},
+		{
+			"path": "/textures/piply/v1.0.0/texture-dark.webp",
+			"role": "Full-size 1024-square WebP; complete canvas, no crop or recolor",
+			"bytes": 109636,
+			"sha256": "f709589f3b7eaf0a2b28df90e0f5b1694e1cae9d60ec018666eace5179fea54c"
+		},
+		{
+			"path": "/textures/piply/v1.0.0/texture-dark-320.webp",
+			"role": "320-square lightweight card derivative; complete canvas, no crop or recolor",
+			"bytes": 6252,
+			"sha256": "d32153f1791fd2b1b21c01ff509f674f9244c566c69a98b3a5e2857a51979f41"
+		},
+		{
+			"path": "/textures/piply/v1.0.0/texture-dark-prompt.txt",
+			"role": "Exact archived generation/acceptance record; no credentials",
+			"bytes": 2401,
+			"sha256": "98805d8e5f5cf0d6aa600a77cd28201fae261d8e0935720408a21bba66e6b2be"
+		},
+		{
+			"path": "/textures/piply/v1.0.0/source-dark-request.json",
+			"role": "Exact archived generation/acceptance record; no credentials",
+			"bytes": 1530,
+			"sha256": "1033a9d377d3eee69c4a33259eafb6ab6f7593ff7809b20dd3d9fd66966a3471"
+		},
+		{
+			"path": "/textures/piply/v1.0.0/source-dark-response.json",
+			"role": "Exact archived generation/acceptance record; no credentials",
+			"bytes": 2885,
+			"sha256": "13842a707e5d73b6f13bfd22db6daad08c8ce6855cfcbcf90bf88120328b18be"
+		},
+		{
+			"path": "/textures/piply/v1.0.0/source-dark-raw-review.json",
+			"role": "Exact archived generation/acceptance record; no credentials",
+			"bytes": 2443,
+			"sha256": "359c21aa841a7cf37f4a7f67783d3b048b1c2d5d0b4a1a6ffed34d0a7fb8f8cd"
+		},
+		{
+			"path": "/textures/piply/v1.0.0/provenance.json",
+			"role": "Design evidence, provider provenance, unchanged identity hashes, derivative and contrast recipe",
+			"bytes": 4558,
+			"sha256": "6a0d3f967967f1890905f143adafc42f9bd18147a5bc7bb1778d0a1adfb44af0"
+		},
+		{
+			"path": "/textures/piply/v1.0.0/brief.md",
+			"role": "Original product-specific design brief",
+			"bytes": 3306,
+			"sha256": "8ebabef4154ee415d326ef2d7831eccfe06f7d850d6906688496e17c997dde62"
+		},
+		{
+			"path": "/textures/piply/v1.0.0/license.txt",
+			"role": "Generated-output terms, MIT authored material, separate original identity and font rights",
+			"bytes": 1814,
+			"sha256": "df71bfb4ac4e583cee4790bfce9eb7d9ed067356cd655f99f7fa92ada6a3526a"
+		},
+		{
+			"path": "/textures/piply/v1.0.0/guide.md",
+			"role": "Reusable surface and theme guidance, exact generation discovery, independent version maintenance",
+			"bytes": 2515,
+			"sha256": "479e1d0f06d6ec547cf9bfd1975fdca5ce9885430f2c64d5e602023bc5b1f929"
+		},
+		{
+			"path": "/textures/piply/v1.0.0/review.html",
+			"role": "Responsive whole-canvas review document; material downloads served by R2",
+			"bytes": 3573,
+			"sha256": "00a27abbf5e5f722738932f07460d994ac85eaf212aa4e2749f2ebae13491a9f"
+		}
+	]
+}

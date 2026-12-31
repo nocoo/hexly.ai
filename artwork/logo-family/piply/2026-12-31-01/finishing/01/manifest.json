@@ -1,0 +1,335 @@
+{
+	"createdAt": "2026-12-31T05:41:49.873Z",
+	"pass": "01",
+	"tool": "artwork/logo-family/tools/finish_study.mjs",
+	"toolSha256": "3e68fac6f8c8f55721d15b50ca5b6eddb6ab1176f121ca341333699c7056ab88",
+	"sharp": "0.35.6",
+	"input": {
+		"path": "../../raw/generated.png",
+		"sha256": "cca7e9d2623a6db56ac323a1b6439b4dabaaec08d3a85eb96f9bbd557c5e075b",
+		"width": 2048,
+		"height": 2048
+	},
+	"method": "Border-connected near-white extraction with optional recorded interior background seeds and pale-anatomy protection; recipe-specific edge alpha matting and color decontamination. No global white deletion. Whole-group placement is recorded separately.",
+	"settings": {
+		"project": "piply",
+		"series": "character",
+		"sourceMode": "isolated-white",
+		"cornerRadius": 0.23,
+		"exportSizes": [
+			2048,
+			1024,
+			512,
+			256,
+			128,
+			64,
+			48,
+			32,
+			24,
+			16
+		],
+		"upscaledExportSizes": [],
+		"matte": {
+			"minimumChannel": 238,
+			"maximumChroma": 12,
+			"backgroundRgb": [
+				252,
+				252,
+				252
+			],
+			"edgeBand": 2,
+			"interiorDistance": 4,
+			"searchRadius": 7,
+			"minimumColorAlignment": 0.98,
+			"maximumMatteEnergy": 500,
+			"minimumComponentPixels": 0,
+			"backgroundSeedsAt2048": [],
+			"calibrationNote": "Native PNG exterior modal matte RGB 252,252,252; exterior ROI minimum 247 and 99th percentile chroma 2. Threshold 238/chroma 12 only removes exterior-connected near-white, with 0 minimum component deletion: enclosed eye glints and disconnected details stay protected. No recoloring; edge unmatting only where alpha is below 255."
+		},
+		"background": {
+			"base": "#f0f0e9",
+			"light": "#f0f0e9",
+			"shade": "#f0f0e9",
+			"motif": "#f0f0e9",
+			"grainAmplitude": 0,
+			"grainSeed": 2026123101,
+			"motifOpacity": 0,
+			"highlightOpacity": 0,
+			"ribbonOpacity": 0,
+			"pattern": {
+				"name": "Piply local neutral paper field; no production texture",
+				"description": "Hexly light paper is a temporary local presentation field so rounded-1024 can be checked; the 1px hidden path satisfies the finisher schema and all motif/lighting opacities are zero. The two independently requested habitat textures remain pending and are not composited into this pass.",
+				"layers": [
+					{
+						"d": "M0 0h1v1H0z",
+						"tone": "motif"
+					}
+				]
+			}
+		},
+		"framing": {
+			"scale": 1,
+			"offsetAt2048": [
+				0,
+				0
+			],
+			"intentionalEdges": [
+				"right",
+				"bottom"
+			],
+			"note": "Exact native foreground remains unscaled and unreframed. The head/neck intentionally enters at bottom-right; no correction to the long beak, crown, eye or expression. The rounded presentation is local only, not a production textured icon."
+		},
+		"shadows": [
+			{
+				"color": [
+					38,
+					56,
+					48
+				],
+				"opacity": 0.08,
+				"blurAt2048": 25,
+				"offsetAt2048": [
+					8,
+					18
+				]
+			}
+		]
+	},
+	"statistics": {
+		"backgroundPixels": 2601339,
+		"foregroundPixels": 1592965,
+		"softEdgePixels": 5394,
+		"removedComponents": 0,
+		"removedComponentPixels": 0,
+		"bounds": {
+			"left": 230,
+			"top": 531,
+			"right": 2047,
+			"bottom": 2047
+		}
+	},
+	"placement": {
+		"scale": 1,
+		"offsetAt2048": [
+			0,
+			0
+		],
+		"bounds": {
+			"left": 230,
+			"top": 531,
+			"right": 2047,
+			"bottom": 2047
+		},
+		"visibleAlphaThreshold": 16,
+		"minimumRoundedEdgeClearance": -194.40404963903603,
+		"clippedPixels": 47610
+	},
+	"emission": [],
+	"files": [
+		{
+			"path": "settings.json",
+			"bytes": 2039,
+			"sha256": "60d02da52af3344f34e03817d620eddb2d4ec8470734ae72cd6cc36c1a2b5b60"
+		},
+		{
+			"path": "raw-review.json",
+			"bytes": 3899,
+			"sha256": "a88ed0f962224e9af493b6a62ba170ca84d1f9b84010a25b7f23bd5184753d18"
+		},
+		{
+			"path": "tool-snapshot.mjs",
+			"bytes": 29501,
+			"sha256": "3e68fac6f8c8f55721d15b50ca5b6eddb6ab1176f121ca341333699c7056ab88"
+		},
+		{
+			"path": "extracted-foreground.png",
+			"bytes": 2895174,
+			"sha256": "2d106f192e63210df3710e8fcd5dedeec7bea61ec9488e101c14a7e96d640d3f"
+		},
+		{
+			"path": "alpha-mask.png",
+			"bytes": 42214,
+			"sha256": "345fc6f2c331f481d70997cef64a01ae5d104aee0abb225e6493ea40bd283746"
+		},
+		{
+			"path": "background.svg",
+			"bytes": 490,
+			"sha256": "d04b7491a0d4b1a7629625953b1720f08d12c1b5e4de666490582b92b88378ba"
+		},
+		{
+			"path": "background.png",
+			"bytes": 60432,
+			"sha256": "92431af069b327a2ea8207c640558776521cea94c8f0dcca9a8b5c05cdc7a1e0"
+		},
+		{
+			"path": "shadow-1.png",
+			"bytes": 98556,
+			"sha256": "80c1193a57baa3243a224330e32a8d09eb6209fe9b4060bd40554a420b51e9b2"
+		},
+		{
+			"path": "exports/piply-transparent-2048.png",
+			"bytes": 2895174,
+			"sha256": "2d106f192e63210df3710e8fcd5dedeec7bea61ec9488e101c14a7e96d640d3f"
+		},
+		{
+			"path": "exports/piply-icon-2048.png",
+			"bytes": 2951194,
+			"sha256": "731b0d595f4cc78b76027d2afb6c45958fe9a765f24ba6d7187e0a15ca68867a"
+		},
+		{
+			"path": "exports/piply-rounded-2048.png",
+			"bytes": 2895181,
+			"sha256": "e61c1f2404dd1a63cf7ff38ac78a64782efcdb14fbe87eabca79f1fd98338999"
+		},
+		{
+			"path": "exports/piply-transparent-1024.png",
+			"bytes": 878772,
+			"sha256": "bc7659f92fd501744805d0b3a26e995efc70d0cf479fec48a636a668c45bb0e8"
+		},
+		{
+			"path": "exports/piply-icon-1024.png",
+			"bytes": 896192,
+			"sha256": "5e266cbd5d8ef5c00d3f5ba5dc89bcaef54b49cc4e116cc5448642158dc2e9cd"
+		},
+		{
+			"path": "exports/piply-rounded-1024.png",
+			"bytes": 890199,
+			"sha256": "1c6d82b69eb3451db3ac51e399ce836969e44ef2da894c5effa93f2c94156ff0"
+		},
+		{
+			"path": "exports/piply-transparent-512.png",
+			"bytes": 259882,
+			"sha256": "bdeacdcc30b6afc78149f6369be8185cd6bd3d1c208eac90370c2ccd813c7634"
+		},
+		{
+			"path": "exports/piply-icon-512.png",
+			"bytes": 264541,
+			"sha256": "052814a711be9f76050f6eb217a8753c81417ed019e200880647a22f88ad1110"
+		},
+		{
+			"path": "exports/piply-rounded-512.png",
+			"bytes": 265519,
+			"sha256": "4fb170b3d009d45745bf24eb26734855f3af922f71606297335ab87368845fec"
+		},
+		{
+			"path": "exports/piply-transparent-256.png",
+			"bytes": 76511,
+			"sha256": "480a02bb05085ed6f5062adf9bcbf2c8ebef28e33aedc437a9eebe58a5afce94"
+		},
+		{
+			"path": "exports/piply-icon-256.png",
+			"bytes": 77720,
+			"sha256": "bb0f894b661af52a80d6ecd6a39f288087dc63a6061854f71abd4e10fe8ae488"
+		},
+		{
+			"path": "exports/piply-rounded-256.png",
+			"bytes": 79172,
+			"sha256": "0756e6bc96d711ba6a0e9a0922b90bf074dcab664fbef28153e6053709b9b3e7"
+		},
+		{
+			"path": "exports/piply-transparent-128.png",
+			"bytes": 22109,
+			"sha256": "429d6e8a116f8bb9b47bf1c9d0bef6c25c3313edfba6b43a2555adce607c7ec8"
+		},
+		{
+			"path": "exports/piply-icon-128.png",
+			"bytes": 22367,
+			"sha256": "153226dc413cb769f4c72073844aed062cbb64cbdfc5e2b3de99800dd79bb053"
+		},
+		{
+			"path": "exports/piply-rounded-128.png",
+			"bytes": 23403,
+			"sha256": "ba9aa55602186be2b537bc7c1b4063c0c2073690d531c4184aacd95997ed31cf"
+		},
+		{
+			"path": "exports/piply-transparent-64.png",
+			"bytes": 6284,
+			"sha256": "56a34022742bb9d0bf408a9585c6d411ec6ffbabdaf16d0f55bbe5097f89a990"
+		},
+		{
+			"path": "exports/piply-icon-64.png",
+			"bytes": 6334,
+			"sha256": "ba667b4cd0c1979a3a25acb93c261e5c565b7be910c6205433a66c03cd35ca7b"
+		},
+		{
+			"path": "exports/piply-rounded-64.png",
+			"bytes": 6735,
+			"sha256": "21a3c357e2b3499e1eb6639645e9610eb6f7ce86deced35293e6cee7e7b79cc3"
+		},
+		{
+			"path": "exports/piply-transparent-48.png",
+			"bytes": 3796,
+			"sha256": "2828f7033ddbcaa7c6939bc8fd16a8fda001c1669f7545da16e24b43f9349929"
+		},
+		{
+			"path": "exports/piply-icon-48.png",
+			"bytes": 3828,
+			"sha256": "55ef2a40ee00a646d7de573d1296eb486788ec0b0c257984893ad366d7b78889"
+		},
+		{
+			"path": "exports/piply-rounded-48.png",
+			"bytes": 4263,
+			"sha256": "bf3c26b7c5433e874575b616b9c2b4622cd476e1059e430617baea8b76b4842f"
+		},
+		{
+			"path": "exports/piply-transparent-32.png",
+			"bytes": 1904,
+			"sha256": "c03ee97f1b66dfd6e2b941cf75b5ae5f6e7be7d3780a4928e0def37274c59623"
+		},
+		{
+			"path": "exports/piply-icon-32.png",
+			"bytes": 1931,
+			"sha256": "e14bcf27dc66707a0aaaac732706512e87758544e835705d12262341edef7e3b"
+		},
+		{
+			"path": "exports/piply-rounded-32.png",
+			"bytes": 2132,
+			"sha256": "365255ddacfff08a48e2fc5e0bcf2abe2a0fec768074b577c8a9a071de0fbf15"
+		},
+		{
+			"path": "exports/piply-transparent-24.png",
+			"bytes": 1246,
+			"sha256": "c51df182950ab1c1f1fb065b0be58a344511f4d8c59be5c3ee0efd98fe99bae0"
+		},
+		{
+			"path": "exports/piply-icon-24.png",
+			"bytes": 1244,
+			"sha256": "20bc8267b9dc26ff43d949d372ca6d37f16d8355d0826a6a0a0444ba2e49f615"
+		},
+		{
+			"path": "exports/piply-rounded-24.png",
+			"bytes": 1469,
+			"sha256": "113e5d3a92de7c948ad50dc6ea0e2075d9f1bbbdbc6a2ad3910d0e941985708c"
+		},
+		{
+			"path": "exports/piply-transparent-16.png",
+			"bytes": 696,
+			"sha256": "456add4f36169219b92e6d00813fcea31dc0f64d4be87679d7fa48eb1dde48b2"
+		},
+		{
+			"path": "exports/piply-icon-16.png",
+			"bytes": 711,
+			"sha256": "5071d9f71c8172f97232cbc8041ddaedeb11792bdd377dd9d96e6a51ca59cda5"
+		},
+		{
+			"path": "exports/piply-rounded-16.png",
+			"bytes": 805,
+			"sha256": "c78d850386a118dbd087062c7e79672ca2b5b8d4d25eb4215f08400ad43e39e3"
+		},
+		{
+			"path": "exports/piply-white-2048.png",
+			"bytes": 2741287,
+			"sha256": "d8681d7fb346b039a0986a77a8fae013a2ce08b40dc19a56e4b0090eee676e89"
+		},
+		{
+			"path": "previews/on-light-1024.png",
+			"bytes": 841486,
+			"sha256": "2ce860e76261f73999c9721ae3d981ee25d0f816109be16bb028e81e810ef900"
+		},
+		{
+			"path": "previews/on-dark-1024.png",
+			"bytes": 842617,
+			"sha256": "35aa61b72f0acbb8660225a33a58e236ef4f194a500b5329d0b89d6e1787f573"
+		}
+	]
+}

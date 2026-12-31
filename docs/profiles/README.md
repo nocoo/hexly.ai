@@ -1,6 +1,6 @@
 # Project profiles
 
-110 projects in `src/data/projects/`. Run `bun run docs:profiles` after edits.
+111 projects in `src/data/projects/`. Run `bun run docs:profiles` after edits.
 
 | Project | Catalogue artwork | Source primary | Source background |
 | --- | --- | --- | --- |
@@ -12,6 +12,7 @@
 | [🐘 Ellie](06-ellie.md) | GPT Image · Animal campaign kit | #016698 | #ffffff |
 | [🔐 Neo](07-neo.md) | Retained original campaign kit | #3c83f6 | #eeeff2 |
 | [🦒 Giraffe](08-giraffe.md) | GPT Image · Animal campaign kit | #598128 | #eeeff2 |
+| [🐦 Piply](112-piply.md) | Adopted family | #364cd1 | #f3f5fa |
 | [🐼 Cinemist](111-cinemist.md) | Adopted family | #ff5a1f | #07090c |
 | [📷 Picky](110-picky.md) | Adopted family | #7f1f09 | transparent |
 | [🐢 Backy](09-backy.md) | GPT Image · Animal campaign kit | #2e8553 | #eeeff2 |

@@ -1,0 +1,52 @@
+{
+	"date": "2026-12-31",
+	"scope": "Independent Piply light/dark campaign textures and textured icon",
+	"model": "gpt-image-2.5-flare",
+	"generationAuthorization": "Owner explicitly authorized Flare habitat textures for Piply in item 161.",
+	"acceptanceAuthorization": "Owner approved both exact raw images in item 161.",
+	"publicationAuthorization": "Owner authorized source/Profile/Hexly onboarding, Drive/R2 upload and v1.20.0 publication.",
+	"projects": [
+		{
+			"id": "piply",
+			"title": "Piply",
+			"archived": false,
+			"action": "generate",
+			"root": "/textures/piply/v1.0.0",
+			"version": "1.0.0",
+			"study": "artwork/brands/piply/texture-studies/2026-12-31-flare-01",
+			"officialProjectIdentity": {
+				"path": "/logos/originals/piply-family-2026-12-31-01-01.png",
+				"sha256": "bc7659f92fd501744805d0b3a26e995efc70d0cf479fec48a636a668c45bb0e8",
+				"rgbaSha256": "9f3435861992b9f730f349fed376b4cd0df1ea0039c40c7b75ebd405bdf71388",
+				"source": "https://github.com/nocoo/piply/blob/9d2b3cbc220e42569a09fc5846fecdb298c0adff/logo.png",
+				"bytes": 878772,
+				"width": 1024,
+				"height": 1024,
+				"kind": "original"
+			},
+			"existingKit": null,
+			"design": {
+				"identityType": "bird",
+				"language": "Habitat foliage",
+				"name": {
+					"en": "Common kingfisher streamside",
+					"zh": "普通翠鸟溪畔"
+				},
+				"description": {
+					"en": "Sparse streamside reeds, fine weeping-willow leaves and grass-like branchlets on quiet light and dark paper.",
+					"zh": "稀疏溪畔芦苇、垂柳细叶与草状枝梢，独立浅深纸面。"
+				},
+				"motif": "Right- and lower-margin reed stems, fine willow leaves and quiet moss/grass branchlets; no water horizon or technical metaphor.",
+				"rationale": "Common kingfisher freshwater stream habitat; preserve open left 62% and central text field."
+			},
+			"productEvidence": {
+				"source": "src/data/projects/piply.json",
+				"purpose": {
+					"en": "Native macOS menu-bar and CLI SOCKS5 transport manager.",
+					"zh": "原生 macOS 菜单栏与 CLI SOCKS5 传输管理器。"
+				},
+				"inspectedRevision": "9d2b3cbc220e42569a09fc5846fecdb298c0adff"
+			}
+		}
+	]
+}
