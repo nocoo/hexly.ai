@@ -1,0 +1,124 @@
+{
+  "project": "cinemist",
+  "theme": "dark",
+  "requestedModel": "gpt-image-2.5-flare",
+  "attempt": 1,
+  "httpStatus": 200,
+  "headers": {
+    "content-type": "application/json",
+    "date": "Thu, 31 Dec 2026 03:47:47 GMT"
+  },
+  "transportError": null,
+  "responseBodySanitized": {
+    "created": 1798688848,
+    "model": "raven-local/gpt-image-2.5-flare",
+    "usage": {
+      "input_tokens": 518,
+      "output_tokens": 1756,
+      "total_tokens": 2274
+    },
+    "data": [
+      {
+        "mime_type": "image/png",
+        "b64_json": {
+          "redacted": true,
+          "base64Length": 2194212,
+          "decodedBytes": 1645658,
+          "decodedSha256": "6ff8852ee30778015cf93b78b8210f87b5175669e28dd3b6baa2df777581dda4"
+        }
+      }
+    ]
+  },
+  "finishedAt": "2026-12-31T03:47:47.883180+00:00",
+  "elapsedSeconds": 19.77,
+  "exitCode": 0,
+  "status": "succeeded",
+  "output": {
+    "path": "dark/raw.png",
+    "absolutePath": "/Users/nocoo/workspace/personal/hexly.ai/artwork/brands/cinemist/texture-studies/2026-12-31-flare-01/dark/raw.png",
+    "bytes": 1645658,
+    "sha256": "6ff8852ee30778015cf93b78b8210f87b5175669e28dd3b6baa2df777581dda4",
+    "format": "PNG",
+    "mode": "RGB",
+    "width": 1024,
+    "height": 1024,
+    "nativeSizeMatchesRequest": true,
+    "alphaExtrema": null,
+    "corners": [
+      [
+        53,
+        60,
+        54
+      ],
+      [
+        31,
+        39,
+        37
+      ],
+      [
+        36,
+        41,
+        37
+      ],
+      [
+        32,
+        39,
+        32
+      ]
+    ],
+    "c2paChunk": {
+      "type": "caBX",
+      "bytes": 19523
+    },
+    "shaMatchesDecodedResponse": true
+  },
+  "outputCreated": true,
+  "preview": {
+    "command": "open -a Preview",
+    "path": "/Users/nocoo/workspace/personal/hexly.ai/artwork/brands/cinemist/texture-studies/2026-12-31-flare-01/dark/raw.png",
+    "exitCode": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "outputs": [
+    {
+      "path": "dark/raw.png",
+      "absolutePath": "/Users/nocoo/workspace/personal/hexly.ai/artwork/brands/cinemist/texture-studies/2026-12-31-flare-01/dark/raw.png",
+      "bytes": 1645658,
+      "sha256": "6ff8852ee30778015cf93b78b8210f87b5175669e28dd3b6baa2df777581dda4",
+      "format": "PNG",
+      "mode": "RGB",
+      "width": 1024,
+      "height": 1024,
+      "nativeSizeMatchesRequest": true,
+      "alphaExtrema": null,
+      "corners": [
+        [
+          53,
+          60,
+          54
+        ],
+        [
+          31,
+          39,
+          37
+        ],
+        [
+          36,
+          41,
+          37
+        ],
+        [
+          32,
+          39,
+          32
+        ]
+      ],
+      "c2paChunk": {
+        "type": "caBX",
+        "bytes": 19523
+      },
+      "shaMatchesDecodedResponse": true
+    }
+  ]
+}

@@ -1,0 +1,210 @@
+{
+	"id": "cinemist",
+	"repo": "cinemist",
+	"title": "Cinemist",
+	"emoji": "🐼",
+	"description": {
+		"en": "AI short-film directing workflow, repertoire hall and DI screening studio",
+		"zh": "AI 电影短片导演工作流、多期剧目放映厅与 DI 审片室"
+	},
+	"category": "ai",
+	"website": "https://cinemist.hexly.ai",
+	"websiteSource": "GitHub repository homepage; public HTTP 200; /api/health currently returns ok=true, D1+R2, one issue; canonical /api/live pending source release",
+	"repository": "https://github.com/nocoo/cinemist",
+	"subject": "Giant panda with a single compact prismatic cheek accent",
+	"reference": false,
+	"archived": false,
+	"logo": {
+		"kind": "original",
+		"original": "/logos/originals/cinemist-family-2026-12-31-02-01.png",
+		"thumbnail": "/logos/display/cinemist-family-2026-12-31-160.webp",
+		"display": "/logos/display/cinemist-family-2026-12-31-1024.webp",
+		"sourcePath": "logo.png",
+		"sourceUrl": "https://github.com/nocoo/cinemist/blob/c481db0f83214f41a8c00ffc49dbb5aa91c15341/logo.png",
+		"modified": false,
+		"width": 1024,
+		"height": 1024,
+		"bytes": 890444,
+		"sha256": "4b54fe0f66f2229deb4bce478c474723bf1862ab9ea27ed63ccd1261b70354c7"
+	},
+	"family": {
+		"id": "2026-12-31-02",
+		"status": "adopted",
+		"updated": "2026-12-31",
+		"finishing": "01",
+		"root": "/logos/family/cinemist/2026-12-31-02/01",
+		"archive": "https://github.com/nocoo/hexly.ai/tree/main/artwork/logo-family/cinemist/2026-12-31-02",
+		"model": "gpt-image-2.5-sunburst",
+		"rawFile": "raw.png",
+		"series": "character",
+		"foreground": {
+			"subject": {
+				"en": "Giant panda with a single prismatic cheek accent",
+				"zh": "单簇棱彩面颊的大熊猫"
+			},
+			"original": "/logos/family/cinemist/2026-12-31-02/01/transparent.png",
+			"display": "/logos/family/cinemist/2026-12-31-02/01/transparent-1024.webp",
+			"width": 1024,
+			"height": 1024,
+			"sha256": "4b54fe0f66f2229deb4bce478c474723bf1862ab9ea27ed63ccd1261b70354c7"
+		},
+		"previous": null,
+		"direction": [
+			{
+				"aspect": "composition",
+				"title": {
+					"en": "Lower-left edge entry",
+					"zh": "左下入画"
+				},
+				"description": {
+					"en": "The head and shoulder enter from the left and bottom; the upper-right field stays open.",
+					"zh": "头肩由左下入画，右上方保留留白。"
+				}
+			},
+			{
+				"aspect": "drawing",
+				"title": {
+					"en": "Natural giant panda",
+					"zh": "自然大熊猫"
+				},
+				"description": {
+					"en": "Broad connected facets retain the white cheek and muzzle; a single attached accent sits at the outer cheek.",
+					"zh": "相连宽切面保留白颊与白吻，仅外侧面颊带单簇相连棱彩。"
+				}
+			},
+			{
+				"aspect": "presentation",
+				"title": {
+					"en": "Sichuan arrow bamboo",
+					"zh": "四川箭竹"
+				},
+				"description": {
+					"en": "A quiet shallow bamboo-node motif supports the independent panda foreground.",
+					"zh": "浅浮雕箭竹节枝衬托独立的熊猫前景。"
+				}
+			}
+		],
+		"palette": [
+			{
+				"color": "#e8ebdf",
+				"role": "background",
+				"source": "artwork/logo-family/cinemist/2026-12-31-02/presentation.json background.base"
+			},
+			{
+				"color": "#f7eee0",
+				"role": "primary",
+				"source": "Native 2ca21c9e2dc38f8425710b3df7ab24b010448ebc99e0429a23ab9af25ced516c, pale cheek (1150,1450)"
+			},
+			{
+				"color": "#171a1d",
+				"role": "accent",
+				"source": "Native 2ca21c9e2dc38f8425710b3df7ab24b010448ebc99e0429a23ab9af25ced516c, dark eye patch"
+			}
+		],
+		"sizeNote": {
+			"en": "Transparent 32/16px marks keep both ears and eye patches; the native 1024px master is the source root logo.",
+			"zh": "32/16px 透明标记保留双耳和眼斑；源仓根 logo 为 1024px 母版。"
+		}
+	},
+	"theme": {
+		"primary": {
+			"value": "16 100% 56%",
+			"source": "studio/src/styles/tokens.css --signal dark #ff5a1f"
+		},
+		"background": {
+			"value": "210 26% 4%",
+			"source": "studio/src/styles/tokens.css --bg dark #07090c"
+		},
+		"ink": {
+			"value": "210 29% 95%",
+			"source": "studio/src/styles/tokens.css --text dark #eef2f6"
+		}
+	},
+	"colors": {
+		"primary": "#ff5a1f",
+		"background": "#07090c",
+		"ink": "#eef2f6",
+		"palette": [
+			{
+				"color": "#ff5a1f",
+				"role": "primary",
+				"source": "studio/src/styles/tokens.css --signal dark"
+			},
+			{
+				"color": "#07090c",
+				"role": "background",
+				"source": "studio/src/styles/tokens.css --bg dark"
+			},
+			{
+				"color": "#4cc9f0",
+				"role": "accent",
+				"source": "studio/src/styles/tokens.css --cyan dark"
+			}
+		]
+	},
+	"source": {
+		"profileRevision": "ca142ec106c625d0d8c6bdb1a0be34d8e4b53c53",
+		"profileSection": "Recent Projects",
+		"description": "AI short-film directing workflow, repertoire hall and DI screening studio",
+		"repositoryRevision": "c481db0f83214f41a8c00ffc49dbb5aa91c15341"
+	},
+	"overview": {
+		"goal": {
+			"en": "A reproducible AI short-film directing and editing workflow with a multi-issue repertoire hall and DI screening studio.",
+			"zh": "可复现的 AI 短片导演与剪辑工作流，含多期剧目放映厅及 DI 审片室。"
+		},
+		"techStack": [
+			{
+				"name": "Bun / Vite / TypeScript",
+				"role": {
+					"en": "Browser-first MVVM screening studio",
+					"zh": "浏览器优先的 MVVM 审片室"
+				}
+			},
+			{
+				"name": "Cloudflare Workers / D1 / R2",
+				"role": {
+					"en": "Read-only published showcase and media delivery",
+					"zh": "只读上线放映与媒体分发"
+				}
+			}
+		],
+		"verified": {
+			"date": "2026-12-31",
+			"revision": "c481db0f83214f41a8c00ffc49dbb5aa91c15341",
+			"readmes": {
+				"en": "docs/README.en.md",
+				"zh": "README.md"
+			},
+			"sources": [
+				"README.md",
+				"docs/README.en.md",
+				"studio/src/styles/tokens.css",
+				"https://cinemist.hexly.ai/api/health"
+			]
+		}
+	},
+	"presentationIcon": {
+		"version": "1.0.0",
+		"root": "/icons/cinemist/v1.0.0",
+		"width": 1024,
+		"height": 1024
+	},
+	"brandTexture": {
+		"root": "/textures/cinemist/v1.0.0",
+		"version": "1.0.0",
+		"scope": "hexly-campaign",
+		"name": {
+			"en": "Sichuan arrow-bamboo habitat",
+			"zh": "四川箭竹栖息地"
+		},
+		"description": {
+			"en": "Sparse right-led arrow bamboo stems and long leaves on quiet matte paper; independent light and dark canvases.",
+			"zh": "稀疏右侧箭竹茎与细长竹叶，独立浅深纸面。"
+		},
+		"format": "webp",
+		"display": "single",
+		"model": "gpt-image-2.5-flare",
+		"surfaceOpacity": 0.36
+	}
+}

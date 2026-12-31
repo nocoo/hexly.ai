@@ -1,0 +1,52 @@
+{
+  "status": "rejected",
+  "ownerReviewedExactBytes": true,
+  "imageSha256": "2fae5a583d9a321232dc8a53752716ea328a6a518720de01b119f0a1adced124",
+  "recordedAt": "2026-12-31T03:36:47.356012+00:00",
+  "nextStep": "Preserve exact rejected bytes and pending history; owner explicitly requested a fresh giant-panda study 02. No finishing or source/catalogue edits.",
+  "dimensions": [
+    2048,
+    2048
+  ],
+  "bytes": 3745651,
+  "inspection": {
+    "format": "PNG",
+    "mode": "RGB",
+    "alphaExtrema": null,
+    "corners": [
+      [
+        250,
+        250,
+        250
+      ],
+      [
+        252,
+        252,
+        253
+      ],
+      [
+        252,
+        252,
+        253
+      ],
+      [
+        114,
+        94,
+        68
+      ]
+    ],
+    "nativeSizeMatchesRequest": true,
+    "visualFindings": ["Clearly recognizable mandrill with a long red nose, paired blue cheek ridges, dark brow and golden-ochre beard; paired ears and eyes visible.", "The head is offset to the lower-right; subject pixels occupy about 44.8% of the canvas. The upper-left remains open, but the foreground reaches both the bottom and right boundaries; the right contact is not solely the requested short neck continuation.", "Broad, connected facets are visible, with smaller triangles on the beard and outer crown; the subject has a large, relatively frontal facial mass.", "The matte is near-white rather than exact pure white, with upper-left (250,250,250), upper-right (252,252,253) and lower-left (252,252,253); lower-right is occupied by intentional foreground (114,94,68)."],
+    "c2paChunk": {
+      "type": "caBX",
+      "bytes": 19536
+    }
+  },
+  "decision": "rejected",
+  "decisionSource": "owner feedback relayed by coordinator after Preview inspection",
+  "ownerFeedback": "不好看，换一些可爱的动物，比如熊猫",
+  "decisionRecordedAt": "2026-12-31T03:39:23+00:00",
+  "replacementStudy": "/Users/nocoo/workspace/personal/hexly.ai/artwork/logo-family/cinemist/2026-12-31-02",
+  "pendingHistoryPath": "/Users/nocoo/workspace/personal/hexly.ai/artwork/logo-family/cinemist/2026-12-31-01/raw-review.pending.json",
+  "pendingHistorySha256": "4694cffda6580051c37a9613fb97fe5da9eb9ae94429d6d2d8fca07ddbcff736"
+}

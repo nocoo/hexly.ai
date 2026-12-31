@@ -1,0 +1,52 @@
+{
+  "status": "approved",
+  "ownerReviewedExactBytes": true,
+  "imageSha256": "2ca21c9e2dc38f8425710b3df7ab24b010448ebc99e0429a23ab9af25ced516c",
+  "recordedAt": "2026-12-31T03:40:04.905487+00:00",
+  "nextStep": "Exact-byte owner approval received; finish and copy only the 1024 transparent master to the source project root as logo.png. Texture raws remain independently pending; no catalogue integration or production texture package.",
+  "dimensions": [
+    2048,
+    2048
+  ],
+  "bytes": 3165493,
+  "decision": "approved",
+  "decisionSource": "owner confirmation relayed in current Orca task; exact SHA-256 explicitly supplied",
+  "ownerFeedback": "已在当前对话确认通过大熊猫原图；logo放在项目根目录即可",
+  "decisionRecordedAt": "2026-12-31T03:43:00+00:00",
+  "pendingHistoryPath": "/Users/nocoo/workspace/personal/hexly.ai/artwork/logo-family/cinemist/2026-12-31-02/raw-review.pending.json",
+  "pendingHistorySha256": "0c27b27027384ee34fb4cec94b54c465fc680f13928e94734ad3e3f8506106aa",
+  "inspection": {
+    "format": "PNG",
+    "mode": "RGB",
+    "alphaExtrema": null,
+    "corners": [
+      [
+        250,
+        250,
+        251
+      ],
+      [
+        251,
+        251,
+        253
+      ],
+      [
+        60,
+        54,
+        63
+      ],
+      [
+        252,
+        249,
+        252
+      ]
+    ],
+    "nativeSizeMatchesRequest": true,
+    "visualFindings": ["Clearly a giant panda rather than Picky's red panda: paired round black ears and large dark eye patches, short rounded black nose, pale muzzle, and a gentle natural smile. Both eyes have small catchlights and are complete; no props, text or floating decorations.", "A single compact multicolor accent sits at the lower outer edge of the viewer-left black eye patch/white cheek junction: coral, gold, teal, blue and violet are visible. The face remains dominant; the rest is natural black, white and soft warm gray.", "The head enters from the lower-left and contacts both left and bottom edges, including a cropped lower body/shoulder continuation; it clears the opposite upper/right edges. The upper-right open field is uninterrupted and substantial; subject pixels occupy about 52.1% (threshold 230), within the requested 40–55% range.", "Broad connected facets and the pale boundary remain readable; no hard black outline or dense micro-triangle field. Ears, dark patches and nose support small-size recognition; no 32px derivative was created.", "The matte is opaque RGB but not exact uniform #FFFFFF: top-left (250,250,251), top-right (251,251,253), bottom-right (252,249,252); bottom-left (60,54,63) is intentional foreground. The open upper field has subtle near-white variation."],
+    "preview": {"command": "open -a Preview", "exitCode": 0, "path": "/Users/nocoo/workspace/personal/hexly.ai/artwork/logo-family/cinemist/2026-12-31-02/raw/generated.png"},
+    "c2paChunk": {
+      "type": "caBX",
+      "bytes": 19535
+    }
+  }
+}

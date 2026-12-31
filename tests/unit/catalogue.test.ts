@@ -83,25 +83,28 @@ describe("project catalogue", () => {
 		];
 		const ordered = (items: Project[]) =>
 			filterProjects(items, "").map((p) => p.id);
-		expect(ordered(projects).slice(0, 35)).toEqual([
+		expect(ordered(projects).slice(0, 36)).toEqual([
 			...prefix,
+			"cinemist",
 			"picky",
 			...recent,
 		]);
-		expect(ordered(projects.toReversed()).slice(0, 35)).toEqual([
+		expect(ordered(projects.toReversed()).slice(0, 36)).toEqual([
 			...prefix,
+			"cinemist",
 			"picky",
 			...recent,
 		]);
-		expect(projectOrder.curated.slice(30, 44)).toEqual([
+		expect(projectOrder.curated.slice(30, 45)).toEqual([
 			"giraffe",
+			"cinemist",
 			"picky",
 			"veil",
 			"loft",
 			"myna",
+			...recent.slice(3),
 			"snaky",
 			"rooster",
-			...recent.slice(3),
 			"ocelot",
 			"gaga",
 		]);
@@ -113,9 +116,18 @@ describe("project catalogue", () => {
 		);
 		expect(
 			filterProjects(projects, "", "ai")
-				.filter((p) => recent.includes(p.id))
+				.filter((p) => p.id === "cinemist" || recent.includes(p.id))
 				.map((p) => p.id),
-		).toEqual(["veil", "myna", "quill", "kiwy", "larky", "speedo", "roso"]);
+		).toEqual([
+			"cinemist",
+			"veil",
+			"myna",
+			"quill",
+			"kiwy",
+			"larky",
+			"speedo",
+			"roso",
+		]);
 		expect(
 			filterProjects(projects, "", "tools").filter((p) => p.id === "loft"),
 		).toHaveLength(1);

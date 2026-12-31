@@ -1,0 +1,30 @@
+{
+  "startedAt": "2026-12-31T03:47:03.672905+00:00",
+  "project": "cinemist",
+  "theme": "light",
+  "provider": "local Magpie via installed system0-image-generation-gpt",
+  "endpoint": "http://127.0.0.1:3425/v1/images/generations",
+  "method": "POST",
+  "contentType": "application/json",
+  "authentication": "Bearer [redacted]",
+  "parameters": {
+    "model": "gpt-image-2.5-flare",
+    "size": "1024x1024",
+    "quality": "high",
+    "n": 1,
+    "background": "opaque"
+  },
+  "promptFile": "light/prompt.txt",
+  "promptSha256": "8ef0f9932c6c79cb998f66ba52dfccd97942bf7e30dba76f23853ba5983fa98e",
+  "briefFile": "brief.md",
+  "briefSha256": "290891d10b46929f71b46dad6a8a1c743ca2b25c3ac097da2391dba337c62c1c",
+  "helper": "/Users/nocoo/.agents/skills/system0-image-generation-gpt/scripts/generate.py",
+  "helperSha256": "66081cc8c49460a31eedd98a2dbfbd07b673a8c27f447c2bd0d2ef6988e80122",
+  "referenceImagesSubmitted": false,
+  "preflight": {
+    "endpoint": "http://127.0.0.1:3425/v1",
+    "fallback": "none",
+    "automaticRetries": 0,
+    "outputFormat": "not exposed by installed helper; preserve exact response bytes"
+  }
+}
