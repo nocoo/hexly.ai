@@ -1,0 +1,92 @@
+{
+  "project": "cinemist",
+  "sourceProject": "/Users/nocoo/workspace/personal/cinemist",
+  "sourceRevision": "b3b2f25e006a1f42678d05846974f0c3f24846c0",
+  "researchCopy": "/Users/nocoo/workspace/research/teach/assets/04-skills-scripts/movie-maker",
+  "researchSkillSha256": "d35d6f13e605dc8085746a90466cdd1805817a73aa7ec26f251c828f733feae2",
+  "logoRawPath": "/Users/nocoo/workspace/personal/hexly.ai/artwork/logo-family/cinemist/2026-12-31-02/raw/generated.png",
+  "logoRawSha256": "2ca21c9e2dc38f8425710b3df7ab24b010448ebc99e0429a23ab9af25ced516c",
+  "checkoutRevision": "ffe339dc8be2d2b8c4898500bd613b8198ee0e2d",
+  "helperPath": "/Users/nocoo/.agents/skills/system0-image-generation-gpt/scripts/generate.py",
+  "helperSha256": "66081cc8c49460a31eedd98a2dbfbd07b673a8c27f447c2bd0d2ef6988e80122",
+  "skillPath": "/Users/nocoo/.agents/skills/system0-image-generation-gpt/SKILL.md",
+  "skillSha256": "d9d021d7664e6fccc5d396ebf2f93c93966c717593378a36d73466e85b1ae2a3",
+  "model": "gpt-image-2.5-flare",
+  "endpoint": "http://127.0.0.1:3425/v1/images/generations",
+  "referenceImagesSubmitted": false,
+  "referenceEvidence": [
+    {
+      "project": "roso",
+      "theme": "light",
+      "path": "/Users/nocoo/workspace/personal/hexly.ai/artwork/brands/roso/texture-studies/2026-12-09-gpt-01/light/prompt.txt",
+      "sha256": "94e39510fed0f0f425b63a78f927335e68a94f03e76e4252f3bc3859ba818d1e",
+      "rawPath": "/Users/nocoo/workspace/personal/hexly.ai/artwork/brands/roso/texture-studies/2026-12-09-gpt-01/light/raw.png",
+      "rawSha256": "8044a3c0d8ee079739dc45c572f0fa28756b8ab6090248e6bdc12d5a6336092a",
+      "role": "same-family botanical construction and quiet negative space only; Picky is a contrast to avoid; no files submitted to model"
+    },
+    {
+      "project": "roso",
+      "theme": "dark",
+      "path": "/Users/nocoo/workspace/personal/hexly.ai/artwork/brands/roso/texture-studies/2026-12-09-gpt-01/dark/prompt.txt",
+      "sha256": "13614ba1e25913d4154cba3548c86d62bb93870df21dee7c8266688ea4904828",
+      "rawPath": "/Users/nocoo/workspace/personal/hexly.ai/artwork/brands/roso/texture-studies/2026-12-09-gpt-01/dark/raw.png",
+      "rawSha256": "ab12f770813bfcde72ef94bfd116510eb2dbed9167d9524e0f89078fe05ad36d",
+      "role": "same-family botanical construction and quiet negative space only; Picky is a contrast to avoid; no files submitted to model"
+    },
+    {
+      "project": "squirrel",
+      "theme": "light",
+      "path": "/Users/nocoo/workspace/personal/hexly.ai/artwork/brands/squirrel/texture-studies/2026-11-26-nano-01/light/prompt.txt",
+      "sha256": "3a1c20453ddcf4d7608f3d7c18f8258ec9920189f8e6fa41b6235ded79993578",
+      "rawPath": null,
+      "rawSha256": null,
+      "role": "same-family botanical construction and quiet negative space only; Picky is a contrast to avoid; no files submitted to model"
+    },
+    {
+      "project": "squirrel",
+      "theme": "dark",
+      "path": "/Users/nocoo/workspace/personal/hexly.ai/artwork/brands/squirrel/texture-studies/2026-11-26-nano-01/dark/prompt.txt",
+      "sha256": "e8759ba2b8f061e3849e1aa261ed5ba4226022be3e07345ca7dd3b7c0b068280",
+      "rawPath": null,
+      "rawSha256": null,
+      "role": "same-family botanical construction and quiet negative space only; Picky is a contrast to avoid; no files submitted to model"
+    },
+    {
+      "project": "picky",
+      "theme": "light",
+      "path": "/Users/nocoo/workspace/personal/hexly.ai/artwork/brands/picky/texture-studies/2026-12-30-flare-01/light/prompt.txt",
+      "sha256": "15438fe9997a0fcca83c98dc4fd3c2cf3fdb9fa3bafe301d1ee108fe3a934589",
+      "rawPath": "/Users/nocoo/workspace/personal/hexly.ai/artwork/brands/picky/texture-studies/2026-12-30-flare-01/light/raw.png",
+      "rawSha256": "9ea5b6a0ab47c3faf5f38d8fb87a2792876d675f4fe0a4607c2ca35ee2e781cd",
+      "role": "same-family botanical construction and quiet negative space only; Picky is a contrast to avoid; no files submitted to model"
+    },
+    {
+      "project": "picky",
+      "theme": "dark",
+      "path": "/Users/nocoo/workspace/personal/hexly.ai/artwork/brands/picky/texture-studies/2026-12-30-flare-01/dark/prompt.txt",
+      "sha256": "56b0eb3f06fbebf3cf3f3bbf2d1f12122a61f53bb349531036a93d9977c524dd",
+      "rawPath": "/Users/nocoo/workspace/personal/hexly.ai/artwork/brands/picky/texture-studies/2026-12-30-flare-01/dark/raw.png",
+      "rawSha256": "024e67c9d20ac9feacc9ec9bb4dc6628e661ee0cd04b4fd10afdf3c073825299",
+      "role": "same-family botanical construction and quiet negative space only; Picky is a contrast to avoid; no files submitted to model"
+    }
+  ],
+  "hexlyTokens": {
+    "light": {
+      "page": "#f0f0e9",
+      "surface": "#f8f8f2",
+      "soft": "#e8ebdf",
+      "line": "#d4d8cb",
+      "ink": "#30372e",
+      "muted": "#68705f"
+    },
+    "dark": {
+      "page": "#1e2824",
+      "surface": "#27332c",
+      "soft": "#26352b",
+      "line": "#3d4940",
+      "ink": "#e6e9dc",
+      "muted": "#a0aa9a"
+    }
+  },
+  "ownerScope": "Independent raw light/dark textures only; per-theme exact-byte pending; no production package, textured icon, catalogue or external upload"
+}

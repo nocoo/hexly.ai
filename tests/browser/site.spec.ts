@@ -30,13 +30,23 @@ test("keeps recent Profile order in directory and logo wall", async ({
 				items.map((item) => item.getAttribute("data-project")),
 			);
 		const initial = await ids();
-		expect(initial.slice(25, 35)).toEqual(["giraffe", "picky", ...recent]);
+		expect(initial.slice(25, 36)).toEqual([
+			"giraffe",
+			"cinemist",
+			"picky",
+			...recent,
+		]);
 		expect(initial.filter((id) => id === "quill")).toHaveLength(1);
 		await page.getByRole("button", { name: /^AI & agents/ }).click();
 		await expect(cards).toHaveCount(
 			catalogue.filter((p) => p.category === "ai").length,
 		);
-		expect((await ids()).filter((id) => recent.includes(id ?? ""))).toEqual([
+		expect(
+			(await ids()).filter(
+				(id) => id === "cinemist" || recent.includes(id ?? ""),
+			),
+		).toEqual([
+			"cinemist",
 			"veil",
 			"myna",
 			"quill",

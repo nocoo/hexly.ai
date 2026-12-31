@@ -1,0 +1,206 @@
+{
+	"$schema": "https://hexly.ai/textures/schema-v1.json",
+	"schemaVersion": 1,
+	"kind": "hexly-project-texture",
+	"project": "cinemist",
+	"version": "1.0.0",
+	"root": "/textures/cinemist/v1.0.0",
+	"canonical": "https://hexly.ai/projects/cinemist#texture",
+	"scope": {
+		"id": "hexly-campaign",
+		"productUIChanged": false,
+		"officialIdentityChanged": false,
+		"officialIdentityRecolored": false,
+		"campaignReplacesOfficialIdentity": false
+	},
+	"catalogue": {
+		"root": "/textures/cinemist/v1.0.0",
+		"version": "1.0.0",
+		"scope": "hexly-campaign",
+		"name": {
+			"en": "Sichuan arrow-bamboo habitat",
+			"zh": "四川箭竹栖息地"
+		},
+		"description": {
+			"en": "Sparse right-led arrow bamboo stems and long leaves on quiet matte paper; independent light and dark canvases.",
+			"zh": "稀疏右侧箭竹茎与细长竹叶，独立浅深纸面。"
+		},
+		"format": "webp",
+		"display": "single",
+		"model": "gpt-image-2.5-flare",
+		"surfaceOpacity": 0.36
+	},
+	"officialProjectIdentity": {
+		"path": "/logos/originals/cinemist-family-2026-12-31-02-01.png",
+		"sha256": "4b54fe0f66f2229deb4bce478c474723bf1862ab9ea27ed63ccd1261b70354c7",
+		"rgbaSha256": "c59657ec9ea905202c895e9c548a182cb115ae5e797bbeaf8af79ddf49fe7f5f",
+		"source": "https://github.com/nocoo/cinemist/blob/c481db0f83214f41a8c00ffc49dbb5aa91c15341/logo.png",
+		"bytes": 890444,
+		"width": 1024,
+		"height": 1024,
+		"kind": "original"
+	},
+	"existingKit": null,
+	"generations": [
+		{
+			"theme": "light",
+			"model": "gpt-image-2.5-flare",
+			"provider": "Azure OpenAI",
+			"requestId": null,
+			"source": "artwork/brands/cinemist/texture-studies/2026-12-31-flare-01/light",
+			"request": "/textures/cinemist/v1.0.0/source-light-request.json",
+			"response": "/textures/cinemist/v1.0.0/source-light-response.json",
+			"prompt": "/textures/cinemist/v1.0.0/texture-light-prompt.txt",
+			"approval": "/textures/cinemist/v1.0.0/source-light-raw-review.json",
+			"raw": {
+				"path": "/textures/cinemist/v1.0.0/texture-light.png",
+				"sha256": "3c90375331f5f072325267b54c34acf4b7469bd89ca938831e728e52cf1dcf1f",
+				"bytes": 1649118,
+				"width": 1024,
+				"height": 1024
+			},
+			"acceptance": "owner",
+			"ownerReviewedExactBytes": true,
+			"crop": false,
+			"recolor": false
+		},
+		{
+			"theme": "dark",
+			"model": "gpt-image-2.5-flare",
+			"provider": "Azure OpenAI",
+			"requestId": null,
+			"source": "artwork/brands/cinemist/texture-studies/2026-12-31-flare-01/dark",
+			"request": "/textures/cinemist/v1.0.0/source-dark-request.json",
+			"response": "/textures/cinemist/v1.0.0/source-dark-response.json",
+			"prompt": "/textures/cinemist/v1.0.0/texture-dark-prompt.txt",
+			"approval": "/textures/cinemist/v1.0.0/source-dark-raw-review.json",
+			"raw": {
+				"path": "/textures/cinemist/v1.0.0/texture-dark.png",
+				"sha256": "6ff8852ee30778015cf93b78b8210f87b5175669e28dd3b6baa2df777581dda4",
+				"bytes": 1645658,
+				"width": 1024,
+				"height": 1024
+			},
+			"acceptance": "owner",
+			"ownerReviewedExactBytes": true,
+			"crop": false,
+			"recolor": false
+		}
+	],
+	"files": [
+		{
+			"path": "/textures/cinemist/v1.0.0/texture-light.png",
+			"role": "Untouched native GPT Image Flare PNG; full canvas and metadata preserved",
+			"bytes": 1649118,
+			"sha256": "3c90375331f5f072325267b54c34acf4b7469bd89ca938831e728e52cf1dcf1f"
+		},
+		{
+			"path": "/textures/cinemist/v1.0.0/texture-light.webp",
+			"role": "Full-size 1024-square WebP; complete canvas, no crop or recolor",
+			"bytes": 127544,
+			"sha256": "3ed873d98f99fdca581cfa7b774ecf2103198b0534f1467ab5ac5fbb4f58a09b"
+		},
+		{
+			"path": "/textures/cinemist/v1.0.0/texture-light-320.webp",
+			"role": "320-square lightweight card derivative; complete canvas, no crop or recolor",
+			"bytes": 5190,
+			"sha256": "ea110f66efea938980cbe0c6c288321a91efbe402caf3db785bd99b33121d8f0"
+		},
+		{
+			"path": "/textures/cinemist/v1.0.0/texture-light-prompt.txt",
+			"role": "Exact archived generation/acceptance record; no credentials",
+			"bytes": 2312,
+			"sha256": "8ef0f9932c6c79cb998f66ba52dfccd97942bf7e30dba76f23853ba5983fa98e"
+		},
+		{
+			"path": "/textures/cinemist/v1.0.0/source-light-request.json",
+			"role": "Exact archived generation/acceptance record; no credentials",
+			"bytes": 1128,
+			"sha256": "93cccb2e654926d3f12a4b7150266a9ef8dcf47069535d7dc211c185eda8dd4f"
+		},
+		{
+			"path": "/textures/cinemist/v1.0.0/source-light-response.json",
+			"role": "Exact archived generation/acceptance record; no credentials",
+			"bytes": 2803,
+			"sha256": "ed4af0127422f3e49b92111f4a475f73db4a718f3714edf7dbf6c4ef98134c8e"
+		},
+		{
+			"path": "/textures/cinemist/v1.0.0/source-light-raw-review.json",
+			"role": "Exact archived generation/acceptance record; no credentials",
+			"bytes": 2777,
+			"sha256": "31a2aace2030f53701d59b724e6b552a1a622ffae6c85174541465cf74762110"
+		},
+		{
+			"path": "/textures/cinemist/v1.0.0/texture-dark.png",
+			"role": "Untouched native GPT Image Flare PNG; full canvas and metadata preserved",
+			"bytes": 1645658,
+			"sha256": "6ff8852ee30778015cf93b78b8210f87b5175669e28dd3b6baa2df777581dda4"
+		},
+		{
+			"path": "/textures/cinemist/v1.0.0/texture-dark.webp",
+			"role": "Full-size 1024-square WebP; complete canvas, no crop or recolor",
+			"bytes": 143962,
+			"sha256": "2774101d89107ad5527ab37777b8dc01e46153703cf99d2091a665cbd9ddd42e"
+		},
+		{
+			"path": "/textures/cinemist/v1.0.0/texture-dark-320.webp",
+			"role": "320-square lightweight card derivative; complete canvas, no crop or recolor",
+			"bytes": 3816,
+			"sha256": "78a4f75fd0a01b3db91c4ee48a30a0be68611752a42d465e2871b0118f8156d5"
+		},
+		{
+			"path": "/textures/cinemist/v1.0.0/texture-dark-prompt.txt",
+			"role": "Exact archived generation/acceptance record; no credentials",
+			"bytes": 2426,
+			"sha256": "a1045af0a704a5e226648e70dc40eb8d252f505e07caff27733323bc656707bf"
+		},
+		{
+			"path": "/textures/cinemist/v1.0.0/source-dark-request.json",
+			"role": "Exact archived generation/acceptance record; no credentials",
+			"bytes": 1126,
+			"sha256": "c96de47404485e1bbd5bbcaa229348dfc610cbb84bc6a2a649e9bbff4a6a79d1"
+		},
+		{
+			"path": "/textures/cinemist/v1.0.0/source-dark-response.json",
+			"role": "Exact archived generation/acceptance record; no credentials",
+			"bytes": 2773,
+			"sha256": "20d3f2e389cd2a8a3eef2d1a33dbe789ecc1ba5f567d38577d713704b379cfce"
+		},
+		{
+			"path": "/textures/cinemist/v1.0.0/source-dark-raw-review.json",
+			"role": "Exact archived generation/acceptance record; no credentials",
+			"bytes": 2742,
+			"sha256": "77b36d43df3c44ad89c89c1ebd3e4f8edc74d1058fd9ed05e4cc84c9c8f9e42a"
+		},
+		{
+			"path": "/textures/cinemist/v1.0.0/provenance.json",
+			"role": "Design evidence, provider provenance, unchanged identity hashes, derivative and contrast recipe",
+			"bytes": 4472,
+			"sha256": "c307695f158d6015c66c505d4aa24aff5b01139f8d6321747b5388a3f992f7dd"
+		},
+		{
+			"path": "/textures/cinemist/v1.0.0/brief.md",
+			"role": "Original product-specific design brief",
+			"bytes": 3745,
+			"sha256": "8ff3e487d9c8a628f4d9f3f95b9b31acf2c435d588801c63999c6544563e4896"
+		},
+		{
+			"path": "/textures/cinemist/v1.0.0/license.txt",
+			"role": "Generated-output terms, MIT authored material, separate original identity and font rights",
+			"bytes": 1766,
+			"sha256": "7fa7d7c1f3de83ae1b2167eeef2d1295280e1d674617170e303eebce7ef4d554"
+		},
+		{
+			"path": "/textures/cinemist/v1.0.0/guide.md",
+			"role": "Reusable surface and theme guidance, exact generation discovery, independent version maintenance",
+			"bytes": 2473,
+			"sha256": "a8bf3edb6c8775f75d2ca94aacf851fdcf19cc4d14f9b40119eebc8e6b340153"
+		},
+		{
+			"path": "/textures/cinemist/v1.0.0/review.html",
+			"role": "Responsive whole-canvas review document; material downloads served by R2",
+			"bytes": 3554,
+			"sha256": "f497cbdccd7219da03ea67989c93c193c685a57a45f0f8eceea6098969826665"
+		}
+	]
+}

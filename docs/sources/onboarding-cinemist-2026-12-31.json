@@ -1,0 +1,71 @@
+{
+	"project": "cinemist",
+	"owner": "nocoo",
+	"repositories": [
+		{
+			"name": "cinemist",
+			"revision": "e55600d1e6627138d1d6c3748b9a552c28637d85",
+			"archived": false
+		}
+	],
+	"date": "2026-12-31",
+	"repository": "https://github.com/nocoo/cinemist",
+	"remoteBaseline": "c481db0f83214f41a8c00ffc49dbb5aa91c15341",
+	"remoteRevision": "e55600d1e6627138d1d6c3748b9a552c28637d85",
+	"pullRequest": 1,
+	"sourceBranch": "user/nocoli/cinemist-brand",
+	"sourceHead": "e305a49a1e543ca6356ced5025536bad006fd6f5",
+	"profile": {
+		"repository": "https://github.com/nocoo/nocoo",
+		"remoteBaseline": "167c9af08509a25f786513a7ebbcb4a7bd535520",
+		"remoteRevision": "ca142ec106c625d0d8c6bdb1a0be34d8e4b53c53",
+		"section": "Recent Projects"
+	},
+	"sourceLogo": {
+		"path": "logo.png",
+		"sha256": "4b54fe0f66f2229deb4bce478c474723bf1862ab9ea27ed63ccd1261b70354c7",
+		"bytes": 890444,
+		"width": 1024,
+		"height": 1024,
+		"url": "https://github.com/nocoo/cinemist/blob/e55600d1e6627138d1d6c3748b9a552c28637d85/logo.png",
+		"unchangedFromBaseline": true
+	},
+	"live": {
+		"url": "https://cinemist.hexly.ai/api/live",
+		"status": 200,
+		"result": "ok",
+		"checks": { "db": "ok" },
+		"legacyHealth": "https://cinemist.hexly.ai/api/health"
+	},
+	"coldBackup": {
+		"method": "Google Drive desktop DriveFS sync",
+		"account": "architie@gmail.com",
+		"folderId": "1JTKowhtSVL4CrbJK_qxhnTEOvSh74oxD",
+		"operations": 0,
+		"entries": 113,
+		"files": [
+			{
+				"name": "cinemist-2026-12-31.tar.zst",
+				"cloudId": "1MQf1RCFrrLohdrNCu14Zel-HsK7NvVJe",
+				"bytes": 44309473,
+				"sha256": "56456506add0b2bcf819afc48e230a62db1e5b0c762a3d858e0cc7a2ad658745"
+			},
+			{
+				"name": "cinemist-2026-12-31.manifest.json",
+				"cloudId": "1BROIdbO6XrlCXPtNcGkyHc1_smm_S-uU",
+				"bytes": 23696,
+				"sha256": "0f94c9afe8438b0c762e58f0686500d44f634a073b5c6374b22e6bf15c32c5f0"
+			}
+		]
+	},
+	"r2": {
+		"bucket": "hexlyai",
+		"origin": "https://h.no.mt",
+		"sourcePaths": 51,
+		"objects": 50,
+		"verifiedObjects": 50,
+		"rawPng": 0,
+		"forbidden": [],
+		"publicationReceipts": "docs/assets/publication.jsonl"
+	}
+}

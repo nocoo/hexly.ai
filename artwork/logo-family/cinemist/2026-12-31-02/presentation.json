@@ -1,0 +1,54 @@
+{
+  "project": "cinemist",
+  "series": "character",
+  "sourceMode": "isolated-white",
+  "cornerRadius": 0.23,
+  "exportSizes": [2048, 1024, 512, 256, 128, 64, 48, 32, 24, 16],
+  "upscaledExportSizes": [],
+  "matte": {
+    "minimumChannel": 242,
+    "maximumChroma": 6,
+    "backgroundRgb": [252, 252, 252],
+    "edgeBand": 1,
+    "interiorDistance": 4,
+    "searchRadius": 7,
+    "minimumColorAlignment": 0.98,
+    "maximumMatteEnergy": 400,
+    "minimumComponentPixels": 0,
+    "backgroundSeedsAt2048": [],
+    "foregroundRegionsAt2048": [
+      {"name": "Pale central forehead, cheeks and muzzle; keep all enclosed white anatomy", "points": [[350,690],[520,640],[700,600],[920,590],[1140,610],[1280,700],[1400,850],[1460,1000],[1480,1130],[1450,1300],[1400,1470],[1310,1640],[1160,1750],[990,1760],[800,1680],[620,1510],[450,1300],[300,1100],[220,900],[240,750]]}
+    ],
+    "calibrationNote": "Native exterior modal RGB (252,252,252); empty corners 250–253 and mostly chroma 0–2. The face is near-white but warm (e.g. forehead 253/252/242 and muzzle 253/251/241); minimum 242/chroma 6 targets the neutral matte, while the native interior face polygon protects pale anatomy from any close-color flood and preserves enclosed highlights. No isolated-component deletion. Intentional foreground entries at left and bottom remain."
+  },
+  "background": {
+    "base": "#e8ebdf",
+    "light": "#f8f8f2",
+    "shade": "#d4d8cb",
+    "motif": "#68705f",
+    "grainAmplitude": 0.45,
+    "grainSeed": 2026123102,
+    "motifOpacity": 0.10,
+    "highlightOpacity": 0.20,
+    "ribbonOpacity": 0.08,
+    "pattern": {
+      "name": "Sichuan arrow bamboo node relief",
+      "description": "Independent finishing-only shallow bamboo-node and long leaf geometry enters from the right and lower-right, away from the panda's left entry; no copy of Picky geometry or generated texture.",
+      "layers": [
+        {"d": "M1049 205Q921 361 860 509Q808 649 831 822Q856 986 994 1071 M1048 403Q940 521 937 656", "tone": "motif", "strokeWidth": 2},
+        {"d": "M873 473Q954 447 989 389Q951 377 904 425 M862 576Q899 518 967 520Q940 560 862 576Z M841 682Q918 690 953 747Q888 743 841 682Z M874 893Q959 889 1001 953Q933 950 874 893Z M920 971Q965 1022 1028 1022Q998 982 920 971Z", "tone": "ribbon"},
+        {"d": "M925 330l34 18 M872 474l38 12 M840 606l45 5 M840 737l44-5 M878 898l36-14 M952 1023l32-24", "tone": "highlight", "strokeWidth": 1.4}
+      ]
+    }
+  },
+  "framing": {
+    "scale": 1,
+    "offsetAt2048": [0, 0],
+    "intentionalEdges": ["left", "bottom"],
+    "note": "Retain exact native 2048 head and left/bottom continuation without scaling or repositioning; both ears and eyes remain complete. Rounded clearance is reported as an exception for intentional edge entry."
+  },
+  "shadows": [
+    {"color": [71, 78, 60], "opacity": 0.08, "blurAt2048": 28, "offsetAt2048": [8, 16]},
+    {"color": [48, 55, 46], "opacity": 0.05, "blurAt2048": 7, "offsetAt2048": [2, 5]}
+  ]
+}

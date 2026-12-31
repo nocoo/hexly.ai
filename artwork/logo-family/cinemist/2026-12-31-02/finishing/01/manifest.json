@@ -1,0 +1,460 @@
+{
+	"createdAt": "2026-12-31T03:45:17.567Z",
+	"pass": "01",
+	"tool": "artwork/logo-family/tools/finish_study.mjs",
+	"toolSha256": "3e68fac6f8c8f55721d15b50ca5b6eddb6ab1176f121ca341333699c7056ab88",
+	"sharp": "0.35.6",
+	"input": {
+		"path": "../../raw/generated.png",
+		"sha256": "2ca21c9e2dc38f8425710b3df7ab24b010448ebc99e0429a23ab9af25ced516c",
+		"width": 2048,
+		"height": 2048
+	},
+	"method": "Border-connected near-white extraction with optional recorded interior background seeds and pale-anatomy protection; recipe-specific edge alpha matting and color decontamination. No global white deletion. Whole-group placement is recorded separately.",
+	"settings": {
+		"project": "cinemist",
+		"series": "character",
+		"sourceMode": "isolated-white",
+		"cornerRadius": 0.23,
+		"exportSizes": [
+			2048,
+			1024,
+			512,
+			256,
+			128,
+			64,
+			48,
+			32,
+			24,
+			16
+		],
+		"upscaledExportSizes": [],
+		"matte": {
+			"minimumChannel": 242,
+			"maximumChroma": 6,
+			"backgroundRgb": [
+				252,
+				252,
+				252
+			],
+			"edgeBand": 1,
+			"interiorDistance": 4,
+			"searchRadius": 7,
+			"minimumColorAlignment": 0.98,
+			"maximumMatteEnergy": 400,
+			"minimumComponentPixels": 0,
+			"backgroundSeedsAt2048": [],
+			"foregroundRegionsAt2048": [
+				{
+					"name": "Pale central forehead, cheeks and muzzle; keep all enclosed white anatomy",
+					"points": [
+						[
+							350,
+							690
+						],
+						[
+							520,
+							640
+						],
+						[
+							700,
+							600
+						],
+						[
+							920,
+							590
+						],
+						[
+							1140,
+							610
+						],
+						[
+							1280,
+							700
+						],
+						[
+							1400,
+							850
+						],
+						[
+							1460,
+							1000
+						],
+						[
+							1480,
+							1130
+						],
+						[
+							1450,
+							1300
+						],
+						[
+							1400,
+							1470
+						],
+						[
+							1310,
+							1640
+						],
+						[
+							1160,
+							1750
+						],
+						[
+							990,
+							1760
+						],
+						[
+							800,
+							1680
+						],
+						[
+							620,
+							1510
+						],
+						[
+							450,
+							1300
+						],
+						[
+							300,
+							1100
+						],
+						[
+							220,
+							900
+						],
+						[
+							240,
+							750
+						]
+					]
+				}
+			],
+			"calibrationNote": "Native exterior modal RGB (252,252,252); empty corners 250–253 and mostly chroma 0–2. The face is near-white but warm (e.g. forehead 253/252/242 and muzzle 253/251/241); minimum 242/chroma 6 targets the neutral matte, while the native interior face polygon protects pale anatomy from any close-color flood and preserves enclosed highlights. No isolated-component deletion. Intentional foreground entries at left and bottom remain."
+		},
+		"background": {
+			"base": "#e8ebdf",
+			"light": "#f8f8f2",
+			"shade": "#d4d8cb",
+			"motif": "#68705f",
+			"grainAmplitude": 0.45,
+			"grainSeed": 2026123102,
+			"motifOpacity": 0.1,
+			"highlightOpacity": 0.2,
+			"ribbonOpacity": 0.08,
+			"pattern": {
+				"name": "Sichuan arrow bamboo node relief",
+				"description": "Independent finishing-only shallow bamboo-node and long leaf geometry enters from the right and lower-right, away from the panda's left entry; no copy of Picky geometry or generated texture.",
+				"layers": [
+					{
+						"d": "M1049 205Q921 361 860 509Q808 649 831 822Q856 986 994 1071 M1048 403Q940 521 937 656",
+						"tone": "motif",
+						"strokeWidth": 2
+					},
+					{
+						"d": "M873 473Q954 447 989 389Q951 377 904 425 M862 576Q899 518 967 520Q940 560 862 576Z M841 682Q918 690 953 747Q888 743 841 682Z M874 893Q959 889 1001 953Q933 950 874 893Z M920 971Q965 1022 1028 1022Q998 982 920 971Z",
+						"tone": "ribbon"
+					},
+					{
+						"d": "M925 330l34 18 M872 474l38 12 M840 606l45 5 M840 737l44-5 M878 898l36-14 M952 1023l32-24",
+						"tone": "highlight",
+						"strokeWidth": 1.4
+					}
+				]
+			}
+		},
+		"framing": {
+			"scale": 1,
+			"offsetAt2048": [
+				0,
+				0
+			],
+			"intentionalEdges": [
+				"left",
+				"bottom"
+			],
+			"note": "Retain exact native 2048 head and left/bottom continuation without scaling or repositioning; both ears and eyes remain complete. Rounded clearance is reported as an exception for intentional edge entry."
+		},
+		"shadows": [
+			{
+				"color": [
+					71,
+					78,
+					60
+				],
+				"opacity": 0.08,
+				"blurAt2048": 28,
+				"offsetAt2048": [
+					8,
+					16
+				]
+			},
+			{
+				"color": [
+					48,
+					55,
+					46
+				],
+				"opacity": 0.05,
+				"blurAt2048": 7,
+				"offsetAt2048": [
+					2,
+					5
+				]
+			}
+		]
+	},
+	"statistics": {
+		"backgroundPixels": 1886761,
+		"foregroundPixels": 2307543,
+		"softEdgePixels": 4471,
+		"removedComponents": 0,
+		"removedComponentPixels": 0,
+		"bounds": {
+			"left": 0,
+			"top": 323,
+			"right": 1737,
+			"bottom": 2047
+		}
+	},
+	"placement": {
+		"scale": 1,
+		"offsetAt2048": [
+			0,
+			0
+		],
+		"bounds": {
+			"left": 0,
+			"top": 323,
+			"right": 1737,
+			"bottom": 2047
+		},
+		"visibleAlphaThreshold": 16,
+		"minimumRoundedEdgeClearance": -194.40404963903603,
+		"clippedPixels": 47610
+	},
+	"emission": [],
+	"files": [
+		{
+			"path": "settings.json",
+			"bytes": 2968,
+			"sha256": "227fce50c69d640cefcab0628f3525560f4866cd78ae4d20adfd42bbaee5bc90"
+		},
+		{
+			"path": "raw-review.json",
+			"bytes": 2950,
+			"sha256": "fcdf4ebffc2a9928de1e3d32bc9b1331f395f87433684d4bab12a5a2e562dc8a"
+		},
+		{
+			"path": "tool-snapshot.mjs",
+			"bytes": 29501,
+			"sha256": "3e68fac6f8c8f55721d15b50ca5b6eddb6ab1176f121ca341333699c7056ab88"
+		},
+		{
+			"path": "matte-protection-mask.png",
+			"bytes": 28335,
+			"sha256": "ebef771bab2cb543b8d01eb6c530d78803502a05184ba5ff19e97047ced675dc"
+		},
+		{
+			"path": "extracted-foreground.png",
+			"bytes": 2645618,
+			"sha256": "336292c4a55038382f3e26e1ea56797effab93a7224cce4827868258cee25e8a"
+		},
+		{
+			"path": "alpha-mask.png",
+			"bytes": 40460,
+			"sha256": "69435762c15af0461dfb86e2b8f4c5dae9ce23d6bc1300e936899401fcb48dd2"
+		},
+		{
+			"path": "background.svg",
+			"bytes": 992,
+			"sha256": "4c18c083bac307af9754e6e68444d9041f32e8fbb51ec0a3b738f6c515b7856d"
+		},
+		{
+			"path": "background.png",
+			"bytes": 180369,
+			"sha256": "7594b5925fe9a12636f31f0569a3913a4a1f1507596c2d10d751319a3995cf04"
+		},
+		{
+			"path": "shadow-1.png",
+			"bytes": 129242,
+			"sha256": "bc493079fe64f80e63c713c34cde89a66e82aa07201a8445e28cbd88eedec1ad"
+		},
+		{
+			"path": "shadow-2.png",
+			"bytes": 92761,
+			"sha256": "c161cd6b015e346e23fb2bd964f89dafc7ef1354e2fc6ac00a7379946ea66a91"
+		},
+		{
+			"path": "exports/cinemist-transparent-2048.png",
+			"bytes": 2645618,
+			"sha256": "336292c4a55038382f3e26e1ea56797effab93a7224cce4827868258cee25e8a"
+		},
+		{
+			"path": "exports/cinemist-icon-2048.png",
+			"bytes": 2797512,
+			"sha256": "93205e11b6ed2c13f6c81be5c609473e7cffee70d1d4617185601b5505712435"
+		},
+		{
+			"path": "exports/cinemist-rounded-2048.png",
+			"bytes": 2764630,
+			"sha256": "d7ccd0b5bb5b64274340ec85a07678d07cb920fc2e38294c0d51bfb129595568"
+		},
+		{
+			"path": "exports/cinemist-transparent-1024.png",
+			"bytes": 890444,
+			"sha256": "4b54fe0f66f2229deb4bce478c474723bf1862ab9ea27ed63ccd1261b70354c7"
+		},
+		{
+			"path": "exports/cinemist-icon-1024.png",
+			"bytes": 944374,
+			"sha256": "04d4a4a6aaddcd9858f4a85b3d122c6422b8a69bdde090b88315a3582dc68cfb"
+		},
+		{
+			"path": "exports/cinemist-rounded-1024.png",
+			"bytes": 945004,
+			"sha256": "21fd1dc11a5fca79363334bcf3372a910fd487dba299c0a2e5a4739f2187a424"
+		},
+		{
+			"path": "exports/cinemist-transparent-512.png",
+			"bytes": 275164,
+			"sha256": "c5b1c2cf7993e2fec5314222960f61ea08b87e354ed3dc6ec4f32c04ecdd1c57"
+		},
+		{
+			"path": "exports/cinemist-icon-512.png",
+			"bytes": 294085,
+			"sha256": "d84a1f1be93c4bb8b69eadd078eba31c57098e98019d0e8df1ed56aafeaa6d32"
+		},
+		{
+			"path": "exports/cinemist-rounded-512.png",
+			"bytes": 297121,
+			"sha256": "7bcb5280914498d16531403d6c199ce47d64a839d853b41e8f0b937dbea28430"
+		},
+		{
+			"path": "exports/cinemist-transparent-256.png",
+			"bytes": 83055,
+			"sha256": "2a1568e7fae3283c8f986cc8f8bbd218731564253ab47a09de91cbdf69ec1d13"
+		},
+		{
+			"path": "exports/cinemist-icon-256.png",
+			"bytes": 90214,
+			"sha256": "b89746c7c7a3c73fc7a3247f0839d7baaab26452310626d34249336e2248a7c4"
+		},
+		{
+			"path": "exports/cinemist-rounded-256.png",
+			"bytes": 92438,
+			"sha256": "4f7e6f9eaa9bcc7389983447856c54baf51594601bbc3561fa1e36ca8d3f0be4"
+		},
+		{
+			"path": "exports/cinemist-transparent-128.png",
+			"bytes": 25537,
+			"sha256": "7b4c0b67e3219126c79277d822af0838a4fe71028afc6d09bcc90edce650088e"
+		},
+		{
+			"path": "exports/cinemist-icon-128.png",
+			"bytes": 27957,
+			"sha256": "cb0d0553acf09b882dd255841f613f071f28d3219dc10291526c95f706085c47"
+		},
+		{
+			"path": "exports/cinemist-rounded-128.png",
+			"bytes": 29243,
+			"sha256": "6e71fbb2329132616af605b21a60ce965a9008486af25495cbb2fecf676fe860"
+		},
+		{
+			"path": "exports/cinemist-transparent-64.png",
+			"bytes": 7885,
+			"sha256": "497347c3f06afb5dc2dea1a8dafa5ea839d97d3a44e700e223457f611b7c0de5"
+		},
+		{
+			"path": "exports/cinemist-icon-64.png",
+			"bytes": 8885,
+			"sha256": "86510386b0cbd55b828341eea1d3c4d090e54bf9c73e25d21634e74b25644b9b"
+		},
+		{
+			"path": "exports/cinemist-rounded-64.png",
+			"bytes": 9453,
+			"sha256": "ef8e663f53f0254aa89dd8a534d13ba84aa33af0d2122f007c9b386ec65c8f4d"
+		},
+		{
+			"path": "exports/cinemist-transparent-48.png",
+			"bytes": 4860,
+			"sha256": "05a0d44738c18ff04ba2324f4bb633861a3088c11b3b19e6c69606817715d009"
+		},
+		{
+			"path": "exports/cinemist-icon-48.png",
+			"bytes": 5495,
+			"sha256": "fa2f112bf7f23997879e9740336653097c14cb6e88a2de5bb52bc6096c01c2c3"
+		},
+		{
+			"path": "exports/cinemist-rounded-48.png",
+			"bytes": 5880,
+			"sha256": "68448b14a1876c1eeafa910e2983a890d63b13ca0d7902f163dd5fbc78190c4e"
+		},
+		{
+			"path": "exports/cinemist-transparent-32.png",
+			"bytes": 2462,
+			"sha256": "773ead585e3ec4c56325f0ac0bf36bfce1a63aacd28c30b84004190287de9d75"
+		},
+		{
+			"path": "exports/cinemist-icon-32.png",
+			"bytes": 2868,
+			"sha256": "6a816c0cf0b968b7a9f52e4164b5210662567adb2b16f5f87a8c908b33ecf3cf"
+		},
+		{
+			"path": "exports/cinemist-rounded-32.png",
+			"bytes": 3041,
+			"sha256": "7593a4af208b0d242369cfd61e1b4bd3cde3a54e5d161a53b6dce643722c0fc7"
+		},
+		{
+			"path": "exports/cinemist-transparent-24.png",
+			"bytes": 1551,
+			"sha256": "8e230097e6677428609f556ff0383f3f38070f0fcf3d83c4fee8a3a9cec798cf"
+		},
+		{
+			"path": "exports/cinemist-icon-24.png",
+			"bytes": 1770,
+			"sha256": "1145a96cd995a0cbb6941f259c52cb8dcd3554b2eed4905f77d17de73c0f8be7"
+		},
+		{
+			"path": "exports/cinemist-rounded-24.png",
+			"bytes": 1900,
+			"sha256": "10562c3f58d46b9efdc7908c4417eebfe9cc3a2824bd18343e522905d83a640e"
+		},
+		{
+			"path": "exports/cinemist-transparent-16.png",
+			"bytes": 817,
+			"sha256": "dff0a26082f8c288816378f875b507d07c52b8add5939eea0bb59d8f1adc9121"
+		},
+		{
+			"path": "exports/cinemist-icon-16.png",
+			"bytes": 932,
+			"sha256": "ea85a81ea663ef231feb3a373bb563516bdeff6102ecdb3fd852cbe4b47b5d51"
+		},
+		{
+			"path": "exports/cinemist-rounded-16.png",
+			"bytes": 973,
+			"sha256": "e08d6ebbae3927b84e96ef87bf3e720aa200c7b583d0fb2eeb11de583cd51b48"
+		},
+		{
+			"path": "exports/cinemist-white-2048.png",
+			"bytes": 2522980,
+			"sha256": "f659b43c75867b00ae613136f429dd6d448ffe4b0fb4a14ee078c29fe1b0e7a9"
+		},
+		{
+			"path": "previews/on-light-1024.png",
+			"bytes": 860025,
+			"sha256": "9399fe7a6d04c9d4d2fbfa88c91c364fc8432225b52483faeb2130487d729eeb"
+		},
+		{
+			"path": "previews/on-dark-1024.png",
+			"bytes": 861972,
+			"sha256": "2497d432313042d7588d7ffdc9df06fce7604567e6422ce7f7a3c6f4ee3eb097"
+		},
+		{
+			"path": "exports/cinemist-white-1024.png",
+			"bytes": 852929,
+			"sha256": "e86af650486f2928a187843afab19fd73bc9a34f6945aee8cb5fdb71d22bbf28"
+		}
+	]
+}

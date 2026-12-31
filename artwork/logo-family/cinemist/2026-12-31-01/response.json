@@ -1,0 +1,81 @@
+{
+  "requestedModel": "gpt-image-2.5-flare",
+  "attempt": 1,
+  "httpStatus": 200,
+  "headers": {
+    "content-type": "application/json",
+    "date": "Thu, 31 Dec 2026 03:36:47 GMT"
+  },
+  "transportError": null,
+  "responseBodySanitized": {
+    "created": 1798688176,
+    "model": "raven-local/gpt-image-2.5-flare",
+    "usage": {
+      "input_tokens": 6944,
+      "output_tokens": 3568,
+      "total_tokens": 10512
+    },
+    "data": [
+      {
+        "mime_type": "image/png",
+        "b64_json": {
+          "redacted": true,
+          "base64Length": 4994204,
+          "decodedBytes": 3745651,
+          "decodedSha256": "2fae5a583d9a321232dc8a53752716ea328a6a518720de01b119f0a1adced124"
+        }
+      }
+    ]
+  },
+  "finishedAt": "2026-12-31T03:36:47.318381+00:00",
+  "elapsedSeconds": 30.88,
+  "exitCode": 0,
+  "status": "succeeded",
+  "output": {
+    "path": "raw/generated.png",
+    "absolutePath": "/Users/nocoo/workspace/personal/hexly.ai/artwork/logo-family/cinemist/2026-12-31-01/raw/generated.png",
+    "bytes": 3745651,
+    "sha256": "2fae5a583d9a321232dc8a53752716ea328a6a518720de01b119f0a1adced124",
+    "format": "PNG",
+    "mode": "RGB",
+    "width": 2048,
+    "height": 2048,
+    "nativeSizeMatchesRequest": true,
+    "alphaExtrema": null,
+    "corners": [
+      [
+        250,
+        250,
+        250
+      ],
+      [
+        252,
+        252,
+        253
+      ],
+      [
+        252,
+        252,
+        253
+      ],
+      [
+        114,
+        94,
+        68
+      ]
+    ],
+    "c2paChunk": {
+      "type": "caBX",
+      "bytes": 19536
+    },
+    "shaMatchesDecodedResponse": true
+  },
+  "outputCreated": true,
+  "preview": {
+    "command": "open -a Preview",
+    "path": "/Users/nocoo/workspace/personal/hexly.ai/artwork/logo-family/cinemist/2026-12-31-01/raw/generated.png",
+    "exitCode": 0,
+    "stdout": "",
+    "stderr": ""
+  }
+}

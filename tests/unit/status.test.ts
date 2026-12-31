@@ -69,7 +69,11 @@ describe("status coverage and history", () => {
 			"hexly-ai",
 		]);
 		const targets = statusTargets(projects);
-		expect(targets).toHaveLength(45);
+		expect(targets).toHaveLength(46);
+		expect(targets).toContainEqual({
+			id: "cinemist",
+			endpoint: "https://cinemist.hexly.ai/api/live",
+		});
 		expect(new Set(targets.map((t) => t.id)).size).toBe(targets.length);
 		expect(targets).toContainEqual({
 			id: "backy",
@@ -94,7 +98,7 @@ describe("status coverage and history", () => {
 			t.endpoint.endsWith("/api/live"),
 		);
 		expect(staticTargets).toHaveLength(12);
-		expect(dynamicTargets).toHaveLength(33);
+		expect(dynamicTargets).toHaveLength(34);
 		expect(staticTargets.map((t) => t.id).sort()).toEqual([
 			"basalt",
 			"chamelo",
